@@ -60,6 +60,16 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root))) as 
                 check_slots(page,'.badge:not(.badge-3)','img')
                 check_slots(page,'.stamp:not(.locked)','img',center_y=False)
                 check_slots(page,'.stats .stat-icon','svg')
+                pin = page.locator('[data-action="stat-pin"] svg')
+                assert pin.evaluate('''svg => {
+                    const path = svg.querySelector('path');
+                    const {x,y,width,height} = path.getBBox();
+                    const halfStroke = parseFloat(getComputedStyle(path).strokeWidth) / 2;
+                    const box = svg.viewBox.baseVal;
+                    return x-halfStroke >= box.x && y-halfStroke >= box.y &&
+                        x+width+halfStroke <= box.x+box.width &&
+                        y+height+halfStroke <= box.y+box.height;
+                }'''), (width, 'passport pin stroke clipped by SVG viewBox')
                 assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
             assert not errors, errors
             browser.close()
