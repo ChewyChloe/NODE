@@ -1,0 +1,344 @@
+.plan-screen,.plan-entry{padding:16px;font-size:1rem}
+.plan-screen h2{margin:12px 0}
+.plan-screen form,.plan-screen label{display:grid;gap:.35rem}
+.plan-screen form{gap:.75rem}
+.plan-screen input,.plan-screen select{font:inherit;color:var(--ink);min-height:44px;border:1px solid #8c78b8;border-radius:12px;background:#fff9f3;padding:.35rem}
+.plan-screen button,.plan-entry button{font-size:.94rem;min-height:44px;margin:.25rem .25rem .25rem 0}
+.plan-screen .plan-state,.plan-screen article{background:var(--purple);padding:.75rem;border-radius:15px;margin:.65rem 0}
+.plan-screen .geo-board{display:block;width:100%;background:var(--purple);border-radius:16px;margin-bottom:.65rem}
+.plan-screen p{line-height:1.5;margin:.45rem 0}
+.plan-screen a{color:#30328a}
+.map-board .geo-board{display:block;width:100%;height:100%;background:var(--purple)}
+.plan-entry a,.plan-entry small{display:block;color:#30328a;font-size:.8rem}
+
+/* The approved planning mockup is a 469 px mobile column. Lengths scale with the App. */
+#app:is([data-page="plan"],[data-page="plan-route"]) {
+    background: #faf3f1;
+}
+#app:is([data-page="plan"],[data-page="plan-route"]) .status {
+    padding: 3.8cqw 7.6cqw 1cqw;
+    font-size: 4.45cqw;
+}
+#app:is([data-page="plan"],[data-page="plan-route"]) header {
+    gap: 2cqw;
+    padding: 3.6cqw 4.7cqw 4.5cqw 7.4cqw;
+}
+#app:is([data-page="plan"],[data-page="plan-route"]) header .logo {
+    width: 8.8cqw;
+}
+#app:is([data-page="plan"],[data-page="plan-route"]) header h1 {
+    position: relative;
+    font-size: 9.6cqw;
+}
+#app:is([data-page="plan"],[data-page="plan-route"]) header h1::after {
+    content: '';
+    position: absolute;
+    width: 3.3cqw;
+    height: 3.3cqw;
+    border-radius: 50%;
+    top: -1.9cqw;
+    right: -1.4cqw;
+    background: #ff72b6;
+}
+#app:is([data-page="plan"],[data-page="plan-route"]) header .round {
+    width: 12.1cqw;
+    height: 12.1cqw;
+    font-size: 5.2cqw;
+}
+#app:is([data-page="plan"],[data-page="plan-route"]) header .bell::after {
+    display: none;
+}
+#app:is([data-page="plan"],[data-page="plan-route"]) .fixture-label {
+    color: #666277;
+    font-size: 2.5cqw;
+    align-self: center;
+}
+#app:is([data-page="plan"],[data-page="plan-route"]) nav {
+    margin: 0 1.5cqw;
+    padding: 3.2cqw 2cqw;
+    border-radius: 12cqw;
+}
+#app:is([data-page="plan"],[data-page="plan-route"]) nav .icon {
+    width: 7.1cqw;
+    height: 7.1cqw;
+}
+#app:is([data-page="plan"],[data-page="plan-route"]) nav a {
+    font-size: 3.8cqw;
+}
+.plan-screen:is(.plan,.plan-route) {
+    position: relative;
+    padding: 1.4cqw 0 0;
+    font-size: clamp(14px,4.2cqw,20px);
+}
+.plan-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 36.6cqw;
+    padding: 0 6.8cqw;
+}
+.plan-route .plan-hero { min-height: 40.4cqw; }
+.plan-hero h2 {
+    margin: 6.2cqw 0 0;
+    font-size: clamp(28px,9.1cqw,46px);
+    line-height: 1.13;
+    letter-spacing: -.035em;
+    width: 53%;
+}
+.plan-route .plan-hero h2 {
+    max-width: 38cqw;
+    font-size: clamp(25px,7.65cqw,39px);
+}
+.plan-hero .plan-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .32em;
+    min-height: max(44px,10.5cqw);
+    margin: 0 0 0 1.65cqw;
+    padding: .27em 1.03em;
+    font-size: clamp(15px,4.5cqw,22px);
+    background: #252747;
+}
+.plan-back span { font-size: 1.45em; line-height: .75; }
+.plan-hero-art {
+    position: absolute;
+    right: 0;
+    bottom: 2.2cqw;
+    width: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+.plan-route .plan-hero-art { width: 52%; bottom: 5cqw; }
+.plan-hero-art .art,.plan-hills .art {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.plan-screen .plan-field {
+    display: block;
+    min-width: 0;
+}
+.plan.plan-screen form {
+    display: grid;
+    gap: 5.5cqw;
+    padding: 0 3.8cqw 0 5.1cqw;
+}
+.plan-field-label {
+    display: block;
+    margin-inline-start: 15cqw;
+    margin-block-end: .65cqw;
+    line-height: 1.2;
+    font-size: clamp(15px,4.6cqw,24px);
+    font-weight: 900;
+}
+.plan-field-control {
+    position: relative;
+    display: block;
+    isolation: isolate;
+    min-height: max(44px,13.3cqw);
+    border-radius: 12cqw;
+    background: #fffaf8;
+    box-shadow: 0 2px 6px #25204219;
+}
+.plan-field-icon {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 14.3cqw;
+    aspect-ratio: 1;
+    left: 0;
+    bottom: 1.9cqw;
+    background: #fffaf8;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.plan-field-icon .art {
+    width: 9.2cqw;
+    height: 9.2cqw;
+    object-fit: contain;
+}
+.plan-field select,.plan-field input {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: max(44px,13.3cqw);
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink);
+    border-radius: inherit;
+    font-weight: 900;
+    padding: .35em 9.4cqw .35em 15.3cqw;
+    font-size: clamp(14px,4.65cqw,23px);
+}
+.plan-field input {
+    padding-inline-end: 2.7cqw;
+    font-family: system-ui,sans-serif;
+    font-size: clamp(14px,4.4cqw,22px);
+}
+.plan-field select { appearance: none; }
+.plan-field-control:has(select)::after,
+.plan-step:not([data-mode="visit"]) summary::after {
+    content: '';
+    width: 1.45cqw;
+    height: 1.45cqw;
+    border: solid var(--ink);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    position: absolute;
+    right: 4.6cqw;
+    top: calc(50% - 1.1cqw);
+    pointer-events: none;
+}
+.plan-field-control:focus-within {
+    outline: 2px solid #7d8deb;
+    outline-offset: 0;
+}
+.plan-field-control [type=datetime-local] {
+    color-scheme: light;
+}
+.plan-field-control input:focus,.plan-field-control select:focus { outline: none; }
+.plan-field[data-field="arrive"] .plan-field-control {
+    border: 1.6px solid #a0a7ef;
+}
+.plan-field[data-field="arrive"] .plan-field-icon { background: #e5edff; }
+.plan-screen .plan-submit,.plan-screen .plan-demo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .45em;
+    margin: 0 auto;
+    width: 83cqw;
+    max-width: 100%;
+    letter-spacing: 0;
+    font-weight: 900;
+    border-radius: 100px;
+}
+.plan-screen .plan-submit {
+    min-height: max(48px,14.4cqw);
+    font-size: clamp(19px,5.8cqw,28px);
+    margin-top: 4cqw;
+    background: #252747;
+}
+.plan-screen .plan-submit span { font-size: 1.3em; line-height: .8; }
+.plan-screen form [role="alert"]:empty { display: none; }
+.plan-screen .plan-demo {
+    min-height: max(44px,11.6cqw);
+    background: #e1d6fa;
+    color: var(--ink);
+    font-size: clamp(14px,4.1cqw,20px);
+    margin-block: 4cqw 0;
+    padding: .2em .4em;
+}
+.plan-demo-icon .art { width: 6.4cqw; height: auto; }
+.plan-hills {
+    display: block;
+    pointer-events: none;
+    margin-top: 3.5cqw;
+}
+.plan-route .plan-hills { margin-top: 9.5cqw; }
+.plan-timeline {
+    margin: 0 3.7cqw 0 14.5cqw;
+    padding: 0;
+    list-style: none;
+    position: relative;
+    display: grid;
+    gap: 2.75cqw;
+}
+.plan-timeline::before {
+    content: '';
+    position: absolute;
+    top: 4cqw;
+    bottom: 11cqw;
+    left: -5.6cqw;
+    width: 2px;
+    background: #6786cb;
+}
+.plan-step { position: relative; }
+.plan-step::before,.plan-step:first-child::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -5.5cqw;
+    width: 3.65cqw;
+    aspect-ratio: 1;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    border: 2px solid #6786cb;
+    box-sizing: border-box;
+    background: #fffaf8;
+    z-index: 1;
+}
+.plan-step:first-child::after { top: 3.8cqw; width: 3cqw; }
+.plan-step[data-mode="visit"]::before { border-color: #f764af; }
+.plan-step[data-mode="visit"]::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 -5.6cqw;
+    width: 2px;
+    background: #f764af;
+}
+.plan-step details {
+    border-radius: 7cqw;
+    background: #fffaf8;
+    box-shadow: 0 2px 6px #25204222;
+    overflow: hidden;
+}
+.plan-step:first-child[data-mode="walk"] details { background: #fff0bf; }
+.plan-step[data-mode="rail"] + .plan-step[data-mode="walk"] details { background: #fff0bf; }
+.plan-step[data-mode="visit"] details { background: #ffdced; }
+.plan-step summary {
+    position: relative;
+    display: grid;
+    grid-template-columns: 9cqw minmax(0,1fr);
+    align-items: center;
+    gap: 3cqw;
+    padding: 1.8cqw 8.5cqw 1.8cqw 5cqw;
+    min-height: 20.4cqw;
+    min-width: 0;
+    cursor: pointer;
+    list-style: none;
+}
+.plan-step summary::-webkit-details-marker { display: none; }
+.plan-step[data-mode="visit"] summary { min-height: 26.7cqw; padding-right: 18cqw; }
+.plan-step details[open] summary::after { transform: rotate(225deg); }
+.plan-step-copy { position: relative; z-index: 1; display: grid; line-height: 1.24; min-width: 0; }
+.plan-step-copy strong { font-size: clamp(15px,4.45cqw,22px); }
+.plan-step-time,.plan-step-line { font-size: clamp(13px,4.02cqw,20px); font-weight: 800; }
+.plan-step-time { white-space: nowrap; font-variant-numeric: tabular-nums; margin-bottom: .18em; }
+.plan-step-line { overflow-wrap: anywhere; }
+.plan-step-icon .art { width: 100%; height: auto; object-fit: contain; }
+.plan-step-visit-art { position: absolute; right: 0; bottom: 0; width: 28%; pointer-events: none; }
+.plan-step-visit-art .art { width: 100%; height: auto; }
+.plan-screen .plan-step details > p { padding: .4rem 1.1rem .8rem; margin: 0; font-size: .85rem; }
+.plan-route-note {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 14.8cqw;
+    margin: 5.2cqw 5.2cqw 0 6cqw;
+    padding: 1cqw 3cqw 1cqw 22cqw;
+    border-radius: 7cqw;
+    background: #e1d6fa;
+    font-size: clamp(13px,4.1cqw,20px);
+    font-weight: 800;
+    overflow: hidden;
+}
+.plan-note-art { position: absolute; bottom: 0; left: 0; width: 21cqw; }
+.plan-note-art .art { height: auto; }
+
+/* Align the field stack and the post-visit steps with their reference landmarks. */
+.plan .plan-hero { min-height: 35.3cqw; }
+.plan.plan-screen form { gap: 4.65cqw; }
+.plan-field-control { min-height: max(44px,12.85cqw); }
+.plan-field select,.plan-field input { height: max(44px,12.85cqw); }
+.plan-screen .plan-submit { margin-top: 2.9cqw; }
+.plan-step[data-mode="visit"] summary { min-height: 27.9cqw; }
+.plan-step[data-mode="visit"] + .plan-step { margin-top: 1.3cqw; }
+.plan-step:nth-child(n+5):not([data-mode="visit"]) summary { min-height: 18.7cqw; }
+.plan-step:last-child[data-mode="bus"] summary { min-height: 24.7cqw; }
+@media (max-width: 360px) {
+    .plan-step:nth-child(n+5):not([data-mode="visit"]) summary { min-height: 66px; }
+}
+.plan-step:nth-child(n+5):not(:last-child):not([data-mode="visit"]) summary {
+    padding-block: 1.1cqw;
+}

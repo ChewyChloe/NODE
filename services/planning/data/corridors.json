@@ -1,0 +1,16 @@
+{
+  "taipei-ncu": {
+    "name": "臺北車站至國立中央大學",
+    "nodes": [
+      {"id":"taipei","name":"臺北車站","kind":"rail","lat":25.0479308,"lon":121.5170046,"osm":3799089099},
+      {"id":"yingge","name":"鶯歌車站","kind":"rail","lat":24.9545549,"lon":121.3551602,"osm":4802842933},
+      {"id":"zhongli","name":"中壢車站","kind":"rail","lat":24.9533168,"lon":121.2261602,"osm":247059970},
+      {"id":"ncu","name":"國立中央大學（警衛室站）","kind":"bus","lat":24.9689411,"lon":121.1955415,"osm":3128922336},
+      {"id":"ceramics","name":"鶯歌陶瓷博物館","kind":"place","lat":24.9500405,"lon":121.3523144,"osm":11449095217}
+    ],
+    "defaults":{"origin":"taipei","destination":"ncu","weather":"ncu"},
+    "walkPairs":[["yingge","ceramics"],["ceramics","yingge"]],
+    "venues":[{"id":"ceramics","station":"yingge","weeklyHours":"平日 09:30–17:00，假日 09:30–18:00；每月第一個星期一及公告休館日另計","status":"unknown","source":"https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951","verified":"2026-11-30"}],
+    "tdxCity":"Taoyuan"
+  }
+}

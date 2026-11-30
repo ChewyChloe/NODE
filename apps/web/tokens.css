@@ -1,0 +1,15 @@
+/* Shared palette, shape and spacing from the approved NODE screens. */
+:root {
+    --ink: #151739;
+    --purple: #e2d7fa;
+    --lime: #c8f773;
+    --pink: #ff72b6;
+    --paper: #faf2ef;
+    --canvas: #ece3e9;
+    --card-radius: 4.5cqw;
+    --gutter: 2.2cqw;
+    color-scheme: light;
+    color: var(--ink);
+    background: var(--canvas);
+    font-family: Round, system-ui, sans-serif;
+}

@@ -1,0 +1,65 @@
+import {image} from '../art.js';
+
+export function planAsset(parent, name, className = 'plan-art') {
+    const wrapper = document.createElement('span');
+    wrapper.className = className;
+    wrapper.innerHTML = image('plan-' + name);
+    parent.append(wrapper);
+    return wrapper;
+}
+
+export function planHeading(parent, title, {art = 'settings', back} = {}) {
+    const hero = document.createElement('section');
+    hero.className = 'plan-hero';
+    parent.append(hero);
+    const settings = document.createElement('button');
+    settings.type = 'button';
+    settings.className = 'dark plan-back';
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden','true');
+    arrow.textContent = '‹';
+    settings.append(arrow, document.createTextNode('行程設定'));
+    settings.addEventListener('click', back);
+    if (art === 'settings') settings.setAttribute('aria-label','行程設定，返回首頁');
+    hero.append(settings);
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    hero.append(heading);
+    planAsset(hero, art+'-art', 'plan-hero-art');
+}
+
+export function planTimeline(parent, legs, {modeNames,time,label}) {
+    const timeline = document.createElement('ol');
+    timeline.className = 'plan-timeline';
+    parent.append(timeline);
+    for (const [index,leg] of legs.entries()) {
+        const entry = document.createElement('li');
+        entry.className = 'plan-step';
+        entry.dataset.mode = leg.mode;
+        timeline.append(entry);
+        const details = document.createElement('details');
+        entry.append(details);
+        const summary = document.createElement('summary');
+        details.append(summary);
+        const glyph = leg.mode === 'wait' ? 'rail' : leg.mode;
+        planAsset(summary,'icon-'+glyph,'plan-step-icon');
+        const body = document.createElement('span');
+        body.className = 'plan-step-copy';
+        summary.append(body);
+        const range = document.createElement('span');
+        range.className = 'plan-step-time';
+        range.textContent = `${time(leg.depart)}–${time(leg.arrive)}`;
+        const heading = document.createElement('strong');
+        heading.textContent = modeNames[leg.mode];
+        const line = document.createElement('span');
+        line.className = 'plan-step-line';
+        line.textContent = leg.mode === 'visit'
+            ? `${label(leg.from)}（約 ${Math.round((leg.arrive-leg.depart)/60000)} 分鐘）`
+            : `${label(leg.from)} → ${label(leg.to)}`;
+        body.append(range,heading,line);
+        if (leg.mode==='visit') planAsset(summary,'leg-visit-art','plan-step-visit-art');
+        const caption = document.createElement('p');
+        caption.textContent = `第 ${index+1} 段 · ${Math.round((leg.arrive-leg.depart)/60000)} 分鐘${leg.status==='delayed'?' · 已按延誤更新':''}`;
+        details.append(caption);
+    }
+}

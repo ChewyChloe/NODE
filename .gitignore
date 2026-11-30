@@ -1,0 +1,9 @@
+# 本地機密與產物
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+node_modules/
+.playwright/
+*.log

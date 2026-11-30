@@ -1,0 +1,6 @@
+import {icon} from './icons.js';
+import {svg,skyline,cloud,image} from './art.js';
+const book = () => `<div class='passport-art'>${image('passport-book')}</div>`;
+const passport = ({catalog:{stations,stats}}) => `<p class="passport-intro">走過的站點、收集的風景，都會變成這本旅途護照。</p><div class="twocol passport-top">${book()}<div class="stats">${stats.map(([key,label,value,color])=>`<button data-action="stat-${key}"><span class="stat-icon ${color}">${icon(key)}</span><span>${label}<strong>${value}</strong></span></button>`).join('')}</div></div><section class="passport-band records"><h2>沿線紀錄</h2>${svg(skyline+cloud(20,62,.7)+cloud(101,40,.7))}<div class="record-line">${stations.map((s,i)=>`<button data-record="${i}" class="${i<3?'visited':''}"><i>${i<3?'✓':''}</i>${s}</button>`).join('')}</div></section><section class="passport-band stamps"><h2>站點印章</h2><div class="four">${[1,2,0,3].map((i,n)=>`<button data-record="${i}" class="stamp ${n===3?'locked':''}">${n===3?'?':`${image('stamp-'+n)}<b>${stations[i]}</b>`}</button>`).join('')}</div></section><section class="passport-band badges"><h2>我的徽章</h2><div class="four">${[image('badge-0'),image('badge-1'),image('badge-2'), '+'].map((art,i)=>`<button class="badge badge-${i}" data-badge="${i}">${art}</button>`).join('')}</div></section>`;
+
+export { passport };
