@@ -143,17 +143,18 @@
     position: absolute;
     display: grid;
     place-items: center;
-    width: 14.3cqw;
+    width: clamp(32px,10.3cqw,49px);
     aspect-ratio: 1;
-    left: 0;
-    bottom: 1.9cqw;
+    inset-inline-start: 2cqw;
+    top: 50%;
+    transform: translateY(-50%);
     background: #fffaf8;
     border-radius: 50%;
     pointer-events: none;
 }
 .plan-field-icon .art {
-    width: 9.2cqw;
-    height: 9.2cqw;
+    width: 78%;
+    height: 78%;
     object-fit: contain;
 }
 .plan-field select,.plan-field input {
@@ -299,16 +300,32 @@
     list-style: none;
 }
 .plan-step summary::-webkit-details-marker { display: none; }
-.plan-step[data-mode="visit"] summary { min-height: 26.7cqw; padding-right: 18cqw; }
+.plan-step[data-mode="visit"] summary {
+    grid-template-columns: 9cqw minmax(0,1fr) 20cqw;
+    padding-inline-end: 2.5cqw;
+    column-gap: 2cqw;
+}
 .plan-step details[open] summary::after { transform: rotate(225deg); }
 .plan-step-copy { position: relative; z-index: 1; display: grid; line-height: 1.24; min-width: 0; }
 .plan-step-copy strong { font-size: clamp(15px,4.45cqw,22px); }
 .plan-step-time,.plan-step-line { font-size: clamp(13px,4.02cqw,20px); font-weight: 800; }
 .plan-step-time { white-space: nowrap; font-variant-numeric: tabular-nums; margin-bottom: .18em; }
 .plan-step-line { overflow-wrap: anywhere; }
-.plan-step-icon .art { width: 100%; height: auto; object-fit: contain; }
-.plan-step-visit-art { position: absolute; right: 0; bottom: 0; width: 28%; pointer-events: none; }
-.plan-step-visit-art .art { width: 100%; height: auto; }
+.plan-step-icon,.plan-demo-icon {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    flex: none;
+}
+.plan-step-icon { aspect-ratio: 1; }
+.plan-step-icon .art { width: 86%; height: 86%; object-fit: contain; }
+.plan-step-visit-art {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    pointer-events: none;
+}
+.plan-step-visit-art .art { width: 100%; height: auto; object-fit: contain; }
 .plan-screen .plan-step details > p { padding: .4rem 1.1rem .8rem; margin: 0; font-size: .85rem; }
 .plan-route-note {
     position: relative;
@@ -323,8 +340,15 @@
     font-weight: 800;
     overflow: hidden;
 }
-.plan-note-art { position: absolute; bottom: 0; left: 0; width: 21cqw; }
-.plan-note-art .art { height: auto; }
+.plan-note-art {
+    position: absolute;
+    inset-inline-start: 1.5cqw;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18.5cqw;
+    pointer-events: none;
+}
+.plan-note-art .art { height: auto; object-fit: contain; }
 
 /* Align the field stack and the post-visit steps with their reference landmarks. */
 .plan .plan-hero { min-height: 35.3cqw; }
