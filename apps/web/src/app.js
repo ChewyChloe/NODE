@@ -1,18 +1,22 @@
+import {statePanel,withStateTimeout} from './core/state-panel.js';
+import {drawCompanion} from './local/personal.js';
+import {paintCompanion} from './local/companion-view.js';
+import {mountLocal,localRoutes} from './local/session.js';
 import {mountPlanning,planningRoutes} from './planning/session.js';
 import {nav,header,navigation} from './components.js';
 import {home} from './home.js';
 import {map} from './map.js';
 import {explore} from './explore.js';
-import {passport} from './passport.js';
+import {passport,passportStops} from './passport.js';
 import {profile} from './profile.js';
-import {readBookmarks,searchCatalog,writeBookmarks} from './model.js';
+import {searchCatalog} from './model.js';
 import {loadCatalog} from './repository.js';
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
 let station = 1, transport = '火車沿線', category = '全部';
 const mode = () => {
  const key=location.hash.slice(1);
- return nav.some(([name])=>name===key)||planningRoutes.includes(key)?key:'home';
+ return nav.some(([name])=>name===key)||planningRoutes.includes(key)||localRoutes.includes(key)?key:'home';
 };
 const show = (title, message) => {
  document.querySelector('#detail').textContent = title;
@@ -24,19 +28,33 @@ let catalog;
 let saved;
 let storage;
 try { storage = window.localStorage; } catch { storage = null; }
-let storageMessage = '';
 const screens = {home,map,explore,passport,user:profile};
 
-const planning = mountPlanning(() => { if (catalog) render(); });
+const local = mountLocal(storage,go,()=>{if(catalog)render();},updateCompanions);
+function updateCompanions(animate=false){
+ for(const host of app.querySelectorAll('[data-companion]'))
+    paintCompanion(host,local.data.profile.role,local.mood,{animate});
+}
+const planning = mountPlanning(() => { if (catalog) render(); }, () => local.data.profile);
 
 function render() {
     const page = mode();
+    saved = new Set(local.data.stationBookmarks);
     app.dataset.page = page;
-    const offline = navigator.onLine ? '' : '<p class="state" role="status">目前離線，可繼續使用已載入的示意資料。</p>';
-    app.innerHTML = `${header(page)}${offline}<div class="screen ${page}">${screens[page]?.({station,transport,category,saved,catalog}) ?? ''}</div>${navigation(page)}<p class="specimen" role="status">示意資料・交通、活動與探索紀錄為模擬資料${storageMessage}</p>`;
+    const offline = navigator.onLine ? '' : '<div data-offline></div>';
+    app.innerHTML = `${header(page)}${offline}<div class="screen ${page}">${screens[page]?.({station,transport,category,saved,catalog,passportState:local.passportState()}) ?? ''}</div>${navigation(page)}<p class="specimen" role="status">示意資料・交通、活動與探索紀錄為模擬資料</p>`;
+ const offlineSlot=app.querySelector('[data-offline]');
+ if(offlineSlot)statePanel(offlineSlot,{type:'offline',mode:'banner',
+    actions:[{label:'重新連線',run:()=>location.reload()}],
+    details:[['即時交通最後更新','無可用資料'],['天氣最後更新','無可用資料']]});
  const host = app.querySelector('.screen');
- if(planningRoutes.includes(page)) planning.render(host,page);
- else planning.enhance(host,page);
+ if(localRoutes.includes(page)) local.render(host,page);
+ else if(planningRoutes.includes(page)) {
+    planning.render(host,page);
+    if(['plan-active','plan-replan'].includes(page))drawCompanion(host,local.data,local.mood,local.greet);
+ }
+ else { planning.enhance(host,page); local.enhance(host,page); }
+ updateCompanions();
  const labels = {notifications:'通知',profile:'我的',save:'收藏站點',filters:'地圖篩選'};
  for (const [key,label] of Object.entries(labels)) {
   const el = app.querySelector(`[data-action="${key}"]`);
@@ -44,8 +62,11 @@ function render() {
  }
  const bookmark = app.querySelector('[data-action="save"]');
  if(bookmark) bookmark.setAttribute('aria-pressed', String(saved.has(station)));
- app.querySelectorAll('[data-badge]').forEach((el,i)=>el.setAttribute('aria-label',['鐵道徽章','探索徽章','攝影徽章','待解鎖徽章'][i]));
+ app.querySelectorAll('[data-badge]').forEach((el,i)=>el.setAttribute('aria-label',local.openBadge(i).title));
 }
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)app.querySelectorAll('[data-companion-image][data-motion]').forEach(image=>image.removeAttribute('data-motion'));
+});
 function go(page) {
  if(mode()===page) render(); else location.hash=page;
 }
@@ -67,43 +88,44 @@ app.addEventListener('input', event => {
         result.textContent = title;
         results.append(result);
     }
-    if (term && !matches.length) results.textContent = '沒有符合的站點或活動';
+    if(term&&!matches.length)statePanel(results,{type:'empty_search',actions:[
+        {label:'調整搜尋條件',run:()=>event.target.focus()},
+        {label:'清除篩選',run:()=>{event.target.value='';results.hidden=true;results.replaceChildren();event.target.focus();}}
+    ]});
 });
 async function start() {
     try {
-        catalog = await loadCatalog();
-        saved = readBookmarks(storage, catalog.stations.length);
+        catalog = await withStateTimeout(loadCatalog);
     } catch {
-        const message = document.createElement('p');
-        message.className = 'state';
-        message.setAttribute('role', 'alert');
-        message.textContent = '無法載入資料。';
-        const retry = document.createElement('button');
-        retry.className = 'dark';
-        retry.textContent = '重新載入';
-        retry.addEventListener('click', () => location.reload());
-        message.append(retry);
-        app.replaceChildren(message);
+        app.replaceChildren();
+        statePanel(app,{type:'error',mode:'full',actions:[
+            {label:'重新載入',primary:true,run:()=>location.reload()},
+            {label:'返回上一頁',run:()=>history.back()}
+        ]});
         return;
     }
     render();
 }
 
 function persist() {
-    storageMessage = writeBookmarks(storage,saved) ? '' : '・收藏僅在此分頁暫存';
+    local.updateStations(saved);
 }
 app.addEventListener('click',event=>{
  if (!catalog) return;
- const {stations,modes,cats,cards,stats}=catalog;
+ const {stations,modes,cats,cards}=catalog;
  const control = event.target.closest('button');
  if(!control) return;
+ if(control.closest('.home-companion')){local.greet();return;}
  const {action,station:stop,transport:vehicle,category:tag,card,record,badge}=control.dataset;
  if(stop!==undefined){station=Number(stop);go('map');return;}
  if(vehicle!==undefined){transport=modes[Number(vehicle)][0];render();return;}
  if(tag!==undefined){category=cats[Number(tag)][0];render();return;}
  if(card!==undefined){const [title,,,first,second]=cards[Number(card)];show(title,`${first}・${second}（介面示意）`);return;}
- if(record!==undefined){const i=Number(record);show(stations[i],i<3?'沿線紀錄與站點印章示意。':'這個站點的印章尚未解鎖。');return;}
- if(badge!==undefined){const i=Number(badge);show(['鐵道徽章','探索徽章','攝影徽章','待解鎖徽章'][i],i<3?'這是護照中的收藏示意。':'完成對應探索後，會在護照中顯示。');return;}
+ if(record!==undefined){const i=Number(record);const ids=['taipei','yingge',null,null,'zhongli'];
+     if (ids[i] && local.passportState().collected.has(ids[i])) local.openStamp(i);
+     else show(passportStops[i],'這個站點的印章尚未解鎖。');
+     return;}
+ if(badge!==undefined){const {title,message}=local.openBadge(Number(badge));show(title,message);return;}
  switch(action){
   case 'yingge': station=1;go('map');break;
   case 'explore': category='全部';go('explore');break;
@@ -112,11 +134,13 @@ app.addEventListener('click',event=>{
   case 'save': if(saved.has(station)) saved.delete(station);else saved.add(station);persist();render();app.querySelector('[data-action="save"]').focus();break;
   case 'clear-saved': saved.clear();persist();render();document.querySelector('[aria-current=page]').focus();break;
   case 'filters':show('地圖篩選','使用搜尋列下方的火車沿線、公車、U-Bike 或步行切換顯示。');break;
-  case 'notifications':show('通知','目前沒有新的通知。');break;
-  case 'task':show('今日探索任務', `在鶯歌完成 ${catalog.snapshot.task.total} 個節點打卡，目前 ${catalog.snapshot.task.current}/${catalog.snapshot.task.total}（示意）。`);break;
+  case 'notifications':show('通知',local.notifications());break;
+  case 'task':go('local-tasks');break;
   case 'schedule':show('下一個行程', `${catalog.snapshot.journey.time} ${catalog.snapshot.journey.title}（示意）。`);break;
   case 'more':category='散步';render();break;
-  default:if(action?.startsWith('stat-')){const [,label,value]=stats.find(([key])=>action===`stat-${key}`);show(label,`${value}（示意紀錄）`);}
+  case 'stat-pin': go('local-passport');break;
+  case 'stat-task': case 'stat-star': go('local-tasks');break;
+  default:break;
  }
 });
 

@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "sources": {
+    "v1": {
+      "src": "originals/v1.png",
+      "url": "https://github.com/ChewyChloe/NODE/blob/main/design/location-library/originals/state_illustration_library/State%20Illustration%20Library%201.png",
+      "resolution": [
+        1536,
+        1024
+      ],
+      "sha256": "a36b9834d674301366ba2ccf13af4334d5f5c964470f11fb398c094775a160c7"
+    },
+    "v2": {
+      "src": "originals/v2.png",
+      "url": "https://github.com/ChewyChloe/NODE/blob/main/design/location-library/originals/state_illustration_library/State%20Illustration%20Library%202.png",
+      "resolution": [
+        1536,
+        1024
+      ],
+      "sha256": "56faae8ba7223cc73b9621f0aa49a61856756b9588ade1dc20983775a77ebcc0"
+    }
+  },
+  "assets": [
+    {
+      "id": "empty_search_v1",
+      "stateType": "empty_search",
+      "variant": "v1",
+      "slot": 1,
+      "name": "找不到結果",
+      "category": "empty",
+      "src": "assets/empty/empty_search_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        339,
+        262
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "error_v1",
+      "stateType": "error",
+      "variant": "v1",
+      "slot": 2,
+      "name": "系統錯誤",
+      "category": "feedback",
+      "src": "assets/feedback/error_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        315,
+        287
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "loading_v1",
+      "stateType": "loading",
+      "variant": "v1",
+      "slot": 3,
+      "name": "載入中",
+      "category": "feedback",
+      "src": "assets/feedback/loading_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        296,
+        273
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "success_v1",
+      "stateType": "success",
+      "variant": "v1",
+      "slot": 4,
+      "name": "操作成功",
+      "category": "feedback",
+      "src": "assets/feedback/success_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        305,
+        320
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "location_permission_v1",
+      "stateType": "location_permission",
+      "variant": "v1",
+      "slot": 5,
+      "name": "定位權限",
+      "category": "permissions",
+      "src": "assets/permissions/location_permission_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        287,
+        290
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "offline_v1",
+      "stateType": "offline",
+      "variant": "v1",
+      "slot": 6,
+      "name": "離線狀態",
+      "category": "connectivity",
+      "src": "assets/connectivity/offline_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        324,
+        273
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "empty_history_v1",
+      "stateType": "empty_history",
+      "variant": "v1",
+      "slot": 7,
+      "name": "尚無探索紀錄",
+      "category": "empty",
+      "src": "assets/empty/empty_history_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "COPY_REQUIRED",
+      "note": "畫面是車旅記事，須用文案表明尚無紀錄。",
+      "resolution": [
+        374,
+        299
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "empty_favorites_v1",
+      "stateType": "empty_favorites",
+      "variant": "v1",
+      "slot": 8,
+      "name": "尚無收藏",
+      "category": "empty",
+      "src": "assets/empty/empty_favorites_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "COPY_REQUIRED",
+      "note": "手拿星形和愛心，容易看成已收藏，須搭配空狀態標題。",
+      "resolution": [
+        310,
+        279
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "notification_disabled_v1",
+      "stateType": "notification_disabled",
+      "variant": "v1",
+      "slot": 9,
+      "name": "通知未開啟",
+      "category": "permissions",
+      "src": "assets/permissions/notification_disabled_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        287,
+        283
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "transit_alert_v1",
+      "stateType": "transit_alert",
+      "variant": "v1",
+      "slot": 10,
+      "name": "交通異常",
+      "category": "alerts",
+      "src": "assets/alerts/transit_alert_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        316,
+        267
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "weather_alert_v1",
+      "stateType": "weather_alert",
+      "variant": "v1",
+      "slot": 11,
+      "name": "天氣提醒",
+      "category": "alerts",
+      "src": "assets/alerts/weather_alert_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        331,
+        290
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "app_update_v1",
+      "stateType": "app_update",
+      "variant": "v1",
+      "slot": 12,
+      "name": "版本更新",
+      "category": "feedback",
+      "src": "assets/feedback/app_update_v1.png",
+      "source": "originals/v1.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        372,
+        274
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "empty_search_v2",
+      "stateType": "empty_search",
+      "variant": "v2",
+      "slot": 1,
+      "name": "找不到結果",
+      "category": "empty",
+      "src": "assets/empty/empty_search_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        325,
+        272
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "error_v2",
+      "stateType": "error",
+      "variant": "v2",
+      "slot": 2,
+      "name": "系統錯誤",
+      "category": "feedback",
+      "src": "assets/feedback/error_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        300,
+        307
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "loading_v2",
+      "stateType": "loading",
+      "variant": "v2",
+      "slot": 3,
+      "name": "載入中",
+      "category": "feedback",
+      "src": "assets/feedback/loading_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        306,
+        311
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "success_v2",
+      "stateType": "success",
+      "variant": "v2",
+      "slot": 4,
+      "name": "操作成功",
+      "category": "feedback",
+      "src": "assets/feedback/success_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        316,
+        311
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "location_permission_v2",
+      "stateType": "location_permission",
+      "variant": "v2",
+      "slot": 5,
+      "name": "定位權限",
+      "category": "permissions",
+      "src": "assets/permissions/location_permission_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        303,
+        299
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "offline_v2",
+      "stateType": "offline",
+      "variant": "v2",
+      "slot": 6,
+      "name": "離線狀態",
+      "category": "connectivity",
+      "src": "assets/connectivity/offline_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        308,
+        281
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "empty_history_v2",
+      "stateType": "empty_history",
+      "variant": "v2",
+      "slot": 7,
+      "name": "尚無探索紀錄",
+      "category": "empty",
+      "src": "assets/empty/empty_history_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "COPY_REQUIRED",
+      "note": "畫面是書本與旅程泡泡，須用文案表明尚無紀錄。",
+      "resolution": [
+        339,
+        308
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "empty_favorites_v2",
+      "stateType": "empty_favorites",
+      "variant": "v2",
+      "slot": 8,
+      "name": "尚無收藏",
+      "category": "empty",
+      "src": "assets/empty/empty_favorites_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "COPY_REQUIRED",
+      "note": "星形收納盒可視為空收藏，須搭配空狀態標題。",
+      "resolution": [
+        302,
+        306
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "notification_disabled_v2",
+      "stateType": "notification_disabled",
+      "variant": "v2",
+      "slot": 9,
+      "name": "通知未開啟",
+      "category": "permissions",
+      "src": "assets/permissions/notification_disabled_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "DO_NOT_USE",
+      "note": "普通鈴鐺容易被看成通知已開啟。已確認採 v1；此版本僅保留供素材檢視。",
+      "resolution": [
+        311,
+        288
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "transit_alert_v2",
+      "stateType": "transit_alert",
+      "variant": "v2",
+      "slot": 10,
+      "name": "交通異常",
+      "category": "alerts",
+      "src": "assets/alerts/transit_alert_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "COPY_REQUIRED",
+      "note": "列車與時鐘較像候車。已確認交通異常優先採 v1，並以清楚的警示文字為主。",
+      "resolution": [
+        342,
+        306
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "weather_alert_v2",
+      "stateType": "weather_alert",
+      "variant": "v2",
+      "slot": 11,
+      "name": "天氣提醒",
+      "category": "alerts",
+      "src": "assets/alerts/weather_alert_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        313,
+        324
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "app_update_v2",
+      "stateType": "app_update",
+      "variant": "v2",
+      "slot": 12,
+      "name": "版本更新",
+      "category": "feedback",
+      "src": "assets/feedback/app_update_v2.png",
+      "source": "originals/v2.png",
+      "uses": [
+        "full",
+        "section",
+        "banner",
+        "modal",
+        "toast"
+      ],
+      "semantic": "MATCH",
+      "note": null,
+      "resolution": [
+        353,
+        313
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    }
+  ],
+  "preferredVariants": {
+    "notification_disabled": "v1",
+    "transit_alert": "v1"
+  }
+}

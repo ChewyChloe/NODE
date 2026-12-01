@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "source": {
+    "fileName": "Location Asset Library 1.png",
+    "status": "INGESTED",
+    "resolution": [
+      1122,
+      1402
+    ],
+    "sha256": "59acd7779fd444cbafe86d69b8f98f117cde4ab314942d8cac95ea4e7292dae7",
+    "url": "https://github.com/ChewyChloe/NODE/blob/main/design/location-library/originals/location_Asset_library/Location%20Asset%20Library%201.png"
+  },
+  "assets": [
+    {
+      "id": "taipei_station",
+      "name": "臺北車站意象",
+      "category": "stations",
+      "identity": "place_impression",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 1,
+      "column": 1,
+      "src": "assets/stations/taipei_station.png",
+      "resolution": [
+        355,
+        239
+      ],
+      "uses": [
+        "home",
+        "map",
+        "passport",
+        "planning",
+        "window",
+        "tasks",
+        "share"
+      ],
+      "stationIds": [
+        "taipei"
+      ],
+      "placeIds": [],
+      "placeTypes": [
+        "station"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "railway_station",
+      "name": "一般鐵道車站",
+      "category": "stations",
+      "identity": "generic",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 1,
+      "column": 2,
+      "src": "assets/stations/railway_station.png",
+      "resolution": [
+        325,
+        259
+      ],
+      "uses": [
+        "home",
+        "map",
+        "passport",
+        "planning",
+        "window",
+        "tasks",
+        "share"
+      ],
+      "stationIds": [],
+      "placeIds": [],
+      "placeTypes": [
+        "station"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "yingge_station",
+      "name": "鶯歌車站意象",
+      "category": "stations",
+      "identity": "place_impression",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 1,
+      "column": 3,
+      "src": "assets/stations/yingge_station.png",
+      "resolution": [
+        365,
+        260
+      ],
+      "uses": [
+        "home",
+        "map",
+        "passport",
+        "planning",
+        "window",
+        "tasks",
+        "share"
+      ],
+      "stationIds": [
+        "yingge"
+      ],
+      "placeIds": [],
+      "placeTypes": [
+        "station"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "university_gate",
+      "name": "大學校園入口",
+      "category": "campus",
+      "identity": "generic",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 2,
+      "column": 1,
+      "src": "assets/campus/university_gate.png",
+      "resolution": [
+        373,
+        300
+      ],
+      "uses": [
+        "map",
+        "planning",
+        "window",
+        "tasks"
+      ],
+      "stationIds": [],
+      "placeIds": [],
+      "placeTypes": [
+        "campus"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "ceramics_museum",
+      "name": "陶瓷博物館",
+      "category": "culture",
+      "identity": "place_impression",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 2,
+      "column": 2,
+      "src": "assets/culture/ceramics_museum.png",
+      "resolution": [
+        348,
+        254
+      ],
+      "uses": [
+        "home",
+        "map",
+        "explore",
+        "passport",
+        "planning",
+        "window",
+        "time_machine",
+        "mini_city",
+        "tasks",
+        "share"
+      ],
+      "stationIds": [],
+      "placeIds": [
+        "ceramics"
+      ],
+      "placeTypes": [
+        "museum"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "ceramics_old_street",
+      "name": "陶瓷老街",
+      "category": "landmarks",
+      "identity": "place_impression",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 2,
+      "column": 3,
+      "src": "assets/landmarks/ceramics_old_street.png",
+      "resolution": [
+        342,
+        284
+      ],
+      "uses": [
+        "home",
+        "map",
+        "explore",
+        "passport",
+        "planning",
+        "window",
+        "time_machine",
+        "mini_city",
+        "tasks",
+        "share"
+      ],
+      "stationIds": [],
+      "placeIds": [
+        "yingge-old-street"
+      ],
+      "placeTypes": [
+        "old_street"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "pottery_shop",
+      "name": "陶藝工作室／商店",
+      "category": "shops",
+      "identity": "generic",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 3,
+      "column": 1,
+      "src": "assets/shops/pottery_shop.png",
+      "resolution": [
+        339,
+        265
+      ],
+      "uses": [
+        "map",
+        "explore",
+        "planning",
+        "mini_city",
+        "tasks",
+        "share"
+      ],
+      "stationIds": [],
+      "placeIds": [],
+      "placeTypes": [
+        "pottery_shop"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "riverside_park",
+      "name": "河濱公園與步道",
+      "category": "nature",
+      "identity": "generic",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 3,
+      "column": 2,
+      "src": "assets/nature/riverside_park.png",
+      "resolution": [
+        370,
+        264
+      ],
+      "uses": [
+        "map",
+        "explore",
+        "planning",
+        "window",
+        "mini_city",
+        "tasks",
+        "share"
+      ],
+      "stationIds": [],
+      "placeIds": [],
+      "placeTypes": [
+        "park",
+        "riverside"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "local_market",
+      "name": "地方市集",
+      "category": "shops",
+      "identity": "generic",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 3,
+      "column": 3,
+      "src": "assets/shops/local_market.png",
+      "resolution": [
+        335,
+        277
+      ],
+      "uses": [
+        "map",
+        "explore",
+        "planning",
+        "mini_city",
+        "tasks",
+        "share"
+      ],
+      "stationIds": [],
+      "placeIds": [],
+      "placeTypes": [
+        "market"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "cafe",
+      "name": "咖啡廳",
+      "category": "shops",
+      "identity": "generic",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 4,
+      "column": 1,
+      "src": "assets/shops/cafe.png",
+      "resolution": [
+        337,
+        319
+      ],
+      "uses": [
+        "map",
+        "explore",
+        "planning",
+        "mini_city",
+        "tasks",
+        "share"
+      ],
+      "stationIds": [],
+      "placeIds": [],
+      "placeTypes": [
+        "cafe"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "art_gallery",
+      "name": "美術館／展覽館",
+      "category": "culture",
+      "identity": "generic",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 4,
+      "column": 2,
+      "src": "assets/culture/art_gallery.png",
+      "resolution": [
+        337,
+        289
+      ],
+      "uses": [
+        "home",
+        "map",
+        "explore",
+        "passport",
+        "planning",
+        "window",
+        "time_machine",
+        "mini_city",
+        "tasks",
+        "share"
+      ],
+      "stationIds": [],
+      "placeIds": [],
+      "placeTypes": [
+        "gallery",
+        "exhibition"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    },
+    {
+      "id": "travel_postcard",
+      "name": "旅行明信片",
+      "category": "collectibles",
+      "identity": "generic",
+      "source": "originals/node-location-sticker-sheet.png",
+      "row": 4,
+      "column": 3,
+      "src": "assets/collectibles/travel_postcard.png",
+      "resolution": [
+        355,
+        223
+      ],
+      "uses": [
+        "passport",
+        "share"
+      ],
+      "stationIds": [],
+      "placeIds": [],
+      "placeTypes": [
+        "postcard"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED"
+    }
+  ]
+}
