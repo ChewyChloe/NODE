@@ -39,3 +39,22 @@
     .scene-picker option,.scene-controls option {padding:.45rem .65rem;min-height:40px;border-radius:.45rem;color:#242447}
     .scene-picker option:is(:checked,:hover),.scene-controls option:is(:checked,:hover) {background:#e7dbfb}
 }
+
+.scene-picker {display:block;width:100%;color:#242447}
+.scene-picker summary {display:grid;grid-template-columns:1fr auto;gap:.15rem .7rem;align-items:center;padding:.72rem 1rem;background:#f7eeff;border:1px solid #ac95d2;border-radius:1rem;cursor:pointer;list-style:none}
+.scene-picker summary::-webkit-details-marker {display:none}
+.scene-picker summary::after {content:'';grid-column:2;grid-row:1/3;width:.55rem;height:.55rem;border:solid #4b3d79;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:.16rem}
+.scene-picker[open] summary::after {transform:rotate(225deg)}
+.scene-picker summary strong {grid-column:1}
+.scene-picker-label {font-size:.77rem;color:#54446e}
+.scene-picker-body {background:#fff9f3;border:1px solid #ab92cf;border-radius:1rem;margin-top:.45rem;padding:.7rem}
+.scene-picker-filters {display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0 .65rem}
+.scene-picker-filter,.scene-picker-auto {font:inherit;font-size:.84rem;font-weight:800;padding:.38rem .62rem;border-radius:.65rem;min-height:40px;background:#eee3fb}
+.scene-picker-auto {min-height:44px;width:100%;text-align:start;padding-inline:.75rem}
+.scene-picker :is(.scene-picker-filter,.scene-picker-auto)[aria-pressed=true] {background:#c8f773;color:#242447}
+.scene-picker-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+.scene-picker-option {display:grid;grid-template-columns:40px minmax(0,1fr);gap:.38rem;align-items:center;min-height:50px;padding:.3rem;border:1px solid #d8c8e9;border-radius:.7rem;text-align:start;font-size:.83rem;background:#fff}
+.scene-picker-option img {display:block;width:40px;height:40px;object-fit:contain}
+.scene-picker-option span {overflow-wrap:anywhere}
+.scene-picker-option[aria-pressed=true] {background:#ece3fa;border-color:#6b4fa6}
+.scene-picker :is(summary,button):focus-visible {outline:3px solid #5a3c99;outline-offset:2px}

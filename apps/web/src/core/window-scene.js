@@ -1,6 +1,6 @@
 import {resolveScene,sceneView} from './scenes.js';
 import {paintCompanion} from '../local/companion-view.js';
-import {node} from '../local/ui.js';
+import {node,action} from '../local/ui.js';
 
 let registry;
 export async function attachWindowScene(parent,ctx,state,station){
@@ -21,28 +21,55 @@ export async function attachWindowScene(parent,ctx,state,station){
         const img=node('img',null,button);img.alt='';img.dataset.companionImage='';
         button.addEventListener('click',()=>ctx.react('tap'));
         paintCompanion(role,ctx.data.profile.role,ctx.mood);
-        const controls=node('label',null,container,'scene-picker');
-        node('span','車窗場景',controls,'scene-picker-label');
-        const select=node('select',null,controls);select.setAttribute('aria-label','切換車窗場景');
-        select.add(new Option('依瀏覽情境挑選',''));
-        const categories={urban:'城市街景',railway:'鐵道與車窗',nature:'自然',culture:'地方文化',
-            lifestyle:'市集與生活',weather:'雨天','time-of-day':'夕陽與夜間'};
-        for(const [category,label] of Object.entries(categories)){
-            const group=node('optgroup',null,select);group.label=label;
-            for(const asset of manifest.assets.filter(item=>item.category===category&&
-                resolveScene(manifest,{manualId:item.id,feature:'window'})))group.append(new Option(asset.name,asset.id));
-        }
-        select.value=state.sceneChoice??'';
+        const controls=node('details',null,container,'scene-picker');
+        const trigger=node('summary',null,controls);
+        node('span','車窗場景',trigger,'scene-picker-label');
+        const selected=node('strong',null,trigger);
+        const body=node('div',null,controls,'scene-picker-body');
+        const filters=node('div',null,body,'scene-picker-filters');
+        filters.setAttribute('role','group');
+        filters.setAttribute('aria-label','場景分類');
+        const options=node('div',null,body,'scene-picker-options');
+        const categories={railway:'鐵道',urban:'城市',nature:'自然',culture:'文化',
+            lifestyle:'生活',weather:'雨天','time-of-day':'夕陽與夜間'};
+        const assets=manifest.assets.filter(asset=>resolveScene(manifest,{manualId:asset.id,feature:'window'}));
         const scene=sceneView(container,{layers:{companion:role,info:badge}});
         const src=asset=>new URL(asset.src,manifestUrl).href;
+        let filter=assets.find(asset=>asset.id===state.sceneChoice)?.category??'railway';
+        function choose(id){
+            state.sceneChoice=id;controls.open=false;trigger.focus();update();
+        }
+        const automatic=action(body,'自動選景',()=>choose(''),'scene-picker-auto');
+        body.insertBefore(automatic,filters);
+        function drawChoices(){
+            for(const filterButton of filters.children){
+                filterButton.setAttribute('aria-pressed',String(filterButton.dataset.category===filter));
+            }
+            options.replaceChildren();
+            for(const asset of assets.filter(item=>item.category===filter)){
+                const item=action(options,'',()=>choose(asset.id),'scene-picker-option');
+                item.setAttribute('aria-pressed',String(state.sceneChoice===asset.id));
+                const thumb=node('img',null,item);thumb.alt='';thumb.src=src(asset);thumb.loading='lazy';
+                node('span',asset.name,item);
+            }
+        }
+        for(const [category,label] of Object.entries(categories)){
+            const filterButton=action(filters,label,()=>{filter=category;drawChoices();},'scene-picker-filter');
+            filterButton.dataset.category=category;
+        }
         function update(){
-            const asset=resolveScene(manifest,{manualId:select.value,transport:'rail',feature:'window',
+            const asset=resolveScene(manifest,{manualId:state.sceneChoice,transport:'rail',feature:'window',
                 stationId:station.id,explore:state.sim?(station.id==='yingge'?'platform':'window'):undefined});
+            selected.textContent=state.sceneChoice?asset?.name??'選擇場景':'自動選景';
+            automatic.setAttribute('aria-pressed',String(!state.sceneChoice));
             scene.show(asset,asset?src(asset):'');
-            const next=manifest.assets.find(item=>item.sceneType==='railway_platform'&&item.id!==asset?.id);
+            const next=assets.find(item=>item.sceneType==='railway_platform'&&item.id!==asset?.id);
             if(next)scene.preload(src(next));
         }
-        select.addEventListener('change',()=>{state.sceneChoice=select.value;update();});
+        controls.addEventListener('toggle',()=>{if(controls.open)drawChoices();});
+        controls.addEventListener('keydown',event=>{
+            if(event.key==='Escape'&&controls.open){controls.open=false;trigger.focus();}
+        });
         copy.dataset.mode=state.sim?'simulation':'manual';
         update();
     } catch {

@@ -1,6 +1,7 @@
 @font-face {
     font-family:Round;
-    src:url(./assets/round.woff);
+    src:url(./assets/node-rounded.woff) format("woff");
+    font-weight:400;
     font-display:swap}
 * {
     box-sizing:border-box}
@@ -38,16 +39,6 @@ button:focus-visible,a:focus-visible,input:focus-visible {
     stroke-linecap:round;
     vertical-align:middle;
     flex:none}
-.status {
-    display:flex;
-    justify-content:space-between;
-    font:bold 3.7cqw/1.2 Round;
-    padding:1.5cqw 4.3cqw 1cqw}
-.status b {
-    background:var(--ink);
-    color:#fff;
-    border-radius:1cqw;
-    padding:0 .65cqw}
 .logo {
     width:8cqw;
     flex:none}
@@ -64,32 +55,7 @@ header h1 {
     font-size:8.2cqw;
     letter-spacing:-.045em;
     line-height:1}
-header .bell {
-    margin-left:auto}
-header .profile {
-    margin-left:1.9cqw}
-.round {
-    height:10.5cqw;
-    width:10.5cqw;
-    border-radius:50%;
-    display:grid;
-    place-items:center;
-    flex:none;
-    font-size:4.8cqw;
-    background:#faf4f0;
-    box-shadow:0 2px 6px #25173912}
-.bell {
-    position:relative}
-.bell:after {
-    content:'';
-    position:absolute;
-    right:.6cqw;
-    top:.7cqw;
-    width:2.5cqw;
-    height:2.5cqw;
-    background:#ff69a9;
-    border-radius:50%}
-.screen {
+header .screen {
     padding:0 var(--gutter) 2cqw;
     font-size:3.6cqw}
 .art {
@@ -800,26 +766,6 @@ dialog::backdrop {
 nav {
     padding-bottom:max(2cqw,env(safe-area-inset-bottom))}
 /* Layout checkpoints measured from the 941 × 1672 design references. */
-.status-right {
-    display:flex;
-    align-items:center;
-    gap:1cqw}
-.status-right i {
-    display:flex;
-    align-items:flex-end;
-    gap:.32cqw;
-    height:3.05cqw}
-.status-right em {
-    width:.84cqw;
-    border-radius:.35cqw;
-    background:currentColor;
-    height:36%}
-.status-right em:nth-child(2) {
-    height:57%}
-.status-right em:nth-child(3) {
-    height:79%}
-.status-right em:nth-child(4) {
-    height:100%}
 #app[data-page="home"] header,#app[data-page="passport"] header {
     padding-bottom:0}
 #app[data-page="explore"] header {
@@ -1052,3 +998,11 @@ nav .icon, .round .icon, .bubble .icon, .stat-icon .icon {
     flex-wrap: wrap;
 }
 .map-detail .mini-pills { flex-wrap: wrap; }
+
+.poster-copy {display:grid;justify-items:start;gap:.6cqw;text-align:start;position:relative}
+.explore .poster {height:auto;min-height:39cqw;padding-block:2.5cqw}
+.explore .poster-copy {max-width:48%;z-index:1}
+.explore .poster-copy :is(b,p,h2) {margin:0;line-height:1.14;letter-spacing:normal}
+.explore .poster-copy .pretitle {font-size:4.8cqw}
+.explore .poster-copy h2 {font-size:7.5cqw;white-space:nowrap}
+.explore .poster-copy .dark {margin-top:.8cqw}

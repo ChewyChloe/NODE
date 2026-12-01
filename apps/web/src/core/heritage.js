@@ -11,8 +11,11 @@ export const heritage={
 };
 const railPoints=stations.map(s=>s.id);
 function sourceLink(parent,entry){
-    const link=node('a','館方資料',parent,'node-text');link.href=entry.source;
-    node('p',entry.rights,parent,'node-note');
+    const source=node('details',null,parent,'node-story-source');
+    node('summary','資料來源',source);
+    node('p',entry.building+'官方網站。'+entry.rights,source,'node-note');
+    const link=node('a','開啟館方官網（新分頁）',source,'node-text');
+    link.href=entry.source;link.target='_blank';link.rel='noopener noreferrer';
 }
 export function heritageCard(parent,entry,ctx){
     const story=card(parent,entry.building,entry.story,'pink');

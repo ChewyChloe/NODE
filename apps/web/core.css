@@ -43,3 +43,5 @@
 .core-plaza.greet>.core-art {transform:translateY(-9px)}
 .node-local [hidden] {display:none}
 .node-field:has([name=photoConsent]) {margin:8px 0}
+.node-story-source {margin:.7rem 0;padding:.45rem .65rem;border-top:1px solid #9d7797}
+.node-story-source summary {cursor:pointer;font-size:.86rem;font-weight:800;min-height:40px;align-content:center}
