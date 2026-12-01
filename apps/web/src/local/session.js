@@ -1,3 +1,4 @@
+import {avatarSettings} from './avatar.js';
 import {lens,lensRoute,lensActive} from '../core/lens.js';
 import {windowGuide,miniCity} from '../core/heritage.js';
 import {camera} from '../core/camera.js';
@@ -19,6 +20,7 @@ const sections = {
     'core-camera':['探索相機','把照片存進本機日誌',camera],
     'core-city':['我的小城市','用探索紀錄收集地方物件',miniCity],
     'core-companion':['旅行小旅伴','查看行程、收藏與探索偏好',companionTools],
+    'local-avatar':['更換大頭貼','選擇系統角色或上傳照片',avatarSettings],
     'local-settings':['個人設定','角色、興趣與隱私',personalSettings],
     'local-commute':['常用通勤','安排每週通勤路線',commute],
     'local-calendar':['我的行事曆','這個月想怎麼安排？',calendar],
@@ -146,10 +148,6 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{}) {
             const personal=parent.querySelector('.profile-page');
             const heading=personal?.querySelector('h2');
             if(heading&&data.profile.name)heading.textContent=data.profile.name+'的節點';
-            if(data.profile.avatar){
-                const img=node('img',null,null,'avatar node-user-avatar');img.src=data.profile.avatar;img.alt='本機頭像';
-                personal?.querySelector('.avatar')?.replaceWith(img);
-            }
             node('h2','把日常安排好',section);
             node('p','本機工作區 · 狀態與紀錄保存在這台裝置。',section,'node-note');
             alert(section);

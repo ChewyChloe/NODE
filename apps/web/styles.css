@@ -55,7 +55,10 @@ header h1 {
     font-size:8.2cqw;
     letter-spacing:-.045em;
     line-height:1}
-header .screen {
+header .bell {margin-left:auto}
+header .profile {margin-left:1.9cqw}
+.round {height:10.5cqw;width:10.5cqw;border-radius:50%;display:grid;place-items:center;flex:none;font-size:4.8cqw;background:#faf4f0;box-shadow:0 2px 6px #25173912}
+.screen {
     padding:0 var(--gutter) 2cqw;
     font-size:3.6cqw}
 .art {
@@ -1006,3 +1009,9 @@ nav .icon, .round .icon, .bubble .icon, .stat-icon .icon {
 .explore .poster-copy .pretitle {font-size:4.8cqw}
 .explore .poster-copy h2 {font-size:7.5cqw;white-space:nowrap}
 .explore .poster-copy .dark {margin-top:.8cqw}
+
+.profile-avatar-button {position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:50%;clip-path:circle(50%);background:#daf68b}
+.profile-avatar-large {width:min(24cqw,116px);margin:0 auto 2cqw}
+.profile-avatar-image {display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;object-position:center;border-radius:50%}
+.profile-avatar-button .profile-avatar-image {position:absolute;inset:0}
+.profile-avatar-image[data-source=role] {object-fit:contain}

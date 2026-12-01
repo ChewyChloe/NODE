@@ -1,3 +1,4 @@
+import {profileAvatar} from './local/avatar.js';
 import {statePanel,withStateTimeout} from './core/state-panel.js';
 import {drawCompanion} from './local/personal.js';
 import {paintCompanion} from './local/companion-view.js';
@@ -55,7 +56,11 @@ function render() {
  }
  else { planning.enhance(host,page); local.enhance(host,page); }
  updateCompanions();
- const labels = {notifications:'通知',profile:'我的',save:'收藏站點',filters:'地圖篩選'};
+ for(const button of app.querySelectorAll('[data-action=profile]')){
+    button.append(profileAvatar(local.data.profile,button.classList.contains('profile-avatar-large')));
+    button.setAttribute('aria-label','更換大頭貼');
+ }
+ const labels = {notifications:'通知',save:'收藏站點',filters:'地圖篩選'};
  for (const [key,label] of Object.entries(labels)) {
   const el = app.querySelector(`[data-action="${key}"]`);
   if (el) el.setAttribute('aria-label',label);
@@ -129,7 +134,7 @@ app.addEventListener('click',event=>{
  switch(action){
   case 'yingge': station=1;go('map');break;
   case 'explore': category='全部';go('explore');break;
-  case 'profile': go('user');break;
+  case 'profile': go('local-avatar');break;
   case 'passport': go('passport');break;
   case 'save': if(saved.has(station)) saved.delete(station);else saved.add(station);persist();render();app.querySelector('[data-action="save"]').focus();break;
   case 'clear-saved': saved.clear();persist();render();document.querySelector('[aria-current=page]').focus();break;
