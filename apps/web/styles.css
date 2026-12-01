@@ -1016,12 +1016,6 @@ nav .icon, .round .icon, .bubble .icon, .stat-icon .icon {
 .profile-avatar-button .profile-avatar-image {position:absolute;inset:0}
 .profile-avatar-image[data-source=role] {object-fit:contain}
 
-/* Blend the colored edges of the recommendation art into the card. */
-.poster > .art {
-    mask-image:
-        linear-gradient(to right,transparent 1.25%,#000 8%,#000 97%,transparent),
-        linear-gradient(to bottom,transparent,#000 6%);
-    mask-composite:intersect;
-}
+.poster > .art {max-height:96%;object-fit:contain;object-position:right bottom}
 .poster {background:#ff83c2}
 .poster.wide {background:#ff8cc6}
