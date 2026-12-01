@@ -82,7 +82,7 @@ def weather(node):
     def load():
         try:
             query = urlencode({'latitude':node['lat'],'longitude':node['lon'],
-                               'current':'temperature_2m,precipitation','timezone':'Asia/Taipei'})
+                               'current':'temperature_2m,precipitation,weather_code','timezone':'Asia/Taipei'})
             value = get_json(WEATHER + '?' + query)
             current, units = value['current'], value['current_units']
             temperature, precipitation = current['temperature_2m'],current['precipitation']
@@ -95,7 +95,7 @@ def weather(node):
             if not -900 <= age <= 2700:
                 return {'status':'stale','observationTime':current['time'],'source':'Open-Meteo'}
             return {'status':'ok','temperature':temperature,'precipitation':precipitation,
-                    'temperatureUnit':units['temperature_2m'],'rainUnit':units['precipitation'],
+                    'weatherCode':current.get('weather_code'),'temperatureUnit':units['temperature_2m'],'rainUnit':units['precipitation'],
                     'observationTime':current['time'],'timezone':value['timezone'],
                     'source':'Open-Meteo','retrievedAt':int(time.time()*1000)}
         except (HTTPError, URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as error:

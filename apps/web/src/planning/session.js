@@ -1,3 +1,4 @@
+import {statePanel,withStateTimeout} from '../core/state-panel.js';
 import {planAsset,planHeading,planTimeline} from './presentation.js';
 import {planTrip} from './engine.js';
 import {sampleScenario} from './scenario.js';
@@ -9,11 +10,11 @@ const time = value => value == null ? '待確認' : clock.format(value);
 const minutes = value => Math.floor(value / 60);
 const modeNames = {rail:'台鐵',bus:'公車',walk:'步行',wait:'候車／轉乘',visit:'探索停留'};
 
-export function mountPlanning(onChange) {
+export function mountPlanning(onChange, preferences = () => ({})) {
     let corridors = {}, id, evidence, result, trip, selected, place, stop, active, controller, expiryTimer, available = false;
     let state = 'idle';
     let calculation = 0;
-    const init = document.body.hasAttribute('data-planning') ? fetch('/api/corridors', {cache:'no-store'}).then(async response => {
+    const init = document.body.hasAttribute('data-planning') ? withStateTimeout(signal=>fetch('/api/corridors', {cache:'no-store',signal})).then(async response => {
         if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return;
         corridors = await response.json();
         id = Object.keys(corridors)[0];
@@ -23,6 +24,7 @@ export function mountPlanning(onChange) {
             refreshEvidence(id,daily.format(new Date()));
         }
     }).catch(() => {}) : Promise.resolve();
+    const react = detail => window.dispatchEvent(new CustomEvent('node:companion',{detail}));
     function go(route) {
         if (location.hash === '#' + route) onChange();
         else location.hash = route;
@@ -31,17 +33,20 @@ export function mountPlanning(onChange) {
         controller?.abort();
         controller = new AbortController();
         const pending = controller;
+        const deadline=setTimeout(()=>pending.abort(),10000);
         return fetch('/api/corridor-evidence?' + new URLSearchParams({id:key,date:day}),
             {signal:pending.signal,cache:'no-store'}).then(async response => {
             if (!response.ok) throw new Error('API');
             const received = await response.json();
             if (controller !== pending) return null;
             evidence = received;
+            if(received.weather?.status==='ok'&&received.weather.precipitation>0)react('rain');
+            if(received.weather?.status==='ok'&&received.weather.weatherCode===0)react('sun');
             return received;
         }).catch(() => {
             if (controller === pending) evidence = null;
             return null;
-        }).finally(() => { if (controller === pending && location.hash !== '#plan') onChange(); });
+        }).finally(() => { clearTimeout(deadline);if (controller === pending && location.hash !== '#plan') onChange(); });
     }
     function el(tag, text, parent) {
         const node = document.createElement(tag);
@@ -90,16 +95,23 @@ export function mountPlanning(onChange) {
             return control;
         }
         const corridor = field('驗證路廊','corridor',Object.entries(corridors).map(([k,v])=>[k,v.name]),id);
+        const preferred = preferences();
+        const calendarPlan=preferred.calendarPlan;
+        const match = text => current().nodes.find(n=>n.kind!=='place'&&n.name===text)?.id;
         const choices = current().nodes.filter(n=>n.kind!=='place').map(n=>[n.id,n.name]);
-        field('出發地','origin',choices,trip?.origin ?? current().defaults.origin);
-        field('目的地','destination',choices,trip?.destination ?? current().defaults.destination);
+        field('出發地','origin',choices,match(calendarPlan?.origin) ?? trip?.origin ?? match(preferred.origin) ?? current().defaults.origin);
+        const destinations=calendarPlan?[['','請選擇對應站點'],...choices]:choices;
+        const destination=field('目的地','destination',destinations,calendarPlan?(match(calendarPlan.destination)??''):
+            trip?.destination??match(preferred.destination)??current().defaults.destination);
+        destination.required=true;
         const today = daily.format(new Date());
-        field('出發時間（臺灣時間）','depart',null,trip?.depart ?? `${today}T10:00`);
-        field('最晚抵達（臺灣時間）','arrive',null,trip?.arrive ?? `${today}T13:00`);
-        field('安全緩衝','buffer',[['0','0 分鐘'],['5','5 分鐘'],['10','10 分鐘'],['15','15 分鐘'],['20','20 分鐘']],trip?.buffer ?? '5');
+        field('出發時間（臺灣時間）','depart',null,calendarPlan?.depart ?? trip?.depart ?? `${today}T10:00`);
+        field('最晚抵達（臺灣時間）','arrive',null,calendarPlan?.arrive ?? trip?.arrive ?? `${today}T13:00`);
+        field('安全緩衝','buffer',[['0','0 分鐘'],['5','5 分鐘'],['10','10 分鐘'],['15','15 分鐘'],['20','20 分鐘']],trip?.buffer ?? String(preferred.buffer ?? 5));
         field('交通方式','mode',[['rail,bus','台鐵、公車與步行'],['rail','台鐵與步行'],['bus','公車與步行']],trip?.mode ?? 'rail,bus');
         field('探索偏好','preference',[['','不限'],['文化','文化'],['戶外','戶外']],trip?.preference ?? '');
         field('指定探索點','preferredPlace',[['','不限'], ...current().venues.map(v=>[v.id,label(v.id)])],trip?.preferredPlace ?? '');
+        if(calendarPlan?.destination&&!match(calendarPlan.destination))status(form,'行事曆地點未對應路廊站點，請先核對目的地。');
         const submit = el('button','計算可行行程',form);
         submit.className = 'dark plan-submit';
         const forward = el('span',' →',submit);
@@ -125,6 +137,7 @@ export function mountPlanning(onChange) {
     async function calculate(replan) {
         if (!trip) { go('plan'); return; }
         state = 'loading';
+        react('thinking');
         result = null;
         selected = null;
         go(replan ? 'plan-replan' : 'plan-results');
@@ -143,6 +156,9 @@ export function mountPlanning(onChange) {
             allowAlternatives:replan
         };
         result = planTrip(request,loaded?.planning);
+        if (!replan) window.nodePlanningContext = {trip:requestTrip,request,evidence:loaded?.planning,result};
+        if(['unknown','infeasible'].includes(result.status))react('traffic');
+        else react('idle');
         state = 'ready';
         onChange();
     }
@@ -208,7 +224,7 @@ export function mountPlanning(onChange) {
         osm.href = 'https://www.openstreetmap.org/copyright';
     }
     function results(host) {
-        if (state==='loading') { status(host,'讀取可用交通證據與公開資料…');return; }
+        if (state==='loading') {statePanel(host,{type:'loading',title:location.hash==='#plan-replan'?'正在更新行程規劃…':'正在計算你的可用時間…'});return;}
         if (!result) {status(host,'請先設定行程。');return;}
         const fixture = result.source==='fixture';
         if (fixture) status(host,'示意驗證・以下為測試時刻');
@@ -223,7 +239,8 @@ export function mountPlanning(onChange) {
         }
         if (result.baseline) button(host,'看直接前往路線',()=>{selected={title:'直接前往',legs:result.baseline.legs};go('plan-route');});
         if (!fixture && result.status==='unknown') {
-            if (evidence?.transit?.status==='needs-credentials') status(host,'TDX 台鐵與公車需要憑證，無法確認 ETA 或可探索時間。');
+            statePanel(host,{type:'transit_alert',mode:'banner',severity:'critical',details:[['來源','尚未取得有效交通資料'],['更新時間','待確認']]});
+            if (evidence?.transit?.status==='needs-credentials') status(host,'真實台鐵與公車驗收暫緩（BLOCKED）。目前無法確認 ETA 或可探索時間。');
             else status(host,'目前無完整且有效的交通證據，請改用官方交通資訊確認。');
         }
         if (trip) button(host,'重新計算',()=>calculate(true));
@@ -243,17 +260,23 @@ export function mountPlanning(onChange) {
         if (page==='plan') {
             planHeading(host,'行程設定',{back:()=>go('home')});
             form(host);
+            button(host,'開啟時間透鏡',()=>go('core-lens'));
             sample(host);
             planAsset(host,'hills-settings','plan-hills');
             return;
         }
         if (page!=='plan-route') button(host,'行程設定',()=>go('plan'));
+        if(page==='plan-results'){
+            button(host,'在時間透鏡比較',()=>go('core-lens'));
+            button(host,'依探索偏好排序',()=>go('core-recommend'));
+        }
         if (page==='plan-results' || page==='plan-replan') {
             el('h2',page==='plan-replan'?'行程重新規劃提示':'推薦結果',host);
             results(host);return;
         }
         if (page==='plan-station') {
             el('h2','站點詳情',host);
+            button(host,'瀏覽實際地理路廊',()=>go('core-local-places'));
             drawRoutes(host);
             for (const node of current()?.nodes ?? []) if (node.kind!=='place') {
                 button(host,node.name,()=>{stop=node;onChange();});
@@ -282,6 +305,7 @@ export function mountPlanning(onChange) {
             }
             if (selected?.id && result?.source==='live' && result.validUntil > Date.now()) button(host,'開始探索',()=>{
                 active={id:selected.id,leave:selected.leave};
+                react('idle');react('exploring');
                 clearTimeout(expiryTimer);
                 expiryTimer=setTimeout(()=>calculate(true),Math.max(0,Math.min(selected.leave,result.validUntil)-Date.now()));
                 go('plan-active');

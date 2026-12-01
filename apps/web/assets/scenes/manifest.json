@@ -1,0 +1,919 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "urban_street_v1",
+      "sceneType": "urban_street",
+      "name": "城市街道",
+      "category": "urban",
+      "variant": "v1",
+      "slot": 1,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/urban/urban_street_v1.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": null,
+      "explore": "street",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "station_detail",
+        "journal",
+        "story",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        341,
+        321
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "train_window_v1",
+      "sceneType": "train_window",
+      "name": "郊區車窗",
+      "category": "railway",
+      "variant": "v1",
+      "slot": 2,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/railway/train_window_v1.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": "rail",
+      "explore": "window",
+      "uses": [
+        "window",
+        "home",
+        "station_detail",
+        "journal",
+        "story",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": true,
+      "resolution": [
+        329,
+        309
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "railway_platform_v1",
+      "sceneType": "railway_platform",
+      "name": "白天鐵道月台",
+      "category": "railway",
+      "variant": "v1",
+      "slot": 3,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/railway/railway_platform_v1.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": "rail",
+      "explore": "platform",
+      "uses": [
+        "window",
+        "home",
+        "station_detail",
+        "journal",
+        "story",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        336,
+        304
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "historic_street_v1",
+      "sceneType": "historic_street",
+      "name": "老街巷弄",
+      "category": "culture",
+      "variant": "v1",
+      "slot": 4,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/culture/historic_street_v1.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": null,
+      "explore": "history",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "station_detail",
+        "journal",
+        "story",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        329,
+        314
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "riverside_v1",
+      "sceneType": "riverside",
+      "name": "白天河岸步道",
+      "category": "nature",
+      "variant": "v1",
+      "slot": 5,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/nature/riverside_v1.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": "walk",
+      "explore": "park",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "journal",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        342,
+        318
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "mountain_trail_v1",
+      "sceneType": "mountain_trail",
+      "name": "山林石階步道",
+      "category": "nature",
+      "variant": "v1",
+      "slot": 6,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/nature/mountain_trail_v1.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": "walk",
+      "explore": "hiking",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "journal",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        335,
+        312
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "local_market_v1",
+      "sceneType": "local_market",
+      "name": "地方市集入口",
+      "category": "lifestyle",
+      "variant": "v1",
+      "slot": 7,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/lifestyle/local_market_v1.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": null,
+      "explore": "market",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "journal",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        345,
+        322
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "cafe_interior_v1",
+      "sceneType": "cafe_interior",
+      "name": "咖啡廳室內",
+      "category": "lifestyle",
+      "variant": "v1",
+      "slot": 8,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/lifestyle/cafe_interior_v1.png",
+      "time": null,
+      "weather": null,
+      "transport": null,
+      "explore": "cafe",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "journal",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        343,
+        313
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "pottery_workshop_v1",
+      "sceneType": "pottery_workshop",
+      "name": "磚屋陶藝街區",
+      "category": "culture",
+      "variant": "v1",
+      "slot": 9,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/culture/pottery_workshop_v1.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": null,
+      "explore": "ceramics",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "station_detail",
+        "journal",
+        "story",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        346,
+        322
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "rainy_street_v1",
+      "sceneType": "rainy_street",
+      "name": "雨天街道",
+      "category": "weather",
+      "variant": "v1",
+      "slot": 10,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/weather/rainy_street_v1.png",
+      "time": null,
+      "weather": "rain",
+      "transport": "walk",
+      "explore": "street",
+      "uses": [
+        "window",
+        "home",
+        "journal",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        332,
+        317
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "sunset_riverside_v1",
+      "sceneType": "sunset_riverside",
+      "name": "夕陽河岸橋景",
+      "category": "time-of-day",
+      "variant": "v1",
+      "slot": 11,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/time-of-day/sunset_riverside_v1.png",
+      "time": "sunset",
+      "weather": "clear",
+      "transport": null,
+      "explore": "park",
+      "uses": [
+        "window",
+        "home",
+        "journal",
+        "story",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        349,
+        322
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "night_railway_v1",
+      "sceneType": "night_railway",
+      "name": "夜間進站列車",
+      "category": "time-of-day",
+      "variant": "v1",
+      "slot": 12,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 1.png",
+      "src": "assets/time-of-day/night_railway_v1.png",
+      "time": "night",
+      "weather": null,
+      "transport": "rail",
+      "explore": "platform",
+      "uses": [
+        "window",
+        "home",
+        "journal",
+        "story",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        336,
+        324
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "urban_rail_v2",
+      "sceneType": "urban_rail",
+      "name": "城市高架列車",
+      "category": "railway",
+      "variant": "v2",
+      "slot": 1,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/railway/urban_rail_v2.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": "rail",
+      "explore": "urban",
+      "uses": [
+        "window",
+        "home",
+        "station_detail",
+        "journal",
+        "story",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        344,
+        339
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "station_exterior_v2",
+      "sceneType": "station_exterior",
+      "name": "鐵道車站外觀",
+      "category": "railway",
+      "variant": "v2",
+      "slot": 2,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/railway/station_exterior_v2.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": "rail",
+      "explore": "station",
+      "uses": [
+        "window",
+        "home",
+        "station_detail",
+        "journal",
+        "story",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        350,
+        294
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "train_window_v2",
+      "sceneType": "train_window",
+      "name": "山河車窗",
+      "category": "railway",
+      "variant": "v2",
+      "slot": 3,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/railway/train_window_v2.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": "rail",
+      "explore": "window",
+      "uses": [
+        "window",
+        "home",
+        "station_detail",
+        "journal",
+        "story",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        327,
+        282
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "historic_street_v2",
+      "sceneType": "historic_street",
+      "name": "紅磚拱廊老街",
+      "category": "culture",
+      "variant": "v2",
+      "slot": 4,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/culture/historic_street_v2.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": null,
+      "explore": "history",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "station_detail",
+        "journal",
+        "story",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        337,
+        301
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "riverside_v2",
+      "sceneType": "riverside",
+      "name": "河濱自行車道",
+      "category": "nature",
+      "variant": "v2",
+      "slot": 5,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/nature/riverside_v2.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": "bike",
+      "explore": "park",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "journal",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        344,
+        297
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "urban_park_v2",
+      "sceneType": "urban_park",
+      "name": "城市公園",
+      "category": "nature",
+      "variant": "v2",
+      "slot": 6,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/nature/urban_park_v2.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": "walk",
+      "explore": "park",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "journal",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        356,
+        294
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "local_market_v2",
+      "sceneType": "local_market",
+      "name": "地方市集攤位",
+      "category": "lifestyle",
+      "variant": "v2",
+      "slot": 7,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/lifestyle/local_market_v2.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": null,
+      "explore": "market",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "journal",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        337,
+        295
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "cafe_exterior_v2",
+      "sceneType": "cafe_exterior",
+      "name": "咖啡廳外觀",
+      "category": "lifestyle",
+      "variant": "v2",
+      "slot": 8,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/lifestyle/cafe_exterior_v2.png",
+      "time": null,
+      "weather": null,
+      "transport": null,
+      "explore": "cafe",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "journal",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        331,
+        309
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "pottery_workshop_v2",
+      "sceneType": "pottery_workshop",
+      "name": "陶藝工作室外觀",
+      "category": "culture",
+      "variant": "v2",
+      "slot": 9,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/culture/pottery_workshop_v2.png",
+      "time": "day",
+      "weather": "clear",
+      "transport": null,
+      "explore": "ceramics",
+      "uses": [
+        "window",
+        "home",
+        "explore",
+        "station_detail",
+        "journal",
+        "story",
+        "mini_city",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        341,
+        312
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "rainy_bus_stop_v2",
+      "sceneType": "rainy_bus_stop",
+      "name": "雨天公車站",
+      "category": "weather",
+      "variant": "v2",
+      "slot": 10,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/weather/rainy_bus_stop_v2.png",
+      "time": null,
+      "weather": "rain",
+      "transport": "bus",
+      "explore": "station",
+      "uses": [
+        "window",
+        "home",
+        "journal",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        334,
+        305
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "sunset_riverside_v2",
+      "sceneType": "sunset_riverside",
+      "name": "夕陽河岸天際線",
+      "category": "time-of-day",
+      "variant": "v2",
+      "slot": 11,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/time-of-day/sunset_riverside_v2.png",
+      "time": "sunset",
+      "weather": "clear",
+      "transport": null,
+      "explore": "park",
+      "uses": [
+        "window",
+        "home",
+        "journal",
+        "story",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        333,
+        312
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    },
+    {
+      "id": "night_railway_v2",
+      "sceneType": "night_railway",
+      "name": "夜間月台與彎道",
+      "category": "time-of-day",
+      "variant": "v2",
+      "slot": 12,
+      "source": "../location-library/originals/scene_asset_library/Scene Asset Library 2.png",
+      "src": "assets/time-of-day/night_railway_v2.png",
+      "time": "night",
+      "weather": null,
+      "transport": "rail",
+      "explore": "platform",
+      "uses": [
+        "window",
+        "home",
+        "journal",
+        "story",
+        "share"
+      ],
+      "aspectMode": "contain",
+      "neutral": false,
+      "resolution": [
+        351,
+        312
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "APPROVED",
+      "displayRatios": [
+        "native",
+        "1:1",
+        "4:3",
+        "16:9",
+        "9:16"
+      ],
+      "captionUse": "illustration"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "synthetic bounded event-enumeration experiment, not production routing",
+  "command": "python3 -m unittest discover -s experiments -p 'test_*.py' -v",
+  "observed_date": "2026-11-28",
+  "tests_run": 8,
+  "passed": 8,
+  "failed": 0,
+  "production_acceptance": "Not Run"
+}

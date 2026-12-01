@@ -1,0 +1,2738 @@
+[
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-cloth-material/SKILL.md",
+    "name": "3d-cloth-material",
+    "sha256": "c5a4a06037b65ae9958438462ef696cd15a7434b3a170d36a5e90e482edbbf3c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-construction-sequence/SKILL.md",
+    "name": "3d-construction-sequence",
+    "sha256": "93127eeb59116e8eaa029c6885c1a3e0234151a4daa7ac731a7836cd58d107c4",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-falling-leaves/SKILL.md",
+    "name": "3d-falling-leaves",
+    "sha256": "63adf8b5ec0d96d397f56ff09facd9f68248f6ed881a2e05427f1c4e3ccf1d11",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-feature-objects/SKILL.md",
+    "name": "3d-feature-objects",
+    "sha256": "a35d8f0db06158bee45f05913496af08b303169e1d8c0da1f6fa7d373880b23d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-four-seasons/SKILL.md",
+    "name": "3d-four-seasons",
+    "sha256": "2696252a795b1c234d4b06a1091418e68ae305f4d773e9b69e941392fa7286c7",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-harbour-water/SKILL.md",
+    "name": "3d-harbour-water",
+    "sha256": "f3d2083cc7877d660e0e572dc680e26e176d7d1ab9354ebd0ba3d664ab127ebd",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-high-poly-models/SKILL.md",
+    "name": "3d-high-poly-models",
+    "sha256": "a95cdb4d72e98aaeb4ed04a36b07bb26eab9d19496e4c2be590145f4d519cc4d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-high-resolution-textures/SKILL.md",
+    "name": "3d-high-resolution-textures",
+    "sha256": "6bda76f3420184bde18cf5f0d543727543cf8d9a96f3b5393cd7044e09bfe5aa",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-kasumidera-ultra-realism/SKILL.md",
+    "name": "3d-kasumidera-ultra-realism",
+    "sha256": "8dfdb88cb3d1579be7d9f033fd1addecdeec28a1a2c493e19555502637ab3d31",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-metal-material/SKILL.md",
+    "name": "3d-metal-material",
+    "sha256": "db4911870fc3717d99d71016c0afc38a7f61b1b43f3bfaa8d501cdf69301462e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-modular-buildings/SKILL.md",
+    "name": "3d-modular-buildings",
+    "sha256": "7659770ca69ae4ef757859438dbc5f39a4fafcc73a2f2bc83a028eec76126add",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-orbit-inspect-demo/SKILL.md",
+    "name": "3d-orbit-inspect-demo",
+    "sha256": "70011ca8c3c67185088f3171f94fb55dbbcd6a79e46fe4e0fc90b2d0b7317240",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-paper-material/SKILL.md",
+    "name": "3d-paper-material",
+    "sha256": "546863de8cdb5ee6c50a0dc423ffd4356f93542ed8642521d514ce7b5243dbe0",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-retina-resolution/SKILL.md",
+    "name": "3d-retina-resolution",
+    "sha256": "632232040749513e129f58b55ed3361378af9c6803dfd29f8ca596e273d55174",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-sky-background/SKILL.md",
+    "name": "3d-sky-background",
+    "sha256": "74a4a1bf52e0f3c0075cf8aca7c80e6d6a46014796a4047dba4150ddf9c31f81",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-sky-rays/SKILL.md",
+    "name": "3d-sky-rays",
+    "sha256": "1b70c0cf1cdb44769f56f429016904e39cef5f85d3832412dd3eb8dbfda94c97",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-survey-scan/SKILL.md",
+    "name": "3d-survey-scan",
+    "sha256": "bc44f22db49952f3def06d332dbd60230e436cd996506cf36da877b53920ad32",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-ultra-realistic-water/SKILL.md",
+    "name": "3d-ultra-realistic-water",
+    "sha256": "b718347729370b1dd6cd8c69c7dd0e3c0088adfa3d3e075d812510f16e081ca9",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-underwater-god-rays/SKILL.md",
+    "name": "3d-underwater-god-rays",
+    "sha256": "1ddd8ac574ddf6545a16008d7531f95cd4c707e0ffa977e987715b3b456c4f21",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-virtual-tour/SKILL.md",
+    "name": "3d-virtual-tour",
+    "sha256": "e1626474c570185db9a41baba57baac8c551620e98203a90a56e03fcc5a44e86",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-wood-lighting-scorecard/SKILL.md",
+    "name": "3d-wood-lighting-scorecard",
+    "sha256": "9c2594010aab8cf2bde1ab862fa336187e8220fd1b9c27a005a4ef83fd2d8809",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/3d-wood-material/SKILL.md",
+    "name": "3d-wood-material",
+    "sha256": "0f7748f4e947c1d3c4a286ab83cd6b8afcfa9bc6cd4a069f0a1d7f2a3c1d872a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/animate-procedural-birds/SKILL.md",
+    "name": "animate-procedural-birds",
+    "sha256": "c12e926d0e1339cbeba57764daa74b951cabbc27e091d2512fc7d49d4e5a5b84",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/control-camera-lenses/SKILL.md",
+    "name": "control-camera-lenses",
+    "sha256": "1fbe61783d1d09401999b8e6132ac60db9bd8fcf8545e3b9f4d4421de25bb53f",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/endless-riding-parallax/SKILL.md",
+    "name": "endless-riding-parallax",
+    "sha256": "de06ff892d392a79064dc503b94954988313f54c1071794e29f04c26042f3efb",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/forest-floor-specimen/SKILL.md",
+    "name": "forest-floor-specimen",
+    "sha256": "03cdd8f3c708ec153248b919d34e5e10e30b02d2f79eba4c88e1bf3fa975bd3b",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/hover-particle-dissolve/SKILL.md",
+    "name": "hover-particle-dissolve",
+    "sha256": "7a5fe72c38e03dbfeb29682b71d750b5e4f64a30110daf9c28184b0c2355bc0a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/interactive-topography/SKILL.md",
+    "name": "interactive-topography",
+    "sha256": "2b6f2864ae2a9aef1fea76b9e8b081214a5f3279d531ee66b84ee33d410d6c65",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/light-a-threejs-workspace/SKILL.md",
+    "name": "light-a-threejs-workspace",
+    "sha256": "34d695047ee26f9829ff0667f695f5acbfaf08b54791d7244fd501511b6789c4",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/model-threejs-control-icons/SKILL.md",
+    "name": "model-threejs-control-icons",
+    "sha256": "05fd650671e66c41ac11c12b1d4de9d104a6a7f4002ed7dc0efb171b8ae69b93",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/perching-butterfly/SKILL.md",
+    "name": "perching-butterfly",
+    "sha256": "8d5d9a0dcdb524e97f7826df134cddd03817048fba71be2ba2dda28673cfaff3",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/relight-painted-surfaces/SKILL.md",
+    "name": "relight-painted-surfaces",
+    "sha256": "44bfb97cf908eea15ecd681b145496cf70266f10d1494b8f3da9aafbb5920cb0",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/ride-particles-and-clouds/SKILL.md",
+    "name": "ride-particles-and-clouds",
+    "sha256": "7d9a57fbad08e59f139712599550ba8fe0043146b16b41db129294d291058e2c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/scroll-fisheye-dolly-zoom/SKILL.md",
+    "name": "scroll-fisheye-dolly-zoom",
+    "sha256": "fcb4fc06866333fe035edf46d0cc3e728fa1c1fffdad8d418b99e2b65f446b97",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/3d/woodland-chapter-cameras/SKILL.md",
+    "name": "woodland-chapter-cameras",
+    "sha256": "a709b3f308dd7eac1f05c8a7e8d431921a2cb73cd44c3936dddc36346fe433b0",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/article-prompts-to-skills/SKILL.md",
+    "name": "article-prompts-to-skills",
+    "sha256": "566c5bd361aa738d40843e647d73b8867dbc6825818b0ad9d67f7e5c23b8ee62",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/audit-reference-originality/SKILL.md",
+    "name": "audit-reference-originality",
+    "sha256": "8b8b5e6c6174ff790f08541e444fe64b48f8d078b1f5783b36c3204a690616b6",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/audit-verify-explain-grade-5/SKILL.md",
+    "name": "audit-verify-explain-grade-5",
+    "sha256": "d4b5ce0ccda298b75fc7927f88a67dd5528693085ee52fa92b0623544665ba32",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/browser-video-recording/SKILL.md",
+    "name": "browser-video-recording",
+    "sha256": "329676c09c6436e07deecbebac5bcb3615faa9b8ac342966431a757eace453b1",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/build-daily-inspiration-sites/SKILL.md",
+    "name": "build-daily-inspiration-sites",
+    "sha256": "ba888108ec029d796484d8f18f600763bbf18d9313f1da2a48b5031a944d429c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/codex-gpt-image-2-5-flare/SKILL.md",
+    "name": "codex-gpt-image-2-5-flare",
+    "sha256": "cf60abd77dd1337a0ef6df892d4f71c50fe7ebe5ea44aa379224e2ac47a96b04",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/daily-ui-inspiration-capture/SKILL.md",
+    "name": "daily-ui-inspiration-capture",
+    "sha256": "26f316421cbb18f24a3aba96ff5d064b0f62f1ca74a6fa86160643a2f21460e0",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/elevenlabs-tts/SKILL.md",
+    "name": "elevenlabs-tts",
+    "sha256": "041f0c6245fceafff8e72d7d84f55a733864b88a236fb262507d64c270a5254e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/generate-reference-inspired-brand-worlds/SKILL.md",
+    "name": "generate-reference-inspired-brand-worlds",
+    "sha256": "ac378caa7a2093d1f34c0d96b0e21739b6826526ce58b0afe57adebc888fd363",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/html-to-interaction-prompts/SKILL.md",
+    "name": "html-to-interaction-prompts",
+    "sha256": "59b800616a70b89b2d5b3d85b8b138c3d22afc83a23fe7e565e08bd1610a8999",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/implement-fog-of-war/SKILL.md",
+    "name": "implement-fog-of-war",
+    "sha256": "9b425e603f3328877c38649645052f4a13222f350796d329b59bb8804a4e6965",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/iterate-until-verified/SKILL.md",
+    "name": "iterate-until-verified",
+    "sha256": "ca1ea516ab3a32c40e3e2c5b05251e4696f1d4674cf80cf4e0d2dc1012e65188",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/optimize-web-animations/SKILL.md",
+    "name": "optimize-web-animations",
+    "sha256": "37a8f512bb22a4f2112e4ed388068c0cd184d312d64ee00a993da5bf04ded947",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/performance-profiling/SKILL.md",
+    "name": "performance-profiling",
+    "sha256": "e2301598090cf01a0d3b726a039ef4c5c9b05f64d20fb17f52a2271994945c5a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/publish-project-to-github/SKILL.md",
+    "name": "publish-project-to-github",
+    "sha256": "e41c4372cc0b8964344c96b7ed37a8446871a4d3d03af19e8618a87a363c8975",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/stitched-full-page-capture/SKILL.md",
+    "name": "stitched-full-page-capture",
+    "sha256": "0ff78c19ffd8162e4cb3c44d5e225ab570c55082d2098a73ffb7dad8d295ed01",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/video-to-superprompt/SKILL.md",
+    "name": "video-to-superprompt",
+    "sha256": "2b0db0096fb715f9e5c6be419f2be5caf0df5e1991ac019308185e2d72c2f950",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/web-technique-to-skill/SKILL.md",
+    "name": "web-technique-to-skill",
+    "sha256": "8868b6b6940ef886cff768d2bf3227d5e96db2bce148e796c827d9f711ed284b",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/write-like-meng-on-x/SKILL.md",
+    "name": "write-like-meng-on-x",
+    "sha256": "5675889197ebb5c819f3fa7f3f3172312b958c907e9020955db94bdb61258bcd",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/codex/x-bookmark-quote-posts/SKILL.md",
+    "name": "x-bookmark-quote-posts",
+    "sha256": "d3f625cc3bb87dd8cfb41b70abb2d3e3f145f69642d260b681395abd2ed8a586",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-combat/fire-smoke-skill-vfx/SKILL.md",
+    "name": "fire-smoke-skill-vfx",
+    "sha256": "f883c371cbacdc7512510529206798ca5599b7fc4a8da54b2309de4e72924bca",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-combat/game-dev-combat-animation/SKILL.md",
+    "name": "game-dev-combat-animation",
+    "sha256": "a0ea4fcd84ac57673c16d8f7ad116f5d900d0556c4cecdd08b23fdb623181ac0",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-combat/game-dev-combat-skill-polish/SKILL.md",
+    "name": "game-dev-combat-skill-polish",
+    "sha256": "df2e76fd2e4fee031f6692260f7af3f4dcb85104c6283a4d7fb402763ea56109",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-combat/ice-frost-skill-vfx/SKILL.md",
+    "name": "ice-frost-skill-vfx",
+    "sha256": "597fea0f5a5086f8cf9dd76913268bd76d4040958d361be374bfec42a85020fb",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-combat/lightning-energy-skill-vfx/SKILL.md",
+    "name": "lightning-energy-skill-vfx",
+    "sha256": "0d3a71982172236a29b8ebea9185f75fd72e46497f19589743274bd078877e31",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-combat/water-crystal-skill-vfx/SKILL.md",
+    "name": "water-crystal-skill-vfx",
+    "sha256": "d77efa11fa61ccaa875f269716f3da5417e48dd6f503aae5e6d43180e2630d45",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/author-game-levels/SKILL.md",
+    "name": "author-game-levels",
+    "sha256": "df8da94bf505ed20f3d9062151354a5c6901ca4dc3d5b0c6f493a700277c3644",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-3d-character-selector/SKILL.md",
+    "name": "build-3d-character-selector",
+    "sha256": "5cb4cdc3c71bca5d6079ff091f19ed90270def93e311cc3d4f95d6bdfe700210",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-game-audio-feedback/SKILL.md",
+    "name": "build-game-audio-feedback",
+    "sha256": "f547a7f1941e254852ad64418d0fadf47308d434fb808897e87e70dcbe012cfc",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-game-camera-controls/SKILL.md",
+    "name": "build-game-camera-controls",
+    "sha256": "9a9f5765d410bde6280a4fd35b0210e593b9c5729689dd1f0abd0edc84604fdf",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-game-changelog/SKILL.md",
+    "name": "build-game-changelog",
+    "sha256": "02cae71e942ccd8eab6ec84b7e0a990cb079155ec459bad71bff83f6464827fa",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-game-inventory/SKILL.md",
+    "name": "build-game-inventory",
+    "sha256": "361fed9d464173899301651ea3e1313ce17f28472a236edcb0e022763bb945ee",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-game-map-editor/SKILL.md",
+    "name": "build-game-map-editor",
+    "sha256": "fd45a877e4477dedeb553318eb030b80eb9ec3bb048dd7378e5a61e39c41149c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-game-monster-system/SKILL.md",
+    "name": "build-game-monster-system",
+    "sha256": "e3e50af4a34f5e2d446c66ddb39cbb8de46b974d92f88e90d985baa595e5930d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-hybrid-game-assets/SKILL.md",
+    "name": "build-hybrid-game-assets",
+    "sha256": "bb64cbecfd06fdc3376323d4f5b4ef2c6e987442f8adcc3b9ddd7015a79cabf6",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-isometric-arpg/SKILL.md",
+    "name": "build-isometric-arpg",
+    "sha256": "ddcb64e5b9fb5b3ae7df2f3cc157c45768e359903840440d97ed69c22881d189",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-lens-raindrops/SKILL.md",
+    "name": "build-lens-raindrops",
+    "sha256": "8c7a95fac8719fc503f029a6efe8dbb4e585892705bf5f39e7b750d5f3c281ef",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-mobile-threejs-games/SKILL.md",
+    "name": "build-mobile-threejs-games",
+    "sha256": "7c38939b8b919f8cac1ca2f7040b35a5c05ae43adcd9c4c143184180bc7b007a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-point-cloud-scan/SKILL.md",
+    "name": "build-point-cloud-scan",
+    "sha256": "d61959d5090a9b8cd06856906fb63b65f73abed3c9c24bc99c27ddfbd2472856",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-rigged-game-assets/SKILL.md",
+    "name": "build-rigged-game-assets",
+    "sha256": "093ab5940d129a9cd661a60098a8becec1cc9365ea12786375ea375e82fc7cc9",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-threejs-enemy-systems/SKILL.md",
+    "name": "build-threejs-enemy-systems",
+    "sha256": "b33c08b3296ea1a39d37705be29d773db428ef8a337a92f3640eb2cb6792bbb8",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-ultra-realistic-game-interiors/SKILL.md",
+    "name": "build-ultra-realistic-game-interiors",
+    "sha256": "16091115f88fc0df9c6007f026810e283e65dcc6417c38fba4ecc186ea5d8284",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/build-vesperfall-review-assets/SKILL.md",
+    "name": "build-vesperfall-review-assets",
+    "sha256": "4fd07049c2c0ce6bd27c1288e30d88bb5e2d8443dbadb87f625dd76b8f025597",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/create-game-vfx/SKILL.md",
+    "name": "create-game-vfx",
+    "sha256": "14579867468da3b065d1b8c9644f4e9a8cea552526936c2518f3c150e049b9b0",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/design-action-combat/SKILL.md",
+    "name": "design-action-combat",
+    "sha256": "0b6289f0c651987554e2c82dda45e18582eb2a21412672778ed76cd1a214df17",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/design-game-encounters/SKILL.md",
+    "name": "design-game-encounters",
+    "sha256": "0cb2da5d4fbc25815fbd57b4627b9fafb1b3cc050712e7103476b214f7514a61",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/game-dev-character-model/SKILL.md",
+    "name": "game-dev-character-model",
+    "sha256": "b4a6bd22780be9c54484f147e18c5b24d155a7394c07936efc1b5ad8238c1a32",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/optimize-threejs-games/SKILL.md",
+    "name": "optimize-threejs-games",
+    "sha256": "d50e8c26ae8130b5cb37da32835024ab281090f107bd52caa476b80a60f2e2b5",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/ship-web-games/SKILL.md",
+    "name": "ship-web-games",
+    "sha256": "519256cb8d557d77a1a4368b8fb120ff0add8de3a56469accd6405fa717d511d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/test-playable-web-games/SKILL.md",
+    "name": "test-playable-web-games",
+    "sha256": "4e22866b1eae238420d48de06ba1df11e70e033a02097575acde827a94d25f9a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/game-development/tune-enemy-ai/SKILL.md",
+    "name": "tune-enemy-ai",
+    "sha256": "13bcd0294240d0520bb1e132871ffe6f1ab36ff7c00868483f2f3490dab4e360",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-bold-pop/SKILL.md",
+    "name": "illustration-bold-pop",
+    "sha256": "41d760636f5942d732b35d68ace26f99d62a75ad1bfd3bbe0326ae723378f45d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-flat/SKILL.md",
+    "name": "illustration-flat",
+    "sha256": "a9b06cd733a2e5f8429747f12816057377faf2ecbf55940ea23d213577c30744",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-flat-with-black/SKILL.md",
+    "name": "illustration-flat-with-black",
+    "sha256": "54c2db5d334db277f9098dad911dade0dba2c87ab2c5e046655567dcf540d341",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-framed-panel/SKILL.md",
+    "name": "illustration-framed-panel",
+    "sha256": "b5333635a651587a9b4bdc8d75f82f2f510257bff280ad567248a3a30d502102",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-grainy-gouache/SKILL.md",
+    "name": "illustration-grainy-gouache",
+    "sha256": "a43ee40bd82072ad35424183577c3f823a9df7fc70250103e520627e8c91e168",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-halftone-line/SKILL.md",
+    "name": "illustration-halftone-line",
+    "sha256": "d52117df7bbe3a0aab994d723cf3cec0e985f8440837b5010c6eddaae54281dd",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-ink-sketch/SKILL.md",
+    "name": "illustration-ink-sketch",
+    "sha256": "92cf018068face3293e69be4e197d69b9e38125a3a50e0129fc53f2e3726a118",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-isometric-mono/SKILL.md",
+    "name": "illustration-isometric-mono",
+    "sha256": "7def7bca69443aef2ce31ab5942f0953bd9a08d5528249adb8fe1ce4592ca3e2",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-line-interior/SKILL.md",
+    "name": "illustration-line-interior",
+    "sha256": "0bfcfd52341d464c606f3fc7e57db5b66e90c980b14b2ae49453e56cda922db2",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-one-line/SKILL.md",
+    "name": "illustration-one-line",
+    "sha256": "7e18cbbb8969d533dd4c00534b26bb59ca12800fe70e518fc02987a2cdf87b4a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-outlined-cartoon/SKILL.md",
+    "name": "illustration-outlined-cartoon",
+    "sha256": "2bfa28fdf6456316aa5bb4d161234251e233855ae35b698de5ee439a034edd2e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-teal-spot/SKILL.md",
+    "name": "illustration-teal-spot",
+    "sha256": "48439cffdd64dad656e4647b7021cdac0444aa034cf528d92c7dd1eba0b9ca1e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-two-colour-brush/SKILL.md",
+    "name": "illustration-two-colour-brush",
+    "sha256": "3470f6dd5ac5cd090b8e10a7ae12f418f57173c0064c267c3c9e34823a99fe45",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/illustration/illustration-vintage-emblem/SKILL.md",
+    "name": "illustration-vintage-emblem",
+    "sha256": "1f470fd5edbd99e464d3a586003f766b5d4f0ce9287693444bf614038f9fa627",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/media/aura-asset-images/SKILL.md",
+    "name": "aura-asset-images",
+    "sha256": "c902c2b2b8182b4738c7e6a93d5a33fe62a495844c2e0b4a7b0152812b93cd76",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/media/create-ai-avatar/SKILL.md",
+    "name": "create-ai-avatar",
+    "sha256": "f23e52fae8f918725b101e22278379f4c95dd61563c181e670ce0a9694b15ba4",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/media/digital-twin/SKILL.md",
+    "name": "digital-twin",
+    "sha256": "af3728a63542a1a580f7b5598a00b7ae7d2a6cba8b5f133007cd99bc9f5f7658",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/media/html-explainer-video/SKILL.md",
+    "name": "html-explainer-video",
+    "sha256": "19520ea21b06b7039e44e97832b26fe1fdf0c799a119c55f622e333d9d2c584a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/media/html-reel/SKILL.md",
+    "name": "html-reel",
+    "sha256": "b97430d803cf5b10bb2aac4bc1dd9bb81f1c1fadeb6dd2f395d8484ef3073c05",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/media/unsplash-asset-images/SKILL.md",
+    "name": "unsplash-asset-images",
+    "sha256": "cd057d9a7dcaf2de444aec22c1f3277392aab85b9a296beabc20ba3a7b48950c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/media/url-to-motion-design/SKILL.md",
+    "name": "url-to-motion-design",
+    "sha256": "c77dcb0833d9db5bf5cace4ee080141abede87e686f21526c379efce9b6a604f",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/ui/audit-ai-design-slop/SKILL.md",
+    "name": "audit-ai-design-slop",
+    "sha256": "91e1e68e624d911fd66f672db5930484c6d024ba1834bb837acc3af4e14601ca",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/ui/design-first-ui-prompting/SKILL.md",
+    "name": "design-first-ui-prompting",
+    "sha256": "5e3d4db0eb0ea983f2bedb90f28f358901c292388a7889e2f66ac133ceff743c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/ui/moss-glass-controls/SKILL.md",
+    "name": "moss-glass-controls",
+    "sha256": "2a2868fc77fa31a87b4e6ae518f0b9694377f48a7704487c33226da46893472e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/ui/no-ai-design-slop/SKILL.md",
+    "name": "no-ai-design-slop",
+    "sha256": "a433154b01f99eed1f0c0744cee557451c898253dd7abc5f1921f234ff592998",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/ui/refract-liquid-glass/SKILL.md",
+    "name": "refract-liquid-glass",
+    "sha256": "2c777f541d1701a2a76b8ab0381ec99a9ebceed890b5f2007a105c766dca03db",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/ui/segmented-field-menu/SKILL.md",
+    "name": "segmented-field-menu",
+    "sha256": "db85e63cc392f1264cea7a20894c5109ba7fe00d5725f12d8d9ae14b2ba9bb46",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/ui/shade-glass-button-press/SKILL.md",
+    "name": "shade-glass-button-press",
+    "sha256": "6d8ef10b87b76dd4c8341fe98f3fd7557258a5bf08c504abde3825c458f909cb",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/video-editing/genjutsu-scene/SKILL.md",
+    "name": "genjutsu-scene",
+    "sha256": "5e233c5a28647074368be4b69fe831b3b800e37dad126207e09ec4b8cfe7df16",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/video-editing/landing-page-to-tutorial/SKILL.md",
+    "name": "landing-page-to-tutorial",
+    "sha256": "598dfb88f497456a28e342a7f12b8a0f4828093b7b08d88a309232bf5001c87d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/video-editing/long-video-to-short/SKILL.md",
+    "name": "long-video-to-short",
+    "sha256": "0193414ba777192173b5e1c2f05757c2b9c78838123908b0d04285da28de2ed3",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/video-editing/making-of-film/SKILL.md",
+    "name": "making-of-film",
+    "sha256": "79cc58d78ee0753f0540a8564271c7bcc0f311d8f21150a9429723ad0bcfa32d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/video-editing/room-short-9x16/SKILL.md",
+    "name": "room-short-9x16",
+    "sha256": "e82d1eecb604b9146906f9c0a9fe7e84c5f03b63ae2925e0458e41c64aa44fe8",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/video-editing/short-release/SKILL.md",
+    "name": "short-release",
+    "sha256": "a31d0a553513a3eecab19e1d7ebb1193a0aee0722d33080397411f82ebc67d30",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/video-editing/tiktok-post/SKILL.md",
+    "name": "tiktok-post",
+    "sha256": "2a500db47f92b06c36557f82f6d55735b45dd4b2ff5695c09555e222174d525c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/add-mouse-driven-orbit/SKILL.md",
+    "name": "add-mouse-driven-orbit",
+    "sha256": "1f470eb9a8086d1083d20d9c8bc3558ad9d6e4207d9e5bedb3560d7ddac494d7",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/add-shader-cursor-trail/SKILL.md",
+    "name": "add-shader-cursor-trail",
+    "sha256": "b2d32575e2a433145200c3f466d46aa4692f726efbfe32db39c0524caa7e107d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/agency-grid-layout-minimal/SKILL.md",
+    "name": "agency-grid-layout-minimal",
+    "sha256": "1787eba87fef34cf72219d0016de89910e19e383f6b01d250a11e9490a93018e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/ambient-section-particles/SKILL.md",
+    "name": "ambient-section-particles",
+    "sha256": "b6fcbde40049c0bae9a8b0e5a9249717b828bb7d64b816fd4ac1d29c5318bb48",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/animation-on-scroll/SKILL.md",
+    "name": "animation-on-scroll",
+    "sha256": "4c9c795a9d5d8f7baf0b141394ebc0a4fd30e22234b37ff63fbf38e7cceefadf",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/animation-systems/SKILL.md",
+    "name": "animation-systems",
+    "sha256": "ae1e51b8eede6f4d05fda5388f61bbc1d29ea88b7a5d7a488c3ecfed5f18e262",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/atmosphere-background/SKILL.md",
+    "name": "atmosphere-background",
+    "sha256": "ded4a155cf5676f2aab3f1873634e08766ad31aa6ae1107e5a29c114dc1cf213",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/background-grid-webgl/SKILL.md",
+    "name": "background-grid-webgl",
+    "sha256": "07c155855b67a96cbb4d51d82696fe9550c2670a13a30fb6b71506d5c0685457",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/beam-glow-states/SKILL.md",
+    "name": "beam-glow-states",
+    "sha256": "64f45d22ad8288e2716fddc4375df9f34e9655a26e3cbb3d1ed6da3fd25d3f49",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/beautiful-shadows/SKILL.md",
+    "name": "beautiful-shadows",
+    "sha256": "10b6cc0964919118218ffe0845e4a00954f39788d89d4ec29827d100f254e135",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/blue-cloudy-clean-modern/SKILL.md",
+    "name": "blue-cloudy-clean-modern",
+    "sha256": "212618080012349f13e1c8819048e62e9c6193b8b2d2a5e33d219ce487c5e305",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/blue-laser-clean-glass-layout/SKILL.md",
+    "name": "blue-laser-clean-glass-layout",
+    "sha256": "63cbabae394a24c1b8c4cc98dafc3bfe8c045652b20713f8a3d8edc1061530e0",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/book-serif-index/SKILL.md",
+    "name": "book-serif-index",
+    "sha256": "d53a95a47bb0fc7b047445a15e59a2b4bb126d6c8d9caac163378b19bf3948be",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/bright-green-tech-system-webgl/SKILL.md",
+    "name": "bright-green-tech-system-webgl",
+    "sha256": "ba4cf84328189502dbd9c95f42bba68346d303f9b3f41cbc6c922f52fdec2fbf",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/build-awwwards-quality-sites/SKILL.md",
+    "name": "build-awwwards-quality-sites",
+    "sha256": "1568e003d112e72df0ea2ec925829a5039b762c27174e063c192d7ccf7f4f9e6",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/build-interactive-particle-trail/SKILL.md",
+    "name": "build-interactive-particle-trail",
+    "sha256": "53d32efbd2e9d6dc20ccb877d324124aa8e8481967e4404685718afc67aa4b9e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/build-threejs-scroll-worlds/SKILL.md",
+    "name": "build-threejs-scroll-worlds",
+    "sha256": "bb36c79ff435045f57a7f3ec3f50c27d37087c2e5a5ab1b17b6ba219d3f2c091",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/build-wireframe-scan-reveal/SKILL.md",
+    "name": "build-wireframe-scan-reveal",
+    "sha256": "daaa8ef15435580ae7934fb1c9d8797d2d71038b90be707e3edd49e9c8c1cb54",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/cinematic-gsap-lenis-motion-system/SKILL.md",
+    "name": "cinematic-gsap-lenis-motion-system",
+    "sha256": "7b8f5745f34ef4ba507e19fabd6acf9cd3b8d70efda81746d0f4090af0f84e06",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/cinematic-scroll-storytelling/SKILL.md",
+    "name": "cinematic-scroll-storytelling",
+    "sha256": "3e203d1a38917004396f07b5887418e9e13dc832506754f5a4ad6303525b1572",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/clean-minimal-beige-light-mode/SKILL.md",
+    "name": "clean-minimal-beige-light-mode",
+    "sha256": "675e5d268ae36ae4aa59ff06cdaf19f67169defedc7a2cf5e7ca03a8f3eadb05",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/cobejs/SKILL.md",
+    "name": "cobejs",
+    "sha256": "4f050b7495a5b19d05fb89736c6c61df4feacab07f23aae20cf8a8a79a53bbef",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/company-logos/SKILL.md",
+    "name": "company-logos",
+    "sha256": "d089dd870e8f4012acc3bc1bf55855346a7e39fa4e975868f6ed2d495eb82729",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/compose-a-woodland-landing-page/SKILL.md",
+    "name": "compose-a-woodland-landing-page",
+    "sha256": "47584864c684129a50ea641216bf3e716ad9ac6254173e176327f2ab6ef38062",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/container-lines/SKILL.md",
+    "name": "container-lines",
+    "sha256": "b2eb19356c14c034d8e077452ede319835b841b7aa046ec3cd0a4460cc7911b6",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/corner-diagonals/SKILL.md",
+    "name": "corner-diagonals",
+    "sha256": "ffb61cc0a8fae762d6ff59e526aa26e7b18349ae040f125502811b63c289a310",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/corner-lasers/SKILL.md",
+    "name": "corner-lasers",
+    "sha256": "7a6766480ca8f5aa98d7f8dd92ccd378c8b32db139cb5ef0f3fd1c9930aee565",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/css-alpha-masking/SKILL.md",
+    "name": "css-alpha-masking",
+    "sha256": "049241d4c086b0f95af2ab68857435f604fee07e5744a856b385e3c212a638e1",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/css-border-gradient/SKILL.md",
+    "name": "css-border-gradient",
+    "sha256": "6c5e1924a7ec55044aca52801cd30efb06cb922fa47e4c4b85d16b39471c922a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/dark-blue-contrasting-clean/SKILL.md",
+    "name": "dark-blue-contrasting-clean",
+    "sha256": "d92603c74fc0835e1ca4ed1c8b367ea453e67c5f4c990e60d3e2c3178c341aeb",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/dark-glass-clean-layout/SKILL.md",
+    "name": "dark-glass-clean-layout",
+    "sha256": "e51661080ce76a5386f2490406c95d5ad8e50f0d44ef55b0d972fb87a0baa560",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/dither-ascii-ink-hover/SKILL.md",
+    "name": "dither-ascii-ink-hover",
+    "sha256": "102c021b755de5d3da3f9883e36c088540c9982c4d35c49bd7eb1acf499b4781",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/dither-background/SKILL.md",
+    "name": "dither-background",
+    "sha256": "aa6520dc7dcb8dc3dc9a382a4363b57cad01a6745fbc05ce609539d38663c40b",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/dither-laser-dark-mode/SKILL.md",
+    "name": "dither-laser-dark-mode",
+    "sha256": "afbf1b3161ea8c5b92f69fef0abdeb299f128aaa055730998cae32d1896d7e57",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/documentary-brutalist-agency/SKILL.md",
+    "name": "documentary-brutalist-agency",
+    "sha256": "0659ce40f776437f419ed66506e318c38ac8003bb735cfaff12664899dfa903b",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/editorial-portfolio-chapters/SKILL.md",
+    "name": "editorial-portfolio-chapters",
+    "sha256": "763b2eb851228aee7af65914b2f45f062677e03a17f8d2dd50441bdd733b5d8e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/editorial-service-booking/SKILL.md",
+    "name": "editorial-service-booking",
+    "sha256": "a02695cff83e0c419f17a9ace237ac543f677a75e3242c51ce9f16c801eccbd2",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/editorial-tech/SKILL.md",
+    "name": "editorial-tech",
+    "sha256": "9f032de321c81b2e7ae7fa451d6b3c7bdb7dfbf082ff735e5af4868e3a0b9300",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/falling-leaves/SKILL.md",
+    "name": "falling-leaves",
+    "sha256": "8776f677ccb9e5a18d7950cffe960b32f1c1e1c9aff1c2be0868316a1f1c7ace",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/fire-paper-loader/SKILL.md",
+    "name": "fire-paper-loader",
+    "sha256": "d8ff1f0e60ea73f1a98e3c4991e1a3ffa9484e989fb175c2410058dfdc93d30b",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/framed-grid-layout/SKILL.md",
+    "name": "framed-grid-layout",
+    "sha256": "0888e311ada1a4d8967a26a3650b5a521cce54bb2aad627f6c32ff12b3b03da9",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/framed-tech-dark-border-gradient/SKILL.md",
+    "name": "framed-tech-dark-border-gradient",
+    "sha256": "ab553a6dceadfc4b391d4e3927a64b9c408eb60f41468d02d0d153902295c154",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/funky-purple-container-tech/SKILL.md",
+    "name": "funky-purple-container-tech",
+    "sha256": "101e990d553e0cb13c6aeb485865e706e5fa7456a105a039f2439554b0a31dae",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/generate-ledger-logo-register/SKILL.md",
+    "name": "generate-ledger-logo-register",
+    "sha256": "b0d1121ad9cea6c6a23d4a2dbf2ddaf773a2fb4df83c514d33b14b0557457269",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/glass-dark-mode-clock/SKILL.md",
+    "name": "glass-dark-mode-clock",
+    "sha256": "7be1a8d076cd1e940f33ae6a6f5b9aaaa91c1078c15b511623a38da30b3397ce",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/glass-dark-ui/SKILL.md",
+    "name": "glass-dark-ui",
+    "sha256": "ff607716e434e6aecb53e738122d28cd149034f51ff35c4e3bf4690d7b69c9d3",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/globe-gl/SKILL.md",
+    "name": "globe-gl",
+    "sha256": "e2739e1f035f78aba3268ff2ce2a5b0b13fa33422781071f94c22e87a58de912",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/globe-particles/SKILL.md",
+    "name": "globe-particles",
+    "sha256": "b29b372a1790954ea97746dc1ca62d82cc605c00ba4b88d95c3a1f0dcba4e171",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/gooey-blob-system/SKILL.md",
+    "name": "gooey-blob-system",
+    "sha256": "48cef691946621cb90b0891a19b9bf9076fddfe54961847f78223515475894bd",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/gradient-border-flashlight/SKILL.md",
+    "name": "gradient-border-flashlight",
+    "sha256": "2801d9b2415acc410838d88b386b97934ce4298a43625843339188b2fa0f4f68",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/gsap/SKILL.md",
+    "name": "gsap",
+    "sha256": "eb9a0a84f0747fa19ce693cf776328945aebee1205ddc42c518c133c2ab6cb42",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/gsap-scrolltrigger-storytelling/SKILL.md",
+    "name": "gsap-scrolltrigger-storytelling",
+    "sha256": "c388738853064f4bbb4293b910efc0fb82f957298a49c94214c2522b138ae939",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/high-contrast-skeuomorphic-clean/SKILL.md",
+    "name": "high-contrast-skeuomorphic-clean",
+    "sha256": "6381a8257a1a42df490a12ce0902fb7b70acd50c8d231e86aaaed29d33fdee81",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/horizontal-scroll-scenes/SKILL.md",
+    "name": "horizontal-scroll-scenes",
+    "sha256": "5b9c76db937e4286a569286cf0295e3b2c4e92cc9aad1b8d03439346bf615a40",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/html-demo/SKILL.md",
+    "name": "html-demo",
+    "sha256": "e0c8a5e1cd371be0cd499118cd8de8419ad43709a5e502897f7a44b877f3f276",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/image-first-grid-layout/SKILL.md",
+    "name": "image-first-grid-layout",
+    "sha256": "76aa7e263f9c5b81920622c6c9e175a09eef10bf3d8c11a7d3edf5c95fe58abf",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/landing-page/SKILL.md",
+    "name": "landing-page",
+    "sha256": "6ad9965bc6b8f682340998ddd17c7700f5529ae40603d47c3b4610892c459cad",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/light-mode-paper-technical/SKILL.md",
+    "name": "light-mode-paper-technical",
+    "sha256": "f09d5b7cb8263b19d0aecc2e305a4d5f249a71187004860b8ff72272026a3f31",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/liquid-metal-border/SKILL.md",
+    "name": "liquid-metal-border",
+    "sha256": "2dfe245bebc1d87a74030cf361480300785c86022b696eacdd0fcc8316875bec",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/marquee-loop/SKILL.md",
+    "name": "marquee-loop",
+    "sha256": "53f705e5f245f414d4e88b88e5f997b3201d8f782d407a2f2b5794e7b2aea8ed",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/masked-reveal/SKILL.md",
+    "name": "masked-reveal",
+    "sha256": "a3e4fb96f6092ac382530db24fdd15da559e959c5b7e02d0503918c1358dcf03",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/matterjs/SKILL.md",
+    "name": "matterjs",
+    "sha256": "eeb1d2f6521e337dd5a5f0743ba00c00dd81f6e22b22a6f26c5d77fc44f16be4",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/mesh-gradient-dark-blue-clean/SKILL.md",
+    "name": "mesh-gradient-dark-blue-clean",
+    "sha256": "4c91c0ba4ccd73389f6bd0fc15b5065dc6c64866ee829249f98fb669c152ce33",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/neoclassical-ledger-ui/SKILL.md",
+    "name": "neoclassical-ledger-ui",
+    "sha256": "7c76a9b81e1ba3771076eb0c528ac1caee0633ed4b1bfa54144f05ae30201ee5",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/nested-container-clean-agency/SKILL.md",
+    "name": "nested-container-clean-agency",
+    "sha256": "99a761f4c95316a649b54782bbb23666882c98ec2eddce393f86a5601c270e23",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/nested-container-frames/SKILL.md",
+    "name": "nested-container-frames",
+    "sha256": "02fde1df60f9d13015a4a25a2d935831da78f665c263b5d166117e1889c151b0",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/number-details/SKILL.md",
+    "name": "number-details",
+    "sha256": "bd526d953244b8f05a578892640a86e550d062094866e4d9958b538313ef271a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/operational-enterprise-ai/SKILL.md",
+    "name": "operational-enterprise-ai",
+    "sha256": "fbbf4387d16cfb23c95eec0caacb4f204e51ad9fcc2bf2c9e9db9dd451fec566",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/orange-clean-paper-saas/SKILL.md",
+    "name": "orange-clean-paper-saas",
+    "sha256": "4f532470971c92edd7407dfba5ec6656e0377c213903bd68bd82281b7ea39788",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/painted-product-showcase/SKILL.md",
+    "name": "painted-product-showcase",
+    "sha256": "40b18578379827bd570bfbb99a8781f1ffbdc23607616833dd6021405a6001c0",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/paper-cinder-transition/SKILL.md",
+    "name": "paper-cinder-transition",
+    "sha256": "690c85e4b5e2e858960d901a974d5fe7edbe60e8ffbb28a30def63d479fbeb0d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/pointer-trail-emitter/SKILL.md",
+    "name": "pointer-trail-emitter",
+    "sha256": "2cca505af09e4f34a96e1dd08b1d9bc1caca467dba3debfe62fce4756b2f2964",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/pollen-pointer-trail/SKILL.md",
+    "name": "pollen-pointer-trail",
+    "sha256": "12bd26b7c5a1655557a29f94332f380b23425d2b9a75e44a1cdf6cf993a05985",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/pricing-page/SKILL.md",
+    "name": "pricing-page",
+    "sha256": "9b3af6174e379042ea1579f5d62b6fb0030fe6298d35b417488ac1e5ef8159db",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/product-proof-saas/SKILL.md",
+    "name": "product-proof-saas",
+    "sha256": "eb033e97a506e6a1155c98c861efc4bc99aa0f1afd33d99105d091f3e4b3d801",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/progressive-blur/SKILL.md",
+    "name": "progressive-blur",
+    "sha256": "202004db5ff37fb8add044cf00288d984c9a680c2fb07e4bb2dacc3df90ac2a1",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/reveal-hover-effect/SKILL.md",
+    "name": "reveal-hover-effect",
+    "sha256": "08650ccaa54b30d3d58dbdae4dfb4dab2ef1820a16a2e4c8973428be977debd8",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/scroll-mesh-survey/SKILL.md",
+    "name": "scroll-mesh-survey",
+    "sha256": "2baf80523c346f70c7f45fba2079d7bffc49ea19133a7775a72b15d26b15901d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/scroll-progress-timeline/SKILL.md",
+    "name": "scroll-progress-timeline",
+    "sha256": "9f8b01bd025609b33f14a9b77a012f5e1019fa17e646a3899723aa941d539403",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/scroll-scrubbed-object-handoff/SKILL.md",
+    "name": "scroll-scrubbed-object-handoff",
+    "sha256": "7a0f3c0ef1c4dff61e69b691423a08d25a91a7dd86c4bce798942afd8e19b3f3",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/scroll-scrubbed-visual-sequence/SKILL.md",
+    "name": "scroll-scrubbed-visual-sequence",
+    "sha256": "a98df66caf5861caf04ccd109dae86d45f7b4aa280540dac4827a7081630cd5a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/scroll-scrubbed-word-reveal/SKILL.md",
+    "name": "scroll-scrubbed-word-reveal",
+    "sha256": "40b48acaf16b5da6413b48d70f064c488c7bb33252bb934b743450f4f11b537e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/scroll-world-storytelling/SKILL.md",
+    "name": "scroll-world-storytelling",
+    "sha256": "505caf90b92ac6d9e6aecda1d79df36adc96fe5cbeb8eaac5c45b6cdefee7eab",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/shaders-cursor-ripples/SKILL.md",
+    "name": "shaders-cursor-ripples",
+    "sha256": "a5b7c4d290707f7fb1f59f8dd99aa1f3b8ae1b32b919da07a9b1c128ac2129bb",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/skeuomorphic-ui/SKILL.md",
+    "name": "skeuomorphic-ui",
+    "sha256": "2de1673864f136b05b10a17fcf987f39864f30a716250b98e09ce669525292e4",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/solar-duotone-bold/SKILL.md",
+    "name": "solar-duotone-bold",
+    "sha256": "fd99604acf317b21dea735558e3ac9ae98ab5751d4addbffe640bde79da41b51",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/split-layout-technical/SKILL.md",
+    "name": "split-layout-technical",
+    "sha256": "ae8e02a4461773e0d4c04a3ef367cad1a7b6933565549d3296e4a0e54a8b1c0b",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/staggered-word-reveal/SKILL.md",
+    "name": "staggered-word-reveal",
+    "sha256": "79061529376810788b1d824e0f16a18c048d1c426d6909442888c9507ead08c9",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/sylva-field-guide-layout/SKILL.md",
+    "name": "sylva-field-guide-layout",
+    "sha256": "f49b08eee18d3fba658a549840b80a9010a61bf486e157904ec820593291acaa",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/tailwindcss/SKILL.md",
+    "name": "tailwindcss",
+    "sha256": "90d2150c24c7453d3f75914791d5356c87606a7c1b933d3371a6120624720c4e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/tech-green-dark-mode-modern/SKILL.md",
+    "name": "tech-green-dark-mode-modern",
+    "sha256": "9c47f3929ebd3c3290b6d759f39a32a5ceada51f1a75404d90c391da862b9403",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/technical-wireframe-info-layout/SKILL.md",
+    "name": "technical-wireframe-info-layout",
+    "sha256": "1960e7805000cece8f3d5edd87d89232e31caa5d43a9000842bb29cad4de5597",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/thinking-orbs/SKILL.md",
+    "name": "thinking-orbs",
+    "sha256": "6c24fc7f6582d636e45394f5d27ee6360c5ac55b03775e6d939847aefe2d20d4",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/threejs/SKILL.md",
+    "name": "threejs",
+    "sha256": "e6ebd6e0354b7d05fbfb87a63403b6c2a8c62450f86ff7a9316d55283d586813",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/threejs-landscape/SKILL.md",
+    "name": "threejs-landscape",
+    "sha256": "fa361bdf1008be41e9447ebe1e9e195a6d0ecc9a781a8e8c63ac25cdc7aedc86",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/threejs-towers/SKILL.md",
+    "name": "threejs-towers",
+    "sha256": "f184ccfbad0ce6ed6e00731decf2fa044109c2bcd40fc9793e4e2de3ee4bb0a7",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/threejs-weather/SKILL.md",
+    "name": "threejs-weather",
+    "sha256": "c87f93d7189459fda61cadad78fa938498c0612a106c6084746ee5784fb1d6bd",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/unicorn-studio/SKILL.md",
+    "name": "unicorn-studio",
+    "sha256": "580b4ff727af5aa3d3909ee5e8cfe8e955949df597769a141b7548e8cd9f089c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/vantajs/SKILL.md",
+    "name": "vantajs",
+    "sha256": "eeacf653ac518fccf3102d85cffb4002ecc2b0b8a4238757b2945a354b9afea0",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/webgl-3d-object/SKILL.md",
+    "name": "webgl-3d-object",
+    "sha256": "8b4c8fca568309a6156389bb21b7077a27abe24213789d7f1b2c7d5ab79f3e45",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/webgl-landing-steering/SKILL.md",
+    "name": "webgl-landing-steering",
+    "sha256": "a5310ca2912c1c5ae8eb38f14284e5876da88bdbb9ee8034838aafba462a5127",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/web-design/webgl-laser/SKILL.md",
+    "name": "webgl-laser",
+    "sha256": "da5aef6c1b15ae0a98b545a5d51ac323c4614484e7faaa2346ec15d2b76dc21e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/workflow/release-threeui-demo/SKILL.md",
+    "name": "release-threeui-demo",
+    "sha256": "5231f9091748a114f38ec41ac77807d12cb4247d321cb82e47e23e313dd17a73",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/workflow/workflow-progress-screenshots/SKILL.md",
+    "name": "workflow-progress-screenshots",
+    "sha256": "31cee01b1e30508fe594b22832d1f717f42bafb17b4d6576904951fd543410f6",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/workflow/workflow-score-to-target/SKILL.md",
+    "name": "workflow-score-to-target",
+    "sha256": "a5c321c911d66f5e940cc7b4826be7866ef267b72d13bda688e8b6453eb080a9",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/workflow/workflow-ship-change/SKILL.md",
+    "name": "workflow-ship-change",
+    "sha256": "88de94f7919d69252b18bde500aa41547ee4c865c2e097f9b45730a9d9016b80",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "MengTo/Skills",
+    "path": "agent-skills/workflow/workflow-threads-manager/SKILL.md",
+    "name": "workflow-threads-manager",
+    "sha256": "9e7b4afa5a8130d59a383f12726866f2d9d3d95b1e9bc472e73744c99d5d135a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "OpaceDigitalAgency/skills",
+    "path": "skills/ai-ui-ux-motion-engine/SKILL.md",
+    "name": "ai-ui-ux-motion-engine",
+    "sha256": "eddba89a4ce479224570c57156238784d885c9b0f4da5ac13f2eaa5cc9525709",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/academy-guide/SKILL.md",
+    "name": "academy-guide",
+    "sha256": "f27992510c051355dfe68c92394d509af730da5298094ec86834ee40bbd31376",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/algorithmic-art/SKILL.md",
+    "name": "algorithmic-art",
+    "sha256": "3bc4092c09804853186524c826bc0621b940bb6122c05b84496dff95388e6eef",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/brand-guidelines/SKILL.md",
+    "name": "brand-guidelines",
+    "sha256": "1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/canvas-design/SKILL.md",
+    "name": "canvas-design",
+    "sha256": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/claude-api/SKILL.md",
+    "name": "claude-api",
+    "sha256": "40537cca17c4aa86e4ce83ced39efcbfb1204905e3cf4c4ff98f2eab011e4b7f",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/discernment-nudge/SKILL.md",
+    "name": "discernment-nudge",
+    "sha256": "9191177c4a8ef11a20dace786d708506b22d43e748c71287bb823de0dc812dad",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/doc-coauthoring/SKILL.md",
+    "name": "doc-coauthoring",
+    "sha256": "2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/docx/SKILL.md",
+    "name": "docx",
+    "sha256": "895d5aa6c4cd98e4aed4c995d846f056f3549086e79bcd6617afea6014f82288",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/frontend-design/SKILL.md",
+    "name": "frontend-design",
+    "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/internal-comms/SKILL.md",
+    "name": "internal-comms",
+    "sha256": "067b7587a344a928fc6534ef66b1bcd591fc7c26d207ea7ca3334aeb678d6475",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/mcp-builder/SKILL.md",
+    "name": "mcp-builder",
+    "sha256": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/pdf/SKILL.md",
+    "name": "pdf",
+    "sha256": "d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/pptx/SKILL.md",
+    "name": "pptx",
+    "sha256": "598c981d93f2173b251f86a4bc94e9fb4e4f5ddaa314ba2dd4eca24b7a07808e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/skill-creator/SKILL.md",
+    "name": "skill-creator",
+    "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/slack-gif-creator/SKILL.md",
+    "name": "slack-gif-creator",
+    "sha256": "2efca615ce55a3edd8fc05c779068a8085816617991987e446606403cd3abb22",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/theme-factory/SKILL.md",
+    "name": "theme-factory",
+    "sha256": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/web-artifacts-builder/SKILL.md",
+    "name": "web-artifacts-builder",
+    "sha256": "81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/webapp-testing/SKILL.md",
+    "name": "webapp-testing",
+    "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/xlsx/SKILL.md",
+    "name": "xlsx",
+    "sha256": "f32b1c2b5d5d31e02964df110d6489613d9345f86830c118cfe24159d8448ce6",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "anthropics/skills",
+    "path": "template/SKILL.md",
+    "name": "template-skill",
+    "sha256": "eb685d91de039ed864fbd790cddf31684b017fd4a34ee1a55760d8d7cdbadefa",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-accessibility/SKILL.md",
+    "name": "threejs-accessibility",
+    "sha256": "01448e2c6533677f46e1e609a7da3c9e7e03a95bae70f6cb9942187c8c178cf8",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-animation/SKILL.md",
+    "name": "threejs-animation",
+    "sha256": "18b18c25ecf0e94b0208b16f8290bafc37e94da27ff5aa9697d326738769bdad",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-assets/SKILL.md",
+    "name": "threejs-assets",
+    "sha256": "1bee02f2634d382a30621721f55b8a12d7bc692c8bcfd02090be97d1f8b408bd",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-audio/SKILL.md",
+    "name": "threejs-audio",
+    "sha256": "e62d294c529a8e862d0b3bb6cd8a5545a6c8cd70a66428271db6056ac778f1e4",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-debugging/SKILL.md",
+    "name": "threejs-debugging",
+    "sha256": "61f51bbaf0c88104532c7bed7c0f65a75fa9a9f882f5c79187cbe9046786df50",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-deployment/SKILL.md",
+    "name": "threejs-deployment",
+    "sha256": "a6e6a92bec721441eb5796d1d3f3652f096d0707e273a3b57b93f843c77eb765",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-geometry/SKILL.md",
+    "name": "threejs-geometry",
+    "sha256": "d51f3bff65299e6a9006c328e62ea1178738dc9c06407def34e07bb9af2443f7",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-html/SKILL.md",
+    "name": "threejs-html",
+    "sha256": "3ec4d2d5b096c218085a93083bde8ccad54a9bcc6762b8848f9e27775a658813",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-interaction/SKILL.md",
+    "name": "threejs-interaction",
+    "sha256": "b14af462a8766f07c1a5136f140aefde2eaa3b2fde5656d1da29ecb22eaeefe9",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-lighting/SKILL.md",
+    "name": "threejs-lighting",
+    "sha256": "8ae65b5033f65eac4362174d30f91112234a601edfc95b5c750b276c17f00491",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-materials/SKILL.md",
+    "name": "threejs-materials",
+    "sha256": "95d0293de21e315b7ead8664193f3dadb35e25d59211d926d3a8373a0d09f85b",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-particles/SKILL.md",
+    "name": "threejs-particles",
+    "sha256": "a0f63aae0245ec8c1ddeb3bf471ba7f27f233095b10b7841f6805935902e28a3",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-performance/SKILL.md",
+    "name": "threejs-performance",
+    "sha256": "0d2617bacfb947b415ced97430a17a555fdbf41d21e7bcf5777f2a10141c0fbb",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-physics/SKILL.md",
+    "name": "threejs-physics",
+    "sha256": "482709854b29b548969897b237ffd764bcdc1ba1541f3f69fa9b6d941e795152",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-postprocessing/SKILL.md",
+    "name": "threejs-postprocessing",
+    "sha256": "e4bbab3413c5f272f339966347c3d3d459b6cda8f5739843ec44302e5f7271d6",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-product-viewer/SKILL.md",
+    "name": "threejs-product-viewer",
+    "sha256": "31a61c11480044865c447e337fa98ac85f9c8608b692343f35b7500e6f79fa07",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-r3f/SKILL.md",
+    "name": "threejs-r3f",
+    "sha256": "ce47c21e58b2ff9281450ca41e3f191a06030e8217399d4f074767ad6ee6fe4f",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-scene/SKILL.md",
+    "name": "threejs-scene",
+    "sha256": "672300368113d314fc9475872142edd8fbe2e9d34cf5c2fe49173c18ccd6385f",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-shaders/SKILL.md",
+    "name": "threejs-shaders",
+    "sha256": "96d58846953680f1c3565f67a2ea0e694f06d8d31106377f2451de1e233ad883",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-spatial-data/SKILL.md",
+    "name": "threejs-spatial-data",
+    "sha256": "9b4456b9223e2fad00b795852072d0306befa1ac326595230d264a1431b16f3e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-testing/SKILL.md",
+    "name": "threejs-testing",
+    "sha256": "2f8357c965aa8044737e79b2db7338da6e7897e8099316fcf1159d7f98c79907",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-web/SKILL.md",
+    "name": "threejs-web",
+    "sha256": "32c6857d1e230ac58c27c95e0ddf6814a95ba26ee0e15b126e1d517ca44562b1",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-webgpu/SKILL.md",
+    "name": "threejs-webgpu",
+    "sha256": "3dbaae86427519c526bc59a2fdb913dce1102734a38ed6324b96a7f95a1f4f79",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "cesartevisual/threejs-skills",
+    "path": "skills/threejs-xr/SKILL.md",
+    "name": "threejs-xr",
+    "sha256": "5db9de7f48e8ce4a583db7224bf58fdc955f5b47881bdc842da8f1c4e4d10857",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "dickwu/apple-design-skill",
+    "path": "SKILL.md",
+    "name": "apple-design",
+    "sha256": "56effc258a51b7c8dfefd2813822e886cdc1a80b0509a87f11c3483ef14f14e8",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "github/spec-kit",
+    "path": ".github/skills/add-community-extension/SKILL.md",
+    "name": "add-community-extension",
+    "sha256": "fb67437d5b9f9564b12b5a120ede1b148ec2c745ae55cf2471e0aa0ddc3531ea",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "github/spec-kit",
+    "path": ".github/skills/code-review/SKILL.md",
+    "name": "code-review",
+    "sha256": "542dd3f8c5581ca1b2bc18829f6179a64137fc047bdca09a6eba0082c9489e8a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "microsoft/playwright-cli",
+    "path": ".claude/skills/dev/SKILL.md",
+    "name": "dev",
+    "sha256": "3c08eeb759e6b8e7b7c95c763cc6e7bdadfb0198f86c74e9ce338922d039be1c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "microsoft/playwright-cli",
+    "path": "skills/playwright-cli/SKILL.md",
+    "name": "playwright-cli",
+    "sha256": "1c4c34000f6102ee71fe91bf25351a221f7da37f48f2d556e1756f66e17d356f",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/banner-design/SKILL.md",
+    "name": "banner-design",
+    "sha256": "ccb89ddc848f60bfe630cb19dfe3e062df94a029467a9b15259f2761019ac5c4",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/brand/SKILL.md",
+    "name": "brand",
+    "sha256": "1c24139633e2ebf11da4f97eaeb1c0564f8658a40b3ad779387a5b8c6cb76dbc",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/design/SKILL.md",
+    "name": "design",
+    "sha256": "ba43873f21e52763f9986458ae8bf28a855f728377a5cf71b263d9205e9d0080",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/design-system/SKILL.md",
+    "name": "design-system",
+    "sha256": "8aa5ff93320559a6e5289d37b6b06b3307737dbfb4a6f3fc44135c705613c511",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/slides/SKILL.md",
+    "name": "slides",
+    "sha256": "86c07f19ec09f79441d3837e909cfcd51034b83bdcc88094c15e652be1e765cb",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/ui-styling/SKILL.md",
+    "name": "ui-styling",
+    "sha256": "625e302c60ee8f2e22d56cbe638c4a739e2657f566dae42689503ad517c30f1e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+    "name": "ui-ux-pro-max",
+    "sha256": "39a82568d06b2555ad248afa7dfd035ed991c5d8bd23ae53460bf955da3af967",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": "cli/assets/skills/banner-design/SKILL.md",
+    "name": "banner-design",
+    "sha256": "ccb89ddc848f60bfe630cb19dfe3e062df94a029467a9b15259f2761019ac5c4",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": "cli/assets/skills/brand/SKILL.md",
+    "name": "brand",
+    "sha256": "1c24139633e2ebf11da4f97eaeb1c0564f8658a40b3ad779387a5b8c6cb76dbc",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": "cli/assets/skills/design/SKILL.md",
+    "name": "design",
+    "sha256": "ba43873f21e52763f9986458ae8bf28a855f728377a5cf71b263d9205e9d0080",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": "cli/assets/skills/design-system/SKILL.md",
+    "name": "design-system",
+    "sha256": "8aa5ff93320559a6e5289d37b6b06b3307737dbfb4a6f3fc44135c705613c511",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": "cli/assets/skills/slides/SKILL.md",
+    "name": "slides",
+    "sha256": "86c07f19ec09f79441d3837e909cfcd51034b83bdcc88094c15e652be1e765cb",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": "cli/assets/skills/ui-styling/SKILL.md",
+    "name": "ui-styling",
+    "sha256": "625e302c60ee8f2e22d56cbe638c4a739e2657f566dae42689503ad517c30f1e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/brainstorming/SKILL.md",
+    "name": "brainstorming",
+    "sha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/diagnosing-superpowers/SKILL.md",
+    "name": "diagnosing-superpowers",
+    "sha256": "3143de8695c5a2d63e8b1675f33837578076f464deb127c2ebdd0b46fceef886",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/dispatching-parallel-agents/SKILL.md",
+    "name": "dispatching-parallel-agents",
+    "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/executing-plans/SKILL.md",
+    "name": "executing-plans",
+    "sha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/finishing-a-development-branch/SKILL.md",
+    "name": "finishing-a-development-branch",
+    "sha256": "8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/receiving-code-review/SKILL.md",
+    "name": "receiving-code-review",
+    "sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/requesting-code-review/SKILL.md",
+    "name": "requesting-code-review",
+    "sha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/subagent-driven-development/SKILL.md",
+    "name": "subagent-driven-development",
+    "sha256": "1baf70e307bde682c462513c86116333f1f066168c6710f45145bf5f0b00828d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/systematic-debugging/SKILL.md",
+    "name": "systematic-debugging",
+    "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/test-driven-development/SKILL.md",
+    "name": "test-driven-development",
+    "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/using-git-worktrees/SKILL.md",
+    "name": "using-git-worktrees",
+    "sha256": "8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/using-superpowers/SKILL.md",
+    "name": "using-superpowers",
+    "sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/verification-before-completion/SKILL.md",
+    "name": "verification-before-completion",
+    "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/writing-plans/SKILL.md",
+    "name": "writing-plans",
+    "sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "obra/superpowers",
+    "path": "skills/writing-skills/SKILL.md",
+    "name": "writing-skills",
+    "sha256": "8cb3ac68c6d8c4bb46886b998b09af7989643cab8bd0e46ee86dd62e64546bbe",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".agent/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "101b6c651c16a3c38d2936165b33ab094778fa09da1ed795fb0b5ba995473043",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".agents/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "0189a38e7190e66a938aa987b69709f27742d027fac11c940ffa8fe943fbc557",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".claude/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "f96bf8981c3c1c4cfa997c94823e7a3882ccb9df00af29532c29f82f661de6bb",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".cursor/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "17c2659cc6cbb7950852de3fb38f43db8fc2ab859b520c93cc2e0c1b6ea03e49",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".devin/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "966f2bd36172c2fd5b8cded64e535f9ec1b5cbab17ac6ad0b09c72fcf95df0fd",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".dsh/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "721a4442e846d2d97e26e8f0139bee7ace0b454636d3ff7ef96701e998e476d3",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".gemini/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "f188b5204fac82314782f051f1487600c70aefdf645ad1a293f73f822166f546",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".github/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "5a58fc5c54f6bd869af01c008103289d2839b621b333c8e217872c4ef2392c48",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".grok/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "2ebb0b88f6b94e76397d324745a5ae3af99d860622ee0f1cc3dd44c3d82c65de",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".hermes/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "1c229876e6218bb21b1c6c0e16e00b73a943b8453b964323a8ab03dd854f6bc2",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".kiro/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "10ae8df1386664c15998fd6c04d0c67641058180be687c9ffbf824fa12fabdcf",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".omp/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "172a539d36f53b28723d8f619bff46d2c59cf15019042cba4de5e540d74dca4f",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".opencode/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "312e7d12a899b2d85edcdcb7ac7e38d3317a2ff9f49fc3c49af18940a63c222a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".pi/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "bb19320d33ceb8e56226d37cbe196cf92547ffb460f61497b2ee40f8e66439da",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".qoder/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "4e156bc00723c956b6c820bd3efb7af6e562dd8a0df64fed9eefd3b53f705a20",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".rovodev/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "12f2331f8159ce84bb246e1f2a96bc7656a9476bfc9fb947e21c6b2298db0b6f",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".trae/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "b19554c90f206b64eb011a6c8cded29fc2c948c99b608e7071f2e32ab8dba1f2",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".trae-cn/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "e673ed68d35f0c17b448bb204d41f576168063b05c72737212f41ec9a30ee66a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".veto/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "695473008d2770ae8655e6271ecf63a7e7d9eef350bce259d41cb1b99fd40d23",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": ".vibe/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "65f6298d880e38db0d208e34c557e85cc559997f52aefacdec7dcc475029a21e",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": "cursor-plugin/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "cff92ab730d129d88aaf28dd3f4517e87e20460c4ea5512e33376836d35d140d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": "plugin/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "53ab5783012b5ecdd1b63fabfabbf980056efe4758ed77d9d6230710ebd7986a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": "tests/oracle/workspaces/ctx-pin/.agents/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "fe49e5b9a0ed134b613531d65011351b986d0ddeb3c8021f644b24bd21d38547",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": "tests/oracle/workspaces/ctx-pin/.claude/skills/audit/SKILL.md",
+    "name": "audit",
+    "sha256": "4cde685f70c2851d74b5521cefec477756e332e8f3974da53c7a59f858a2a484",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": "tests/oracle/workspaces/ctx-pin/.claude/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "fe49e5b9a0ed134b613531d65011351b986d0ddeb3c8021f644b24bd21d38547",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": "tests/oracle/workspaces/ctx-pin/.cursor/skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "fe49e5b9a0ed134b613531d65011351b986d0ddeb3c8021f644b24bd21d38547",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "pbakaus/impeccable",
+    "path": "workspace/custom-skills/impeccable/SKILL.md",
+    "name": "impeccable",
+    "sha256": "9a5a98032f30151c6b5e020dc8fe3294da35058e0aa326223b46a6314c7515f9",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "vercel-labs/agent-skills",
+    "path": "skills/composition-patterns/SKILL.md",
+    "name": "vercel-composition-patterns",
+    "sha256": "e38e0eaa609316b10423a9a138ed95e35099accd3f735585295c8a8f165c28a3",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "vercel-labs/agent-skills",
+    "path": "skills/deploy-to-vercel/SKILL.md",
+    "name": "deploy-to-vercel",
+    "sha256": "418ca2a60d35c551e6cb645f4e82c1b704a8335486ffe74b1b3d0617a17504e5",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "vercel-labs/agent-skills",
+    "path": "skills/react-best-practices/SKILL.md",
+    "name": "vercel-react-best-practices",
+    "sha256": "71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "vercel-labs/agent-skills",
+    "path": "skills/react-native-skills/SKILL.md",
+    "name": "vercel-react-native-skills",
+    "sha256": "4012750a5ccbe064ca04af3835d5d1b011979d2d09d9b6df1c8128fac58e0a66",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "vercel-labs/agent-skills",
+    "path": "skills/react-view-transitions/SKILL.md",
+    "name": "vercel-react-view-transitions",
+    "sha256": "693acbddd1d2dcf774286867efbc9a5c09dce2da6f21f8e12618187a92f2106a",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "vercel-labs/agent-skills",
+    "path": "skills/vercel-cli-with-tokens/SKILL.md",
+    "name": "vercel-cli-with-tokens",
+    "sha256": "c06bea99e75eab07fde4fae26069baa002f82f39b53f07981704c2901551dd4c",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "vercel-labs/agent-skills",
+    "path": "skills/vercel-optimize/SKILL.md",
+    "name": "vercel-optimize",
+    "sha256": "95ae2683b30d892d165af92a350c5628b68106f395a59b448857b654e306ed91",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "vercel-labs/agent-skills",
+    "path": "skills/web-design-guidelines/SKILL.md",
+    "name": "web-design-guidelines",
+    "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  },
+  {
+    "repository": "vercel-labs/agent-skills",
+    "path": "skills/writing-guidelines/SKILL.md",
+    "name": "writing-guidelines",
+    "sha256": "89a5f581193289b80af58b980090aeed535047c8df2b55ccbaae0de40283a99d",
+    "review": "INCOMPLETE: inventoried, not full bundle review",
+    "installed": false
+  }
+]

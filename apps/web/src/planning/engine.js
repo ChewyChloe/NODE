@@ -103,8 +103,9 @@ export function planTrip(request, evidence) {
         const visitStarts = Math.max(place.open,inbound.time);
         const leaveBy = Math.min(outbound.time,place.close);
         const capacity = Math.floor((leaveBy-visitStarts)/second);
-        const minimum = place.id === activePlace ? 60 : place.minimumSeconds;
-        const remaining = place.id === activePlace ? Math.max(0,request.remainingVisitSeconds ?? place.desiredSeconds) : place.desiredSeconds;
+        const requestedStay=[900,1800,3600,5400].includes(request.minimumStaySeconds)?request.minimumStaySeconds:0;
+        const minimum = place.id === activePlace ? 60 : Math.max(place.minimumSeconds,requestedStay);
+        const remaining = place.id === activePlace ? Math.max(0,request.remainingVisitSeconds ?? place.desiredSeconds) : Math.max(place.desiredSeconds,requestedStay);
         if (!finite(remaining) || Math.min(capacity,remaining) < minimum) continue;
         const visitSeconds = Math.min(capacity,remaining);
         const leave = visitStarts + visitSeconds * second;
@@ -113,7 +114,8 @@ export function planTrip(request, evidence) {
         if (!back || back.time > cutoff) continue;
         const slack = (cutoff-back.time)/second;
         recommendations.push({
-            id:place.id,station:place.station,title:place.title,visitStarts,visitSeconds,capacitySeconds:capacity,leave,leaveBy,
+            id:place.id,station:place.station,title:place.title,openState:place.openState,tags:place.tags,price:place.price,walkMeters:place.walkMeters,
+            setting:place.setting,crowd:place.crowd,food:place.food,lowProfile:place.lowProfile,charity:place.charity,safety:place.safety,taskIds:place.taskIds,visitStarts,visitSeconds,capacitySeconds:capacity,leave,leaveBy,
             arrival:back.time,slackSeconds:slack,
             risk:slack < 600 || [...inbound.legs,...back.legs].some(leg=>leg.status==='delayed') ? 'elevated' : 'normal',
             action:visitSeconds < remaining ? 'shorten' : preferredPlace && place.id !== preferredPlace ? 'replace' : 'explore',

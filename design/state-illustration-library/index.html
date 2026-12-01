@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>節點狀態插畫驗收</title>
+<link rel="stylesheet" href="../../apps/web/state-panel.css">
+<style>
+*{box-sizing:border-box}body{padding:1rem;margin:auto;max-width:65rem;background:#faf3ec;font:1rem/1.5 system-ui;color:#232344}
+nav,.controls{display:flex;flex-wrap:wrap;gap:.6rem;margin-block:1rem}select,button{font:inherit}a{color:#3a347e}
+#stage{min-height:110px;padding:.55rem;background:#fff}#stage[data-bg=dark]{background:#232344}
+#stage[data-bg=brand]{background:#dbcafa}#stage[data-bg=check]{background:repeating-conic-gradient(#dcd5e7 0 25%,white 0 50%) 0/20px 20px}
+#asset-image{max-width:100%;height:auto;display:block;margin:auto}dialog{width:min(92vw,30rem);border:0;color:inherit}
+</style>
+<h1>狀態插畫驗收工具</h1>
+<nav aria-label="素材庫"><a href="../scene-library/">場景素材</a><a href="../stamp-badge-library/">印章與徽章</a><a href="../location-library/">地方素材</a><a href="../character-library/playground.html">角色素材</a><a href="overview.png">24 張總覽</a><a href="manifest.json">資產索引</a></nav>
+<div class="controls">
+<label>狀態 <select id="type"></select></label>
+<label>版本 <select id="variant"><option>v1</option><option>v2</option></select></label>
+<label>版面 <select id="mode"><option value="full">全頁</option><option value="section">區塊</option><option value="banner">Banner</option><option value="modal">Modal</option><option value="toast">Toast</option></select></label>
+<label>背景 <select id="bg"><option value="white">白色</option><option value="dark">深色</option><option value="brand">品牌色</option><option value="check">棋盤格</option></select></label>
+<label>尺寸 <select id="size"><option>48</option><option selected>120</option><option>180</option><option>240</option></select> px</label>
+</div>
+<div id="stage"><img id="asset-image" alt=""></div>
+<p id="meta" role="status"></p>
+<h2>版面試放</h2>
+<p>這裡是素材驗收，包含尚未上線的版本更新示範。</p>
+<div id="layout"></div>
+<dialog id="modal" aria-label="狀態版面示範"><div id="modal-body"></div><form method="dialog"><button>關閉</button></form></dialog>
+<h2>操作與例外測試</h2>
+<div class="controls">
+<button id="success">儲存測試紀錄</button><button id="failure">讀取不存在的測試檔</button>
+<button id="timeout">測試作業逾時</button><button id="geo">請求瀏覽器定位</button>
+<label>手動選擇站點 <select id="station"><option>臺北</option><option>鶯歌</option></select></label>
+</div>
+<div id="events"></div>
+<h2>特殊業務狀態與素材缺口</h2>
+<ul id="missing"></ul>
+<script type="module" src="playground.js"></script>
+</html>

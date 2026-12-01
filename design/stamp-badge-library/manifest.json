@@ -1,0 +1,790 @@
+{
+  "version": 1,
+  "sources": {
+    "A": {
+      "src": "originals/A.png",
+      "url": "https://github.com/ChewyChloe/NODE/blob/main/design/location-library/originals/stamp_badge_library/%E7%B9%BD%E7%B4%9B%E5%8F%B0%E7%81%A3%E6%97%85%E8%A1%8C%E5%BE%BD%E7%AB%A0%E5%9C%96%E9%91%91-3.png",
+      "resolution": [
+        1536,
+        1024
+      ],
+      "sha256": "76101f975791868e8b5a80fa9de911a23989633065147a1c54b2a8b9d27af068"
+    },
+    "B": {
+      "src": "originals/B.png",
+      "url": "https://github.com/ChewyChloe/NODE/blob/main/design/location-library/originals/stamp_badge_library/%E7%B9%BD%E7%B4%9B%E6%97%85%E8%A1%8C%E6%8E%A2%E7%B4%A2%E8%B2%BC%E7%B4%99%E5%BE%BD%E7%AB%A0%E9%9B%86-1.png",
+      "resolution": [
+        1536,
+        1024
+      ],
+      "sha256": "21bb2500163c7ee0cc3f4c9625d7b78dcf28085ce3e069d9cab4288c4a1c79dd"
+    },
+    "C": {
+      "src": "originals/C.png",
+      "url": "https://github.com/ChewyChloe/NODE/blob/main/design/location-library/originals/stamp_badge_library/%E7%B9%BD%E7%B4%9B%E9%90%B5%E9%81%93%E6%8E%A2%E7%B4%A2%E8%B2%BC%E7%B4%99%E9%9B%86-2.png",
+      "resolution": [
+        1536,
+        1024
+      ],
+      "sha256": "507a0a30ff5f4f9ed1a06e67c77b24b92fe914dadebeba41b160ea0da890f9f7"
+    }
+  },
+  "assets": [
+    {
+      "id": "A01",
+      "slug": "train_window",
+      "name": "車窗日記",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/train_window.png",
+      "resolution": [
+        345,
+        285
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "A02",
+      "slug": "mountain_walk",
+      "name": "山間漫遊",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/mountain_walk.png",
+      "resolution": [
+        340,
+        343
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "A03",
+      "slug": "riverside_cyclist",
+      "name": "河岸騎士",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/riverside_cyclist.png",
+      "resolution": [
+        352,
+        350
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "A04",
+      "slug": "market_discovery",
+      "name": "市集尋寶",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/market_discovery.png",
+      "resolution": [
+        346,
+        273
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "A05",
+      "slug": "art_walk",
+      "name": "藝術漫步",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/art_walk.png",
+      "resolution": [
+        353,
+        318
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "A06",
+      "slug": "campus_explorer",
+      "name": "校園探險家",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/campus_explorer.png",
+      "resolution": [
+        348,
+        325
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "A07",
+      "slug": "coffee_time",
+      "name": "咖啡時光",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/coffee_time.png",
+      "resolution": [
+        350,
+        314
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "A08",
+      "slug": "pottery_explorer",
+      "name": "陶藝小玩家",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/pottery_explorer.png",
+      "resolution": [
+        347,
+        333
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "A09",
+      "slug": "scenery_capture",
+      "name": "捕捉風景",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/scenery_capture.png",
+      "resolution": [
+        339,
+        282
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "A10",
+      "slug": "weather_traveler",
+      "name": "晴雨旅人",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/weather_traveler.png",
+      "resolution": [
+        383,
+        299
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "A11",
+      "slug": "route_collector",
+      "name": "路線收藏家",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/route_collector.png",
+      "resolution": [
+        335,
+        299
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "A12",
+      "slug": "hidden_node",
+      "name": "隱藏節點",
+      "category": "location",
+      "series": "A",
+      "source": "originals/A.png",
+      "src": "assets/location/hidden_node.png",
+      "resolution": [
+        362,
+        306
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B01",
+      "slug": "first_rail_trip",
+      "name": "鐵道初體驗",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/first_rail_trip.png",
+      "resolution": [
+        321,
+        309
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B02",
+      "slug": "station_collector",
+      "name": "車站收藏家",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/station_collector.png",
+      "resolution": [
+        324,
+        328
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B03",
+      "slug": "ceramics_journey",
+      "name": "陶瓷之旅",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/ceramics_journey.png",
+      "resolution": [
+        341,
+        337
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B04",
+      "slug": "culture_traveler",
+      "name": "藝文旅人",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/culture_traveler.png",
+      "resolution": [
+        352,
+        326
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B05",
+      "slug": "market_regular",
+      "name": "市集常客",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/market_regular.png",
+      "resolution": [
+        351,
+        311
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B06",
+      "slug": "green_life",
+      "name": "綠意生活",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/green_life.png",
+      "resolution": [
+        301,
+        328
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B07",
+      "slug": "coffee_map",
+      "name": "咖啡地圖",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/coffee_map.png",
+      "resolution": [
+        342,
+        324
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B08",
+      "slug": "city_photographer",
+      "name": "城市攝影師",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/city_photographer.png",
+      "resolution": [
+        356,
+        267
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B09",
+      "slug": "passport_collector",
+      "name": "護照收藏家",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/passport_collector.png",
+      "resolution": [
+        273,
+        299
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B10",
+      "slug": "city_navigator",
+      "name": "城市領航員",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/city_navigator.png",
+      "resolution": [
+        317,
+        299
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B11",
+      "slug": "quest_master",
+      "name": "任務達人",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/quest_master.png",
+      "resolution": [
+        288,
+        311
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "B12",
+      "slug": "night_traveler",
+      "name": "月下旅人",
+      "category": "achievement",
+      "series": "B",
+      "source": "originals/B.png",
+      "src": "assets/achievement/night_traveler.png",
+      "resolution": [
+        343,
+        312
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C01",
+      "slug": "first_ticket",
+      "name": "我的第一張車票",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/first_ticket.png",
+      "resolution": [
+        378,
+        281
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C02",
+      "slug": "station_stamp",
+      "name": "車站紀念章",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/station_stamp.png",
+      "resolution": [
+        359,
+        339
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C03",
+      "slug": "new_node",
+      "name": "新節點解鎖",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/new_node.png",
+      "resolution": [
+        313,
+        329
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C04",
+      "slug": "yingge_ceramics",
+      "name": "鶯歌陶瓷紀念章",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/yingge_ceramics.png",
+      "resolution": [
+        326,
+        313
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C05",
+      "slug": "rail_companion",
+      "name": "鐵道旅伴",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/rail_companion.png",
+      "resolution": [
+        338,
+        276
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C06",
+      "slug": "star_achievement",
+      "name": "閃亮成就",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/star_achievement.png",
+      "resolution": [
+        318,
+        313
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C07",
+      "slug": "city_album",
+      "name": "城市相簿",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/city_album.png",
+      "resolution": [
+        340,
+        264
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C08",
+      "slug": "travel_postcard",
+      "name": "寄給自己的明信片",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/travel_postcard.png",
+      "resolution": [
+        354,
+        267
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C09",
+      "slug": "rainy_adventure",
+      "name": "雨天漫遊",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/rainy_adventure.png",
+      "resolution": [
+        309,
+        298
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C10",
+      "slug": "hill_explorer",
+      "name": "山丘征服者",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/hill_explorer.png",
+      "resolution": [
+        341,
+        312
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C11",
+      "slug": "next_station",
+      "name": "下一站",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/next_station.png",
+      "resolution": [
+        325,
+        283
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    },
+    {
+      "id": "C12",
+      "slug": "taipei_memory",
+      "name": "台北城市印象",
+      "category": "souvenir",
+      "series": "C",
+      "source": "originals/C.png",
+      "src": "assets/souvenir/taipei_memory.png",
+      "resolution": [
+        326,
+        289
+      ],
+      "uses": [
+        "passport",
+        "tasks",
+        "share"
+      ],
+      "processing": "EXTRACTED",
+      "visualReview": "NOT_REVIEWED",
+      "issue": null
+    }
+  ]
+}

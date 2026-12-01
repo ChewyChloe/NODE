@@ -1,0 +1,192 @@
+[
+  {
+    "name": "colin",
+    "url": "https://colin-moy.webflow.io/",
+    "observed_at": "2026-11-28",
+    "views": [
+      {
+        "kind": "desktop",
+        "width": 1440,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://colin-moy.webflow.io/\nCall log:\n  - navigating to \"https://colin-moy.webflow.io/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "kind": "mobile",
+        "width": 390,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://colin-moy.webflow.io/\nCall log:\n  - navigating to \"https://colin-moy.webflow.io/\", waiting until \"domcontentloaded\"\n"
+      }
+    ]
+  },
+  {
+    "name": "des13",
+    "url": "https://des13.com/news/design/371-portfolio-website.html",
+    "observed_at": "2026-11-28",
+    "views": [
+      {
+        "kind": "desktop",
+        "width": 1440,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://des13.com/news/design/371-portfolio-website.html\nCall log:\n  - navigating to \"https://des13.com/news/design/371-portfolio-website.html\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "kind": "mobile",
+        "width": 390,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://des13.com/news/design/371-portfolio-website.html\nCall log:\n  - navigating to \"https://des13.com/news/design/371-portfolio-website.html\", waiting until \"domcontentloaded\"\n"
+      }
+    ]
+  },
+  {
+    "name": "bruno",
+    "url": "https://bruno-simon.com/",
+    "observed_at": "2026-11-28",
+    "views": [
+      {
+        "kind": "desktop",
+        "width": 1440,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://bruno-simon.com/\nCall log:\n  - navigating to \"https://bruno-simon.com/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "kind": "mobile",
+        "width": 390,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://bruno-simon.com/\nCall log:\n  - navigating to \"https://bruno-simon.com/\", waiting until \"domcontentloaded\"\n"
+      }
+    ]
+  },
+  {
+    "name": "sabanna",
+    "url": "https://www.sabanna.online/",
+    "observed_at": "2026-11-28",
+    "views": [
+      {
+        "kind": "desktop",
+        "width": 1440,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.sabanna.online/\nCall log:\n  - navigating to \"https://www.sabanna.online/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "kind": "mobile",
+        "width": 390,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.sabanna.online/\nCall log:\n  - navigating to \"https://www.sabanna.online/\", waiting until \"domcontentloaded\"\n"
+      }
+    ]
+  },
+  {
+    "name": "esdevlin",
+    "url": "https://esdevlin.com/",
+    "observed_at": "2026-11-28",
+    "views": [
+      {
+        "kind": "desktop",
+        "width": 1440,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://esdevlin.com/\nCall log:\n  - navigating to \"https://esdevlin.com/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "kind": "mobile",
+        "width": 390,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://esdevlin.com/\nCall log:\n  - navigating to \"https://esdevlin.com/\", waiting until \"domcontentloaded\"\n"
+      }
+    ]
+  },
+  {
+    "name": "adamho",
+    "url": "https://www.adamho.com/",
+    "observed_at": "2026-11-28",
+    "views": [
+      {
+        "kind": "desktop",
+        "width": 1440,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.adamho.com/\nCall log:\n  - navigating to \"https://www.adamho.com/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "kind": "mobile",
+        "width": 390,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.adamho.com/\nCall log:\n  - navigating to \"https://www.adamho.com/\", waiting until \"domcontentloaded\"\n"
+      }
+    ]
+  },
+  {
+    "name": "awwwards",
+    "url": "https://www.awwwards.com/",
+    "observed_at": "2026-11-28",
+    "views": [
+      {
+        "kind": "desktop",
+        "width": 1440,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.awwwards.com/\nCall log:\n  - navigating to \"https://www.awwwards.com/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "kind": "mobile",
+        "width": 390,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.awwwards.com/\nCall log:\n  - navigating to \"https://www.awwwards.com/\", waiting until \"domcontentloaded\"\n"
+      }
+    ]
+  },
+  {
+    "name": "siteinspire",
+    "url": "https://www.siteinspire.com/",
+    "observed_at": "2026-11-28",
+    "views": [
+      {
+        "kind": "desktop",
+        "width": 1440,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.siteinspire.com/\nCall log:\n  - navigating to \"https://www.siteinspire.com/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "kind": "mobile",
+        "width": 390,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.siteinspire.com/\nCall log:\n  - navigating to \"https://www.siteinspire.com/\", waiting until \"domcontentloaded\"\n"
+      }
+    ]
+  },
+  {
+    "name": "hoverstates",
+    "url": "https://www.hoverstat.es/",
+    "observed_at": "2026-11-28",
+    "views": [
+      {
+        "kind": "desktop",
+        "width": 1440,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.hoverstat.es/\nCall log:\n  - navigating to \"https://www.hoverstat.es/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "kind": "mobile",
+        "width": 390,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.hoverstat.es/\nCall log:\n  - navigating to \"https://www.hoverstat.es/\", waiting until \"domcontentloaded\"\n"
+      }
+    ]
+  },
+  {
+    "name": "codrops",
+    "url": "https://www.codrops.com/",
+    "observed_at": "2026-11-28",
+    "views": [
+      {
+        "kind": "desktop",
+        "width": 1440,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.codrops.com/\nCall log:\n  - navigating to \"https://www.codrops.com/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "kind": "mobile",
+        "width": 390,
+        "reduced_motion_requested": true,
+        "error": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.codrops.com/\nCall log:\n  - navigating to \"https://www.codrops.com/\", waiting until \"domcontentloaded\"\n"
+      }
+    ]
+  }
+]

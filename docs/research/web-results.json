@@ -1,0 +1,549 @@
+[
+  {
+    "name": "des13",
+    "url": "https://des13.com/news/design/371-portfolio-website.html",
+    "status": 200,
+    "final_url": "https://des13.com/news/design/371-portfolio-website.html",
+    "bytes": 645585,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "bruno",
+    "url": "https://bruno-simon.com/",
+    "status": 200,
+    "final_url": "https://bruno-simon.com/",
+    "bytes": 58858,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "colin",
+    "url": "https://colin-moy.webflow.io/",
+    "status": 200,
+    "final_url": "https://colin-moy.webflow.io/",
+    "bytes": 18855,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "sabanna",
+    "url": "https://www.sabanna.online/",
+    "status": 200,
+    "final_url": "https://www.sabanna.online/",
+    "bytes": 19186,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "esdevlin",
+    "url": "https://esdevlin.com/",
+    "status": 200,
+    "final_url": "https://esdevlin.com/",
+    "bytes": 727418,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "adamho",
+    "url": "https://www.adamho.com/",
+    "status": 200,
+    "final_url": "https://www.adamho.com/",
+    "bytes": 386721,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "awwwards",
+    "url": "https://www.awwwards.com/",
+    "status": 200,
+    "final_url": "https://www.awwwards.com/",
+    "bytes": 328769,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "siteinspire",
+    "url": "https://www.siteinspire.com/",
+    "status": 200,
+    "final_url": "https://www.siteinspire.com/",
+    "bytes": 498931,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "hoverstates",
+    "url": "https://www.hoverstat.es/",
+    "status": 200,
+    "final_url": "https://www.hoverstat.es/",
+    "bytes": 38213,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "codrops",
+    "url": "https://www.codrops.com/",
+    "status": 200,
+    "final_url": "https://tympanus.net/codrops/",
+    "bytes": 116607,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "routes",
+    "url": "https://developers.google.com/maps/documentation/routes/transit-route",
+    "status": 200,
+    "final_url": "https://developers.google.com/maps/documentation/routes/transit-route",
+    "bytes": 245132,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "pricing",
+    "url": "https://developers.google.com/maps/billing-and-pricing/pricing",
+    "status": 200,
+    "final_url": "https://developers.google.com/maps/billing-and-pricing/pricing",
+    "bytes": 268081,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "places",
+    "url": "https://developers.google.com/maps/documentation/places/web-service/policies",
+    "status": 200,
+    "final_url": "https://developers.google.com/maps/documentation/places/web-service/policies",
+    "bytes": 230670,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "calendar",
+    "url": "https://developers.google.com/workspace/calendar/api/guides/overview",
+    "status": 200,
+    "final_url": "https://developers.google.com/workspace/calendar/api/guides/overview",
+    "bytes": 157834,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "tdx",
+    "url": "https://tdx.transportdata.tw/",
+    "status": 200,
+    "final_url": "https://tdx.transportdata.tw/",
+    "bytes": 1577,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "cwa",
+    "url": "https://opendata.cwa.gov.tw/",
+    "status": 200,
+    "final_url": "https://opendata.cwa.gov.tw/index",
+    "bytes": 4955,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "culture",
+    "url": "https://data.gov.tw/dataset/6478",
+    "status": 200,
+    "final_url": "https://data.gov.tw/dataset/6478",
+    "bytes": 532697,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "tourism",
+    "url": "https://data.gov.tw/dataset/7778",
+    "status": 200,
+    "final_url": "https://data.gov.tw/dataset/7778",
+    "bytes": 538161,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "blood",
+    "url": "https://www.blood.org.tw/xcevent",
+    "status": 200,
+    "final_url": "https://www.blood.org.tw/xcevent",
+    "bytes": 89076,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "eventkit",
+    "url": "https://developer.apple.com/documentation/eventkit",
+    "status": 200,
+    "final_url": "https://developer.apple.com/documentation/eventkit",
+    "bytes": 18151,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "graph",
+    "url": "https://learn.microsoft.com/en-us/graph/api/resources/calendar",
+    "status": 200,
+    "final_url": "https://learn.microsoft.com/en-us/graph/api/resources/calendar?view=graph-rest-1.0",
+    "bytes": 64107,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "threads",
+    "url": "https://developers.facebook.com/docs/threads/",
+    "status": 200,
+    "final_url": "https://developers.facebook.com/documentation/threads",
+    "bytes": 2267,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "opentable",
+    "url": "https://docs.opentable.com/",
+    "status": 200,
+    "final_url": "https://docs.opentable.com/",
+    "bytes": 54833,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "inline",
+    "url": "https://inline.app/",
+    "status": 200,
+    "final_url": "https://dining.inline.app/",
+    "bytes": 5165,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "memory",
+    "url": "https://tcmb.culture.tw/",
+    "status": 200,
+    "final_url": "https://tcmb.culture.tw/zh-tw",
+    "bytes": 654376,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "heritage",
+    "url": "https://nchdb.boch.gov.tw/",
+    "status": 200,
+    "final_url": "https://nchdb.boch.gov.tw/",
+    "bytes": 157315,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "cloudflare",
+    "url": "https://www.cloudflare.com/plans/developer-platform/",
+    "status": 200,
+    "final_url": "https://www.cloudflare.com/plans/developer-platform/",
+    "bytes": 407983,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "supabase",
+    "url": "https://supabase.com/pricing",
+    "status": 200,
+    "final_url": "https://supabase.com/pricing",
+    "bytes": 415622,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "render",
+    "url": "https://render.com/pricing",
+    "status": 200,
+    "final_url": "https://render.com/pricing",
+    "bytes": 778047,
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "culture-openapi",
+    "url": "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJOpenApi&category=all",
+    "status": 200,
+    "bytes": 3293,
+    "final_url": "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJOpenApi&category=all",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "culture-feed",
+    "url": "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=all",
+    "status": 200,
+    "bytes": 2330405,
+    "final_url": "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=all",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "tdx-app",
+    "url": "https://tdx.transportdata.tw/js/app.446e8843.js",
+    "status": 200,
+    "bytes": 75148,
+    "final_url": "https://tdx.transportdata.tw/js/app.446e8843.js",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "cwa-swagger",
+    "url": "https://opendata.cwa.gov.tw/dist/opendata-swagger.html",
+    "status": 200,
+    "bytes": 955,
+    "final_url": "https://opendata.cwa.gov.tw/dist/opendata-swagger.html",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "cwa-doc",
+    "url": "https://opendata.cwa.gov.tw/devManual/insrtuction",
+    "status": 200,
+    "bytes": 5167,
+    "final_url": "https://opendata.cwa.gov.tw/devManual/insrtuction",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "calendar-auth",
+    "url": "https://developers.google.com/workspace/calendar/api/auth",
+    "status": 200,
+    "bytes": 160154,
+    "final_url": "https://developers.google.com/workspace/calendar/api/auth",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "calendar-events",
+    "url": "https://developers.google.com/workspace/calendar/api/v3/reference/events/list",
+    "status": 200,
+    "bytes": 190000,
+    "final_url": "https://developers.google.com/workspace/calendar/api/v3/reference/events/list",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "calendar-quota",
+    "url": "https://developers.google.com/workspace/calendar/api/guides/quota",
+    "status": 200,
+    "bytes": 190138,
+    "final_url": "https://developers.google.com/workspace/calendar/api/guides/quotas",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "routes-rest",
+    "url": "https://developers.google.com/maps/documentation/routes/reference/rest/v2/TopLevel/computeRoutes",
+    "status": 200,
+    "bytes": 403588,
+    "final_url": "https://developers.google.com/maps/documentation/routes/reference/rest/v2/TopLevel/computeRoutes",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "routes-limits",
+    "url": "https://developers.google.com/maps/documentation/routes/usage-and-billing",
+    "status": 200,
+    "bytes": 208286,
+    "final_url": "https://developers.google.com/maps/documentation/routes/usage-and-billing",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "places-details",
+    "url": "https://developers.google.com/maps/documentation/places/web-service/place-details",
+    "status": 200,
+    "bytes": 310081,
+    "final_url": "https://developers.google.com/maps/documentation/places/web-service/place-details",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "places-hours",
+    "url": "https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places",
+    "status": 200,
+    "bytes": 483003,
+    "final_url": "https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "places-uikit",
+    "url": "https://developers.google.com/maps/documentation/javascript/places-ui-kit/overview",
+    "status": 200,
+    "bytes": 258382,
+    "final_url": "https://developers.google.com/maps/documentation/javascript/places-ui-kit/overview",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "google-terms",
+    "url": "https://cloud.google.com/maps-platform/terms/maps-service-terms",
+    "status": 200,
+    "bytes": 2246683,
+    "final_url": "https://cloud.google.com/maps-platform/terms/maps-service-terms",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "osm-policy",
+    "url": "https://operations.osmfoundation.org/policies/tiles/",
+    "status": 200,
+    "bytes": 19113,
+    "final_url": "https://operations.osmfoundation.org/policies/tiles/",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "osm-license",
+    "url": "https://www.openstreetmap.org/copyright",
+    "status": 200,
+    "bytes": 21314,
+    "final_url": "https://www.openstreetmap.org/copyright",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "eventkit-json",
+    "url": "https://developer.apple.com/tutorials/data/documentation/eventkit.json",
+    "status": 200,
+    "bytes": 34041,
+    "final_url": "https://developer.apple.com/tutorials/data/documentation/eventkit.json",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "opentable-docs",
+    "url": "https://docs.opentable.com/api/collections/38767429/2sAXxTcWRy?segregateAuth=true&versionTag=latest",
+    "status": 200,
+    "bytes": 1622165,
+    "final_url": "https://docs.opentable.com/api/collections/38767429/2sAXxTcWRy?segregateAuth=true&versionTag=latest",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "render-free",
+    "url": "https://render.com/docs/free",
+    "status": 200,
+    "bytes": 385977,
+    "final_url": "https://render.com/docs/free",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "supabase-postgis",
+    "url": "https://supabase.com/docs/guides/database/extensions/postgis",
+    "status": 200,
+    "bytes": 724798,
+    "final_url": "https://supabase.com/docs/guides/database/extensions/postgis",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "cloudflare-limits",
+    "url": "https://developers.cloudflare.com/pages/platform/limits/",
+    "status": 200,
+    "bytes": 132392,
+    "final_url": "https://developers.cloudflare.com/pages/platform/limits/",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "cwa-swagger-js",
+    "url": "https://opendata.cwa.gov.tw/dist/static/od-swagger/od-swagger.js",
+    "status": 200,
+    "bytes": 552,
+    "final_url": "https://opendata.cwa.gov.tw/dist/static/od-swagger/od-swagger.js",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "tdx-swagger",
+    "url": "https://tdx.transportdata.tw/api/basic/v2/swagger.json",
+    "error": "HTTP Error 404: Not Found",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "tdx-pricing",
+    "url": "https://tdx.transportdata.tw/pricing",
+    "status": 200,
+    "bytes": 1609,
+    "final_url": "https://tdx.transportdata.tw/pricing",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "tdx-auth-guide",
+    "url": "https://tdx.transportdata.tw/api-service/swagger",
+    "status": 200,
+    "bytes": 1609,
+    "final_url": "https://tdx.transportdata.tw/api-service/swagger",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "tourism-feed",
+    "url": "https://media.taiwan.net.tw/XMLReleaseAll_public/v2.0/Zh_tw/Event-json.zip",
+    "status": 200,
+    "bytes": 523804,
+    "final_url": "https://media.taiwan.net.tw/XMLReleaseAll_public/v2.0/Zh_tw/Event-json.zip",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "gov-license",
+    "url": "https://data.gov.tw/license",
+    "status": 200,
+    "bytes": 484470,
+    "final_url": "https://data.gov.tw/license",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "threads-doc",
+    "url": "https://developers.facebook.com/documentation/threads/get-started",
+    "status": 200,
+    "bytes": 1036068,
+    "final_url": "https://developers.facebook.com/documentation/threads/get-started",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "instagram-doc",
+    "url": "https://developers.facebook.com/docs/instagram-platform/",
+    "status": 200,
+    "bytes": 1128683,
+    "final_url": "https://developers.facebook.com/documentation/instagram-platform",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "facebook-doc",
+    "url": "https://developers.facebook.com/docs/graph-api/",
+    "status": 200,
+    "bytes": 245491,
+    "final_url": "https://developers.facebook.com/docs/graph-api/",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "culture-near",
+    "url": "https://data.gov.tw/dataset/10044",
+    "status": 200,
+    "bytes": 531196,
+    "final_url": "https://data.gov.tw/dataset/10044",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  },
+  {
+    "name": "calendar-guide",
+    "url": "https://developers.google.com/workspace/calendar/api/guides/create-events",
+    "status": 200,
+    "bytes": 248120,
+    "final_url": "https://developers.google.com/workspace/calendar/api/guides/create-events",
+    "observed_date": "2026-11-28",
+    "pass": "after runtime network revision 2"
+  }
+]

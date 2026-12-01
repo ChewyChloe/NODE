@@ -4,17 +4,47 @@ from datetime import date, datetime
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs, unquote
 from zoneinfo import ZoneInfo
 
 from providers import tdx, walk, weather
+from local_ocr import MAX_BYTES, recognize
 
 ROOT = Path(__file__).resolve().parents[2]
 CORRIDORS = json.loads((Path(__file__).parent/'data/corridors.json').read_text(encoding='utf-8'))
 
 
 class Handler(SimpleHTTPRequestHandler):
+    local_ocr = False
+
+    def do_POST(self):
+        url = urlsplit(self.path)
+        if url.path != '/api/local-ocr' or not self.local_ocr:
+            return self.send_json({'error':'本機 OCR 服務未開啟'},404)
+        if self.headers.get('Sec-Fetch-Site') not in (None,'same-origin') or self.headers.get('X-Node-Local-OCR') != '1':
+            return self.send_json({'error':'僅支援同源本機辨識'},403)
+        try:
+            length = int(self.headers.get('Content-Length') or '0')
+            if not 0 < length <= MAX_BYTES:
+                return self.send_json({'error':'圖片大小上限為 8 MB'},413)
+            if self.headers.get_content_type() not in ('image/jpeg','image/png','image/webp'):
+                return self.send_json({'error':'不支援的圖片格式'},415)
+            self.connection.settimeout(8)
+            raw = self.rfile.read(length)
+            if len(raw)!=length:
+                return self.send_json({'error':'圖片未完整傳送'},400)
+            return self.send_json(recognize(raw,parse_qs(url.query).get('mode',['text'])[0]))
+        except ValueError as error:
+            return self.send_json({'error':str(error)},400)
+        except (TimeoutError,subprocess.TimeoutExpired):
+            return self.send_json({'error':'本機辨識逾時'},504)
+        except RuntimeError:
+            return self.send_json({'error':'本機辨識忙碌，請稍後再試'},429)
+        except (OSError,ImportError,subprocess.CalledProcessError):
+            return self.send_json({'error':'本機 Tesseract、Pillow 或語系未就緒'},503)
+
     def do_GET(self):
         url = urlsplit(self.path)
         if url.path == '/api/corridors':
@@ -49,7 +79,8 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if url.path in ('/apps/web/','/apps/web/index.html'):
             body = target if target.is_file() else target/'index.html'
-            raw = body.read_bytes().replace(b'<body>',b'<body data-planning>',1)
+            flags = b'<body data-planning data-local-ocr>' if self.local_ocr else b'<body data-planning>'
+            raw = body.read_bytes().replace(b'<body>',flags,1)
             return self.send_data(raw,'text/html; charset=utf-8')
         super().do_GET()
 
@@ -76,7 +107,9 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--port',type=int,default=8080)
+    parser.add_argument('--local-ocr',action='store_true',help='Enable OCR for local browser requests')
     options = parser.parse_args()
+    Handler.local_ocr = options.local_ocr
     with ThreadingHTTPServer(('127.0.0.1',options.port),partial(Handler,directory=str(ROOT))) as server:
         print(f'NODE planning on port {server.server_port}',flush=True)
         server.serve_forever()

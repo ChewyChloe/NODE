@@ -15,10 +15,6 @@
 #app:is([data-page="plan"],[data-page="plan-route"]) {
     background: #faf3f1;
 }
-#app:is([data-page="plan"],[data-page="plan-route"]) .status {
-    padding: 3.8cqw 7.6cqw 1cqw;
-    font-size: 4.45cqw;
-}
 #app:is([data-page="plan"],[data-page="plan-route"]) header {
     gap: 2cqw;
     padding: 3.6cqw 4.7cqw 4.5cqw 7.4cqw;
@@ -30,28 +26,10 @@
     position: relative;
     font-size: 9.6cqw;
 }
-#app:is([data-page="plan"],[data-page="plan-route"]) header h1::after {
-    content: '';
-    position: absolute;
-    width: 3.3cqw;
-    height: 3.3cqw;
-    border-radius: 50%;
-    top: -1.9cqw;
-    right: -1.4cqw;
-    background: #ff72b6;
-}
 #app:is([data-page="plan"],[data-page="plan-route"]) header .round {
     width: 12.1cqw;
     height: 12.1cqw;
     font-size: 5.2cqw;
-}
-#app:is([data-page="plan"],[data-page="plan-route"]) header .bell::after {
-    display: none;
-}
-#app:is([data-page="plan"],[data-page="plan-route"]) .fixture-label {
-    color: #666277;
-    font-size: 2.5cqw;
-    align-self: center;
 }
 #app:is([data-page="plan"],[data-page="plan-route"]) nav {
     margin: 0 1.5cqw;
@@ -173,7 +151,7 @@
 }
 .plan-field input {
     padding-inline-end: 2.7cqw;
-    font-family: system-ui,sans-serif;
+    font-family: inherit;
     font-size: clamp(14px,4.4cqw,22px);
 }
 .plan-field select { appearance: none; }

@@ -1,0 +1,98 @@
+{
+  "scope": "local headless Chromium, 390x844; CDP 1x/4x CPU only, no network throttle; one sample per case, no statistical benchmark",
+  "status": "Measured; no page errors",
+  "samples": [
+    {
+      "direction": "pocket",
+      "screen": "home",
+      "cpu_rate": 1,
+      "navigation_fonts_and_optional_canvas_ready_ms": 594,
+      "page_errors": []
+    },
+    {
+      "direction": "pocket",
+      "screen": "share",
+      "cpu_rate": 1,
+      "navigation_fonts_and_optional_canvas_ready_ms": 325,
+      "page_errors": []
+    },
+    {
+      "direction": "garden",
+      "screen": "home",
+      "cpu_rate": 1,
+      "navigation_fonts_and_optional_canvas_ready_ms": 257,
+      "page_errors": []
+    },
+    {
+      "direction": "garden",
+      "screen": "share",
+      "cpu_rate": 1,
+      "navigation_fonts_and_optional_canvas_ready_ms": 146,
+      "page_errors": []
+    },
+    {
+      "direction": "post",
+      "screen": "home",
+      "cpu_rate": 1,
+      "navigation_fonts_and_optional_canvas_ready_ms": 275,
+      "page_errors": []
+    },
+    {
+      "direction": "post",
+      "screen": "share",
+      "cpu_rate": 1,
+      "navigation_fonts_and_optional_canvas_ready_ms": 298,
+      "page_errors": []
+    },
+    {
+      "direction": "pocket",
+      "screen": "home",
+      "cpu_rate": 4,
+      "navigation_fonts_and_optional_canvas_ready_ms": 712,
+      "page_errors": []
+    },
+    {
+      "direction": "pocket",
+      "screen": "share",
+      "cpu_rate": 4,
+      "navigation_fonts_and_optional_canvas_ready_ms": 1224,
+      "page_errors": []
+    },
+    {
+      "direction": "garden",
+      "screen": "home",
+      "cpu_rate": 4,
+      "navigation_fonts_and_optional_canvas_ready_ms": 571,
+      "page_errors": []
+    },
+    {
+      "direction": "garden",
+      "screen": "share",
+      "cpu_rate": 4,
+      "navigation_fonts_and_optional_canvas_ready_ms": 906,
+      "page_errors": []
+    },
+    {
+      "direction": "post",
+      "screen": "home",
+      "cpu_rate": 4,
+      "navigation_fonts_and_optional_canvas_ready_ms": 716,
+      "page_errors": []
+    },
+    {
+      "direction": "post",
+      "screen": "share",
+      "cpu_rate": 4,
+      "navigation_fonts_and_optional_canvas_ready_ms": 1302,
+      "page_errors": []
+    }
+  ],
+  "source_js_bytes": 48533,
+  "font_bytes": 689304,
+  "limits": [
+    "not real low-end hardware",
+    "not production LCP/INP/CLS",
+    "no memory/battery or prolonged interaction measurement",
+    "home cold context, share in same context; not comparable cold load timings"
+  ]
+}

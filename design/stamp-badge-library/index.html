@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>節點印章與徽章驗收工具</title>
+<link rel="stylesheet" href="../../apps/web/tokens.css">
+<link rel="stylesheet" href="../../apps/web/local.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:1rem;max-width:70rem;font:1rem/1.5 system-ui;color:#202044;background:#faf3ec}
+.controls,nav{display:flex;gap:.65rem;flex-wrap:wrap;margin-block:1rem}select,button{font:inherit}
+a{color:#343176}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.75rem}
+.tiles button{display:grid;justify-items:center;align-content:start;gap:.3rem;border:1px solid #bbaed7;border-radius:1rem;background:#fffaf4;color:#202044;text-align:center;padding:.55rem}
+.tiles img,.badge-image,.compare img{width:min(var(--size,96px),100%);height:var(--size,96px);object-fit:contain}
+.stage{width:100%;padding:.35rem;border-radius:.65rem;background:#fff;display:grid;place-items:center}
+body[data-bg=dark] .stage{background:#232344}body[data-bg=check] .stage{background:repeating-conic-gradient(#dcd5e7 0 25%,white 0 50%) 0/20px 20px}
+.compare{display:flex;gap:1rem;flex-wrap:wrap}.compare figure{margin:0;text-align:center}.locked{filter:grayscale(1);opacity:.45}
+.badge-detail:not([data-state=ACQUIRED]):not([data-state=UNCLAIMED]) .badge-image{filter:grayscale(1);opacity:.65}
+#integration{overflow-wrap:anywhere}.badge-detail{margin:1rem 0;padding:1rem;background:#e6dcff;border-radius:.85rem}
+</style>
+<h1>印章與徽章驗收工具</h1>
+<p>測試資料與正式 App 收藏隔離。裝飾線沿用原圖。</p>
+<nav><a href="../state-illustration-library/">狀態插畫素材</a><a href="../location-library/">地方素材</a><a href="../character-library/playground.html">角色素材</a><a href="overview.png">36 張總覽</a><a href="manifest.json">素材索引</a></nav>
+<div class="controls">
+<label>系列 <select id="category"><option value="">全部</option><option value="location">地方探索</option><option value="achievement">探索成就</option><option value="souvenir">旅程紀念</option></select></label>
+<label>背景 <select id="bg"><option value="white">白色</option><option value="dark">深色</option><option value="check">棋盤格</option></select></label>
+<label>尺寸 <select id="size"><option>48</option><option selected>96</option><option>144</option><option>192</option></select> px</label>
+</div>
+<p id="status" role="status">載入中</p>
+<div id="grid" class="tiles"></div>
+<h2>姿態與驗收狀態</h2>
+<div id="compare" class="compare"></div>
+<p id="issue"></p>
+<h2>護照與任務測試</h2>
+<div class="controls">
+<label>頁面 <select id="view"><option value="passport">城市護照</option><option value="tasks">探索任務</option></select></label>
+<label>範例紀錄 <select id="fixture"><option value="empty">空白紀錄</option><option value="demo">只有模擬打卡</option><option value="sample">測試定位與任務紀錄</option></select></label>
+</div>
+<div id="integration" class="node-local"></div>
+<script type="module" src="playground.js"></script>
+</html>

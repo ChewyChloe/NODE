@@ -1,0 +1,78 @@
+export function node(tag,text,parent,cls='') {
+    const el=document.createElement(tag);
+    if(text!=null)el.textContent=text;
+    if(cls)el.className=cls;
+    parent?.append(el);
+    return el;
+}
+export function action(parent,label,fn,cls='node-action') {
+    const button=node('button',label,parent,cls);
+    button.type='button';
+    button.addEventListener('click',fn);
+    return button;
+}
+export function field(form,label,name,{type='text',value='',options,required=false,max=200}={}) {
+    const wrap=node('label',label,form,'node-field');
+    const input=node(options?'select':type==='textarea'?'textarea':'input',null,wrap);
+    if(options) for(const [id,text] of options) {
+        const option=node('option',text,input);option.value=id;
+    } else if(type!=='textarea') input.type=type;
+    if(type==='file') {
+        input.accept='image/png,image/jpeg,image/webp';
+        input.classList.add('node-file-input');
+        const picker=node('span',null,wrap,'node-file-display');
+        node('strong','選擇檔案',picker);
+        const filename=node('span','尚未選擇',picker);
+        input.addEventListener('change',()=>{filename.textContent=input.files[0]?.name??'尚未選擇';});
+    }
+    else if(type==='checkbox') input.checked=value;
+    else input.value=value;
+    if(['text','textarea'].includes(type)) input.maxLength=max;
+    input.name=name;
+    input.setAttribute('aria-label',label);
+    input.required=required;
+    return input;
+}
+export const opts = items => items.map(item=>[item,item]);
+export function formFor(parent,label,save) {
+    const form=node('form',null,parent,'node-form');
+    const message=node('p',null,form,'node-error');message.setAttribute('role','alert');
+    form.addEventListener('submit',async event=>{
+        event.preventDefault();
+        message.textContent='';
+        const submit=form.querySelector('[type=submit]');
+        submit.disabled=true;
+        try {await save(new FormData(form),form);}
+        catch(error){message.textContent=error.message || '操作無法完成';}
+        finally {submit.disabled=false;}
+    });
+    return {form,finish:()=>{form.append(message);const submit=node('button',label,form,'node-action');submit.type='submit';}};
+}
+export function card(parent,title,body,style='cream') {
+    const el=node('article',null,parent,'node-card '+style);
+    node('h3',title,el);
+    if(body)node('p',body,el);
+    return el;
+}
+export async function photoData(file) {
+    if(!file?.size)return null;
+    if(file.size>12_000_000||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('請選擇 12 MB 內的 JPG、PNG 或 WebP');
+    const url=URL.createObjectURL(file);
+    const photo=new Image();
+    try {
+        photo.src=url;
+        await photo.decode();
+        const scale=Math.min(1,640/Math.max(photo.naturalWidth,photo.naturalHeight));
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(photo.naturalWidth*scale));
+        canvas.height=Math.max(1,Math.round(photo.naturalHeight*scale));
+        canvas.getContext('2d').drawImage(photo,0,0,canvas.width,canvas.height);
+        return canvas.toDataURL('image/jpeg',.82);
+    } finally { URL.revokeObjectURL(url); }
+}
+export function download(blob,name) {
+    const url=URL.createObjectURL(blob);
+    const anchor=node('a',null,document.body);
+    anchor.href=url;anchor.download=name;anchor.click();anchor.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>節點角色驗收工具</title>
+<link rel="stylesheet" href="../../apps/web/companion.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:70rem;padding:1rem;background:#faf4ed;color:#181b3c;font:1rem/1.5 system-ui}label{display:grid;gap:.25rem}button,select{font:inherit;padding:.5rem;color:inherit}header,section{display:flex;flex-wrap:wrap;gap:.6rem;margin-block:.6rem}figure{margin:1rem 0;background:#fff;border:1px solid #b8a9d1;min-height:12rem;display:grid;place-items:center;overflow:hidden}figure[data-bg=dark]{background:#24213c}figure[data-bg=brand]{background:#ded1fa}figure[data-bg=check]{background:repeating-conic-gradient(#dbd8df 0 25%,#fff 0 50%) 0 / 24px 24px}img{max-width:100%;height:auto}output{display:block;overflow-wrap:anywhere}a{color:#36316b}
+</style>
+<h1>節點角色驗收工具</h1>
+<header>
+<label>角色 <select id="role"></select></label>
+<label>原始姿態 <select id="pose"></select></label>
+<label>背景 <select id="bg"><option value="white">白色</option><option value="dark">深色</option><option value="brand">品牌色</option><option value="check">棋盤格</option></select></label>
+<label>顯示尺寸 <select id="size"><option>48</option><option>96</option><option selected>160</option><option>240</option><option>320</option></select></label>
+</header>
+<section aria-label="情境測試">
+<button data-event="idle">清除情境</button><button data-event="tap">點擊反應</button><button data-event="walking">行走</button>
+<button data-event="blink">眨眼</button><button data-event="rain">雨天</button><button data-event="sun">晴天</button>
+<button data-event="traffic">交通提醒</button><button data-event="task">任務完成</button><button data-event="stamp">印章解鎖</button>
+<label>測試狀態 <select id="event"></select></label><button id="run">播放狀態</button>
+<label><span>減少動態</span><input id="reduce" type="checkbox"></label>
+</section>
+<figure id="preview" data-companion><img data-companion-image alt="" width="160" height="160"></figure>
+<output id="details" aria-live="polite"></output>
+<p><a id="source" href="originals/green_explorer.png">查看原始素材</a> · <a href="QUALITY.md">逐格檢查</a></p>
+<script type="module" src="./playground.js"></script>
+</html>

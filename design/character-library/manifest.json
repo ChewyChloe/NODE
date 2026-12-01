@@ -1,0 +1,1313 @@
+{
+  "version": 1,
+  "approval": "review",
+  "grid": {
+    "columns": 3,
+    "rows": 4
+  },
+  "size": 320,
+  "states": [
+    "idle",
+    "happy",
+    "laugh",
+    "wave",
+    "wink",
+    "surprised",
+    "thinking",
+    "exploring",
+    "walking",
+    "success",
+    "rest",
+    "sleep"
+  ],
+  "characters": {
+    "green_explorer": {
+      "label": "綠寶",
+      "sheet": "sheets/green_explorer.png",
+      "sprites": {
+        "idle": {
+          "src": "sprites/green_explorer/idle.png",
+          "alt": "綠寶・基本站姿",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer.png"
+        },
+        "happy": {
+          "src": "sprites/green_explorer/happy.png",
+          "alt": "綠寶・開心",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer.png"
+        },
+        "laugh": {
+          "src": "sprites/green_explorer/laugh.png",
+          "alt": "綠寶・大笑",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer.png"
+        },
+        "wave": {
+          "src": "sprites/green_explorer/wave.png",
+          "alt": "綠寶・揮手",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer.png"
+        },
+        "wink": {
+          "src": "sprites/green_explorer/wink.png",
+          "alt": "綠寶・眨一眼",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer.png"
+        },
+        "surprised": {
+          "src": "sprites/green_explorer/surprised.png",
+          "alt": "綠寶・驚訝",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer.png"
+        },
+        "thinking": {
+          "src": "sprites/green_explorer/thinking.png",
+          "alt": "綠寶・思考",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer.png"
+        },
+        "exploring": {
+          "src": "sprites/green_explorer/exploring.png",
+          "alt": "綠寶・探索",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer_exploring.png"
+        },
+        "walking": {
+          "src": "sprites/green_explorer/walking.png",
+          "alt": "綠寶・前進",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer.png"
+        },
+        "success": {
+          "src": "sprites/green_explorer/success.png",
+          "alt": "綠寶・成功",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer.png"
+        },
+        "rest": {
+          "src": "sprites/green_explorer/rest.png",
+          "alt": "綠寶・休息",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer.png"
+        },
+        "sleep": {
+          "src": "sprites/green_explorer/sleep.png",
+          "alt": "綠寶・睡著",
+          "status": "AVAILABLE",
+          "original": "originals/green_explorer.png"
+        }
+      },
+      "original": "originals/green_explorer.png",
+      "appStates": {
+        "idle": {
+          "pose": "idle",
+          "requested": "idle",
+          "status": "AVAILABLE"
+        },
+        "blink": {
+          "pose": "wink",
+          "requested": "wink",
+          "status": "AVAILABLE"
+        },
+        "tap": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "wave": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "happy": {
+          "pose": "happy",
+          "requested": "happy",
+          "status": "AVAILABLE"
+        },
+        "thinking": {
+          "pose": "thinking",
+          "requested": "thinking",
+          "status": "AVAILABLE"
+        },
+        "surprised": {
+          "pose": "surprised",
+          "requested": "surprised",
+          "status": "AVAILABLE"
+        },
+        "exploring": {
+          "pose": "exploring",
+          "requested": "exploring",
+          "status": "AVAILABLE"
+        },
+        "walking": {
+          "pose": "walking",
+          "requested": "walking",
+          "status": "AVAILABLE"
+        },
+        "rest": {
+          "pose": "rest",
+          "requested": "rest",
+          "status": "AVAILABLE"
+        },
+        "sleep": {
+          "pose": "sleep",
+          "requested": "sleep",
+          "status": "AVAILABLE"
+        },
+        "traffic": {
+          "pose": "idle",
+          "requested": "traffic",
+          "status": "MISSING_ASSET"
+        },
+        "task": {
+          "pose": "success",
+          "requested": "success",
+          "status": "AVAILABLE"
+        },
+        "stamp": {
+          "pose": "success",
+          "requested": "stamp",
+          "status": "MISSING_ASSET"
+        },
+        "rain": {
+          "pose": "rest",
+          "requested": "rain",
+          "status": "MISSING_ASSET"
+        },
+        "sun": {
+          "pose": "happy",
+          "requested": "sun",
+          "status": "MISSING_ASSET"
+        }
+      }
+    },
+    "yellow_cloud": {
+      "label": "淡黃雲朵",
+      "sheet": "sheets/yellow_cloud.png",
+      "sprites": {
+        "idle": {
+          "src": "sprites/yellow_cloud/idle.png",
+          "alt": "淡黃雲朵・基本站姿",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_cloud.png"
+        },
+        "happy": {
+          "src": "sprites/yellow_cloud/happy.png",
+          "alt": "淡黃雲朵・開心",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_cloud.png"
+        },
+        "laugh": {
+          "src": "sprites/yellow_cloud/laugh.png",
+          "alt": "淡黃雲朵・大笑",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_cloud.png"
+        },
+        "wave": {
+          "src": "sprites/yellow_cloud/wave.png",
+          "alt": "淡黃雲朵・揮手",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_cloud.png"
+        },
+        "wink": {
+          "src": "sprites/yellow_cloud/wink.png",
+          "alt": "淡黃雲朵・眨一眼",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_cloud.png"
+        },
+        "surprised": {
+          "src": "sprites/yellow_cloud/surprised.png",
+          "alt": "淡黃雲朵・驚訝",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_cloud.png"
+        },
+        "thinking": {
+          "src": "sprites/yellow_cloud/thinking.png",
+          "alt": "淡黃雲朵・思考",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_cloud.png"
+        },
+        "exploring": {
+          "src": "sprites/yellow_cloud/exploring.png",
+          "alt": "淡黃雲朵・探索",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_cloud.png"
+        },
+        "walking": {
+          "src": "sprites/yellow_cloud/walking.png",
+          "alt": "淡黃雲朵・前進",
+          "status": "NEEDS_REVIEW",
+          "original": "originals/yellow_cloud.png"
+        },
+        "success": {
+          "src": "sprites/yellow_cloud/success.png",
+          "alt": "淡黃雲朵・成功",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_cloud.png"
+        },
+        "rest": {
+          "src": "sprites/yellow_cloud/rest.png",
+          "alt": "淡黃雲朵・休息",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_cloud.png"
+        },
+        "sleep": {
+          "src": "sprites/yellow_cloud/sleep.png",
+          "alt": "淡黃雲朵・睡著",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_cloud.png"
+        }
+      },
+      "original": "originals/yellow_cloud.png",
+      "appStates": {
+        "idle": {
+          "pose": "idle",
+          "requested": "idle",
+          "status": "AVAILABLE"
+        },
+        "blink": {
+          "pose": "wink",
+          "requested": "wink",
+          "status": "AVAILABLE"
+        },
+        "tap": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "wave": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "happy": {
+          "pose": "happy",
+          "requested": "happy",
+          "status": "AVAILABLE"
+        },
+        "thinking": {
+          "pose": "thinking",
+          "requested": "thinking",
+          "status": "AVAILABLE"
+        },
+        "surprised": {
+          "pose": "surprised",
+          "requested": "surprised",
+          "status": "AVAILABLE"
+        },
+        "exploring": {
+          "pose": "exploring",
+          "requested": "exploring",
+          "status": "AVAILABLE"
+        },
+        "walking": {
+          "pose": "idle",
+          "requested": "walking",
+          "status": "NEEDS_REVIEW"
+        },
+        "rest": {
+          "pose": "rest",
+          "requested": "rest",
+          "status": "AVAILABLE"
+        },
+        "sleep": {
+          "pose": "sleep",
+          "requested": "sleep",
+          "status": "AVAILABLE"
+        },
+        "traffic": {
+          "pose": "idle",
+          "requested": "traffic",
+          "status": "MISSING_ASSET"
+        },
+        "task": {
+          "pose": "success",
+          "requested": "success",
+          "status": "AVAILABLE"
+        },
+        "stamp": {
+          "pose": "success",
+          "requested": "stamp",
+          "status": "MISSING_ASSET"
+        },
+        "rain": {
+          "pose": "rest",
+          "requested": "rain",
+          "status": "MISSING_ASSET"
+        },
+        "sun": {
+          "pose": "happy",
+          "requested": "sun",
+          "status": "MISSING_ASSET"
+        }
+      }
+    },
+    "pink_traveler": {
+      "label": "粉紅旅人",
+      "sheet": "sheets/pink_traveler.png",
+      "sprites": {
+        "idle": {
+          "src": "sprites/pink_traveler/idle.png",
+          "alt": "粉紅旅人・基本站姿",
+          "status": "AVAILABLE",
+          "original": "originals/pink_traveler.png"
+        },
+        "happy": {
+          "src": "sprites/pink_traveler/happy.png",
+          "alt": "粉紅旅人・開心",
+          "status": "AVAILABLE",
+          "original": "originals/pink_traveler.png"
+        },
+        "laugh": {
+          "src": "sprites/pink_traveler/laugh.png",
+          "alt": "粉紅旅人・大笑",
+          "status": "AVAILABLE",
+          "original": "originals/pink_traveler.png"
+        },
+        "wave": {
+          "src": "sprites/pink_traveler/wave.png",
+          "alt": "粉紅旅人・揮手",
+          "status": "AVAILABLE",
+          "original": "originals/pink_traveler.png"
+        },
+        "wink": {
+          "src": "sprites/pink_traveler/wink.png",
+          "alt": "粉紅旅人・眨一眼",
+          "status": "AVAILABLE",
+          "original": "originals/pink_traveler.png"
+        },
+        "surprised": {
+          "src": "sprites/pink_traveler/surprised.png",
+          "alt": "粉紅旅人・驚訝",
+          "status": "AVAILABLE",
+          "original": "originals/pink_traveler.png"
+        },
+        "thinking": {
+          "src": "sprites/pink_traveler/thinking.png",
+          "alt": "粉紅旅人・思考",
+          "status": "AVAILABLE",
+          "original": "originals/pink_traveler.png"
+        },
+        "exploring": {
+          "src": "sprites/pink_traveler/exploring.png",
+          "alt": "粉紅旅人・探索",
+          "status": "NEEDS_REVIEW",
+          "original": "originals/pink_traveler.png"
+        },
+        "walking": {
+          "src": "sprites/pink_traveler/walking.png",
+          "alt": "粉紅旅人・前進",
+          "status": "NEEDS_REVIEW",
+          "original": "originals/pink_traveler.png"
+        },
+        "success": {
+          "src": "sprites/pink_traveler/success.png",
+          "alt": "粉紅旅人・成功",
+          "status": "AVAILABLE",
+          "original": "originals/pink_traveler.png"
+        },
+        "rest": {
+          "src": "sprites/pink_traveler/rest.png",
+          "alt": "粉紅旅人・休息",
+          "status": "AVAILABLE",
+          "original": "originals/pink_traveler.png"
+        },
+        "sleep": {
+          "src": "sprites/pink_traveler/sleep.png",
+          "alt": "粉紅旅人・睡著",
+          "status": "AVAILABLE",
+          "original": "originals/pink_traveler.png"
+        }
+      },
+      "original": "originals/pink_traveler.png",
+      "appStates": {
+        "idle": {
+          "pose": "idle",
+          "requested": "idle",
+          "status": "AVAILABLE"
+        },
+        "blink": {
+          "pose": "wink",
+          "requested": "wink",
+          "status": "AVAILABLE"
+        },
+        "tap": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "wave": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "happy": {
+          "pose": "happy",
+          "requested": "happy",
+          "status": "AVAILABLE"
+        },
+        "thinking": {
+          "pose": "thinking",
+          "requested": "thinking",
+          "status": "AVAILABLE"
+        },
+        "surprised": {
+          "pose": "surprised",
+          "requested": "surprised",
+          "status": "AVAILABLE"
+        },
+        "exploring": {
+          "pose": "idle",
+          "requested": "exploring",
+          "status": "NEEDS_REVIEW"
+        },
+        "walking": {
+          "pose": "idle",
+          "requested": "walking",
+          "status": "NEEDS_REVIEW"
+        },
+        "rest": {
+          "pose": "rest",
+          "requested": "rest",
+          "status": "AVAILABLE"
+        },
+        "sleep": {
+          "pose": "sleep",
+          "requested": "sleep",
+          "status": "AVAILABLE"
+        },
+        "traffic": {
+          "pose": "idle",
+          "requested": "traffic",
+          "status": "MISSING_ASSET"
+        },
+        "task": {
+          "pose": "success",
+          "requested": "success",
+          "status": "AVAILABLE"
+        },
+        "stamp": {
+          "pose": "success",
+          "requested": "stamp",
+          "status": "MISSING_ASSET"
+        },
+        "rain": {
+          "pose": "rest",
+          "requested": "rain",
+          "status": "MISSING_ASSET"
+        },
+        "sun": {
+          "pose": "happy",
+          "requested": "sun",
+          "status": "MISSING_ASSET"
+        }
+      }
+    },
+    "blue_mapper": {
+      "label": "藍色地圖員",
+      "sheet": "sheets/blue_mapper.png",
+      "sprites": {
+        "idle": {
+          "src": "sprites/blue_mapper/idle.png",
+          "alt": "藍色地圖員・基本站姿",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        },
+        "happy": {
+          "src": "sprites/blue_mapper/happy.png",
+          "alt": "藍色地圖員・開心",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        },
+        "laugh": {
+          "src": "sprites/blue_mapper/laugh.png",
+          "alt": "藍色地圖員・大笑",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        },
+        "wave": {
+          "src": "sprites/blue_mapper/wave.png",
+          "alt": "藍色地圖員・揮手",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        },
+        "wink": {
+          "src": "sprites/blue_mapper/wink.png",
+          "alt": "藍色地圖員・眨一眼",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        },
+        "surprised": {
+          "src": "sprites/blue_mapper/surprised.png",
+          "alt": "藍色地圖員・驚訝",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        },
+        "thinking": {
+          "src": "sprites/blue_mapper/thinking.png",
+          "alt": "藍色地圖員・思考",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        },
+        "exploring": {
+          "src": "sprites/blue_mapper/exploring.png",
+          "alt": "藍色地圖員・探索",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        },
+        "walking": {
+          "src": "sprites/blue_mapper/walking.png",
+          "alt": "藍色地圖員・前進",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        },
+        "success": {
+          "src": "sprites/blue_mapper/success.png",
+          "alt": "藍色地圖員・成功",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        },
+        "rest": {
+          "src": "sprites/blue_mapper/rest.png",
+          "alt": "藍色地圖員・休息",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        },
+        "sleep": {
+          "src": "sprites/blue_mapper/sleep.png",
+          "alt": "藍色地圖員・睡著",
+          "status": "AVAILABLE",
+          "original": "originals/blue_mapper.png"
+        }
+      },
+      "original": "originals/blue_mapper.png",
+      "appStates": {
+        "idle": {
+          "pose": "idle",
+          "requested": "idle",
+          "status": "AVAILABLE"
+        },
+        "blink": {
+          "pose": "wink",
+          "requested": "wink",
+          "status": "AVAILABLE"
+        },
+        "tap": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "wave": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "happy": {
+          "pose": "happy",
+          "requested": "happy",
+          "status": "AVAILABLE"
+        },
+        "thinking": {
+          "pose": "thinking",
+          "requested": "thinking",
+          "status": "AVAILABLE"
+        },
+        "surprised": {
+          "pose": "surprised",
+          "requested": "surprised",
+          "status": "AVAILABLE"
+        },
+        "exploring": {
+          "pose": "exploring",
+          "requested": "exploring",
+          "status": "AVAILABLE"
+        },
+        "walking": {
+          "pose": "walking",
+          "requested": "walking",
+          "status": "AVAILABLE"
+        },
+        "rest": {
+          "pose": "rest",
+          "requested": "rest",
+          "status": "AVAILABLE"
+        },
+        "sleep": {
+          "pose": "sleep",
+          "requested": "sleep",
+          "status": "AVAILABLE"
+        },
+        "traffic": {
+          "pose": "idle",
+          "requested": "traffic",
+          "status": "MISSING_ASSET"
+        },
+        "task": {
+          "pose": "success",
+          "requested": "success",
+          "status": "AVAILABLE"
+        },
+        "stamp": {
+          "pose": "success",
+          "requested": "stamp",
+          "status": "MISSING_ASSET"
+        },
+        "rain": {
+          "pose": "rest",
+          "requested": "rain",
+          "status": "MISSING_ASSET"
+        },
+        "sun": {
+          "pose": "happy",
+          "requested": "sun",
+          "status": "MISSING_ASSET"
+        }
+      }
+    },
+    "purple_photographer": {
+      "label": "紫色攝影師",
+      "sheet": "sheets/purple_photographer.png",
+      "sprites": {
+        "idle": {
+          "src": "sprites/purple_photographer/idle.png",
+          "alt": "紫色攝影師・基本站姿",
+          "status": "AVAILABLE",
+          "original": "originals/purple_photographer.png"
+        },
+        "happy": {
+          "src": "sprites/purple_photographer/happy.png",
+          "alt": "紫色攝影師・開心",
+          "status": "AVAILABLE",
+          "original": "originals/purple_photographer.png"
+        },
+        "laugh": {
+          "src": "sprites/purple_photographer/laugh.png",
+          "alt": "紫色攝影師・大笑",
+          "status": "AVAILABLE",
+          "original": "originals/purple_photographer.png"
+        },
+        "wave": {
+          "src": "sprites/purple_photographer/wave.png",
+          "alt": "紫色攝影師・揮手",
+          "status": "NEEDS_REVIEW",
+          "original": "originals/purple_photographer.png"
+        },
+        "wink": {
+          "src": "sprites/purple_photographer/wink.png",
+          "alt": "紫色攝影師・眨一眼",
+          "status": "AVAILABLE",
+          "original": "originals/purple_photographer.png"
+        },
+        "surprised": {
+          "src": "sprites/purple_photographer/surprised.png",
+          "alt": "紫色攝影師・驚訝",
+          "status": "AVAILABLE",
+          "original": "originals/purple_photographer.png"
+        },
+        "thinking": {
+          "src": "sprites/purple_photographer/thinking.png",
+          "alt": "紫色攝影師・思考",
+          "status": "AVAILABLE",
+          "original": "originals/purple_photographer.png"
+        },
+        "exploring": {
+          "src": "sprites/purple_photographer/exploring.png",
+          "alt": "紫色攝影師・探索",
+          "status": "AVAILABLE",
+          "original": "originals/purple_photographer.png"
+        },
+        "walking": {
+          "src": "sprites/purple_photographer/walking.png",
+          "alt": "紫色攝影師・前進",
+          "status": "AVAILABLE",
+          "original": "originals/purple_photographer.png"
+        },
+        "success": {
+          "src": "sprites/purple_photographer/success.png",
+          "alt": "紫色攝影師・成功",
+          "status": "AVAILABLE",
+          "original": "originals/purple_photographer.png"
+        },
+        "rest": {
+          "src": "sprites/purple_photographer/rest.png",
+          "alt": "紫色攝影師・休息",
+          "status": "AVAILABLE",
+          "original": "originals/purple_photographer.png"
+        },
+        "sleep": {
+          "src": "sprites/purple_photographer/sleep.png",
+          "alt": "紫色攝影師・睡著",
+          "status": "AVAILABLE",
+          "original": "originals/purple_photographer.png"
+        }
+      },
+      "original": "originals/purple_photographer.png",
+      "appStates": {
+        "idle": {
+          "pose": "idle",
+          "requested": "idle",
+          "status": "AVAILABLE"
+        },
+        "blink": {
+          "pose": "wink",
+          "requested": "wink",
+          "status": "AVAILABLE"
+        },
+        "tap": {
+          "pose": "idle",
+          "requested": "wave",
+          "status": "NEEDS_REVIEW"
+        },
+        "wave": {
+          "pose": "idle",
+          "requested": "wave",
+          "status": "NEEDS_REVIEW"
+        },
+        "happy": {
+          "pose": "happy",
+          "requested": "happy",
+          "status": "AVAILABLE"
+        },
+        "thinking": {
+          "pose": "thinking",
+          "requested": "thinking",
+          "status": "AVAILABLE"
+        },
+        "surprised": {
+          "pose": "surprised",
+          "requested": "surprised",
+          "status": "AVAILABLE"
+        },
+        "exploring": {
+          "pose": "exploring",
+          "requested": "exploring",
+          "status": "AVAILABLE"
+        },
+        "walking": {
+          "pose": "walking",
+          "requested": "walking",
+          "status": "AVAILABLE"
+        },
+        "rest": {
+          "pose": "rest",
+          "requested": "rest",
+          "status": "AVAILABLE"
+        },
+        "sleep": {
+          "pose": "sleep",
+          "requested": "sleep",
+          "status": "AVAILABLE"
+        },
+        "traffic": {
+          "pose": "idle",
+          "requested": "traffic",
+          "status": "MISSING_ASSET"
+        },
+        "task": {
+          "pose": "success",
+          "requested": "success",
+          "status": "AVAILABLE"
+        },
+        "stamp": {
+          "pose": "success",
+          "requested": "stamp",
+          "status": "MISSING_ASSET"
+        },
+        "rain": {
+          "pose": "rest",
+          "requested": "rain",
+          "status": "MISSING_ASSET"
+        },
+        "sun": {
+          "pose": "happy",
+          "requested": "sun",
+          "status": "MISSING_ASSET"
+        }
+      }
+    },
+    "orange_observer": {
+      "label": "橘色觀察員",
+      "sheet": "sheets/orange_observer.png",
+      "sprites": {
+        "idle": {
+          "src": "sprites/orange_observer/idle.png",
+          "alt": "橘色觀察員・基本站姿",
+          "status": "AVAILABLE",
+          "original": "originals/orange_observer.png"
+        },
+        "happy": {
+          "src": "sprites/orange_observer/happy.png",
+          "alt": "橘色觀察員・開心",
+          "status": "AVAILABLE",
+          "original": "originals/orange_observer.png"
+        },
+        "laugh": {
+          "src": "sprites/orange_observer/laugh.png",
+          "alt": "橘色觀察員・大笑",
+          "status": "AVAILABLE",
+          "original": "originals/orange_observer.png"
+        },
+        "wave": {
+          "src": "sprites/orange_observer/wave.png",
+          "alt": "橘色觀察員・揮手",
+          "status": "AVAILABLE",
+          "original": "originals/orange_observer.png"
+        },
+        "wink": {
+          "src": "sprites/orange_observer/wink.png",
+          "alt": "橘色觀察員・眨一眼",
+          "status": "AVAILABLE",
+          "original": "originals/orange_observer.png"
+        },
+        "surprised": {
+          "src": "sprites/orange_observer/surprised.png",
+          "alt": "橘色觀察員・驚訝",
+          "status": "AVAILABLE",
+          "original": "originals/orange_observer.png"
+        },
+        "thinking": {
+          "src": "sprites/orange_observer/thinking.png",
+          "alt": "橘色觀察員・思考",
+          "status": "AVAILABLE",
+          "original": "originals/orange_observer.png"
+        },
+        "exploring": {
+          "src": "sprites/orange_observer/exploring.png",
+          "alt": "橘色觀察員・探索",
+          "status": "AVAILABLE",
+          "original": "originals/orange_observer.png"
+        },
+        "walking": {
+          "src": "sprites/orange_observer/walking.png",
+          "alt": "橘色觀察員・前進",
+          "status": "NEEDS_REVIEW",
+          "original": "originals/orange_observer.png"
+        },
+        "success": {
+          "src": "sprites/orange_observer/success.png",
+          "alt": "橘色觀察員・成功",
+          "status": "AVAILABLE",
+          "original": "originals/orange_observer.png"
+        },
+        "rest": {
+          "src": "sprites/orange_observer/rest.png",
+          "alt": "橘色觀察員・休息",
+          "status": "AVAILABLE",
+          "original": "originals/orange_observer.png"
+        },
+        "sleep": {
+          "src": "sprites/orange_observer/sleep.png",
+          "alt": "橘色觀察員・睡著",
+          "status": "AVAILABLE",
+          "original": "originals/orange_observer.png"
+        }
+      },
+      "original": "originals/orange_observer.png",
+      "appStates": {
+        "idle": {
+          "pose": "idle",
+          "requested": "idle",
+          "status": "AVAILABLE"
+        },
+        "blink": {
+          "pose": "wink",
+          "requested": "wink",
+          "status": "AVAILABLE"
+        },
+        "tap": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "wave": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "happy": {
+          "pose": "happy",
+          "requested": "happy",
+          "status": "AVAILABLE"
+        },
+        "thinking": {
+          "pose": "thinking",
+          "requested": "thinking",
+          "status": "AVAILABLE"
+        },
+        "surprised": {
+          "pose": "surprised",
+          "requested": "surprised",
+          "status": "AVAILABLE"
+        },
+        "exploring": {
+          "pose": "exploring",
+          "requested": "exploring",
+          "status": "AVAILABLE"
+        },
+        "walking": {
+          "pose": "idle",
+          "requested": "walking",
+          "status": "NEEDS_REVIEW"
+        },
+        "rest": {
+          "pose": "rest",
+          "requested": "rest",
+          "status": "AVAILABLE"
+        },
+        "sleep": {
+          "pose": "sleep",
+          "requested": "sleep",
+          "status": "AVAILABLE"
+        },
+        "traffic": {
+          "pose": "idle",
+          "requested": "traffic",
+          "status": "MISSING_ASSET"
+        },
+        "task": {
+          "pose": "success",
+          "requested": "success",
+          "status": "AVAILABLE"
+        },
+        "stamp": {
+          "pose": "success",
+          "requested": "stamp",
+          "status": "MISSING_ASSET"
+        },
+        "rain": {
+          "pose": "rest",
+          "requested": "rain",
+          "status": "MISSING_ASSET"
+        },
+        "sun": {
+          "pose": "happy",
+          "requested": "sun",
+          "status": "MISSING_ASSET"
+        }
+      }
+    },
+    "mint_flag_guide": {
+      "label": "薄荷旗手",
+      "sheet": "sheets/mint_flag_guide.png",
+      "sprites": {
+        "idle": {
+          "src": "sprites/mint_flag_guide/idle.png",
+          "alt": "薄荷旗手・基本站姿",
+          "status": "AVAILABLE",
+          "original": "originals/mint_flag_guide.png"
+        },
+        "happy": {
+          "src": "sprites/mint_flag_guide/happy.png",
+          "alt": "薄荷旗手・開心",
+          "status": "AVAILABLE",
+          "original": "originals/mint_flag_guide.png"
+        },
+        "laugh": {
+          "src": "sprites/mint_flag_guide/laugh.png",
+          "alt": "薄荷旗手・大笑",
+          "status": "AVAILABLE",
+          "original": "originals/mint_flag_guide.png"
+        },
+        "wave": {
+          "src": "sprites/mint_flag_guide/wave.png",
+          "alt": "薄荷旗手・揮手",
+          "status": "NEEDS_REVIEW",
+          "original": "originals/mint_flag_guide.png"
+        },
+        "wink": {
+          "src": "sprites/mint_flag_guide/wink.png",
+          "alt": "薄荷旗手・眨一眼",
+          "status": "AVAILABLE",
+          "original": "originals/mint_flag_guide.png"
+        },
+        "surprised": {
+          "src": "sprites/mint_flag_guide/surprised.png",
+          "alt": "薄荷旗手・驚訝",
+          "status": "AVAILABLE",
+          "original": "originals/mint_flag_guide.png"
+        },
+        "thinking": {
+          "src": "sprites/mint_flag_guide/thinking.png",
+          "alt": "薄荷旗手・思考",
+          "status": "AVAILABLE",
+          "original": "originals/mint_flag_guide.png"
+        },
+        "exploring": {
+          "src": "sprites/mint_flag_guide/exploring.png",
+          "alt": "薄荷旗手・探索",
+          "status": "AVAILABLE",
+          "original": "originals/mint_flag_guide.png"
+        },
+        "walking": {
+          "src": "sprites/mint_flag_guide/walking.png",
+          "alt": "薄荷旗手・前進",
+          "status": "AVAILABLE",
+          "original": "originals/mint_flag_guide.png"
+        },
+        "success": {
+          "src": "sprites/mint_flag_guide/success.png",
+          "alt": "薄荷旗手・成功",
+          "status": "AVAILABLE",
+          "original": "originals/mint_flag_guide.png"
+        },
+        "rest": {
+          "src": "sprites/mint_flag_guide/rest.png",
+          "alt": "薄荷旗手・休息",
+          "status": "AVAILABLE",
+          "original": "originals/mint_flag_guide.png"
+        },
+        "sleep": {
+          "src": "sprites/mint_flag_guide/sleep.png",
+          "alt": "薄荷旗手・睡著",
+          "status": "AVAILABLE",
+          "original": "originals/mint_flag_guide.png"
+        }
+      },
+      "original": "originals/mint_flag_guide.png",
+      "appStates": {
+        "idle": {
+          "pose": "idle",
+          "requested": "idle",
+          "status": "AVAILABLE"
+        },
+        "blink": {
+          "pose": "wink",
+          "requested": "wink",
+          "status": "AVAILABLE"
+        },
+        "tap": {
+          "pose": "idle",
+          "requested": "wave",
+          "status": "NEEDS_REVIEW"
+        },
+        "wave": {
+          "pose": "idle",
+          "requested": "wave",
+          "status": "NEEDS_REVIEW"
+        },
+        "happy": {
+          "pose": "happy",
+          "requested": "happy",
+          "status": "AVAILABLE"
+        },
+        "thinking": {
+          "pose": "thinking",
+          "requested": "thinking",
+          "status": "AVAILABLE"
+        },
+        "surprised": {
+          "pose": "surprised",
+          "requested": "surprised",
+          "status": "AVAILABLE"
+        },
+        "exploring": {
+          "pose": "exploring",
+          "requested": "exploring",
+          "status": "AVAILABLE"
+        },
+        "walking": {
+          "pose": "walking",
+          "requested": "walking",
+          "status": "AVAILABLE"
+        },
+        "rest": {
+          "pose": "rest",
+          "requested": "rest",
+          "status": "AVAILABLE"
+        },
+        "sleep": {
+          "pose": "sleep",
+          "requested": "sleep",
+          "status": "AVAILABLE"
+        },
+        "traffic": {
+          "pose": "idle",
+          "requested": "traffic",
+          "status": "MISSING_ASSET"
+        },
+        "task": {
+          "pose": "success",
+          "requested": "success",
+          "status": "AVAILABLE"
+        },
+        "stamp": {
+          "pose": "success",
+          "requested": "stamp",
+          "status": "MISSING_ASSET"
+        },
+        "rain": {
+          "pose": "rest",
+          "requested": "rain",
+          "status": "MISSING_ASSET"
+        },
+        "sun": {
+          "pose": "happy",
+          "requested": "sun",
+          "status": "MISSING_ASSET"
+        }
+      }
+    },
+    "yellow_star_companion": {
+      "label": "黃星旅伴",
+      "sheet": "sheets/yellow_star_companion.png",
+      "sprites": {
+        "idle": {
+          "src": "sprites/yellow_star_companion/idle.png",
+          "alt": "黃星旅伴・基本站姿",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion.png"
+        },
+        "happy": {
+          "src": "sprites/yellow_star_companion/happy.png",
+          "alt": "黃星旅伴・開心",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion.png"
+        },
+        "laugh": {
+          "src": "sprites/yellow_star_companion/laugh.png",
+          "alt": "黃星旅伴・大笑",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion.png"
+        },
+        "wave": {
+          "src": "sprites/yellow_star_companion/wave.png",
+          "alt": "黃星旅伴・揮手",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion.png"
+        },
+        "wink": {
+          "src": "sprites/yellow_star_companion/wink.png",
+          "alt": "黃星旅伴・眨一眼",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion.png"
+        },
+        "surprised": {
+          "src": "sprites/yellow_star_companion/surprised.png",
+          "alt": "黃星旅伴・驚訝",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion.png"
+        },
+        "thinking": {
+          "src": "sprites/yellow_star_companion/thinking.png",
+          "alt": "黃星旅伴・思考",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion.png"
+        },
+        "exploring": {
+          "src": "sprites/yellow_star_companion/exploring.png",
+          "alt": "黃星旅伴・探索",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion_exploring.png"
+        },
+        "walking": {
+          "src": "sprites/yellow_star_companion/walking.png",
+          "alt": "黃星旅伴・前進",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion.png"
+        },
+        "success": {
+          "src": "sprites/yellow_star_companion/success.png",
+          "alt": "黃星旅伴・成功",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion.png"
+        },
+        "rest": {
+          "src": "sprites/yellow_star_companion/rest.png",
+          "alt": "黃星旅伴・休息",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion.png"
+        },
+        "sleep": {
+          "src": "sprites/yellow_star_companion/sleep.png",
+          "alt": "黃星旅伴・睡著",
+          "status": "AVAILABLE",
+          "original": "originals/yellow_star_companion.png"
+        }
+      },
+      "original": "originals/yellow_star_companion.png",
+      "appStates": {
+        "idle": {
+          "pose": "idle",
+          "requested": "idle",
+          "status": "AVAILABLE"
+        },
+        "blink": {
+          "pose": "wink",
+          "requested": "wink",
+          "status": "AVAILABLE"
+        },
+        "tap": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "wave": {
+          "pose": "wave",
+          "requested": "wave",
+          "status": "AVAILABLE"
+        },
+        "happy": {
+          "pose": "happy",
+          "requested": "happy",
+          "status": "AVAILABLE"
+        },
+        "thinking": {
+          "pose": "thinking",
+          "requested": "thinking",
+          "status": "AVAILABLE"
+        },
+        "surprised": {
+          "pose": "surprised",
+          "requested": "surprised",
+          "status": "AVAILABLE"
+        },
+        "exploring": {
+          "pose": "exploring",
+          "requested": "exploring",
+          "status": "AVAILABLE"
+        },
+        "walking": {
+          "pose": "walking",
+          "requested": "walking",
+          "status": "AVAILABLE"
+        },
+        "rest": {
+          "pose": "rest",
+          "requested": "rest",
+          "status": "AVAILABLE"
+        },
+        "sleep": {
+          "pose": "sleep",
+          "requested": "sleep",
+          "status": "AVAILABLE"
+        },
+        "traffic": {
+          "pose": "idle",
+          "requested": "traffic",
+          "status": "MISSING_ASSET"
+        },
+        "task": {
+          "pose": "success",
+          "requested": "success",
+          "status": "AVAILABLE"
+        },
+        "stamp": {
+          "pose": "success",
+          "requested": "stamp",
+          "status": "MISSING_ASSET"
+        },
+        "rain": {
+          "pose": "rest",
+          "requested": "rain",
+          "status": "MISSING_ASSET"
+        },
+        "sun": {
+          "pose": "happy",
+          "requested": "sun",
+          "status": "MISSING_ASSET"
+        }
+      }
+    }
+  }
+}

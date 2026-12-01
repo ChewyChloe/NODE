@@ -1,0 +1,54 @@
+{
+  "observed_date": "2026-11-28",
+  "fonts": [
+    {
+      "file": "node-rounded-study.ttf",
+      "source": "huninn.ttf",
+      "source_sha256": "9d5bf4932d31fe94c18cd8cfddc98bc1b14ce10f4e354c682179db290a99c825",
+      "output_sha256": "1eda8f8f24201495e214cd013f26973ae86a05a944e81b3dd68ecc5a6e4ef07c",
+      "bytes": 262120,
+      "family": "NODE Study Rounded",
+      "weight": 400,
+      "purpose": "prototype subset only",
+      "glyphs": 746
+    },
+    {
+      "file": "node-ui-study.ttf",
+      "source": "noto.ttf",
+      "source_sha256": "864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f",
+      "output_sha256": "8e2e7740b85db1051279bf5347dfd0abf3f1e8dd3a4d740be61ebee0bb5d3c18",
+      "bytes": 213752,
+      "family": "NODE Study UI",
+      "weight": 400,
+      "purpose": "prototype subset only",
+      "glyphs": 746
+    },
+    {
+      "file": "node-ui-bold-study.ttf",
+      "source": "noto.ttf",
+      "source_sha256": "864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f",
+      "output_sha256": "abcd431456b12dc1531e6656fd16802541ae92f61c6785fa939a034168c3bebc",
+      "bytes": 213432,
+      "family": "NODE Study UI Bold",
+      "weight": 650,
+      "purpose": "prototype subset only",
+      "glyphs": 746
+    }
+  ],
+  "sources": {
+    "huninn": {
+      "repo": "https://github.com/justfont/open-huninn-font",
+      "commit": "f240f9071a78298f379bc087cae2010df11cf477",
+      "path": "font/jf-openhuninn-2.1.ttf",
+      "license": "SIL OFL 1.1 with upstream notices"
+    },
+    "noto": {
+      "repo": "https://github.com/google/fonts",
+      "commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+      "path": "ofl/notosanstc/NotoSansTC[wght].ttf",
+      "license": "SIL OFL 1.1"
+    }
+  },
+  "modifications": "Subset to prototype characters, instantiate UI weights, rename modified primary family names; preserve copyright/license records. No paid fonts or OS font installation.",
+  "verification": "Downloaded via verified HTTPS at immutable commit URLs; local SHA-256 records identify received bytes, not a separate upstream-signed checksum."
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "G-TRANSIT",
+    "url": "https://developers.google.com/maps/documentation/routes/transit-route",
+    "observed_date": "2026-11-28",
+    "response_body_sha256": "c170532d4bb29cba6234e66f41e0f9bc363a907601df2b638bbab76486311e4d",
+    "state": "Documented, not authenticated API test"
+  },
+  {
+    "id": "G-RLIMIT",
+    "url": "https://developers.google.com/maps/documentation/routes/usage-and-billing",
+    "observed_date": "2026-11-28",
+    "response_body_sha256": "a9ec82879f4326106748e6e3da20e576a9aadd02adc5f86f1ec9d181daa2b2fe",
+    "state": "Documented, not authenticated API test"
+  },
+  {
+    "id": "G-PLACES",
+    "url": "https://developers.google.com/maps/documentation/places/web-service/policies",
+    "observed_date": "2026-11-28",
+    "response_body_sha256": "c6b4bf789b9398ff512410d84f093b99ce75fc9985e534db73bffc3c0a919d2b",
+    "state": "Documented, not authenticated API test"
+  },
+  {
+    "id": "G-PFIELDS",
+    "url": "https://developers.google.com/maps/documentation/places/web-service/place-details",
+    "observed_date": "2026-11-28",
+    "response_body_sha256": "bf9170ec7fab88e08667e3d39bea91577286dd26f5d7f942d655ac4281092c4d",
+    "state": "Documented, not authenticated API test"
+  },
+  {
+    "id": "G-PRICE",
+    "url": "https://developers.google.com/maps/billing-and-pricing/pricing",
+    "observed_date": "2026-11-28",
+    "response_body_sha256": "db3ea136dd6972bdb4a160a5ae261355659b02dba1e4619af891b6a18f4f01d4",
+    "state": "Documented, not authenticated API test"
+  }
+]
