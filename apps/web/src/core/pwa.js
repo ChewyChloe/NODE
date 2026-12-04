@@ -26,7 +26,7 @@ export function appInstall(parent){
     node('p','可從瀏覽器的安裝功能或分享選單加入主畫面。離線可查看本機資料和已快取故事，交通與天氣時效需重新確認。',parent,'node-note');
     const version=document.body.dataset.privatePreview;
     if(version){
-        node('p','私人測試版 '+version',parent,'node-note');
+        node('p','私人測試版 '+version,parent,'node-note');
         action(parent,'匯出測試診斷',()=>{
             const report={version,online:navigator.onLine,secureContext:window.isSecureContext,
                 offlineShell:Boolean(navigator.serviceWorker?.controller),failures:{...failures}};
