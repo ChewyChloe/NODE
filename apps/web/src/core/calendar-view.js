@@ -1,3 +1,4 @@
+import {eventFingerprint} from '../planning/journey.js';
 import {withStateTimeout} from './state-panel.js';
 import {addReviewedEvents,calendarWindow,parseICS,reviewImport,suggestScheduleText,timetableDrafts} from './calendar-import.js';
 import {node,action,field,formFor,card,photoData} from '../local/ui.js';
@@ -15,11 +16,15 @@ export function addCalendarOpportunity(parent,ctx){
     const box=card(parent,'下一個行程：'+next.title,next.occurrence+' '+next.time+(next.location?'・'+next.location:''),'lime');
     node('p','抵達期限 '+datetime.format(deadline)+'。'+(freeMinutes===null?'前一個行程缺少結束時間，空檔待確認。':'行事曆空檔 '+freeMinutes+' 分鐘，尚未扣除交通。'),box);
     if(commute)node('p','相符的常用路線：'+commute.origin+' → '+commute.destination+'，平常 '+commute.time+' 出發。',box);
-    if(freeMinutes>0)action(box,'查看可行探索',()=>{
-        ctx.ui.calendarPlan={origin:commute?.origin??ctx.data.profile.origin,destination:next.location??'',
-            depart:datetime.format(freeFrom).replace(' ','T'),arrive:datetime.format(deadline).replace(' ','T')};
-        ctx.go('plan');
-    });
+    const prepare=route=>{
+        ctx.ui.calendarPlan={eventId:next.id,eventVersion:eventFingerprint(next),origin:commute?.origin??ctx.data.profile.origin,destination:next.location??'',
+            depart:datetime.format(Math.ceil(freeFrom/60_000)*60_000).replace(' ','T'),arrive:datetime.format(deadline).replace(' ','T')};
+        ctx.go(route);
+    };
+    if(freeMinutes>0){
+        action(box,'查看可行探索',()=>prepare('plan'));
+        action(box,'儲存為本機行程',()=>prepare('core-journeys'),'node-text');
+    }
 }
 export async function localTextFromImage(file,mode='text'){
     if(document.body.hasAttribute('data-local-ocr')){
@@ -41,7 +46,7 @@ export async function localTextFromImage(file,mode='text'){
 
 export function calendarImport(parent,ctx){
     const state=ctx.ui.calendarImport??={rows:[],warnings:[]};
-    const picker=node('section',null,parent,'node-card purple');
+    const picker=node('section',null,parent,'calendar-import-options');
     const file=field(picker,'ICS 行事曆','ics',{type:'file'});file.accept='.ics,text/calendar';
     const photo=field(picker,'課表圖片','image',{type:'file'});
     const notice=node('p',null,picker,'node-note');notice.setAttribute('role','status');

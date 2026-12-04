@@ -1,8 +1,12 @@
+import {calendarWindow} from '../core/calendar-import.js';
+import {historicalPair} from '../core/history-source.js';
+import {activeCommunity,communityFeed} from '../core/community-data.js';
+export {eligibleActivities};
+import {eligibleActivities,loadActivities} from '../repository.js';
 import {loadPlaceData} from '../core/local-places.js';
 import {activityFilters,announcementDrafts} from '../core/activity-radar.js';
-import {withStateTimeout} from '../core/state-panel.js';
 import {heritage,heritageCard} from '../core/heritage.js';
-import {node,action,field,formFor,card,photoData} from './ui.js';
+import {node,action,field,formFor,card,photoData,capsuleField} from './ui.js';
 import {newId,localDay} from './domain.js';
 
 const operator='https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951';
@@ -19,6 +23,15 @@ export function culture(parent,ctx) {
     action(parent,'開啟車窗導覽',()=>{ctx.ui.guide={index:1,sim:false,reverse:false};ctx.go('core-window');},'node-text');
     action(parent,'打開城市時光機',()=>ctx.go('local-time'));
 }
+function comparison(panel,photos){
+        const scene=node('div',null,panel,'node-compare');
+        for(const image of photos) {
+            const img=node('img',null,scene);img.src=image.photo;img.alt=image.title;
+        }
+        const slider=field(panel,'照片比較位置','compare',{type:'range',value:50});
+        slider.addEventListener('input',()=>scene.style.setProperty('--split',slider.value+'%'));
+        node('p',photos[0].title+'（'+photos[0].date+'）／ '+photos[1].title+'（'+photos[1].date+'）',panel);
+}
 export function timeMachine(parent,ctx) {
     const timelineSection=node('section',null,parent);
     node('h3','有來源的沿線歷史',timelineSection);
@@ -26,17 +39,40 @@ export function timeMachine(parent,ctx) {
     loadPlaceData().then(data=>{
         if(!timelineSection.isConnected)return;
         loading.remove();
+        const location=capsuleField(timelineSection,'地方時間軸',[['','全線'],...data.places.filter(place=>
+            data.knowledge.some(item=>item.place===place.id)||ctx.data.sources.some(item=>item.placeId===place.id))
+            .map(place=>[place.id,place.name])],ctx.ui.historyPlace??'');
+        location.addEventListener('change',()=>{ctx.ui.historyPlace=location.value;ctx.ui.knowledgeId=null;ctx.redraw();});
+        const selected=data.places.find(place=>place.id===location.value);
+        if(selected){
+            action(timelineSection,(ctx.data.profile.historyFavorites??[]).includes(selected.id)?'取消收藏歷史地方':'收藏歷史地方',()=>
+                ctx.change(d=>{
+                    const ids=d.profile.historyFavorites??[];
+                    d.profile.historyFavorites=ids.includes(selected.id)?ids.filter(id=>id!==selected.id):[...ids,selected.id];
+                },'歷史地方收藏已更新'));
+            const pair=historicalPair(ctx.data.sources,selected.id);
+            if(pair){
+                const panel=card(timelineSection,'今昔比較',selected.name,'cream');
+                comparison(panel,pair);
+                action(panel,'加入繪本',()=>{
+                    ctx.ui.historyPair={place:selected.id,station:selected.station,sources:pair.map(row=>row.id),photo:pair[1].photo};
+                    ctx.go('local-journal');
+                });
+            }else link(timelineSection,'前往國家文化記憶庫查詢影像','https://tcmb.culture.tw/');
+        }
+        if(ctx.ui.knowledgeId)action(timelineSection,'查看全部地方歷史',()=>{ctx.ui.knowledgeId=null;ctx.redraw();},'node-text');
         for(const item of [...data.knowledge].sort((a,b)=>(a.year??9999)-(b.year??9999))){
+            if((ctx.ui.knowledgeId&&ctx.ui.knowledgeId!==item.id)||(location.value&&item.place!==location.value))continue;
             const tile=card(timelineSection,item.name,item.year?String(item.year):'地方產業','cream');
             node('p',item.summary,tile);link(tile,'來源與查核',item.source);
         }
     }).catch(()=>{loading.textContent='目前無法載入已核對的沿線歷史。';});
-    const timeline=[...ctx.data.sources].sort((a,b)=>a.date.localeCompare(b.date));
+    const timeline=ctx.data.sources.filter(row=>!ctx.ui.historyPlace||row.placeId===ctx.ui.historyPlace).sort((a,b)=>a.date.localeCompare(b.date));
     if(!timeline.length)card(parent,'還沒有可展示的歷史照片','有來源及使用權的照片才能加入時間軸。','purple');
     heritageCard(parent,heritage.ceramics,ctx);
     action(parent,'回到車窗故事',()=>{ctx.ui.guide={index:1,sim:false,reverse:false};ctx.go('core-window');},'node-text');
     const groups=new Map();
-    for(const entry of timeline.filter(x=>x.photo&&x.site)){
+    for(const entry of timeline.filter(x=>x.photo&&x.site&&!x.placeId)){
         const group=groups.get(entry.site)??[];
         group.push(entry);groups.set(entry.site,group);
     }
@@ -54,79 +90,91 @@ export function timeMachine(parent,ctx) {
     }
     if(new Set(photos.map(x=>x.date)).size>1) {
         const panel=card(parent,'歷史照片比較','拖動比較同一地點不同日期的本機來源。','purple');
-        const scene=node('div',null,panel,'node-compare');
-        for(const image of [photos[0],photos.at(-1)]) {
-            const img=node('img',null,scene);img.src=image.photo;img.alt=image.title;
-        }
-        const slider=field(panel,'照片比較位置','compare',{type:'range',value:50});
-        slider.addEventListener('input',()=>scene.style.setProperty('--split',slider.value+'%'));
-        node('p',photos[0].title+'（'+photos[0].date+'）／ '+photos.at(-1).title+'（'+photos.at(-1).date+'）',panel);
+        comparison(panel,[photos[0],photos.at(-1)]);
     }
     for(const entry of timeline.filter(x=>!ctx.ui.historyYear||x.date.startsWith(ctx.ui.historyYear))) {
         const tile=card(parent,entry.title,entry.date+' · 本機登錄來源','purple');
         node('p',entry.summary,tile);
         node('p','權利說明：'+entry.rights,tile,'node-note');
-        link(tile,'開啟原始來源',entry.link);
+        if(entry.checkedOn)node('p',[entry.collector,entry.checkedOn,'本機登錄者核對'].join(' · '),tile,'node-note');
+        if(entry.link)link(tile,'開啟原始來源',entry.link);
         action(tile,'刪除來源',()=>ctx.change(d=>{d.sources=d.sources.filter(r=>r.id!==entry.id);},'來源已刪除'),'node-text');
     }
     const {form,finish}=formFor(parent,'登錄歷史來源',async v=>{
         const photo=await photoData(v.get('photo'));
+        if(v.get('kind')==='today'&&(!v.get('placeId')||!photo||v.get('date')!==localDay()))throw new Error('今日照片須選擇地方並附上今天拍攝的照片');
+        if(v.get('placeId')&&!v.get('collector').trim())throw new Error('請填寫原始收藏單位或作者');
         ctx.change(d=>d.sources.push({id:newId(),date:v.get('date'),title:v.get('title').trim(),summary:v.get('summary').trim(),
-            link:v.get('link').trim(),rights:v.get('rights').trim(),site:v.get('site').trim(),photo:photo??''}),'來源已登錄');
+            link:v.get('link').trim(),rights:v.get('rights').trim(),site:v.get('site').trim(),photo:photo??'',
+            ...(v.get('placeId')?{placeId:v.get('placeId'),collector:v.get('collector').trim(),kind:v.get('kind'),
+                checkedOn:localDay(),placeConfidence:'confirmed',dateConfidence:'confirmed'}:{})}),'來源已登錄');
     });
     field(form,'史料日期','date',{type:'date',value:localDay(),required:true});
     field(form,'資料標題','title',{required:true});
+    const placeField=field(form,'沿線地方','placeId',{options:[['','未指定']]});
+    loadPlaceData().then(data=>{
+        for(const place of data.places)placeField.add(new Option(place.name,place.id));
+        placeField.value=ctx.ui.historyPlace??'';
+    }).catch(()=>{});
+    field(form,'原始收藏單位或作者','collector',{max:160});
+    const kind=field(form,'影像年代類型','kind',{options:[['historical','歷史史料'],['today','自己拍攝的今照']]});
     field(form,'照片地點識別（同地點請填相同名稱）','site',{max:160});
-    field(form,'來源網址（HTTPS）','link',{type:'url',required:true});
+    const url=field(form,'來源網址（HTTPS）','link',{type:'url',required:true});
     field(form,'權利或授權說明','rights',{required:true});
     field(form,'地方故事或史料摘要','summary',{type:'textarea',max:3000});
-    field(form,'已獲使用權的照片','photo',{type:'file'});
+    const input=field(form,'已獲使用權的照片','photo',{type:'file'});
+    kind.addEventListener('change',()=>{
+        url.required=kind.value==='historical';
+        if(kind.value==='today')input.setAttribute('capture','environment');
+        else input.removeAttribute('capture');
+    });
     field(form,'我已核對來源與使用權','rightsChecked',{type:'checkbox',required:true});
     finish();
 }
 export function community(parent,ctx) {
     const enabled=ctx.data.profile.community;
-    const tile=card(parent,'順路公益地圖層',enabled?'圖層已開啟 · 暫無已核實活動':'目前關閉','lime');
+    const events=activeCommunity(communityFeed,{optedIn:enabled,demo:Boolean(ctx.ui.demoWorkspace),
+        stationIds:window.nodePlanningContext?.stationIds??[],window:calendarWindow(ctx.data)});
+    const tile=card(parent,'順路公益地圖層',enabled?'圖層已開啟・'+events.length+' 筆已核實活動':'目前關閉','lime');
     const toggle=action(tile,enabled?'關閉公益推薦':'開啟公益推薦',()=>ctx.change(d=>{d.profile.community=!enabled;},'公益偏好已儲存'));
     toggle.setAttribute('aria-pressed',String(enabled));
     if(enabled){
-        const map=node('div','目前沒有經核實的捐血活動標記',parent,'node-community-map');
+        const pins=events.filter(row=>row.mapPosition);
+        const map=node('div',pins.length?null:'目前沒有經核實的捐血活動標記',parent,'node-community-map');
+        for(const event of pins){
+            const {lat,lon}=event.mapPosition;
+            link(map,event.title,'https://www.google.com/maps/search/?'+new URLSearchParams({api:'1',query:lat+','+lon}));
+        }
+        for(const event of events){
+            const details=card(parent,event.title,[event.day,event.venue,event.conditions,event.protectedTimeGuidance].filter(Boolean).join(' · '),'cream');
+            link(details,'核對官方場次',event.source);
+        }
         map.setAttribute('role','status');
         action(parent,'公益活動詳情',()=>ctx.go('local-community-detail'),'node-text');
         link(parent,'官方捐血地點與巡迴查詢','https://www.blood.org.tw/xcevent');
     }
     link(parent,'台灣血液基金會官方活動資訊','https://www.blood.org.tw/xcevent');
+    link(parent,'衛福部志願服務資訊網','https://vol.mohw.gov.tw/vol2/');
 }
 export function communityDetail(parent) {
     card(parent,'目前沒有已核實的捐血場次','請先查官方日期、地點及資格說明。規劃時保留排隊、現場健康評估、捐血和專業人員建議的休息時間。是否符合資格由專業人員判定。','purple');
     link(parent,'查看血液基金會官方資訊','https://www.blood.org.tw/xcevent');
 }
-export function eligibleActivities(feed,day) {
-    const snapshot=Date.parse(feed.retrievedAt);
-    if(!Number.isFinite(snapshot)||Date.parse(day+'T00:00:00+08:00')-snapshot>7*86400000)return [];
-    return feed.items.filter(item=>{
-        const start=item.start?.replaceAll('/','-'),end=item.end?.replaceAll('/','-');
-        return /^\d{4}-\d{2}-\d{2}$/.test(start)&&/^\d{4}-\d{2}-\d{2}$/.test(end)&&
-            start<=end&&day<=end&&!['cancelled','canceled','取消'].includes(String(item.status).toLowerCase());
-    });
-}
-let activityRequest;
 export function activities(parent,ctx) {
-    action(parent,'編輯本機公告草稿',()=>ctx.go('local-announcement'),'node-text');
     const status=node('p','正在讀取文化部活動快照…',parent,'node-note');
     status.setAttribute('role','status');
-    activityRequest ??= withStateTimeout(signal=>fetch('assets/data/activities.json',{signal})).then(async response=>{
-        if(!response.ok)throw new Error('活動資料無法取得');
-        const feed=await response.json();
-        if(!Array.isArray(feed.items)||!feed.items.every(x=>typeof x.title==='string'&&typeof x.end==='string'))throw new Error('活動資料格式錯誤');
-        return feed;
-    }).catch(error=>{activityRequest=null;throw error;});
-    activityRequest.then(feed=>{
+    loadActivities().then(feed=>{
         if(!status.isConnected)return;
-        status.textContent='文化部開放資料快照 · '+feed.retrievedAt+' · 活動變更以主辦方為準';
-        link(parent,'原始資料及政府開放授權','https://data.gov.tw/dataset/6478');
+        status.remove();
+        const sources=node('details',null,parent,'activity-sources');
+        node('summary','資料來源與更新時間',sources);
+        for(const source of feed.sources??[feed]){
+            link(sources,source.source+'・來源與授權',source.sourceURL);
+            node('p',[source.retrievedAt,source.license].filter(Boolean).join('・'),sources,'node-note');
+        }
         const valid=eligibleActivities(feed,localDay());
         activityFilters(parent,ctx,valid,feed);
+        parent.append(sources);
     }).catch(()=>{
         if(status.isConnected)status.textContent='目前無法載入活動快照，可從官方資料查看。';
     });

@@ -1,6 +1,6 @@
 @font-face {
     font-family:Round;
-    src:url(./assets/node-rounded.woff) format("woff");
+    src:url(./assets/node-rounded.woff2) format("woff2"),url(./assets/node-rounded.woff) format("woff");
     font-weight:400;
     font-display:swap}
 * {

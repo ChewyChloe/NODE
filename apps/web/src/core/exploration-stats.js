@@ -1,7 +1,8 @@
+import {loadPlaceData} from '../repository.js';
 import {earnedBadges,localDay,stations} from '../local/domain.js';
 import {node,field,card} from '../local/ui.js';
 
-export function explorationStats(data,period){
+export function explorationStats(data,period,catalog={}){
     const shown=row=>typeof row.date==='string'&&row.date.startsWith(period);
     const visits=data.visits.filter(row=>row.origin!=='demo'&&shown(row));
     const verified=visits.filter(row=>row.origin==='device'&&row.kind==='visit');
@@ -9,6 +10,11 @@ export function explorationStats(data,period){
     const verifiedStations=new Set(verified.map(row=>row.station));
     const allExplored=new Set(data.visits.filter(row=>row.origin==='manual'&&['walk','district','exhibition'].includes(row.kind)).map(row=>row.station));
     const eventsByKind=Object.fromEntries([...new Set(visits.map(row=>row.kind))].map(kind=>[kind,visits.filter(row=>row.kind===kind).length]));
+    for(const row of data.visits)if(row.origin==='device'&&row.kind==='visit')allExplored.add(row.station);
+    const byId=new Map([...(catalog.rail??[]),...(catalog.bus??[]),...(catalog.places??[])].map(row=>[row.id,row]));
+    const districts=[...new Set(verified.map(row=>byId.get(row.place||row.station)?.district).filter(Boolean))];
+    const verifiedIds=new Set(verified.map(row=>row.id));
+    const journeys=data.journeys.filter(row=>row.status==='completed'&&row.visitIds.some(id=>verifiedIds.has(id))).length;
     const passOnly=[...new Set(data.explorationNotes.filter(row=>row.level==='pass'&&shown(row)&&!allExplored.has(row.station)).map(row=>row.station))];
     const notes=data.explorationNotes.filter(row=>shown(row));
     const allUntil=data.visits.filter(row=>row.origin!=='demo'&&row.date.slice(0,period.length)<=period);
@@ -22,7 +28,7 @@ export function explorationStats(data,period){
         photoEntries:data.entries.filter(row=>shown(row)&&row.photo).length,
         culture:visits.filter(row=>row.kind==='exhibition').length,
         community:notes.filter(row=>row.level==='community').length,
-        tasks:recurring.length+onceNew.length,passOnly,eventsByKind,durationMinutes:null
+        tasks:recurring.length+onceNew.length,districts,journeys,passOnly,eventsByKind,durationMinutes:null
     };
 }
 export function statsPage(parent,ctx){
@@ -32,15 +38,16 @@ export function statsPage(parent,ctx){
     const month=field(controls,'月份','month',{type:'month',value:today.slice(0,7)});
     const year=field(controls,'年度','year',{type:'number',value:today.slice(0,4)});
     const content=node('div',null,parent);
+    let catalog;
     function draw(){
         content.replaceChildren();
         const prefix=period.value==='year'?year.value:month.value;
         if(!/^\d{4}(?:-\d\d)?$/.test(prefix))return;
-        const stats=explorationStats(ctx.data,prefix);
+        const stats=explorationStats(ctx.data,prefix,catalog);
         const metrics=card(content,prefix+' 探索回顧','僅本機個人紀錄','lime');
         for(const [label,value] of [
             ['定位造訪站點',stats.stations],['具明確景點證據的造訪',stats.places],['首次完成或當期任務',stats.tasks],
-            ['散步路線紀錄',stats.routes],['展覽紀錄（自行記錄）',stats.culture],['公益參與（自述）',stats.community],
+            ['完成並連結打卡的旅程',stats.journeys],['探索行政區',stats.districts.join('、')||'無可核對紀錄'],['散步路線紀錄',stats.routes],['展覽紀錄（自行記錄）',stats.culture],['公益參與（自述）',stats.community],
             ['含照片日誌',stats.photoEntries],['探索時長','缺少可信停留資料']
         ])node('p',label+'：'+value,metrics);
         const types=card(content,'探索類型分布',null,'purple');
@@ -51,4 +58,5 @@ export function statsPage(parent,ctx){
     }
     for(const input of [period,month,year])input.addEventListener('input',draw);
     draw();
+    loadPlaceData().then(data=>{catalog=data;if(content.isConnected)draw();}).catch(()=>{});
 }

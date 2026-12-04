@@ -43,7 +43,7 @@ export function eventsInMonth(items,month) {
     }).sort((a,b)=>(a.occurrence+a.time).localeCompare(b.occurrence+b.time));
 }
 
-export function checkPosition(position,station,now=Date.now()) {
+export function checkPosition(position,station,now=Date.now(),radius=180) {
     const {latitude,longitude,accuracy} = position?.coords ?? {};
     if (![latitude,longitude,accuracy,position?.timestamp,station?.lat,station?.lon].every(Number.isFinite) ||
         Math.abs(latitude)>90 || Math.abs(longitude)>180 || accuracy<=0 ||
@@ -53,7 +53,7 @@ export function checkPosition(position,station,now=Date.now()) {
     const a = Math.sin((latitude-station.lat)*rad/2)**2 +
         Math.cos(latitude*rad)*Math.cos(station.lat*rad)*Math.sin((longitude-station.lon)*rad/2)**2;
     const distance = 6371000*2*Math.asin(Math.sqrt(Math.min(a,1)));
-    return distance+accuracy<=180 ? 'verified' : 'distance';
+    return distance+accuracy<=radius ? 'verified' : 'distance';
 }
 export function collection(visits) {
     return new Set(visits.filter(v=>v.origin==='device' && v.kind==='visit').map(v=>v.station));

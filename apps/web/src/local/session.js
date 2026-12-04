@@ -1,3 +1,10 @@
+import {accountView} from './account-view.js';
+import {buildCompanionContext,companionSuggestion,contextCompanionMood} from '../core/companion-context.js';
+import {demoWorkspace,persistDemo} from '../core/demo-workspace.js';
+import {journeys,refreshJourneys} from '../core/journey-view.js';
+import {welcome} from '../core/welcome.js';
+import {calendarWindow} from '../core/calendar-import.js';
+import {loadActivities,loadPlaceData} from '../repository.js';
 import {statsPage} from '../core/exploration-stats.js';
 import {localPlaces} from '../core/local-places.js';
 import {appInstall} from '../core/pwa.js';
@@ -5,62 +12,76 @@ import {groupPlan} from '../core/group-plan.js';
 import {explorationAtlas} from '../core/exploration-profile.js';
 import {announcementDrafts} from '../core/activity-radar.js';
 import {reminderCenter} from '../core/reminders.js';
-import {recommendationPage} from '../core/recommendation-view.js';
+import {rankForProfile,recommendationPage} from '../core/recommendation-view.js';
 import {calendarImport} from '../core/calendar-view.js';
 import {avatarSettings} from './avatar.js';
 import {lens,lensRoute,lensActive} from '../core/lens.js';
 import {windowGuide,miniCity} from '../core/heritage.js';
 import {camera} from '../core/camera.js';
-import {companionTools} from '../core/tools.js';
-import {createRepository} from './store.js';
-import {collection,localDay,taskProgress,earnedBadges,stations,roleNames,eventsInMonth,dayAt,moveMonth} from './domain.js';
+import {companionConversation} from '../core/companion-conversation.js';
+import {empty} from './store.js';
+import {createWorkspaceRepository} from './database.js';
+import {collection,localDay,taskProgress,earnedBadges,stations,roleNames} from './domain.js';
 import {moods,transition} from './companion.js';
 import {personalSettings,commute,calendar,backups,drawCompanion} from './personal.js';
-import {passportPanel,checkin,history,tasks,favorites,journal} from './discover.js';
+import {passportPanel,checkin,history,tasks,favorites,journal,memoryWall} from './discover.js';
 import {share} from './share.js';
 import {culture,timeMachine,community,communityDetail,activities} from './sources.js';
 import {node,action,card} from './ui.js';
 
 const sections = {
-    'core-stats':['探索回顧','每月與年度的本機探索紀錄',statsPage],
-    'core-local-places':['地方路廊與地方探索','依實際地圖與核對資料瀏覽',localPlaces],
-    'core-install':['安裝與離線','主畫面啟動與版本更新',appInstall],
-    'core-group':['本機共遊規劃','手動比較集合點及可用時段',groupPlan],
-    'core-atlas':['個人探索版圖','按探索證據分開顯示',explorationAtlas],
-    'core-reminders':['行程提醒中心','本機倒數與前景提醒',reminderCenter],
-    'core-recommend':['個人化探索','依可行方案與探索偏好排序',recommendationPage],
-    'core-lens':['時間透鏡','調整出發、抵達與安全緩衝',lens],
-    'core-lens-route':['探索路線','搭車、步行與停留順序',lensRoute],
+    'core-demo':['示意工作區','競賽展示・與正式紀錄隔離',demoWorkspace],
+    'core-journeys':['我的行程','',journeys],
+    'core-welcome':['開始使用節點','',welcome],
+    'core-stats':['探索回顧','',statsPage],
+    'core-local-places':['地方路廊與地方探索','',localPlaces],
+    'core-install':['安裝與離線','',appInstall],
+    'core-group':['本機共遊規劃','一起找有班次、也有空的地方',groupPlan],
+    'core-atlas':['個人探索版圖','',explorationAtlas],
+    'core-reminders':['行程提醒中心','',reminderCenter],
+    'core-recommend':['個人化探索','',recommendationPage],
+    'core-lens':['時間透鏡','',lens],
+    'core-lens-route':['探索路線','',lensRoute],
     'core-lens-active':['行程守護','示意旅程',lensActive],
-    'core-window':['車窗探索','沿著站序閱讀地方故事',windowGuide],
-    'core-camera':['探索相機','把照片存進本機日誌',camera],
-    'core-city':['我的小城市','用探索紀錄收集地方物件',miniCity],
-    'core-companion':['旅行小旅伴','查看行程、收藏與探索偏好',companionTools],
-    'local-avatar':['更換大頭貼','選擇系統角色或上傳照片',avatarSettings],
-    'local-settings':['個人設定','角色、興趣與隱私',personalSettings],
-    'local-commute':['常用通勤','安排每週通勤路線',commute],
-    'local-calendar-import':['匯入行事曆','核對後才會儲存至本機',calendarImport],
-    'local-calendar':['我的行事曆','這個月想怎麼安排？',calendar],
-    'local-passport':['我的城市護照','把每一站收成一枚印章',passportPanel],
-    'local-checkin':['站點打卡','把此刻留在護照裡',checkin],
-    'local-history':['探索地圖與紀錄','回頭看看走過哪些站',history],
-    'local-tasks':['探索任務','順路就做，有空再走',tasks],
-    'local-companion':['我的陪伴角色','一個小旅伴，一段自己的路',companionPage],
-    'local-favorites':['探索收藏','想去和去過，分開收藏',favorites],
-    'local-journal':['城市日誌','留下一段日常的小發現',journal],
-    'local-share':['分享紀念卡','做一張屬於自己的探索卡',share],
+    'core-window':['車窗探索','',windowGuide],
+    'core-camera':['探索相機','',camera],
+    'core-city':['我的小城市','',miniCity],
+    'core-companion':['旅行小旅伴','',companionConversation],
+    'local-avatar':['更換大頭貼','',avatarSettings],
+    'local-account':['登入','',accountView],
+    'local-settings':['個人設定','',personalSettings],
+    'local-commute':['常用通勤','',commute],
+    'local-calendar-import':['匯入行事曆','',calendarImport],
+    'local-calendar':['我的行事曆','',calendar],
+    'local-passport':['我的城市護照','',passportPanel],
+    'local-checkin':['站點打卡','',checkin],
+    'local-history':['探索地圖與紀錄','',history],
+    'local-tasks':['探索任務','',tasks],
+    'local-companion':['我的陪伴角色','',companionPage],
+    'local-favorites':['探索收藏','',favorites],
+    'local-memory':['地方留言牆','地方心得與本機投稿預覽',memoryWall],
+    'local-journal':['城市日誌','',journal],
+    'local-share':['分享紀念卡','',share],
     'local-announcement':['地方公告草稿','自行核對原文與來源',announcementDrafts],
-    'local-activities':['公開文化活動','沿線的展覽、表演與小事',activities],
-    'local-culture':['地方故事','讀一點街區的文化',culture],
-    'local-time':['城市時光機','循著來源尋找城市的不同時刻',timeMachine],
-    'local-community':['順路公益','有空、順路、也有意願再參與',community],
-    'local-community-detail':['公益活動詳情','活動資訊與官方來源',communityDetail],
-    'local-backup':['本機資料管理','備份、匯入及清除',backups]
+    'local-activities':['沿線活動','今天的路上，有什麼新鮮事？',activities],
+    'local-culture':['地方故事','',culture],
+    'local-time':['城市時光機','',timeMachine],
+    'local-community':['順路公益','',community],
+    'local-community-detail':['公益活動詳情','',communityDetail],
+    'local-backup':['本機資料管理','',backups]
 };
 export const localRoutes = Object.keys(sections);
 
 function companionPage(parent,ctx) {
-    drawCompanion(parent,ctx.data,ctx.mood,()=>ctx.react('tap'));
+    const role=ctx.data.profile.role;
+    const hero=card(parent,roleNames[role],null,'cream');
+    hero.classList.add('design-companion-hero');
+    drawCompanion(hero,ctx.data,ctx.mood,()=>ctx.react('tap'));
+    const met=ctx.data.profile.companionMet?.[role];
+    if(met)node('p','相遇日 '+met,hero);
+    const visits=ctx.data.visits.filter(row=>row.role===role&&row.origin==='device'&&row.kind==='visit');
+    const memories=card(parent,'旅程回憶',visits.length?'一起打卡 '+visits.length+' 次':'完成景點打卡後，這裡會留下你們的探索紀錄。','cream');
+    action(memories,'查看小城市與配件',()=>ctx.go('core-city'),'node-text');
     action(parent,'換一位陪伴角色',()=>ctx.go('local-settings'));
 }
 function navigationCards(parent,routeList,go) {
@@ -76,13 +97,21 @@ function expectArrow(button) {
 }
 
 export function mountLocal(storage,go,redraw,refreshCompanion=()=>{}) {
-    const repo=createRepository(storage);
+    const repo=createWorkspaceRepository(storage);
     const ui={};
-    let {data,error}=repo.load();
-    let needsRecovery=Boolean(error?.includes('無法讀取'));
+    let data=empty(),error=null,needsRecovery=false,ready=false;
+    let pending=Promise.resolve();
+    const initialize=repo.load().then(async loaded=>{
+        data=loaded.data;error=loaded.error;
+        if(!error&&refreshJourneys(data)){
+            try{data=await repo.save(data);}catch(failure){error=failure.message;}
+        }
+        needsRecovery=Boolean(error?.includes('無法讀取'));
+        ready=true;
+    });
     let notice=null,noticeRoute='',mood='idle',timer;
     const ctx={
-        ui,repo,go,redraw,current:()=>data,
+        ui,repo,go,redraw,current:()=>data,storage,
         get data(){return data;},
         get mood(){return {state:mood,copy:moods[mood]};},
         showError(message){error=message;redraw();},
@@ -90,16 +119,21 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{}) {
             clearTimeout(timer);data=next;needsRecovery=false;error=null;notice=message;noticeRoute=location.hash;mood='idle';redraw();
         },
         change(change,message,event){
-            if(needsRecovery){redraw();return false;}
-            const draft=structuredClone(data);
-            try {change(draft);repo.save(draft);}
-            catch(e){notice=null;error=e.message;redraw();return false;}
-            data=draft;
-            error=null;notice=message;noticeRoute=location.hash;
-            if(event)ctx.react(event,false);
-            redraw();
-            if(event&&mood===event)refreshCompanion(true);
-            return true;
+            if(ui.demoWorkspace){ctx.showError('示意工作區中暫停正式儲存。請先離開展示。');return Promise.resolve(false);}
+            const route=location.hash;
+            const operation=pending.then(async()=>{
+                if(needsRecovery){redraw();return false;}
+                const draft=structuredClone(data);
+                try {change(draft);refreshJourneys(draft);data=await repo.save(draft);}
+                catch(e){notice=null;error=e.message;redraw();return false;}
+                error=null;notice=message;noticeRoute=route;
+                if(event)ctx.react(event,false);
+                redraw();
+                if(event&&mood===event)refreshCompanion(true);
+                return true;
+            });
+            pending=operation.catch(()=>{});
+            return operation;
         },
         react(event,paint=true){
             const next=transition(mood,event);
@@ -113,6 +147,13 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{}) {
             if(paint)refreshCompanion(true);
         }
     };
+    document.addEventListener('visibilitychange',()=>{
+        if(document.hidden||!ready||needsRecovery)return;
+        if(refreshJourneys(structuredClone(data)))ctx.change(d=>refreshJourneys(d),'已重新核對行程狀態');
+    });
+    window.addEventListener('offline',()=>{
+        if(ready&&!needsRecovery&&refreshJourneys(structuredClone(data)))ctx.change(d=>refreshJourneys(d),'已撤回離線交通預估');
+    });
     window.addEventListener('node:companion',event=>ctx.react(event.detail));
     function alert(parent) {
         if(!error&&(!notice||noticeRoute!==location.hash))return;
@@ -120,47 +161,127 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{}) {
         text.setAttribute('role',error?'alert':'status');
     }
     function render(parent,page) {
+        persistDemo(storage,ui);
         const [title,subtitle,build]=sections[page];
         parent.classList.add('node-local');
+        if(page==='core-companion'||page==='local-activities'){
+            alert(parent);
+            if(subtitle)node('p',subtitle,parent,'activity-intro');
+            build(parent,ctx);return;
+        }
         if(page==='core-local-places')parent.classList.add('corridor-page');
-        action(parent,'‹ 我的節點',()=>go('user'),'node-action node-back');
+        action(parent,'‹ 返回',()=>{if(window.history.state?.nodeFrom)window.history.back();else go(sectionOwner(page));},'node-action node-back');
         const heading=node('div',null,parent,'node-section-head');
         node('h2',title,heading);
-        node('p',subtitle,heading);
-        const marks={'local-settings':'plan-settings-art','local-calendar':'plan-settings-art',
-            'local-passport':'passport-book','local-checkin':'buddy','local-culture':'station-pottery',
+        if(subtitle)node('p',subtitle,heading);
+        const newDesign={
+            'core-welcome':['setup','corridor-campus'],'local-settings':['setup',null],'local-commute':['setup','corridor-railway'],
+            'core-lens':['journey','plan-hills-settings'],'core-lens-route':['journey',null],'core-lens-active':['journey','plan-hills-route'],
+            'core-journeys':['journey','plan-hills-route'],'local-tasks':['explore','mission-friend'],'core-group':['explore','town'],
+            'local-time':['explore','corridor-taipei'],'local-favorites':['calendar',null],'local-calendar':['calendar',null],
+            'local-calendar-import':['calendar',null],'core-city':['city',null],'local-companion':['city',null]
+        };
+        const [design,hero]=newDesign[page]??[];
+        if(design)parent.dataset.design=design;
+        const marks={'local-passport':'passport-book','local-checkin':'buddy','local-culture':'station-pottery',
             'core-local-places':'characters/green_explorer/exploring','local-share':'plan-route-art','local-journal':'plan-route-art'};
-        const mark = marks[page];
+        const mark = hero??marks[page];
         if(mark){
             heading.classList.add('has-art');
             const art=node('img',null,heading);
             art.src='assets/'+mark+'.png';art.alt='';
         }
         alert(parent);
-        if((page.startsWith('core-')&&!['core-window','core-local-places'].includes(page))||['local-calendar-import','local-announcement'].includes(page))node('p','功能測試介面・正式設計待提供',parent,'node-note');
         build(parent,ctx);
-        if(['core-companion','core-lens-active'].includes(page))drawCompanion(parent,data,ctx.mood,()=>ctx.react('tap'));
+        if(page==='core-lens-active')drawCompanion(parent,data,ctx.mood,()=>ctx.react('tap'));
     }
     function enhance(parent,page) {
         if(page==='home'){
-            const month=localDay().slice(0,7);
-            const next=[...eventsInMonth(data.events,month),...eventsInMonth(data.events,moveMonth(month,1))]
-                .find(e=>dayAt(e.occurrence,e.time)>=Date.now());
-            const row=parent.querySelector('.home-cards button');
-            if(next&&row){
+            const today=localDay();
+            parent.querySelector('.greeting p').textContent=today+'（臺灣）';
+            const upcoming=calendarWindow(data);
+            if(upcoming){
+                const {next,freeMinutes}=upcoming;
+                const row=parent.querySelector('.home-cards button');
                 row.querySelector('strong').textContent=next.time;
-                row.querySelector('p').textContent=next.title;
-                row.addEventListener('click',event=>{event.stopImmediatePropagation();go('local-calendar');},true);
+                const summary=row.querySelector('p');
+                summary.textContent=next.title;
+                const meta=node('span',null,row,'p3-schedule-meta');
+                node('span',[next.occurrence===today?'今天':next.occurrence,next.location].filter(Boolean).join('・'),meta);
+                node('span','提前 '+(next.early??data.profile.early??0)+' 分鐘',meta);
+                node('span',freeMinutes===null?'空檔待確認':'空檔 '+freeMinutes+' 分鐘（未扣交通）',meta);
             }
+            const spotlight=parent.querySelector('.poster');
+            const handoff=window.nodePlanningContext;
+            let prompt;
+            const refreshPrompt=(catalog,activityFeed)=>{
+                prompt?.remove();
+                const context=buildCompanionContext(data,{handoff,catalog,activityFeed,online:navigator.onLine,demo:Boolean(ui.demoWorkspace)});
+                const contextMood=contextCompanionMood(context);
+                if(contextMood&&contextMood!==mood)ctx.react(contextMood);
+                const suggestion=companionSuggestion(context,{paused:data.profile.companionPrompt?.paused||data.profile.reminders?.muted||!data.profile.notices,
+                    history:data.profile.companionPrompt});
+                if(suggestion&&spotlight){
+                    prompt=node('aside',null,spotlight.parentElement,'node-note');
+                    spotlight.before(prompt);
+                    node('strong',suggestion.title,prompt);
+                    node('p',suggestion.body,prompt);
+                    action(prompt,suggestion.action,async()=>{
+                        if(await ctx.change(draft=>{
+                            draft.profile.companionPrompt={...draft.profile.companionPrompt,openedAt:Date.now()};
+                        },null)){
+                            if(suggestion.eventId)ui.activityId=suggestion.eventId;
+                            go(suggestion.route);
+                        }
+                    },'node-text');
+                    action(prompt,'今天略過',()=>ctx.change(draft=>{
+                        draft.profile.companionPrompt={...draft.profile.companionPrompt,dismissedDay:context.day};
+                    },'今天已略過探索提示'),'node-text');
+                }
+            };
+            refreshPrompt();
+            Promise.all([loadPlaceData(),loadActivities()]).then(([catalog,activities])=>{
+                if(spotlight?.isConnected)refreshPrompt(catalog,activities);
+            }).catch(()=>{});
+            const real=navigator.onLine&&!ui.demoWorkspace&&handoff?.evidence?.complete&&!handoff.evidence.archive&&['live','scheduled'].includes(handoff?.result?.source)&&rankForProfile(
+                {...handoff.result,arriveBy:handoff.request.arriveBy},data,{weather:buildCompanionContext(data,{handoff}).weather}
+            ).ranked[0];
+            loadPlaceData().then(catalog=>{
+                if(!spotlight.isConnected)return;
+                const interests=[...data.profile.interests,...(data.profile.recommendation?.category??[])];
+                const matches=catalog.places.find(row=>interests.some(value=>
+                    (row.type+' '+row.name+' '+row.summary).includes(value)));
+                const candidate=(real?catalog.places.find(row=>row.id===real.id):null)??matches??catalog.places.find(row=>row.id==='ceramics');
+                if(!candidate)return;
+                spotlight.querySelector('b').textContent=real?.id===candidate.id?(handoff.result.source==='scheduled'?'班表推估':'可行探索'):matches?'符合興趣的地方':'沿線地方';
+                spotlight.querySelector('h2').textContent=candidate.id==='ceramics'?'鶯歌':candidate.name;
+                spotlight.querySelector('p').textContent=real?.id===candidate.id
+                    ?'可停留 '+Math.floor(real.visitSeconds/60)+' 分鐘':'可瀏覽與收藏・交通可行性待確認';
+                if(candidate.id!=='ceramics')spotlight.querySelector('img').hidden=true;
+                const cta=spotlight.querySelector('button');
+                cta.removeAttribute('data-action');
+                cta.addEventListener('click',()=>{if(real?.id===candidate.id)go('core-recommend');else{ui.placeStation=candidate.station;go('map');}});
+            }).catch(()=>{});
+            const month=today.slice(0,7);
+            const visited=collection(data.visits.filter(record=>record.date.startsWith(month))).size;
+            const progress=parent.querySelector('.home-cards button:last-child');
+            progress.querySelector('strong').textContent=visited+' 站';
+            const meter=progress.querySelector('progress');
+            meter.max=stations.length;meter.value=visited;
+            const monthTasks=taskProgress(data.visits,month).filter(task=>task.period==='monthly');
+            node('p','月度任務 '+monthTasks.filter(task=>task.complete).length+'／'+monthTasks.length,progress);
+            const actions=node('div',null,parent,'node-local p3-actions');
+            if(!data.profile.welcomeSeen&&!data.events.length&&!data.profile.origin)action(actions,'開始使用節點',()=>go('core-welcome'),'node-action');
+            action(actions,'設定行程',()=>go('plan'),'node-text');
+            action(actions,'時間透鏡',()=>go('core-lens'),'node-text');
+            action(actions,'行程守護',()=>go('core-journeys'),'node-text');
+            action(actions,'旅行小旅伴',()=>go('core-companion'),'node-text');
+            action(actions,'個人化探索',()=>go('core-recommend'),'node-text');
             return;
         }
         if(page==='map'){
-            const geo=node('div',null,parent,'node-local node-map-layer');
-            action(geo,'開啟實際地理地圖',()=>go('core-local-places'),'node-action');
-            if(!data.profile.community)return;
-            const layer=node('section',null,parent,'node-local node-map-layer');
-            card(layer,'順路公益圖層','目前沒有已核實的場次。','lime');
-            action(layer,'查看公益圖層',()=>go('local-community'),'node-text');
+            parent.classList.add('node-local','corridor-page');
+            localPlaces(parent,ctx);
             return;
         }
         if(!['user','passport','explore'].includes(page))return;
@@ -170,12 +291,24 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{}) {
             const heading=personal?.querySelector('h2');
             if(heading&&data.profile.name)heading.textContent=data.profile.name+'的節點';
             node('h2','把日常安排好',section);
-            node('p','本機工作區 · 狀態與紀錄保存在這台裝置。',section,'node-note');
             alert(section);
-            navigationCards(section,['local-settings','local-commute','local-calendar','core-reminders','core-recommend','core-group','core-install','local-companion','local-favorites','local-journal','core-companion','local-backup'],go);
+            action(section,'重新開啟首次設定',()=>{ui.welcomeStep=0;go('core-welcome');},'node-text');
+            if(data.stationBookmarks.length){
+                const saved=card(section,'收藏站點');
+                const ids=[...data.stationBookmarks];
+                loadPlaceData().then(catalog=>{
+                    if(!saved.isConnected)return;
+                    for(const id of ids){
+                        const station=[...catalog.rail,...catalog.bus].find(row=>row.id===id);
+                        action(saved,station?.name??id,()=>{ui.placeStation=id;go('map');},'node-text');
+                    }
+                }).catch(()=>{if(saved.isConnected)node('p','站點名稱暫時無法載入',saved,'node-note');});
+                action(saved,'清除站點收藏',()=>ctx.change(d=>{d.stationBookmarks=[];},'已清除站點收藏'),'node-text');
+            }
+            navigationCards(section,['local-account','local-settings','local-commute','local-calendar','core-reminders','core-install','local-favorites','local-backup'],go);
         } else if(page==='passport'){
             node('h2','探索留下了什麼？',section);
-            navigationCards(section,['local-history','local-checkin','local-share','local-passport','local-journal','core-atlas','core-stats'],go);
+            navigationCards(section,['local-history','local-checkin','local-share','local-passport','local-memory','local-journal','core-city','core-stats','local-tasks'],go);
         } else {
             const todayTasks=taskProgress(data.visits,localDay().slice(0,7));
             const ribbon=parent.querySelector('.task-band');
@@ -187,25 +320,27 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{}) {
                 ribbon.querySelector('strong').textContent=done+'/'+todayTasks.length;
             }
             node('h2','沿途還有這些',section);
-            const routes=['local-tasks','local-activities','local-culture','local-time','core-window','core-local-places'];
+            const routes=['core-recommend','local-activities','core-window','local-culture','core-group','core-camera'];
             if(data.profile.community)routes.push('local-community');
             navigationCards(section,routes,go);
             if(!data.profile.community) action(section,'順路公益設定',()=>go('local-community'),'node-text');
         }
     }
     return {
-        render,enhance,
+        render,enhance,initialize,
+        get ready(){return ready;},
         get mood(){return ctx.mood;},
+        selectStation(id){ui.placeStation=id;},
         get calendarPlan(){return ui.calendarPlan;},
+        clearCalendarPlan(){ui.calendarPlan=null;},
         greet:()=>ctx.react('tap'),
         get data(){return data;},
         passportState:()=>{
             const complete=earnedBadges(data.visits);
             return {collected:collection(data.visits),total:stations.length,complete,enabled:true};
         },
-        openStamp(index) {
-            const ids=['taipei','yingge',null,null,'zhongli'];
-            ui.stamp=ids[index];
+        openStamp(id) {
+            ui.stamp=id;
             go('local-passport');
         },
         notifications(){
@@ -221,4 +356,12 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{}) {
         },
         roleLabel:()=>roleNames[data.profile.role]
     };
+}
+
+export function sectionOwner(page){
+    if(['core-local-places','core-atlas'].includes(page))return 'map';
+    if(['core-demo','core-journeys','core-welcome','core-lens','core-lens-route','core-lens-active','core-companion'].includes(page))return 'home';
+    if(['core-recommend','local-activities','local-culture','local-time','core-window','core-group','core-camera','local-community','local-community-detail','local-announcement'].includes(page))return 'explore';
+    if(['local-history','local-checkin','local-tasks','local-share','local-passport','local-memory','local-journal','core-city','core-stats'].includes(page))return 'passport';
+    return 'user';
 }

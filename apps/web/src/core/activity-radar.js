@@ -1,4 +1,10 @@
-import {node,field,action,formFor,card,photoData} from '../local/ui.js';
+import {activityMark} from './activity-mark.js';
+import {icon} from '../icons.js';
+import {eventTime,localEncounters,normalizeActivities} from './local-intelligence.js';
+import {calendarWindow} from './calendar-import.js';
+import {advisoryCopy,advisoryFor} from './place-intelligence.js';
+import {loadActivities,loadPlaceData} from '../repository.js';
+import {node,field,action,formFor,card,photoData,capsuleField} from '../local/ui.js';
 import {localDay,newId} from '../local/domain.js';
 import {addReviewedEvents} from './calendar-import.js';
 
@@ -7,41 +13,140 @@ export function filterActivities(items,filter,today,nowTime){
     return items.filter(item=>{
         const start=item.start?.replaceAll('/','-'),end=item.end?.replaceAll('/','-');
         return end>=today&&!(nowTime&&end===today&&item.endTime&&item.endTime<nowTime)&&(!filter.date||(start<=date&&end>=date))&&
-            (!filter.time||(item.startTime&&item.endTime&&item.startTime<=filter.time&&item.endTime>=filter.time))&&
+            (!filter.time||eventTime({...item,start,end},Date.parse(date+'T'+filter.time+':00+08:00')).state==='open')&&
             ['category','price','reservation','attendance'].every(key=>!filter[key]||item[key]===filter[key])&&
             !['cancelled','canceled','取消','postponed','延期'].includes(String(item.status).toLowerCase());
     });
 }
 export function activityFilters(parent,ctx,items,feed){
-    const panel=node('div',null,parent,'node-form');
-    const result=node('section',null,parent);
+    const banner=node('section',null,parent,'activity-cover');
+    const coverCopy=node('div',null,banner);
+    node('h3','地方偶遇',coverCopy);
+    node('p','發現通勤路上的展覽與小事',coverCopy);
+    const illustration=node('img',null,banner);illustration.src='assets/pottery-poster-480.webp';illustration.srcset='assets/pottery-poster-480.webp 1x, assets/pottery-poster-720.webp 2x';illustration.decoding='async';illustration.alt='';
+    const ribbon=node('div',null,parent,'activity-ribbon');
+    const categories=node('div',null,ribbon,'activity-chips');
+    categories.setAttribute('aria-label','活動快速分類');
+    const panel=node('dialog',null,parent,'corridor-sheet activity-filter-sheet');
+    panel.setAttribute('aria-label','活動篩選');
+    node('h3','活動篩選',panel);
+    const filterButton=action(ribbon,'篩選活動',()=>panel.showModal(),'activity-filter-button');
+    filterButton.innerHTML=icon('filter');filterButton.setAttribute('aria-label','篩選活動');
+    action(panel,'完成',()=>panel.close(),'node-action');
+    panel.addEventListener('close',()=>filterButton.focus());
+    const result=node('section',null,parent,'activity-magazine');
+    const resultsHead=node('h3','沿線活動',parent,'activity-list-heading');
+    parent.insertBefore(resultsHead,result);
     const filters={};
+    const encounters=node('details',null,parent,'activity-encounters');
+    parent.insertBefore(encounters,resultsHead);
+    const chips=[['全部','',''],['展覽','展覽',''],['市集','市集',''],['音樂','音樂節',''],['免費','','免費']]
+        .map(([label,category,price])=>{
+            const chip=action(categories,label,()=>{Object.assign(filters,{category,price});draw();},'activity-chip');
+            return {chip,category,price};
+        });
+    node('summary','地方偶遇・核對通勤與停留時間',encounters);
+    let availableOrder=[];
+    encounters.hidden=true;
+    const results=node('div',null,encounters);
+    const notes=()=>ctx.data.announcementDrafts??[];
+    loadPlaceData().then(catalog=>{
+        if(!encounters.isConnected)return;
+        const current=window.nodePlanningContext;
+        const next=calendarWindow(ctx.data)?.deadline;
+        const handoff=current?.request&&Number.isFinite(next)?{...current,request:{...current.request,
+            arriveBy:Math.min(current.request.arriveBy,next)}}:current;
+        const eligible=ctx.ui.demoWorkspace?[]:localEncounters({feed,catalog,handoff,online:navigator.onLine,
+            notices:notes(),interests:ctx.data.profile.interests,
+            stationIds:ctx.ui.placeStation?[ctx.ui.placeStation]:[...catalog.rail,...catalog.bus].map(row=>row.id)});
+        if(!eligible.length)return;
+        encounters.hidden=false;
+        availableOrder=eligible.map(row=>row.event.id);
+        draw();
+        const clock=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+        for(const option of eligible.slice(0,6)){
+            const row=card(results,option.event.title,option.place.name,'cream');
+            if(option.plan){
+                const {plan}=option;
+                node('p',(option.state==='scheduled'?'班表推估':'依有效交通資料試算')+
+                    '・可停留 '+Math.floor(plan.visitSeconds/60)+' 分・最晚 '+clock.format(plan.leaveBy)+' 離開',row);
+                node('p','估計 '+clock.format(plan.arrival)+' 抵達・出發前請重新核對。',row,'node-note');
+            }else node('p',option.reason,row,'node-note');
+            action(row,'查看活動資訊',()=>{ctx.ui.activityId=option.event.id;draw();resultsHead.scrollIntoView({block:'start'});},'node-text');
+        }
+    }).catch(()=>{if(results.isConnected)node('p','地方來源暫時無法讀取。',results,'node-note');});
+    const reset=action(ribbon,'查看全部活動',()=>{ctx.ui.activityId=null;draw();},'node-text');
+    const advanced=new Map();
     for(const [key,label,type,values] of [
         ['date','活動日期','date'],['time','活動時間','time'],
-        ['category','活動分類',null,['市集','音樂節','展覽','文化活動']],
+        ['category','活動分類',null,['市集','音樂節','展覽','文化活動','祭典','工作坊','校園活動','公益活動']],
         ['price','費用',null,['免費','付費']],['reservation','預約',null,['需要','不需要']],
         ['attendance','參與方式',null,['自由進出','完整參與']]
     ]){
-        field(panel,label,key,type?{type}:{options:[['','不限'],...values.map(v=>[v,v])]}).addEventListener('input',event=>{
+        const control=type?field(panel,label,key,{type}):capsuleField(panel,label,[['','不限'],...values.map(value=>[value,value])]);
+        advanced.set(key,control);
+        control.addEventListener('input',event=>{
             filters[key]=event.target.value;draw();
         });
     }
     function draw(){
+        reset.hidden=!ctx.ui.activityId;
+        for(const [key,control] of advanced){control.value=filters[key]??'';control.sync?.();}
+        for(const {chip,category,price} of chips)chip.setAttribute('aria-pressed',
+            String((filters.category||'')===category&&(filters.price||'')===price));
+        resultsHead.textContent=filters.category==='展覽'?'沿線展覽':'沿線活動';
         result.replaceChildren();
         const today=localDay();
         const nowTime=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(Date.now());
-        const rows=filterActivities(items,filters,today,nowTime);
+        const rows=filterActivities(normalizeActivities({...feed,items}),filters,today,nowTime).filter(item=>
+            !['ended','cancelled','conflict'].includes(eventTime(item,Date.now()).state)).filter(item=>(!ctx.ui.activityId||item.id===ctx.ui.activityId)&&!advisoryFor(ctx.data.announcementDrafts,{id:item.id,kind:'activity',day:filters.date||today}).blocks);
+        const priority=item=>availableOrder.includes(item.id)?availableOrder.indexOf(item.id):Infinity;
+        rows.sort((a,b)=>priority(a)-priority(b));
         if(!rows.length)card(result,'目前沒有可列出的活動','資料過期、條件未核實或沒有符合篩選的項目。');
         for(const item of rows){
-            const tile=card(result,item.title,[item.venue,item.start+' — '+item.end].filter(Boolean).join(' · '),'purple');
+            const tile=node('article',null,result,'activity-feature');
+            const visual=node('figure',null,tile,'activity-thumbnail');
+            const image=node('img',null,visual);
+            image.src=/陶|泥塑/.test(item.title)
+                ? 'assets/activity-pottery_workshop_'+(/泥塑/.test(item.title)?'v2':'v1')+'.webp'
+                : item.category==='市集'?'assets/activity-local_market_v1.webp':'assets/activity-urban_street_v1.webp';
+            image.alt='';image.loading='lazy';image.decoding='async';
+            node('figcaption','地方情境插畫',visual);
+            const copy=node('div',null,tile,'activity-feature-copy');
+            node('h4',item.title,copy);
+            const venue=node('p',item.venue||'場館待核對',copy,'activity-venue');
+            venue.insertAdjacentHTML('afterbegin',icon('pin'));
+            node('p',item.start+' — '+item.end,copy,'node-note');
+            tile.append(copy);
             node('p','時間 '+(item.startTime&&item.endTime?item.startTime+'–'+item.endTime:'未提供')+
-                '・費用 '+(item.price??'未知')+'・預約 '+(item.reservation??'未知')+'・'+(item.attendance??'參與方式未知'),tile,'node-note');
-            const url=node('a','官方資料來源',tile,'node-text');url.href=feed.sourceURL;
+                '・費用 '+(item.price??'未知')+'・預約 '+(item.reservation??'未知')+'・'+(item.attendance??'參與方式未知'),copy,'node-note');
+            const status=eventTime(item,Date.now()).state;
+            node('p',({open:'來源時段涵蓋目前時間',upcoming:'尚未開始',unknown:'時段未確認'})[status]??'需重新核對',copy,'activity-status');
+            if(item.admission)node('p','入場方式：'+({free:'免費入場',door:'現場購票',registration:'提前報名',reservation:'須預約',soldout:'額滿'})[item.admission],copy,'node-note');
+            const detail=node('details',null,copy,'activity-item-detail');
+            node('summary','活動詳情與來源',detail);
+            if(item.checkedAt)node('p','資料更新 '+item.checkedAt,detail,'node-note');
+            const url=node('a','官方資料來源',detail,'node-text');url.href=item.originalSource??item.source??feed.sourceURL;
             const chosen=ctx.data.activityFavorites.includes(item.id);
-            action(tile,chosen?'取消收藏活動':'收藏活動',()=>ctx.change(data=>{
+            const bookmark=action(copy,chosen?'取消收藏活動':'收藏活動',()=>ctx.change(data=>{
                 data.activityFavorites=chosen?data.activityFavorites.filter(id=>id!==item.id):[...data.activityFavorites,item.id];
-            },'活動收藏已更新'),'node-text');
-            const schedule=node('details',null,tile);node('summary','加入本機行事曆',schedule);
+            },'活動收藏已更新'),'activity-bookmark');
+            bookmark.setAttribute('aria-label',chosen?'取消收藏活動':'收藏活動');bookmark.setAttribute('aria-pressed',String(chosen));bookmark.innerHTML=icon('save');
+            if(!ctx.ui.demoWorkspace)loadPlaceData().then(catalog=>{
+                if(!detail.isConnected)return;
+                const mark=activityMark(item,catalog,ctx.data,Date.now());
+                if(!mark)return;
+                const collected=ctx.data.profile.activityMarks?.some(row=>row.id===mark.id);
+                if(collected)node('p','活動紀念章已收錄',detail,'node-note');
+                else action(detail,'收錄活動紀念章',()=>ctx.change(data=>{
+                    const verified=activityMark(item,catalog,data,Date.now());
+                    if(!verified)throw new Error('活動來源或定位證據已無法核對');
+                    const marks=data.profile.activityMarks??=[];
+                    if(!marks.some(row=>row.id===verified.id))marks.push(verified);
+                },'已收錄活動紀念章'));
+            }).catch(()=>{});
+            action(detail,'規劃共遊',()=>ctx.go('core-group'),'node-text');
+            const schedule=node('details',null,detail);node('summary','加入本機行事曆',schedule);
             const {form,finish}=formFor(schedule,'確認活動時間',values=>{
                 const date=values.get('date'),time=values.get('time'),endTime=values.get('endTime');
                 if(date<item.start.replaceAll('/','-')||date>item.end.replaceAll('/','-')||date<localDay())throw new Error('請選擇活動仍有效的日期');
@@ -58,31 +163,79 @@ export function activityFilters(parent,ctx,items,feed){
     draw();
 }
 const draftTypes=['冷門景點','地方故事','商家公告','活動海報','營業資訊修正','主題探索路線','探索心得'];
+export function draftSignals(copy){
+    return [
+        ['臨時公休',/臨時公休|暫停營業|店休/],['營業異動',/調整營業|營業時間變更/],
+        ['活動取消',/取消/],['活動延期',/延期|改期/],['額滿',/額滿|已滿/],
+        ['預約限制',/預約|限報名/],['分店差異',/分店|門市限定/]
+    ].filter(([,pattern])=>pattern.test(copy)).map(([name])=>name);
+}
 export function announcementDrafts(parent,ctx){
     const {form,finish}=formFor(parent,'儲存公告草稿',async values=>{
+        const from=values.get('appliesFrom'),through=values.get('appliesThrough');
+        if(from&&through&&through<from)throw new Error('適用截止日期須晚於或等於開始日期');
         const photo=await photoData(values.get('photo'));
+        const target=values.get('target')||'';
+        const [targetKind,targetId]=target.split(':');
         ctx.change(data=>{
             data.announcementDrafts.push({id:newId(),title:values.get('title').trim(),
                 text:values.get('copy').trim(),source:values.get('source').trim(),confirmed:false,date:values.get('date'),
+                appliesFrom:values.get('appliesFrom'),appliesThrough:values.get('appliesThrough'),targetId:targetId??'',targetKind:targetKind||'',
                 place:values.get('place').trim(),type:values.get('type'),visibility:'private',review:'draft',photo:photo??''});
             ctx.ui.announcementText='';
         },'公告草稿已儲存');
     });
-    field(form,'公告名稱','title',{required:true});field(form,'公告原文','copy',{type:'textarea',required:true,max:3000,value:ctx.ui.announcementText??''});
+    field(form,'公告名稱','title',{required:true});const copy=field(form,'公告原文','copy',{type:'textarea',required:true,max:3000,value:ctx.ui.announcementText??''});
     field(form,'草稿類型','type',{options:draftTypes.map(value=>[value,value]),value:'商家公告'});
-    field(form,'地點（選填）','place');
-    field(form,'資料日期','date',{type:'date',required:true,value:localDay()});
-    field(form,'照片（選填）','photo',{type:'file'});
+    field(form,'地點或分店名稱（保留原文）','place');
+    const target=field(form,'對應地點或活動','target',{options:[['','尚未核對']]});
+    Promise.allSettled([loadPlaceData(),loadActivities()]).then(([places,events])=>{
+        if(!target.isConnected)return;
+        if(places.status==='fulfilled')for(const place of places.value.places)node('option',place.name,target).value='place:'+place.id;
+        if(events.status==='fulfilled')for(const event of events.value.items)node('option',event.title,target).value='activity:'+event.id;
+    });
+    field(form,'來源發布日期','date',{type:'date',required:true,value:localDay()});
+    field(form,'適用起日','appliesFrom',{type:'date'});
+    field(form,'適用迄日','appliesThrough',{type:'date'});
+    const image=field(form,'照片（選填）','photo',{type:'file'});
+    const feedback=node('p',null,form,'node-note');
+    feedback.setAttribute('role','status');
+    const ocr=action(form,'從公告照片擷取文字',async()=>{
+        if(!image.files?.[0]){feedback.textContent='請先選擇一張公告照片。';return;}
+        ocr.disabled=true;
+        try{
+            const {localTextFromImage}=await import('./calendar-view.js');
+            const result=await localTextFromImage(image.files[0]);
+            if(!result?.text){feedback.textContent='目前無法擷取文字，請手動輸入。';return;}
+            copy.value=[copy.value,result.text].filter(Boolean).join('\n').slice(0,3000);
+            feedback.textContent='文字已放入草稿，請核對日期、分店及異動內容。';
+        }catch(error){feedback.textContent=error.message;}
+        finally{ocr.disabled=false;}
+    },'node-text');
     field(form,'來源網址（選填）','source',{type:'url'});
     node('p','隱私：僅存目前裝置。草稿在正式投稿前須經審查。',form,'node-note');
     finish();
     for(const item of ctx.data.announcementDrafts){
         const tile=card(parent,item.title,item.confirmed?'已由本人核對・僅供本機參考':'未核對・僅本人可見','cream');
         node('p',item.text,tile);
+        const signals=draftSignals(item.text);
+        if(signals.length)node('p','文字可能涉及：'+signals.join('、')+'。需逐項核對。',tile,'node-note');
+        if(item.appliesFrom||item.appliesThrough)node('p','適用期間：'+(item.appliesFrom||'起日未知')+' ～ '+(item.appliesThrough||'迄日未知'),tile,'node-note');
+        if(item.appliesThrough&&item.appliesThrough<localDay())node('p','適用期間已過',tile,'node-note');
+        if(item.place&&ctx.data.announcementDrafts.some(other=>other.id!==item.id&&other.place===item.place&&other.text!==item.text))
+            node('p','同地點另有不同公告，請比較原文、分店與適用日期。',tile,'node-note');
         if(item.type)node('p',item.type+'・'+item.date+(item.place?'・'+item.place:'')+'・未公開',tile,'node-note');
         if(item.photo){const photo=node('img',null,tile,'node-journal-photo');photo.src=item.photo;photo.alt='本機草稿附圖';}
         if(item.source){const link=node('a','公告來源',tile,'node-text');link.href=item.source;}
-        if(!item.confirmed)action(tile,'確認已核對原文',()=>ctx.change(d=>{d.announcementDrafts.find(x=>x.id===item.id).confirmed=true;},'已記錄人工核對'));
+        if(item.targetId){
+            const advice=advisoryFor(ctx.data.announcementDrafts,{id:item.targetId,kind:item.targetKind,day:localDay()});
+            node('p',advisoryCopy[advice.status],tile,'node-note');
+        }
+        if(!item.confirmed)action(tile,'確認已核對原文',()=>ctx.change(d=>{
+            const draft=d.announcementDrafts.find(x=>x.id===item.id);
+            draft.confirmed=true;
+            draft.reviewedAt=new Date().toISOString();
+        },'已記錄人工核對'));
         action(tile,'刪除草稿',()=>ctx.change(d=>{d.announcementDrafts=d.announcementDrafts.filter(x=>x.id!==item.id);},'草稿已刪除'),'node-text');
     }
 }

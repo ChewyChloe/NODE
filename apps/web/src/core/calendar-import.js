@@ -157,7 +157,8 @@ export function calendarWindow(data,now=Date.now()){
     const deadline=next.at-(next.early??data.profile.early??0)*minute;
     const prior=entries.map(row=>({...eventBounds(row),occurrence:row.occurrence})).filter(row=>row.start<=now&&(row.occurrence===date||row.end>now));
     const priorUnknown=prior.some(row=>row.end===null)||deadline-now>32*dayMs;
-    const beginsInside=entries.map(row=>eventBounds(row)).filter(row=>row.start>now&&row.start<=deadline&&row.end>now);
+    const beginsInside=entries.filter(row=>row.id!==next.id||row.occurrence!==next.occurrence)
+        .map(row=>eventBounds(row)).filter(row=>row.start>now&&row.start<=deadline&&row.end>now);
     const freeFrom=Math.max(now,...beginsInside.map(row=>row.end),...prior.filter(row=>row.end!==null).map(row=>row.end));
     const weekday=new Date(next.occurrence+'T12:00:00Z').getUTCDay();
     const commute=next.location&&data.routes.find(row=>row.destination===next.location&&row.days.includes(weekday));

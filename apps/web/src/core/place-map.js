@@ -1,3 +1,6 @@
+import {readDevicePosition} from './device-position.js';
+import {loadCorridorBoundary} from '../repository.js';
+import {icon} from '../icons.js';
 import {node,action} from '../local/ui.js';
 
 const size=256;
@@ -8,7 +11,7 @@ export function project({lat,lon},zoom){
     return {x:(lon+180)/360*scale,y:(1-Math.asinh(Math.tan(radians))/Math.PI)/2*scale};
 }
 
-export function placeMap(parent,{points,walks,boundary,onSelect}){
+export function placeMap(parent,{points,walks,boundary,onSelect,extraLayers=[],toolbar,initialPoint}){
     const map=node('section',null,parent,'node-real-map');
     const bar=node('div',null,map,'core-segments');
     const zoomOut=action(bar,'縮小',()=>changeZoom(-1),'node-text');
@@ -29,36 +32,66 @@ export function placeMap(parent,{points,walks,boundary,onSelect}){
     routeLayer.setAttribute('aria-hidden','true');
     surface.insertBefore(routeLayer,marks);
     const status=node('p',null,map,'node-note');status.setAttribute('role','status');
+    const reload=action(map,'重新載入地圖',()=>{
+        tiles.replaceChildren();
+        status.textContent='正在重新載入道路圖磚…';
+        reload.hidden=true;
+        paint();
+    },'node-text');
+    reload.hidden=true;
     const locationStatus=node('p',null,map,'node-note');locationStatus.setAttribute('role','status');
     const layers=node('div',null,map,'core-segments');
     const modes=new Set(['rail','bus','place','walk']);
     if(points.some(point=>point.kind==='bike'))modes.add('bike');
-    for(const [id,label] of [['rail','鐵道'],['bus','站牌'],['place','地方'],['walk','步行'],['bike','YouBike']]){
-        if(!modes.has(id))continue;
-        const control=action(layers,label,()=>{
+    const definitions=[['rail','鐵道'],['bus','站牌'],['place','地方'],['walk','步行'],['bike','YouBike']]
+        .filter(([id])=>modes.has(id)).concat(extraLayers);
+    const float=toolbar?node('div',null,map,'map-float-controls'):null;
+    const layerSheet=toolbar?node('dialog',null,map,'corridor-sheet'):null;
+    if(layerSheet){
+        layerSheet.setAttribute('aria-label','地圖圖層');
+        node('h3','地圖圖層',layerSheet);
+        layerSheet.append(layers);
+        action(layerSheet,'關閉',()=>layerSheet.close(),'node-text');
+        float.append(zoomIn,zoomOut);
+        const toggle=action(float,'圖層',()=>layerSheet.showModal(),'map-float-button');
+        toggle.innerHTML=icon('map');
+        toggle.setAttribute('aria-label','地圖圖層');
+        [zoomIn,zoomOut].forEach((button,index)=>{button.textContent=index?'−':'+';button.setAttribute('aria-label',index?'縮小':'放大');});
+    }
+    for(const [id,label] of definitions){
+        const primary={rail:['火車沿線','train'],bus:['公車','bus'],bike:['YouBike','bike'],walk:['步行','walk']}[id];
+        const control=action(toolbar&&primary?toolbar:layers,toolbar&&primary?primary[0]:label,()=>{
             if(modes.has(id))modes.delete(id);else modes.add(id);
             control.setAttribute('aria-pressed',String(modes.has(id)));
             drawMarks();
         },'node-text');
-        control.setAttribute('aria-pressed','true');
+        if(toolbar&&primary)control.insertAdjacentHTML('afterbegin',icon(primary[1]));
+        control.setAttribute('aria-pressed',String(modes.has(id)));
     }
-    action(layers,'顯示我的位置',()=>{
-        if(!navigator.geolocation){locationStatus.textContent='裝置無法定位，可手動選擇站點。';return;}
-        navigator.geolocation.getCurrentPosition(result=>{
+    const locate=action(float??layers,'顯示我的位置',()=>{
+        if(!window.nodeNative?.location&&!navigator.geolocation){locationStatus.textContent='裝置無法定位，可手動選擇站點。';return;}
+        readDevicePosition(result=>{
             if(!board.isConnected)return;
             if(result.coords.accuracy>500){locationStatus.textContent='定位精確度不足，請手動選擇站點。';return;}
             position={lat:result.coords.latitude,lon:result.coords.longitude};
             locationStatus.textContent='已定位。若記號未顯示，代表你在目前的地圖範圍外。';drawMarks();
         },()=>{locationStatus.textContent='無法定位，可繼續手動選站。';},{timeout:8000,maximumAge:10000});
     },'node-text');
-    node('p','定位只在裝置上繪出記號，不會移動圖磚請求範圍。',map,'node-note');
+    if(float){
+        locate.innerHTML=icon('pin');locate.setAttribute('aria-label','顯示我的位置');
+        float.insertBefore(locate,float.lastElementChild);
+        const about=node('details',null,map,'map-attribution');
+        node('summary','地圖資料來源',about);
+        node('p','定位只在裝置上繪出記號，不會移動圖磚請求範圍。',about,'node-note');
+    }else node('p','定位只在裝置上繪出記號，不會移動圖磚請求範圍。',map,'node-note');
     const baseAttribution=node('a','底圖：內政部國土測繪中心',map,'node-text');
     baseAttribution.href='https://wmts.nlsc.gov.tw/wmts/1.0.0/WMTSCapabilities.xml';
     const fallbackLabel=node('a','離線區界參考（2010・CC0）',map,'node-text');
     fallbackLabel.href=boundary.source;
     const attribution=node('a','步行路網 © OpenStreetMap contributors',map,'node-text');
     attribution.href='https://www.openstreetmap.org/copyright';
-    let zoom=10,center=project(origin,zoom),drag,position;
+    let zoom=initialPoint?12:10,center=project(initialPoint??origin,zoom),drag,position;
+    let boundaries=[],selectedPoint=initialPoint?.id;
     const visible=point=>{
         const world=project(point,zoom);
         return [world.x-center.x+board.clientWidth/2,world.y-center.y+board.clientHeight/2];
@@ -66,7 +99,7 @@ export function placeMap(parent,{points,walks,boundary,onSelect}){
     function drawMarks(){
         marks.replaceChildren();routeLayer.replaceChildren();boundaryLayer.replaceChildren();
         boundaryLayer.setAttribute('viewBox','0 0 '+board.clientWidth+' '+board.clientHeight);
-        for(const feature of boundary.features){
+        for(const feature of boundaries){
             const geometry=feature.geometry;
             const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;
             for(const polygon of polygons)for(const ring of polygon){
@@ -82,15 +115,55 @@ export function placeMap(parent,{points,walks,boundary,onSelect}){
             routeLayer.append(line);
         }
         const items=position?[...points,{...position,kind:'self',name:'我的位置'}]:points;
+        const clusters=new Map();
+        const placeFilters=['indoor','favorite','visited'].filter(id=>modes.has(id));
         for(const point of items){
-            if(point.kind!=='self'&&!modes.has(point.kind))continue;
+            const visibleLayer=point.kind==='place'&&placeFilters.length
+                ? point.layers?.some(id=>placeFilters.includes(id))
+                : modes.has(point.kind)||point.layers?.some(id=>modes.has(id));
+            if(point.kind!=='self'&&!visibleLayer)continue;
             const [x,y]=visible(point);
             if(x<0||x>board.clientWidth||y<0||y>board.clientHeight)continue;
-            const marker=action(marks,point.kind==='self'?'你':({'rail':'站','bus':'公','bike':'車','place':'地'}[point.kind]??'地'),()=>{
-                if(point.kind!=='self')onSelect(point);
-            },'node-geo-marker');
-            marker.dataset.kind=point.kind;
-            marker.title=point.name;marker.setAttribute('aria-label',point.name);marker.style.left=x+'px';marker.style.top=y+'px';
+            if(['place','event','community'].includes(point.kind)){
+                const cell=zoom<13?Math.floor(x/42)+':'+Math.floor(y/42):point.lat.toFixed(5)+':'+point.lon.toFixed(5);
+                if(!clusters.has(cell))clusters.set(cell,[]);
+                clusters.get(cell).push({point,x,y});
+            }else marker(point,x,y);
+        }
+        for(const cluster of clusters.values()){
+            const {point,x,y}=cluster[0];
+            if(cluster.length===1){marker(point,x,y);continue;}
+            const control=action(marks,String(cluster.length),()=>{
+                if(zoom<13){
+                    zoom=Math.min(14,zoom+2);
+                    center=project(point,zoom);
+                    paint();
+                    return;
+                }
+                const dialog=node('dialog',null,map,'corridor-sheet');
+                dialog.setAttribute('aria-label','同一位置的活動與地方');
+                node('h3','同一位置的活動與地方',dialog);
+                for(const item of cluster)action(dialog,item.point.name,()=>{dialog.close();onSelect(item.point);},'node-text');
+                action(dialog,'關閉',()=>dialog.close(),'node-text');
+                dialog.addEventListener('close',()=>{dialog.remove();control.focus();},{once:true});
+                dialog.showModal();
+            },'node-geo-marker node-geo-cluster');
+            control.setAttribute('aria-label','顯示 '+cluster.length+' 個地方或活動');
+            if(cluster.some(item=>item.point.layers?.includes('favorite')))control.dataset.saved='true';
+            control.style.left=x+'px';control.style.top=y+'px';
+        }
+        function marker(point,x,y){
+            const label=({rail:'站',bus:'公',bike:'車',place:'地',event:'活',community:'益',self:'你'})[point.kind]??'地';
+            const control=action(marks,label,()=>{if(point.kind!=='self')onSelect(point);},'node-geo-marker');
+            control.dataset.kind=point.kind;
+            if(toolbar&&point.kind==='rail'&&selectedPoint===point.id){
+                control.dataset.selected='true';
+                node('span',point.name.replace(/車站$/,'')||point.name,control,'map-station-label');
+            }
+            if(point.layers?.includes('favorite'))control.dataset.saved='true';
+            control.title=point.name;
+            control.setAttribute('aria-label',point.name);
+            control.style.left=x+'px';control.style.top=y+'px';
         }
     }
     function paint(){
@@ -107,7 +180,12 @@ export function placeMap(parent,{points,walks,boundary,onSelect}){
                 const tile=tiles.querySelector('[data-tile="'+key+'"]')??node('img',null,tiles,'node-geo-tile');
                 if(!tile.dataset.tile){
                     tile.alt='';tile.dataset.tile=key;tile.draggable=false;
-                    tile.addEventListener('error',()=>{status.textContent='部分道路圖磚無法載入，已保留 2010 區界底圖、站點及步行資料。';});
+                    tile.addEventListener('error',()=>{
+                        if(!tile.isConnected)return;
+                        status.textContent='部分道路圖磚無法載入，仍可查看站點及步行資料。';
+                        reload.hidden=false;
+                    });
+                    tile.addEventListener('load',()=>{if(status.textContent==='正在重新載入道路圖磚…')status.textContent='';});
                     tile.src='https://wmts.nlsc.gov.tw/wmts/EMAP6_OPENDATA/default/GoogleMapsCompatible/'+zoom+'/'+y+'/'+((x%2**zoom+2**zoom)%2**zoom);
                 }
                 tile.style.left=x*size-x0+'px';tile.style.top=y*size-y0+'px';
@@ -144,4 +222,17 @@ export function placeMap(parent,{points,walks,boundary,onSelect}){
         paint();
     });
     resize.observe(board);
+    loadCorridorBoundary().then(features=>{
+        if(!map.isConnected)return;
+        boundaries=features;
+        if(board.clientWidth)drawMarks();
+    }).catch(()=>{
+        fallbackLabel.textContent='2010 區界暫時無法載入';
+    });
+    if(float){
+        map.querySelector('.map-attribution').append(baseAttribution,fallbackLabel,attribution,bar);
+        status.classList.add('map-status');locationStatus.classList.add('map-location-status');
+    }
+    return {setPoints(next){points=next;if(board.clientWidth)drawMarks();},
+        focus(point){selectedPoint=point.id;center=project(point,zoom);if(board.clientWidth)paint();}};
 }

@@ -1,4 +1,6 @@
-import {node,action,field,formFor,card} from '../local/ui.js';
+import {meetingOptions,setMeetingConsent,sharedMeeting} from './meeting.js';
+import {sampleScenario} from '../planning/scenario.js';
+import {node,action,field,formFor,card,capsuleField} from '../local/ui.js';
 import {dayAt,localDay,newId,stations} from '../local/domain.js';
 
 export function groupIntersection(participants){
@@ -15,17 +17,53 @@ export function rankMeetingPoints(participants,candidates){
             difference:Math.max(...times)-Math.min(...times)}];
     }).sort((a,b)=>a.worst-b.worst||a.difference-b.difference||a.total-b.total);
 }
+const stationId=value=>['ncu','中央大學','國立中央大學'].includes(value.trim())?'ncu':stations.find(row=>[row.id,row.name,row.name.replace('車站','')].includes(value.trim()))?.id??null;
+export const meetingMembers=rows=>(rows??[]).filter(row=>!["left","withdrawn","blocked"].includes(row.consent))
+    .map(row=>({...row,origin:stationId(row.origin),destination:stationId(row.destination),
+        modes:(row.mode||"rail,bus").split(","),detour:row.detour===""?Infinity:Number(row.detour??40),
+        maxWalkMeters:row.walk?Number(row.walk):null,maxFare:row.fare?Number(row.fare):null}));
 export function groupPlan(parent,ctx){
-    const state=ctx.ui.groupPlan??={participants:[],candidates:[],votes:{},tasks:[]};
+    const demo=ctx.ui.demoWorkspace;
+    const key=demo?'demoGroupPlan':'groupPlan';
+    const state=ctx.ui[key]??={participants:[],candidates:[],votes:{},tasks:[]};
     const display=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short'});
-    const window=groupIntersection(state.participants);
-    card(parent,'共遊空檔',window?display.format(window.start)+' – '+display.format(window.end)+'・'+window.minutes+' 分，尚未扣除各自交通':
+    const overlap=groupIntersection(state.participants);
+    card(parent,'共遊空檔',overlap?display.format(overlap.start)+' – '+display.format(overlap.end)+'・'+overlap.minutes+' 分，尚未扣除各自交通':
         '請新增參與者；沒有交集時不提供活動建議。','lime');
-    node('p','本頁資料留在目前工作階段。移動時間是參與者輸入的估計。',parent,'node-note');
+    node('p','本頁資料留在目前工作階段。下方手動估算僅供比較。',parent,'node-note');
     const edit=state.participants.find(row=>row.id===state.edit);
+    const active=state.participants.filter(row=>!['left','withdrawn','blocked'].includes(row.consent));
+    const scenario=demo&&sampleScenario(demo.date);
+    const handoff=!demo&&navigator.onLine?window.nodePlanningContext:null;
+    const now=demo?dayAt(demo.date,'10:00'):Date.now();
+    if(demo&&!state.participants.length)action(parent,'載入兩位示意好友',()=>{
+        state.participants=['小禾','小岑'].map((name,index)=>({id:'demo-friend-'+index,name,date:demo.date,start:'10:00',
+            end:index?'12:55':'13:00',origin:'taipei',destination:'ncu',mode:'rail,bus',detour:'40',consent:'invited'}));
+        ctx.redraw();
+    });
+    const duration=capsuleField(parent,'一起探索多久',[['15','15 分鐘'],['20','20 分鐘'],['30','30 分鐘'],['60','1 小時']],String(state.stayMinutes??20));
+    duration.addEventListener('change',()=>{state.stayMinutes=Number(duration.value);state.votes={};ctx.redraw();});
+    const proposals=meetingOptions(meetingMembers(active),scenario||handoff?.evidence,{now,demo:!!demo,stayMinutes:state.stayMinutes??20});
+    const heading=card(parent,'順路共遊提案',demo?'示意好友與班次':'本機好友邀請 · 未連線分享','lime');
+    for(const proposal of proposals){
+        const tile=card(heading,proposal.title,display.formatRange(proposal.start,proposal.end)+' · '+(demo?'示意':proposal.source==='scheduled'?'班表':'即時快照'),'cream');
+        for(const trip of proposal.trips){
+            const person=active.find(row=>row.id===trip.memberId);
+            node('p',person.name+' · '+display.format(trip.departure)+' 出發 · '+display.format(trip.leaveBy)+' 前離開 · 繞路 '+Math.ceil(trip.detour)+' 分鐘 · 車資 '+(trip.fare??'待確認')+' · 步行 '+(trip.walkMeters===null?'待確認':trip.walkMeters+' 公尺'),tile);
+            action(tile,person.name+' 投這一站',()=>{state.votes[person.id]=proposal.id;ctx.redraw();},'node-text');
+        }
+        node('p',Object.values(state.votes).filter(value=>value===proposal.id).length+' 票',tile);
+        const shared=sharedMeeting(proposal);
+        node('p','邀請預覽 · '+(stations.find(row=>row.id===shared.station)?.name??shared.station)+' · '+display.formatRange(shared.startsAt,shared.endsAt),tile,'node-note');
+    }
+    if(!proposals.length)node('p','待全員接受邀請，並取得雙方均可往返的有效班次。',heading,'node-note');
+    if(active.length>=2)action(heading,'依目前交通重新規劃',()=>{state.votes={};ctx.redraw();},'node-text');
+
     const {form,finish}=formFor(parent,edit?'更新參與者':'新增參與者',values=>{
         if(values.get('start')>=values.get('end'))throw new Error('結束時間須晚於開始時間');
-        const row={id:edit?.id??newId(),...Object.fromEntries(values)};
+        const row={id:edit?.id??newId(),...Object.fromEntries(values),consent:'invited'};
+        for(const key of ['detour','walk','fare'])if(row[key]!==''&&(!Number.isFinite(Number(row[key]))||Number(row[key])<0))
+            throw new Error('請輸入非負的繞路、步行與預算');
         state.participants=state.participants.filter(item=>item.id!==row.id).concat(row);
         if(edit){
             for(const candidate of state.candidates)delete candidate.minutes[row.id];
@@ -41,14 +79,32 @@ export function groupPlan(parent,ctx){
     for(const [key,label] of [['origin','出發地'],['destination','目的地'],['interest','探索偏好']]){
         field(form,label,key,{required:key!=='interest'});
     }
+    field(form,'交通方式','mode',{options:[['rail,bus','鐵路與公車'],['rail','鐵路'],['bus','公車'],['rail,bus,bike','鐵路、公車與自行車']]});
+    field(form,'最多繞路（分鐘）','detour',{type:'number',value:'40',required:true});
+    field(form,'步行上限（公尺，選填）','walk',{type:'number'});
+    field(form,'車資上限（元，選填）','fare',{type:'number'});
     if(edit)for(const item of form.elements){if(item.name&&edit[item.name])item.value=edit[item.name];}
     finish();
     for(const person of state.participants){
+        if(!active.includes(person)){
+            card(parent,person.name,({left:'已退出',withdrawn:'已撤回授權',blocked:'已封鎖'})[person.consent],'cream');
+            continue;
+        }
         const tile=card(parent,person.name,person.date+' '+person.start+'–'+person.end+'・'+person.origin+' → '+person.destination+(person.interest?'・'+person.interest:''),'cream');
+        if(person.consent==='invited')action(tile,'接受 '+person.name+' 的本機邀請',()=>{setMeetingConsent(state,person.id,'accepted');ctx.redraw();});
+        for(const [status,label] of [['withdrawn','撤回授權'],['left','退出共遊'],['blocked','封鎖']])
+            action(tile,label,()=>{setMeetingConsent(state,person.id,status);ctx.redraw();},'node-text');
+        action(tile,'檢舉',()=>{
+            (state.reports??=[]).push({memberId:person.id,at:Date.now(),status:'local-draft'});
+            ctx.redraw();
+        },'node-text');
+        if(state.reports?.some(report=>report.memberId===person.id))node('p','已建立本機檢舉草稿',tile,'node-note');
         action(tile,'修改時段',()=>{state.edit=person.id;ctx.redraw();},'node-text');
         action(tile,'移除參與者',()=>{state.participants=state.participants.filter(x=>x.id!==person.id);delete state.votes[person.id];ctx.redraw();},'node-text');
     }
-    if(!window)return;
+    if(!overlap||demo||active.length!==state.participants.length)return;
+    node('h3','手動估算',parent);
+    node('p','以下估計只供比較。可行性請依上方交通提案。',parent,'node-note');
     const {form:cost,finish:add}=formFor(parent,'加入集合點比較',values=>{
         const station=values.get('station');
         const activity=values.get('activity').trim();

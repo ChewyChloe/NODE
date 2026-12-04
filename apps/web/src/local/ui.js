@@ -11,6 +11,22 @@ export function action(parent,label,fn,cls='node-action') {
     button.addEventListener('click',fn);
     return button;
 }
+export function sheetHandle(sheet){
+    const handle=action(sheet,'',()=>sheet.close(),'node-sheet-handle');
+    handle.setAttribute('aria-label','收合面板');
+    let start=null;
+    handle.addEventListener('pointerdown',event=>{
+        if(!event.isPrimary||event.button!==0)return;
+        handle.setPointerCapture(event.pointerId);
+        start=event.clientY;
+    });
+    handle.addEventListener('pointerup',event=>{
+        if(start!==null&&event.clientY-start>=45&&sheet.open)sheet.close();
+        start=null;
+    });
+    handle.addEventListener('pointercancel',()=>{start=null;});
+    return handle;
+}
 export function field(form,label,name,{type='text',value='',options,required=false,max=200}={}) {
     const wrap=node('label',label,form,'node-field');
     const input=node(options?'select':type==='textarea'?'textarea':'input',null,wrap);
@@ -75,4 +91,42 @@ export function download(blob,name) {
     const anchor=node('a',null,document.body);
     anchor.href=url;anchor.download=name;anchor.click();anchor.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+// The backing field keeps the selected ID available to existing filter functions.
+export function capsuleField(parent,label,options,initial=''){
+    const group=node('fieldset',null,parent,'mobile-pill-field');
+    node('legend',label,group);
+    const list=node('div',null,group,'mobile-pill-options');
+    const field=node('input',null,group);
+    field.type='hidden';field.value=initial;
+    const buttons=options.map(([id,title])=>[id,action(list,title,()=>{
+        field.value=id;
+        field.sync();
+        field.dispatchEvent(new Event('change',{bubbles:true}));
+        field.dispatchEvent(new Event('input',{bubbles:true}));
+    },'mobile-pill-option')]);
+    field.sync=()=>buttons.forEach(([id,button])=>button.setAttribute('aria-pressed',String(field.value===id)));
+    field.sync();
+    return field;
+}
+
+export function distanceField(parent,label,limits,initial){
+    const row=node('label',null,parent,'mobile-distance-field');
+    node('span',label,row);
+    const input=node('input',null,row);
+    input.type='range';input.min='0';input.max=String(limits.length-1);input.step='1';
+    input.value=String(Math.max(0,limits.findIndex(([id])=>id===initial)));
+    const output=node('output',null,row);
+    const field=node('input',null,parent);
+    field.type='hidden';
+    function update(){
+        const [id,title]=limits[Number(input.value)];
+        output.textContent=title;field.value=id;
+        input.setAttribute('aria-valuetext',title);
+    }
+    input.addEventListener('input',update);
+    input.addEventListener('change',()=>field.dispatchEvent(new Event('change',{bubbles:true})));
+    update();
+    return field;
 }

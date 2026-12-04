@@ -33,5 +33,4 @@ export function avatarSettings(parent,ctx){
     });
     field(form,'選擇大頭貼照片','avatar',{type:'file',required:true});
     finish();
-    node('p','照片以圓形置中顯示，保存在這台裝置。',settings,'node-note');
 }

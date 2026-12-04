@@ -1,0 +1,160 @@
+{
+  "source": "交通部觀光署",
+  "sourceURL": "https://data.gov.tw/dataset/7778",
+  "license": "政府資料開放授權條款第 1 版（觀光署供應資料）",
+  "retrievedAt": "2026-12-03T22:35:03+08:00",
+  "items": [
+    {
+      "id": "tour-event_382000000a_003888",
+      "title": "2026臺灣國際陶藝雙年展",
+      "start": "2026-07-30",
+      "end": "2026-12-27",
+      "status": "scheduled",
+      "venue": "鶯歌陶瓷博物館",
+      "placeId": "ceramics",
+      "category": "展覽",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-06-12T06:21:04+08:00",
+      "providerWindow": {
+        "from": "2026-07-30T16:00:00+08:00",
+        "to": "2026-12-27T15:59:59+08:00"
+      },
+      "sourceAddress": "新北市立鶯歌陶瓷博物館 3樓特展室",
+      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "price": null
+    },
+    {
+      "id": "tour-event_382000000a_004106",
+      "title": "形象與意境：泥塑的藝術語言-臺灣陶瓷雕塑學會聯展",
+      "start": "2026-11-12",
+      "end": "2026-12-13",
+      "status": "scheduled",
+      "venue": "鶯歌陶瓷博物館",
+      "placeId": "ceramics",
+      "category": "展覽",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-11-13T09:28:32+08:00",
+      "providerWindow": {
+        "from": "2026-11-12T16:00:00+08:00",
+        "to": "2026-12-13T15:59:59+08:00"
+      },
+      "sourceAddress": "文化路200號(鶯歌陶瓷博物館-陽光特展室)",
+      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "price": null
+    },
+    {
+      "id": "tour-event_382000000a_004127",
+      "title": "府中15十五週年館慶「1 5ee More」",
+      "start": "2026-11-30",
+      "end": "2026-12-31",
+      "status": "scheduled",
+      "venue": "府中15新北市動畫故事館暨新北市紀錄片放映院",
+      "placeId": "tour-attraction_382000000a_112404",
+      "category": "文化活動",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-11-27T07:40:42+08:00",
+      "providerWindow": {
+        "from": "2026-11-30T16:00:00+08:00",
+        "to": "2026-12-31T15:59:59+08:00"
+      },
+      "sourceAddress": "府中路15號",
+      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "price": null
+    },
+    {
+      "id": "tour-event_382000000a_004082",
+      "title": "2026幻旅林園",
+      "start": "2026-11-13",
+      "end": "2026-12-13",
+      "status": "scheduled",
+      "venue": "林本源園邸",
+      "placeId": "tour-attraction_382000000a_109673",
+      "category": "展覽",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-10-30T03:15:12+08:00",
+      "providerWindow": {
+        "from": "2026-11-13T16:00:00+08:00",
+        "to": "2026-12-13T15:59:59+08:00"
+      },
+      "sourceAddress": "國定古蹟林本源園邸",
+      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "price": null
+    },
+    {
+      "id": "tour-event_382000000a_004068",
+      "title": "2026新北歡樂耶誕城",
+      "start": "2026-11-12",
+      "end": "2026-12-27",
+      "status": "scheduled",
+      "venue": "",
+      "placeId": null,
+      "category": "祭典",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-10-30T02:47:15+08:00",
+      "providerWindow": {
+        "from": "2026-11-12T16:00:00+08:00",
+        "to": "2026-12-27T15:59:59+08:00"
+      },
+      "sourceAddress": "",
+      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "price": null
+    },
+    {
+      "id": "tour-event_376430000a_007145",
+      "title": "《2026永續光環境創意展》",
+      "start": "2026-12-04",
+      "end": "2027-03-01",
+      "status": "scheduled",
+      "venue": "中原文創園區10倉、戶外展區",
+      "placeId": null,
+      "category": "展覽",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-11-25T15:23:25+08:00",
+      "providerWindow": {
+        "from": "2026-12-04T00:00:00+08:00",
+        "to": "2027-03-01T23:59:59+08:00"
+      },
+      "sourceAddress": "中原文創園區10倉、戶外展區",
+      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "price": null
+    },
+    {
+      "id": "tour-event_376430000a_007114",
+      "title": "2026天光威購節",
+      "start": "2026-10-24",
+      "end": "2026-12-20",
+      "status": "scheduled",
+      "venue": "中壢銀河廣場（九和一街35號）",
+      "placeId": null,
+      "category": "地方活動",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-11-02T15:42:20+08:00",
+      "providerWindow": {
+        "from": "2026-10-24T00:00:00+08:00",
+        "to": "2026-12-20T23:59:59+08:00"
+      },
+      "sourceAddress": "中壢銀河廣場（九和一街35號）",
+      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "price": null
+    },
+    {
+      "id": "tour-event_376430000a_007147",
+      "title": "流動的空間—2026水彩的可能桃園水彩藝術展",
+      "start": "2026-12-04",
+      "end": "2026-12-27",
+      "status": "scheduled",
+      "venue": "桃園市政府文化局第一、二展覽室及2、3樓畫廊 (縣府路21號)",
+      "placeId": null,
+      "category": "展覽",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-11-27T17:33:43+08:00",
+      "providerWindow": {
+        "from": "2026-12-04T00:00:00+08:00",
+        "to": "2026-12-27T23:59:59+08:00"
+      },
+      "sourceAddress": "桃園市政府文化局第一、二展覽室及2、3樓畫廊 (縣府路21號)",
+      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "price": null
+    }
+  ]
+}

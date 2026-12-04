@@ -16,7 +16,7 @@ export function badgeDetail(parent,{asset,ctx,source,preview=false,today=localDa
     if(state.status==='HIDDEN'&&!preview)return tile;
     if(canUseArtwork(asset,preview)){
         const image=node('img',null,tile,'badge-image');image.alt='';image.src=source;
-    }else node('p','素材待視覺確認',tile);
+    }
     if(!state.rule)return tile;
     node('p',state.rule.label,tile);
     if(state.rule.period)node('p',state.rule.period.start+' 至 '+state.rule.period.end,tile);

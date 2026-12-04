@@ -4,8 +4,8 @@ export const preferenceOptions={
     food:['任何','素食','咖啡','地方小吃'],transport:['不限','rail','bus','walk'],
     setting:['不限','室內','戶外'],crowd:['不限','人少','可短等']
 };
-export function rankExploration(result,{now=Date.now(),demo=false,preferences={},session={},visits=[],favorites=[],taskIds=[],feedback=[],recent=[],random}={}){
-    if(result?.status!=='feasible'||(result.source==='fixture'?!demo:result.source!=='live'||
+export function rankExploration(result,{now=Date.now(),demo=false,preferences={},session={},visits=[],favorites=[],taskIds=[],feedback=[],recent=[],blockedPlaces=[],weather=null,allowScheduled=false,learnedTags={},random}={}){
+    if(result?.status!=='feasible'||(result.source==='fixture'?!demo:!['live',...(allowScheduled?['scheduled']:[])].includes(result.source)||
         !Number.isFinite(result.asOf)||result.asOf>now||!Number.isFinite(result.validUntil)||result.validUntil<=now)){
         return {ranked:[],excluded:[],reason:result?.reason??'目前沒有有效的可行交通方案'};
     }
@@ -18,10 +18,14 @@ export function rankExploration(result,{now=Date.now(),demo=false,preferences={}
     for(const candidate of result.recommendations){
         const reason=[];
         const id=candidate.id;
+        if(blockedPlaces.includes(id))reason.push('本機公告有異動或衝突，暫停推薦');
         if(!candidate.legs?.length||!Number.isFinite(result.arriveBy)||candidate.arrival>result.arriveBy||
             candidate.leave>candidate.leaveBy||!Number.isFinite(candidate.arrival)||!(candidate.visitSeconds>0)||
             (result.source==='live'&&candidate.legs[0].depart+60000<=now))reason.push('班次、離開時間或期限已失效');
-        if(candidate.safety==='blocked'||candidate.openState!=='confirmed'||candidate.risk==='elevated')reason.push('營業或交通安全條件未通過');
+        if(weather?.rain==='rain'&&weather.station===candidate.station&&weather.validUntil>now&&candidate.setting==='戶外')
+            reason.push('該站降雨，改看室內選擇');
+        const canConsiderHours=candidate.openState==='confirmed'||allowScheduled&&result.source==='scheduled'&&candidate.openState==='scheduled';
+        if(candidate.safety==='blocked'||!canConsiderHours||candidate.risk==='elevated')reason.push('營業或交通安全條件未通過');
         if(candidate.charity&&!preferences.community)reason.push('未開啟公益推薦');
         if(Number.isFinite(cap)&&(!Number.isFinite(candidate.price)||candidate.price>cap))reason.push('費用未知或超出預算');
         if(Number.isFinite(walkCap)&&(!Number.isFinite(candidate.walkMeters)||candidate.walkMeters>walkCap))reason.push('步行距離未知或超出偏好');
@@ -37,14 +41,16 @@ export function rankExploration(result,{now=Date.now(),demo=false,preferences={}
         const firstStation=!visitedStations.has(candidate.station);
         const firstPlace=!visitedPlaces.has(id);
         const task=taskIds.some(taskId=>candidate.taskIds?.includes(taskId));
+        const learned=tags.reduce((sum,tag)=>sum+Math.min(3,learnedTags[tag]??0),0);
         const familiar=(saved?4:0)+(firstPlace?0:4)+matches.length*3;
         const novelty=(firstStation?4:0)+(firstPlace?4:0)+(candidate.lowProfile===true?2:0);
-        let score=2*Math.min(1,candidate.visitSeconds/3600)+(100-mode)/100*familiar+mode/100*novelty+(task?2:0);
+        let score=2*Math.min(1,candidate.visitSeconds/3600)+(100-mode)/100*familiar+mode/100*novelty+(task?2:0)+Math.min(6,learned);
         if(preferences.setting&&preferences.setting===candidate.setting)score+=2;
         if(preferences.food&&preferences.food===candidate.food)score+=2;
         if(preferences.crowd&&preferences.crowd===candidate.crowd)score+=2;
         if(recent.includes(id))score-=12;
-        const reasons=['已通過抵達期限檢查'];
+        const reasons=[result.source==='scheduled'?'依班表通過抵達期限檢查，出發前須重查':'已通過抵達期限檢查'];
+        if(learned)reasons.push('符合已同意使用的本機收藏與造訪偏好');
         if(saved)reasons.push('已收藏');
         if(firstStation)reasons.push('沒有本站的定位造訪紀錄');
         if(matches.length)reasons.push('符合興趣：'+matches.join('、'));

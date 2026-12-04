@@ -37,6 +37,17 @@ export function camera(parent,ctx){
         metadata={photoSource:source,photoTime:new Date().toISOString()};
         status.textContent='可裁切或旋轉，再存入日誌。';
     }
+    if(window.nodeNative?.photo){
+        for(const [label,source] of [['開啟相機','camera'],['從相簿選擇','upload']]){
+            action(row,label,async()=>{
+                stop();const token=request;
+                try{
+                    const data=await window.nodeNative.photo(source);
+                    if(data)await load(data,source,token);
+                }catch{if(token===request)status.textContent='未取得照片，可重試或改用上傳。';}
+            });
+        }
+    }else{
     action(row,'開啟相機',async()=>{
         stop();const token=request;
         if(!navigator.mediaDevices?.getUserMedia){status.textContent='這個網址或裝置無法使用相機，請上傳照片。';return;}
@@ -52,6 +63,7 @@ export function camera(parent,ctx){
         stop();try{await load(data,'camera',request);}catch{status.textContent='無法讀取相機照片。';}
     });
     action(row,'關閉相機',stop,'node-text');
+    }
     const upload=field(parent,'上傳照片','image',{type:'file'});
     upload.addEventListener('change',async()=>{
         stop();const token=request;
@@ -66,11 +78,11 @@ export function camera(parent,ctx){
     const slider=range(parent,'置中裁切',100,{min:100,max:300},n=>n+'%',value=>{zoom=value/100;refresh();});
     action(parent,'旋轉 90 度',()=>{turns=(turns+1)%4;refresh();},'node-text');
     action(parent,'移除照片',()=>{stop();image=null;metadata=null;photo.removeAttribute('src');photo.hidden=true;upload.value='';status.textContent='已移除尚未儲存的照片。';},'node-text');
-    const {form,finish}=formFor(parent,'存入照片日誌',values=>{
+    const {form,finish}=formFor(parent,'存入照片日誌',async values=>{
         if(!image)throw new Error('請先拍照或上傳照片');
         const station=values.get('station'),place=values.get('place');
         if(place&&!places.some(p=>p.id===place&&p.station===station))throw new Error('景點與站點不一致');
-        if(ctx.change(d=>d.entries.push({id:newId(),date:localDay(),station,place,type:places.find(p=>p.id===place)?.type??'車站',
+        if(await ctx.change(d=>d.entries.push({id:newId(),date:localDay(),station,place,type:places.find(p=>p.id===place)?.type??'車站',
             text:values.get('text').trim(),photo:photo.src,...metadata}),'照片已存入本機日誌')){
             ctx.ui.journalFilter={};stop();ctx.go('local-journal');
         }

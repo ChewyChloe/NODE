@@ -54,7 +54,7 @@ export function reminderCenter(parent,ctx){
         }
     }
     let tick;
-    function update(){
+    async function update(){
         if(!pane.isConnected){clearInterval(tick);return;}
         for(const item of pane.querySelectorAll('[data-countdown]')){
             const seconds=Math.ceil((Number(item.dataset.countdown)-Date.now())/1000);
@@ -66,13 +66,17 @@ export function reminderCenter(parent,ctx){
             .find(item=>!ctx.data.reminderHistory.some(row=>row.id===item.id));
         if(!due||ctx.data.reminderHistory.some(row=>Date.now()-row.at<prefs.frequency*60000))return;
         clearInterval(tick);
-        const committed=ctx.change(draft=>{draft.reminderHistory=[...draft.reminderHistory.slice(-99),{id:due.id,title:due.title,at:Date.now()}];},due.title);
+        const committed=await ctx.change(draft=>{draft.reminderHistory=[...draft.reminderHistory.slice(-99),{id:due.id,title:due.title,at:Date.now()}];},due.title);
         if(committed&&globalThis.Notification?.permission==='granted'){
             try{new Notification('節點行程提醒',{body:due.title});}catch{/* Some mobile browsers only permit a service-worker notification. */}
         }
     }
     tick=setInterval(update,1000);
     queueMicrotask(update);
+    const optionalPaused=ctx.data.profile.companionPrompt?.paused===true;
+    action(parent,optionalPaused?'恢復首頁探索提示':'暫停首頁探索提示',()=>ctx.change(draft=>{
+        draft.profile.companionPrompt={...draft.profile.companionPrompt,paused:!optionalPaused};
+    },optionalPaused?'已恢復首頁探索提示':'已暫停首頁探索提示'),'node-text');
     const {form,finish}=formFor(parent,'儲存提醒設定',values=>{
         ctx.change(d=>{d.profile.reminders={muted:values.has('muted'),lead:Number(values.get('lead')),frequency:Number(values.get('frequency'))};},'提醒設定已儲存');
     });
@@ -82,5 +86,11 @@ export function reminderCenter(parent,ctx){
     }
     finish();
     const history=node('details',null,parent,'node-card cream');node('summary','本機提醒歷史',history);
-    for(const item of [...ctx.data.reminderHistory].reverse())node('p',item.title+'・'+new Date(item.at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}),history);
+    for(const item of [...ctx.data.reminderHistory].reverse()){
+        const line=node('p',item.title+'・'+new Date(item.at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}),history);
+        if(item.journeyId&&item.read===false)action(line,'標為已讀',()=>ctx.change(data=>{
+            const row=data.reminderHistory.find(entry=>entry.id===item.id);
+            if(row)row.read=true;
+        },'已標為已讀'),'node-text');
+    }
 }

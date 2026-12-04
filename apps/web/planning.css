@@ -344,3 +344,231 @@
 .plan-step:nth-child(n+5):not(:last-child):not([data-mode="visit"]) summary {
     padding-block: 1.1cqw;
 }
+
+.station-detail {padding: .4rem .75rem 1rem}
+.station-heading {display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.station-heading h2 {font-size:clamp(1.45rem,6cqw,2.2rem)}
+.station-heading button,.station-key-stops button {display:inline-flex;align-items:center;gap:.3rem;margin:0;padding:.5rem .7rem}
+.station-detail .icon {width:1.25em;height:1.25em;flex:none;vertical-align:middle}
+.station-hero {position:relative;isolation:isolate;overflow:hidden;margin:.45rem 0 .7rem;padding:.75rem;
+    border-radius:22px;background:#e5d7fb;min-height:148px}
+.station-hero p {font-size:.8rem;margin:0;font-weight:800;color:#4c4268}
+.station-hero button {position:relative;z-index:1;font-size:.78rem;padding-inline:.75rem}
+.station-landmarks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:.2rem 0 0;
+    padding:0;width:81%;position:relative;isolation:isolate;text-align:center}
+.station-landmarks::before {content:'';position:absolute;background:#ab94ef;transform:rotate(-11deg);
+    height:5px;border-radius:10px;left:10%;right:12%;top:48%;z-index:-1}
+.station-landmarks li {display:grid;justify-items:center;align-self:end;font-size:.67rem;line-height:1.15}
+.station-landmarks li:nth-child(2){transform:translateY(-7px)}
+.station-landmarks li:nth-child(3){transform:translateY(-14px)}
+.station-landmarks img {width:100%;height:clamp(27px,11cqw,60px);object-fit:contain}
+.station-buddy {position:absolute;right:0;bottom:-8%;width:30%;max-width:130px;z-index:-1}
+.station-transfer-intro {padding:.7rem .8rem;background:#fff8f1;border-radius:19px}
+.station-transfer-intro h3,.station-bus-card h3 {margin:0;font-size:clamp(1rem,4.85cqw,1.45rem)}
+.station-transfer-intro h3 .icon,.station-bus-card h3 .icon {margin-right:.4rem;padding:.23rem;width:1.8em;height:1.8em;border-radius:9px;background:#d7c3fa}
+.station-transfer-intro h3 .icon {background:#e5f7ae}
+.station-transfer-intro p {font-size:.78rem;margin:.25rem 0 0}
+.station-detail .station-bus-card {display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,34%);
+    gap:.28rem .45rem;background:#e9ddfa;margin:.62rem 0;padding:.7rem;border-radius:19px}
+.station-bus-card h3,.station-bus-card > p:not(.station-eta),.station-bus-card small {grid-column:1;overflow-wrap:anywhere}
+.station-bus-card > p {font-size:.78rem;margin:0}
+.station-bus-card small {justify-self:start;background:#d9c6f6;border-radius:18px;padding:.16rem .45rem}
+.station-bus-art {grid-column:2;grid-row:1/span 3;width:100%;height:62px;object-fit:contain;align-self:center}
+.station-bus-card .station-refresh {grid-column:2;grid-row:4;display:flex;align-items:center;justify-content:center;
+    gap:.2rem;background:#fff8f1;color:var(--ink);font-size:.73rem;padding:.25rem .36rem;margin:0}
+.station-eta {grid-column:1;grid-row:4;align-self:center}
+.station-transfer-tools {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem}
+.station-transfer-tools p {font-size:.76rem}
+.station-key-stops {display:flex;flex-wrap:wrap;gap:.45rem}
+.station-key-stops button {font-size:.78rem}
+@media(max-width:340px){.station-bus-card .station-refresh {grid-column:1/-1;grid-row:5;justify-self:start}.station-eta {grid-column:1/-1}}
+.station-bus-card h3 {display:flex;flex-wrap:wrap;align-items:center;gap:.2rem}
+.station-bus-card h3 .icon {margin:0 .2rem 0 0}
+.station-direction {font-size:.72rem;color:#4d4369}
+.station-bus-card .station-refresh {border-radius:99px}
+@media(min-width:350px){
+    .station-key-stops {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .station-key-stops button {justify-content:center;padding:.5rem .3rem;text-align:center;line-height:1.25}
+}
+
+/* Planning results keep the brand header and navigation interactive over the route artwork. */
+#app:is([data-page="plan-results"],[data-page="plan-replan"]) > header {
+    align-items:flex-start;
+    min-height:clamp(84px,22cqw,112px);
+    padding-top:3cqw;
+    background:#dceeff url(./assets/scenes/assets/railway/urban_rail_v2.png) center 54% / cover no-repeat;
+}
+#app:is([data-page="plan-results"],[data-page="plan-replan"]) > header h1 {
+    padding:.22em .3em;
+    border-radius:.65em;
+    background:#fffaf3;
+}
+.plan-screen.plan-results-layout {
+    padding:0 clamp(10px,3.2cqw,16px) 18px;
+}
+.plan-result-links {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+    position:relative;
+    margin-top:-5px;
+}
+.plan-result-links button {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    min-width:0;
+    margin:0;
+    padding:6px 4px;
+    border:3px solid #fffaf5;
+    border-radius:22px;
+    background:#fbe8ee;
+    box-shadow:0 2px 5px #25173922;
+    color:var(--ink);
+    line-height:1.15;
+    font-size:clamp(11px,3cqw,15px);
+    font-weight:900;
+}
+.plan-result-links button:nth-child(2) { background:#eee7fb; }
+.plan-result-links button:nth-child(3) { background:#edf5df; }
+.plan-result-links button .icon { color:#694aa7; }
+.plan-result-heading {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:5px 10px;
+    margin:18px 0 12px;
+}
+.plan-result-heading h2 { margin:0; font-size:clamp(24px,5.9cqw,31px); }
+.plan-result-badge {
+    display:inline-flex;
+    gap:5px;
+    align-items:center;
+    max-width:100%;
+    padding:6px 10px;
+    border-radius:20px;
+    background:#ece4fa;
+    font-size:.76rem;
+}
+.plan-result-note {
+    display:flex;
+    gap:8px;
+    align-items:center;
+    margin-bottom:12px;
+}
+.plan-result-note img { width:19%; max-width:78px; height:auto; }
+.plan-result-note .plan-state { flex:1; margin:0; background:#ece4fa; }
+.plan-results-layout .plan-result-card {
+    overflow:hidden;
+    padding:0;
+    border-radius:22px;
+    background:#fffaf7;
+    box-shadow:0 2px 9px #25173918;
+    margin:14px 0;
+}
+.plan-result-cover {
+    display:grid;
+    align-content:end;
+    min-height:clamp(106px,30cqw,151px);
+    padding:16px;
+    color:white;
+    background:#385b48 linear-gradient(0deg,#122a2cf2,transparent);
+    background-image:linear-gradient(0deg,#112631f2,transparent 95%),url(./assets/scenes/assets/culture/pottery_workshop_v1.png);
+    background-size:cover;
+    background-position:center 48%;
+}
+.plan-result-cover[data-cover="rail"] {
+    background-image:linear-gradient(0deg,#102637ed,transparent 95%),url(./assets/scenes/assets/railway/urban_rail_v2.png);
+    background-position:center 56%;
+}
+.plan-result-cover h3 { display:flex; gap:7px; align-items:center; margin:0; font-size:clamp(18px,4.9cqw,25px); }
+.plan-result-cover p { margin:3px 0 0; }
+.plan-result-card-body { padding:10px clamp(8px,3cqw,14px) 13px; }
+.plan-result-metrics {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    margin:0 0 10px;
+    padding:0;
+    border-radius:18px;
+    background:#f3edee;
+    list-style:none;
+    font-size:clamp(11px,3cqw,14px);
+}
+.plan-result-metrics li {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    padding:7px 3px;
+    text-align:center;
+}
+.plan-result-metrics li + li { border-inline-start:1px solid #e2d8ea; }
+.plan-result-steps { padding:0; margin:0; list-style:none; }
+.plan-result-steps li {
+    position:relative;
+    display:grid;
+    grid-template-columns:28px minmax(0,1fr) auto;
+    gap:7px;
+    align-items:center;
+    min-height:34px;
+    padding:3px 5px;
+    font-size:clamp(12px,3.3cqw,16px);
+}
+.plan-result-steps li:not(:last-child)::before {
+    content:"";
+    position:absolute;
+    inset:50% auto -50% 18px;
+    border-inline-start:2px solid #ded1f1;
+}
+.plan-result-marker {
+    z-index:0;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    width:26px;
+    height:26px;
+    color:#513784;
+    background:#ede5fa;
+}
+.plan-result-steps [data-kind="start"] .plan-result-marker { color:white; background:#61469c; }
+.plan-result-steps [data-kind="visit"] { background:#efe6fa; border-radius:16px; }
+.plan-result-steps [data-kind="walk"] { color:#514963; }
+.plan-result-time { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.plan-result-card .plan-result-arrival {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    border-radius:16px;
+    padding:8px;
+    margin:9px 0 0;
+    background:#eef6de;
+    font-weight:900;
+}
+.plan-result-hints { font-size:.75rem; color:#57486f; }
+.plan-result-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+.plan-result-actions button {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    flex:1 1 130px;
+    margin:0;
+    padding:6px;
+    border:1px solid #594092;
+    border-radius:24px;
+    background:#594092;
+    color:white;
+    font-size:.8rem;
+}
+.plan-result-actions button + button { background:#fffaf7; color:#483476; }
+
+.design-itinerary-summary {margin:.65rem 0;display:grid}
+.design-itinerary-summary div {display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.42rem .2rem;border-bottom:1px solid #eadfe7}
+.design-itinerary-summary dt {color:#514b64;font-weight:600}
+.design-itinerary-summary dd {margin:0;text-align:end;font-weight:800}
+.design-itinerary-summary div:last-child {border-bottom:0}
+.plan-results-layout .plan-result-heading {margin-block-end:.55rem}
+.plan-results-layout .plan-result-links {margin-block-end:1rem}
+.plan-replan .plan-result-heading {background:#f9e1e9;border-radius:18px;padding:.6rem .75rem}

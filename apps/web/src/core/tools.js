@@ -39,7 +39,8 @@ export function dispatchTool(call,env,confirmed=false){
         if(name==='goal')d.profile.goal=value.trim();
         if(name==='favorite'&&!d.favorites.some(row=>row.place===value))d.favorites.push({id:newId(),place:value,status:'wish'});
     });
-    return {rows:[committed?'已儲存到本機':'未能儲存，請檢查本機儲存。']};
+    const receipt=saved=>({rows:[saved?'已儲存到本機':'未能儲存，請檢查本機儲存。']});
+    return committed instanceof Promise?committed.then(receipt):receipt(committed);
 }
 export function companionTools(parent,ctx){
     node('p','規則式工具 · 此頁的資料留在裝置。',parent,'node-note');
@@ -57,16 +58,16 @@ export function companionTools(parent,ctx){
         else if(key==='place')input=field(args,'要收藏的景點','place',{options:places.map(p=>[p.id,p.name]),value:places[0].id});
         else if(key)input=field(args,key==='goal'?'個人探索目標':'關鍵字',key,{max:90});
     }
-    function run(call,confirmed){
+    async function run(call,confirmed){
         output.replaceChildren();
         try{
             const env={data:ctx.data,result:ctx.ui.lens&&lensResult(ctx.ui.lens,window.nodePlanningContext),allowPrivate:consent.checked,
-                change:fn=>{
-                    const saved=ctx.change(fn,'旅伴已儲存變更');
+                change:async fn=>{
+                    const saved=await ctx.change(fn,'旅伴已儲存變更');
                     if(saved&&call.name==='buffer'&&ctx.ui.lens)ctx.ui.lens.buffer=call.value;
                     return saved;
                 }};
-            const response=dispatchTool(call,env,confirmed);
+            const response=await dispatchTool(call,env,confirmed);
             const tile=card(output,response.confirm?'確認這次變更':response.notice??toolSchema[call.name].label,null,'lime');
             if(response.confirm){
                 const value=call.name==='favorite'?places.find(p=>p.id===call.value).name:call.value+(call.name==='buffer'?' 分鐘':'');

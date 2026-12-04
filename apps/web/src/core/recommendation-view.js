@@ -1,7 +1,36 @@
+import {loadPlaceData} from '../repository.js';
+import {buildCompanionContext} from './companion-context.js';
+import {advisoryFor} from './place-intelligence.js';
 import {rankExploration,preferenceOptions} from './recommendation.js';
+import {currentTrafficHandoff} from '../planning/handoff.js';
 import {lensResult,range} from './lens.js';
 import {localDay,taskProgress} from '../local/domain.js';
 import {node,action,field,formFor,card} from '../local/ui.js';
+
+export function rankForProfile(result,data,options={}){
+    const learning=data.profile.recommendation?.learning===true;
+    const blocks=options.demo?[]:(result?.recommendations??[]).filter(row=>
+        advisoryFor(data.announcementDrafts??[],{id:row.id,day:localDay(row.visitStarts??Date.now())}).blocks).map(row=>row.id);
+    const learnedTags=Object.create(null);
+    if(learning&&!options.demo){
+        const favorites=new Set(data.favorites.map(row=>row.place));
+        const visits=new Set(data.visits.filter(row=>row.origin==='device'&&row.kind==='visit').map(row=>row.place));
+        const tagsByPlace=new Map(options.catalog?.places.map(row=>[row.id,[row.type,...row.tags??[]]])??[]);
+        for(const candidate of result?.recommendations??[]){
+            tagsByPlace.set(candidate.id,[...tagsByPlace.get(candidate.id)??[],...candidate.tags??[]]);
+        }
+        for(const [id,tags] of tagsByPlace){
+            const value=Number(favorites.has(id))+Number(visits.has(id));
+            if(value)for(const tag of new Set(tags.filter(Boolean)))learnedTags[tag]=(learnedTags[tag]??0)+value;
+        }
+    }
+    return rankExploration(result,{blockedPlaces:blocks,allowScheduled:true,learnedTags,
+        preferences:{...data.profile.recommendation,interests:data.profile.interests,community:data.profile.community},
+        visits:learning?data.visits:[],favorites:learning?data.favorites:[],
+        taskIds:learning?taskProgress(data.visits,localDay().slice(0,7)).filter(t=>!t.complete).map(t=>t.id):[],
+        feedback:learning?data.recommendationFeedback:[],...options
+    });
+}
 
 export function recommendationPage(parent,ctx){
     const profile=ctx.data.profile;
@@ -34,24 +63,34 @@ export function recommendationPage(parent,ctx){
         refresh();
     });
     const output=node('div',null,parent,'core-results');output.setAttribute('aria-live','polite');
+    let catalog;
     function refresh(){
         const current=ctx.ui.lens;
         const state=ui.demo?{demo:true,depart:600,arrive:792,buffer:profile.buffer}:current?.demo?{}:current??{};
         const handoff=window.nodePlanningContext;
-        const result=ui.demo||current&&!current.demo?lensResult(state,handoff):
-            handoff?.result?{...handoff.result,arriveBy:handoff.request.arriveBy}:null;
-        const personalization=profile.recommendation?.learning===true&&!ui.demo;
-        const outcome=rankExploration(result,{demo:ui.demo,preferences:{...saved,interests:profile.interests,community:profile.community},
-            session:ui,visits:ui.demo?[{origin:'device',kind:'visit',station:'yingge',place:'ceramics'}]:personalization?ctx.data.visits:[],favorites:ui.demo?[{place:'ceramics'}]:personalization?ctx.data.favorites:[],
-            taskIds:personalization?taskProgress(ctx.data.visits,localDay().slice(0,7)).filter(t=>!t.complete).map(t=>t.id):[],
-            feedback:personalization?ctx.data.recommendationFeedback:[],recent:ui.recent,random:ui.random===null?null:()=>ui.random});
+        const usable=currentTrafficHandoff(handoff,ctx.data.events,Date.now(),navigator.onLine);
+        const result=ui.demo?lensResult(state,handoff):!usable?null:current&&!current.demo?lensResult(state,handoff):
+            {...handoff.result,arriveBy:handoff.request.arriveBy};
+        const outcome=rankForProfile(result,ctx.data,{
+            weather:buildCompanionContext(ctx.data,{handoff,online:navigator.onLine,demo:ui.demo}).weather,
+            catalog,demo:ui.demo,session:ui,recent:ui.recent,random:ui.random===null?null:()=>ui.random,
+            ...(ui.demo?{visits:[{origin:'device',kind:'visit',station:'yingge',place:'ceramics'}],
+                favorites:[{place:'ceramics'}],taskIds:[],feedback:[]}: {})
+        });
         output.replaceChildren();
         ui.last=outcome.ranked[0]?.id??null;
         if(!outcome.ranked.length)card(output,'暫無可行探索',outcome.reason,'purple');
         for(const item of outcome.ranked){
             const tile=card(output,item.title,item.reasons.join('・'),'lime');
+            if(!ui.demo){
+                action(tile,'查看時間透鏡',()=>{
+                    ctx.ui.lens={...(current&&!current.demo?current:{}),demo:false,selected:item.id};
+                    ctx.go('core-lens');
+                });
+                action(tile,'在地圖查看',()=>{ctx.ui.placeStation=item.station;ctx.go('map');},'node-text');
+            }
             action(tile,'暫時略過',()=>{ui.skip=[...ui.skip,item.id];refresh();},'node-text');
-            if(personalization)action(tile,'不感興趣',()=>ctx.change(d=>{
+            if(profile.recommendation?.learning===true&&!ui.demo)action(tile,'不感興趣',()=>ctx.change(d=>{
                 if(!d.recommendationFeedback.includes(item.id))d.recommendationFeedback.push(item.id);
             },'已儲存偏好'),'node-text');
         }
@@ -63,6 +102,7 @@ export function recommendationPage(parent,ctx){
         }
     }
     refresh();
+    loadPlaceData().then(value=>{if(output.isConnected){catalog=value;refresh();}}).catch(()=>{});
     const section=node('details',null,parent,'node-card cream');
     node('summary','長期推薦偏好',section);
     const {form,finish}=formFor(section,'儲存推薦偏好',values=>{

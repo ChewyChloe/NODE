@@ -1,3 +1,4 @@
+import {backupLimit} from './store.js';
 import {reviewImport} from '../core/calendar-import.js';
 import {addCalendarOpportunity,earlyOptions} from '../core/calendar-view.js';
 import {roleNames,interests,localDay,moveMonth,monthDays,eventsInMonth,newId} from './domain.js';
@@ -12,6 +13,11 @@ export function drawCompanion(parent, data, mood, onTap) {
     node('span',null,button).dataset.companionName='';
     const image=node('img',null,button);
     image.alt='';image.dataset.companionImage='';
+    if(data.profile.companionPins?.includes(data.profile.role)&&data.visits.some(row=>row.origin==='device'&&row.kind==='visit'&&
+        row.role===data.profile.role&&row.station==='yingge'&&row.place==='ceramics')){
+        const pin=node('img',null,hero,'companion-travel-pin');
+        pin.src='assets/stamp-0.png';pin.alt='陶藝旅行徽章';
+    }
     const speech=node('span',null,hero,'node-speech');
     speech.dataset.companionCopy='';
     speech.setAttribute('aria-live','polite');
@@ -27,7 +33,12 @@ export function personalSettings(parent,ctx) {
             goal:values.get('goal').trim(),early:Number(values.get('early')),buffer:Number(values.get('buffer')),notices:values.has('notices'),geo:values.has('geo'),community:values.has('community')
         };},'設定已儲存');
     });
-    if(p.avatar){const img=node('img',null,form,'node-avatar');img.alt='本機頭像';img.src=p.avatar;}
+    const identity=node('div',null,form,'settings-identity');
+    if(p.avatar){const img=node('img',null,identity,'node-avatar');img.alt='本機頭像';img.src=p.avatar;}
+    else drawCompanion(identity,ctx.data,ctx.mood,()=>ctx.go('local-avatar'));
+    const copy=node('div',null,identity);
+    node('strong',p.name||'我的節點',copy);
+    node('p',roleNames[p.role],copy,'node-note');
     field(form,'暱稱','name',{value:p.name,max:30});
     field(form,'更換頭像','avatar',{type:'file'});
     if(p.avatar)field(form,'移除本機頭像','removeAvatar',{type:'checkbox'});
@@ -46,7 +57,7 @@ export function personalSettings(parent,ctx) {
     field(form,'應用程式內通知','notices',{type:'checkbox',value:p.notices});
     field(form,'允許主動按鈕取得定位','geo',{type:'checkbox',value:p.geo});
     field(form,'顯示順路公益入口','community',{type:'checkbox',value:p.community});
-    node('p','設定只保存在這台裝置。定位僅在你按打卡時請求。',form,'node-note');
+    node('p','打卡時才會請求定位。',form,'node-note');
     finish();
 }
 export function commute(parent,ctx) {
@@ -119,25 +130,50 @@ export function calendar(parent,ctx) {
     if(!visible.length)card(parent,'這段期間沒有行程','可選日期新增，所有變更留在這台裝置。');
     for(const e of visible.slice(0,60)){
         const panel=card(parent,e.title,e.occurrence+' · '+(e.allDay?'全天':e.time)+(e.endDate?' · 跨日至 '+e.endDate:'')+(e.repeat==='none'?'':' · 重複行程'),'purple');
-        action(panel,'編輯',()=>{ctx.ui.editEvent=e.id;ctx.redraw();});
+        action(panel,'編輯',()=>{ctx.ui.editEvent=e.id;ctx.redraw();document.querySelector('.local-calendar [name=title]')?.focus();});
         action(panel,'刪除整組',()=>ctx.change(d=>{d.events=d.events.filter(x=>x.id!==e.id);},'行程已刪除'),'node-text');
     }
+    parent.append(form);
     if(visible.length>60)node('p','顯示前 60 筆，點日期可查看當天。',parent);
 }
 export function backups(parent,ctx) {
+    if(ctx.ui.demoWorkspace){node('p','請先離開示意工作區，再管理正式備份。',parent);return;}
     card(parent,'這台裝置的備份','JSON 包含本地個人資料與照片。請存放在自己的裝置。','purple');
-    action(parent,'匯出 JSON',()=>download(new Blob([ctx.repo.export(ctx.data)],{type:'application/json'}),'node-backup.json'));
-    const {form,finish}=formFor(parent,'匯入並取代本機資料',async values=>{
+    const capacity=node('p',null,parent,'node-note');
+    ctx.repo.estimate().then(estimate=>{
+        if(!estimate||!Number.isFinite(estimate.usage)||!Number.isFinite(estimate.quota))return;
+        capacity.textContent='此網站已使用約 '+(estimate.usage/1048576).toFixed(1)+' MB，瀏覽器估計配額約 '+Math.round(estimate.quota/1048576)+' MB。';
+    });
+    const exportStatus=node('p',null,parent,'node-note');
+    exportStatus.setAttribute('role','status');
+    action(parent,'匯出 JSON',async()=>{
+        const blob=new Blob([ctx.repo.export(ctx.data)],{type:'application/json'});
+        if(!window.nodeNative){download(blob,'node-backup.json');return;}
+        try{await window.nodeNative.shareFile(blob,'node-backup.json','節點私人備份');}
+        catch{exportStatus.textContent='未完成匯出，現有資料仍保留。';}
+    });
+    const {form,finish}=formFor(parent,'預覽備份',async values=>{
         const file=values.get('backup');
-        if(!file?.size||file.size>5_000_000)throw new Error('請選擇 5 MB 內的節點 JSON 備份');
-        ctx.set(ctx.repo.import(await file.text()),'備份已匯入');
+        if(!file?.size||file.size>backupLimit)throw new Error('請選擇 64 MiB 內的節點 JSON 備份');
+        ctx.ui.backupPreview=ctx.repo.preview(await file.text());
+        ctx.redraw();
     });
     const input=field(form,'節點備份檔','backup',{type:'file',required:true});input.accept='.json,application/json';
-    field(form,'我同意取代目前資料','replace',{type:'checkbox',required:true});
     finish();
+    const candidate=ctx.ui.backupPreview;
+    if(candidate){
+        const preview=card(parent,'匯入預覽',
+            candidate.events.length+' 件行程・'+candidate.entries.length+' 則日誌・'+candidate.visits.length+' 筆探索紀錄・'+
+            (candidate.stationBookmarks.length+candidate.favorites.length)+' 筆收藏','lime');
+        action(preview,'匯入並取代本機資料',async()=>{
+            try{const saved=await ctx.repo.save(candidate,{replace:true});ctx.ui.backupPreview=null;ctx.set(saved,'備份已匯入');}
+            catch(error){ctx.showError(error.message);}
+        });
+        action(preview,'取消匯入',()=>{ctx.ui.backupPreview=null;ctx.redraw();},'node-text');
+    }
     const clear=card(parent,'清除本機工作區','清除後可由先前備份還原。');
     if(ctx.ui.confirmClear) {
-        action(clear,'確認清除',()=>{ctx.ui.confirmClear=false;try{ctx.set(ctx.repo.clear(),'本機工作區已清除');}
+        action(clear,'確認清除',async()=>{ctx.ui.confirmClear=false;try{ctx.set(await ctx.repo.clear(),'本機工作區已清除');}
             catch(error){ctx.showError(error.message);}});
         action(clear,'取消',()=>{ctx.ui.confirmClear=false;ctx.redraw();},'node-text');
     } else action(clear,'清除資料',()=>{ctx.ui.confirmClear=true;ctx.redraw();},'node-text');

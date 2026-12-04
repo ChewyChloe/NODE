@@ -1,4 +1,5 @@
 import {renderTestShare} from '../core/share-test-renderer.js';
+import {loadPlaceData} from '../repository.js';
 import {cityObjects} from '../core/heritage.js';
 import {collection,stations,stationById,localDay,taskProgress} from './domain.js';
 import {node,action,field,download} from './ui.js';
@@ -7,7 +8,7 @@ export const shareKinds=[
     ['station','站點探索紀念卡'],['stamp','地方印章收藏卡'],['today','今日旅程回顧'],
     ['month','本月探索紀錄'],['task','任務完成紀念卡'],['map','個人探索地圖'],['city','我的小城市'],['journal','照片日誌紀念卡']
 ];
-function shareContent(kind,data,stationId) {
+function shareContent(kind,data,stationId,entry,objects) {
     const station=stationById(stationId);
     const day=localDay();
     const month=day.slice(0,7);
@@ -18,37 +19,46 @@ function shareContent(kind,data,stationId) {
         today:['今天的探索',data.visits.filter(v=>v.date===day).length+' 筆探索紀錄'],
         month:[month,data.visits.filter(v=>v.date.startsWith(month)).length+' 筆探索紀錄'],
         task:['慢慢走也算前進',taskProgress(data.visits,month).filter(x=>x.complete).length+' 個已完成任務'],
-        map:['沿線足跡',count.size+' 個已打卡站點'],city:['地方收藏',cityObjects(data).filter(o=>o.unlocked).length+' 件已收藏'],journal:['散步相片','一張照片的旅程']
+        map:['沿線足跡',count.size+' 個已打卡站點'],city:['地方收藏',objects.filter(o=>o.unlocked).length+' 件已收藏'],journal:entry?.journeyId?[stationById(entry.station)?.name??'旅行回憶','留下一筆探索紀錄']:['散步相片','一張照片的旅程']
     }[kind];
     return {desc,count};
 }
-export async function drawShare(canvas,kind,format,data,stationId,privatePhoto) {
+export async function drawShare(canvas,kind,format,data,stationId,privatePhoto,entry) {
     canvas.width=1080;canvas.height=format==='story'?1920:1080;
-    const {desc,count}=shareContent(kind,data,stationId);
-    await renderTestShare(canvas,kind,shareKinds.find(([id])=>id===kind)[1],desc,count,cityObjects(data),privatePhoto);
+    const catalog=kind==='city'?await loadPlaceData().catch(()=>null):null;
+    const objects=kind==='city'?cityObjects(data,catalog):[];
+    const {desc,count}=shareContent(kind,data,stationId,entry,objects);
+    await renderTestShare(canvas,kind,shareKinds.find(([id])=>id===kind)[1],desc,count,objects,privatePhoto);
 }
 
 function png(canvas) {return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('無法輸出圖片')),'image/png'));}
 export function share(parent,ctx) {
-    node('p','匯出功能測試・正式分享構圖待提供',parent,'node-note');
     const fields=node('div',null,parent,'node-form');
     const type=field(fields,'圖片主題','shareKind',{options:shareKinds,value:ctx.ui.shareTheme??'station'});
     const format=field(fields,'圖片尺寸','shareFormat',{options:[['story','限時動態 1080 × 1920'],['square','正方形 1080 × 1080']],value:'story'});
     const station=field(fields,'站點','shareStation',{options:stations.map(s=>[s.id,s.name]),value:'yingge'});
-    const privatePhoto=ctx.data.entries.find(row=>row.id===ctx.ui.shareEntry)?.photo;
+    const selected=ctx.data.entries.find(row=>row.id===ctx.ui.shareEntry);
+    const privatePhoto=selected?.photo;
     const consent=field(fields,'同意將所選照片放入公開分享圖片','photoConsent',{type:'checkbox'});
     const canvas=node('canvas',null,parent,'node-share-canvas');canvas.setAttribute('aria-label','分享圖片預覽');
     const status=node('p','輸出只包含公開站名與探索摘要。',parent,'node-note');status.setAttribute('role','status');
     let blob = null;
     let revision = 0;
-    const save = action(parent,'儲存 PNG',()=>{
-        if(!blob)return;
-        download(blob,'node-'+type.value+'.png');
-        status.textContent='PNG 已產生。';
-    });
-    const native = action(parent,'原生分享',async()=>{
+    const save = action(parent,'儲存 PNG',async()=>{
         if(!blob)return;
         try{
+            if(window.nodeNative)await window.nodeNative.shareFile(blob,'node-'+type.value+'.png','儲存節點紀念卡');
+            else download(blob,'node-'+type.value+'.png');
+            status.textContent='PNG 已產生。';
+        }catch{status.textContent='未完成儲存。';}
+    });
+    const native = action(parent,'透過裝置分享',async()=>{
+        if(!blob)return;
+        try{
+            if(window.nodeNative){
+                await window.nodeNative.shareFile(blob,'node-share.png','節點探索紀念');
+                return;
+            }
             const file=new File([blob],'node-share.png',{type:'image/png'});
             if(!navigator.canShare?.({files:[file]})){status.textContent='此裝置不支援檔案分享，請使用儲存 PNG。';return;}
             await navigator.share({files:[file],title:'節點探索紀念'});
@@ -62,7 +72,7 @@ export function share(parent,ctx) {
         try{
             consent.parentElement.hidden=type.value!=='journal';
             const frame=document.createElement('canvas');
-            await drawShare(frame,type.value,format.value,ctx.data,station.value,consent.checked?privatePhoto:null);
+            await drawShare(frame,type.value,format.value,ctx.data,station.value,consent.checked?privatePhoto:null,selected);
             const result=await png(frame);
             if(token===revision){
                 canvas.width=frame.width;canvas.height=frame.height;
