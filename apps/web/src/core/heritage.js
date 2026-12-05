@@ -132,7 +132,7 @@ export function windowGuide(parent,ctx){
             const length=chooseGuideLength(Number.isFinite(ceiling)?ceiling:null,Number(print.value));
             prose.textContent=guideText(station,knowledge&&!featured?{...place,summary:knowledge.summary}:place,length);
             play.disabled=!length||length===180;
-            voiceStatus.textContent=length?'文字已按版本選擇；實際語音時長依裝置而異。':'時間不足，請先留意行程。';
+            voiceStatus.textContent=length?'':'時間不足，請先留意行程。';
         }
         print.addEventListener('change',update);available.addEventListener('change',update);update();
         action(panel,'暫停朗讀',()=>{if(talking){window.speechSynthesis.pause();voiceStatus.textContent='已暫停';}},'node-text');

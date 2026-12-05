@@ -7,7 +7,7 @@ export const places = [
     {id:'ceramics', station:'yingge', name:'鶯歌陶瓷博物館', type:'展覽'},
     {id:'yingge-walk', station:'yingge', name:'鶯歌站至陶博館', type:'散步'}
 ];
-export const interests = ['陶藝','展覽','散步','街區','歷史'];
+export const interests = ['陶藝','展覽','散步','街區','歷史','書店','咖啡','地方美食','自然','鐵道'];
 import {roleNames} from './companion.js';
 export {roleNames};
 export const types = ['車站','展覽','散步','街區','其他'];

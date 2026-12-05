@@ -67,7 +67,6 @@ export function journeys(parent,ctx){
         ctx.ui.journeyId=row.id;
         await ctx.change(data=>data.journeys.push(row),'行程草稿已保存');
     });
-    node('p','手動行程由你核對時刻。即時班次與抵達時間待確認。',form,'node-note');
     field(form,'出發地','origin',{required:true,value:calendar?.origin??ctx.data.profile.origin});
     field(form,'目的地','destination',{required:true,value:calendar?.destination??ctx.data.profile.destination});
     field(form,'出發時間（臺灣）','depart',{type:'datetime-local',required:true,value:calendar?.depart??localDay()+'T10:00'});

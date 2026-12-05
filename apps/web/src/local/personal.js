@@ -57,7 +57,6 @@ export function personalSettings(parent,ctx) {
     field(form,'應用程式內通知','notices',{type:'checkbox',value:p.notices});
     field(form,'允許主動按鈕取得定位','geo',{type:'checkbox',value:p.geo});
     field(form,'顯示順路公益入口','community',{type:'checkbox',value:p.community});
-    node('p','打卡時才會請求定位。',form,'node-note');
     finish();
 }
 export function commute(parent,ctx) {

@@ -228,7 +228,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         calculate(true,original);
     });
     function sample(host) {
-        const control = button(host,'執行示意驗證（不代表即時班次）',() => {
+        const control = button(host,'執行示意驗證',() => {
             const day = '2026-11-30', at = clock => Date.parse(`${day}T${clock}:00+08:00`);
             result = planTrip({origin:'taipei',destination:'ncu',departAt:at('10:00'),now:at('10:00'),
                 arriveBy:at('13:00'),bufferSeconds:300,modes:['rail','bus'],preferredPlace:'ceramics'},sampleScenario(day));

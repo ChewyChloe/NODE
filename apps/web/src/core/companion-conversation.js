@@ -48,7 +48,6 @@ export function companionConversation(parent,ctx){
     send.type='submit';send.setAttribute('aria-label','送出訊息');
     send.innerHTML='➤';
     const privacy=node('div',null,parent,'conversation-privacy');
-    node('span','個人資料由你決定是否提供',privacy);
     const permissions=action(privacy,'資料權限',()=>permissionPanel(),'node-text');
     const mode=node('p','本機規則模式・未連接正式 AI 模型',parent,'conversation-mode');
     let externalAvailable=false;

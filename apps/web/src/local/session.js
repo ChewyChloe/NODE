@@ -36,7 +36,7 @@ const sections = {
     'core-stats':['探索回顧','',statsPage],
     'core-local-places':['地方路廊與地方探索','',localPlaces],
     'core-install':['安裝與離線','',appInstall],
-    'core-group':['本機共遊規劃','一起找有班次、也有空的地方',groupPlan],
+    'core-group':['共遊規則','',groupPlan],
     'core-atlas':['個人探索版圖','',explorationAtlas],
     'core-reminders':['行程提醒中心','',reminderCenter],
     'core-recommend':['個人化探索','',recommendationPage],
@@ -59,7 +59,7 @@ const sections = {
     'local-tasks':['探索任務','',tasks],
     'local-companion':['我的陪伴角色','',companionPage],
     'local-favorites':['探索收藏','',favorites],
-    'local-memory':['地方留言牆','地方心得與本機投稿預覽',memoryWall],
+    'local-memory':['地方留言牆','地方心得與投稿草稿',memoryWall],
     'local-journal':['城市日誌','',journal],
     'local-share':['分享紀念卡','',share],
     'local-announcement':['地方公告草稿','自行核對原文與來源',announcementDrafts],
@@ -203,7 +203,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             if(upcoming){
                 const {next,freeMinutes}=upcoming;
                 const row=parent.querySelector('.home-cards button');
-                row.querySelector('strong').textContent=next.time;
+                row.querySelector('[data-design-object=next-calendar-event]').textContent=next.time;
                 const summary=row.querySelector('p');
                 summary.textContent=next.title;
                 const meta=node('span',null,row,'p3-schedule-meta');
