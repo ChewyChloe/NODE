@@ -10,6 +10,8 @@ const byId=id=>document.getElementById(id);
 const board=byId('board'), inspector=byId('inspector'), mark=byId('mark'), notes=byId('notes');
 const zoom=byId('zoom'), css=byId('css'), status=byId('status');
 const frames=new Map();
+const objects=byId('object'), instruction=byId('instruction'), command=byId('command');
+let target=null;
 const widths={mobile:390,desktop:1280};
 const screenWidth=()=>widths[draft.device];
 const boardNotes=id=>state(id).notes.filter(note=>note.device===draft.device);
@@ -26,7 +28,9 @@ function validate(value){
         fresh.pages[id]={css:typeof page.css==='string'?page.css.slice(0,16000):'',
             notes:(Array.isArray(page.notes)?page.notes:[]).filter(note=>note&&Number.isFinite(note.x)&&
                 Number.isFinite(note.y)&&note.x>=0&&note.x<=widths[note.device==='desktop'?'desktop':'mobile']&&note.y>=0&&typeof note.text==='string')
-                .slice(0,100).map(({x,y,text,device,route,dialog})=>({x,y,text:text.slice(0,1000),
+                .slice(0,100).map(({x,y,text,device,route,dialog,object})=>({x,y,text:text.slice(0,1000),
+                    object:object&&typeof object.selector==='string'&&typeof object.label==='string'?
+                        {selector:object.selector.slice(0,500),label:object.label.slice(0,120)}:null,
                     dialog:typeof dialog==='string'&&/^[a-z0-9-]+$/.test(dialog)?dialog:null,device:device==='desktop'?'desktop':'mobile',
                     route:typeof route==='string'&&/^#[a-z0-9-]+$/.test(route)?route:'#'+id}))};
     }
@@ -56,9 +60,47 @@ function style(frame,id){
     existing.id='node-board-css';
     existing.textContent=state(id).css;
 }
+function descriptor(element){
+    if(!element)return null;
+    const target=element.closest('button,a,label,input,select,textarea,h1,h2,h3,h4,p,img,summary,[role=button]')??element;
+    if(target.matches('body,html,#app'))return null;
+    const path=[];
+    for(let node=target;node&&node!==target.ownerDocument.body;node=node.parentElement){
+        if(node.id){path.unshift('#'+CSS.escape(node.id));break;}
+        const index=[...node.parentElement.children].indexOf(node)+1;
+        path.unshift(node.localName+':nth-child('+index+')');
+    }
+    return {selector:path.join(' > '),label:(target.getAttribute('aria-label')||target.getAttribute('alt')||
+        target.textContent.trim()||target.localName).replace(/\s+/g,' ').slice(0,80)};
+}
+function prepareInstruction(id,note){
+    target={id,note};command.value='';byId('target').textContent=note.object.label;
+    instruction.hidden=false;setMode(false);paintPins(id);command.focus();
+}
+function objectNote(frame,id,hit,x,y){
+    const dialog=hit?.closest('dialog[open][id]');
+    return {device:draft.device,route:frame.iframe.contentWindow.location.hash||'#'+id,
+        dialog:dialog?.id??null,x:Math.min(screenWidth(),Math.max(0,x)),
+        y:Math.max(0,y+(dialog?.scrollTop??frame.iframe.contentWindow.scrollY)),text:''};
+}
+function findObject(frame,item){
+    try{
+        const el=frame.iframe.contentDocument?.querySelector(item.selector);
+        if(!el)return null;
+        const {label}=descriptor(el)??{};
+        return label===item.label?el:null;
+    }catch{return null;}
+}
+function outline(frame,element){
+    frame.outline.hidden=!element;
+    if(!element)return;
+    const {x,y,width,height}=element.getBoundingClientRect(),factor=draft.zoom/100;
+    Object.assign(frame.outline.style,{left:x*factor+'px',top:y*factor+'px',width:width*factor+'px',height:height*factor+'px'});
+}
 function paintPins(id){
     const frame=frames.get(id);
-    frame.pins.classList.toggle('armed',armed&&active===id);
+    frame.pins.classList.toggle('armed',Boolean(armed&&active===id));
+    outline(frame,target?.id===id?findObject(frame,target.note.object):null);
     frame.pins.replaceChildren();
     const window=frame.iframe.contentWindow;
     const offset=window?.scrollY??0;
@@ -67,22 +109,33 @@ function paintPins(id){
         if(note.route!==(window?.location.hash||'#'+id))return;
         const dialog=note.dialog?frame.iframe.contentDocument?.getElementById(note.dialog):null;
         if(note.dialog&&!dialog?.open)return;
-        const y=note.y-(dialog?.scrollTop??offset);
+        const rect=note.object&&findObject(frame,note.object)?.getBoundingClientRect();
+        const y=rect?rect.top+10:note.y-(dialog?.scrollTop??offset);
+        const x=rect?Math.min(rect.right-8,screenWidth()-16):note.x;
         if(y<0||y>844)return;
         const pin=button(frame.pins,index+1,event=>{
             event.stopPropagation();select(id);notes.querySelectorAll('textarea')[index]?.focus();
         });
         pin.className='pin';
         pin.setAttribute('aria-label','標記 '+(index+1));
-        pin.style.left=(note.x*factor)+'px';pin.style.top=(y*factor)+'px';
+        pin.style.left=(x*factor)+'px';pin.style.top=(y*factor)+'px';
     });
 }
 function renderNotes(){
     notes.replaceChildren();
     for(const [index,note] of boardNotes(active).entries()){
         const item=element(notes,'li','');
+        if(note.object){
+            element(item,'strong','').textContent=note.object.label;
+            button(item,'複製指令',async()=>{
+                try{
+                    await navigator.clipboard.writeText(routes[active]+'／'+draft.device+'／'+note.route+'\n物件：'+note.object.label+'\n定位：'+note.object.selector+'\n'+note.text);
+                    report('已複製指令');
+                }catch{report('無法複製，請使用匯出修改。');}
+            });
+        }
         button(item,'定位標記 '+(index+1),()=>{
-            const view=frames.get(active).iframe.contentWindow;
+            const id=active,frame=frames.get(id),view=frame.iframe.contentWindow;
             if(view.location.hash!==note.route)view.location.hash=note.route;
             setTimeout(()=>{
                 const dialog=note.dialog?view.document.getElementById(note.dialog):null;
@@ -90,7 +143,8 @@ function renderNotes(){
                     if(!dialog.open)dialog.showModal();
                     dialog.scrollTop=Math.max(0,note.y-200);
                 }else view.scrollTo(0,Math.max(0,note.y-200));
-                paintPins(active);
+                findObject(frame,note.object??{})?.scrollIntoView({block:'center'});
+                paintPins(id);
             },80);
         });
         const input=element(item,'textarea','');
@@ -101,7 +155,8 @@ function renderNotes(){
     }
 }
 function select(id){
-    active=id;armed=false;mark.setAttribute('aria-pressed','false');inspector.hidden=false;
+    active=id;target=null;instruction.hidden=true;setMode(false);inspector.hidden=false;
+    for(const entry of byId('pages').children)entry.setAttribute('aria-current',String(entry.dataset.route===id));
     byId('title').textContent=routes[id];css.value=state(id).css;
     renderNotes();
     for(const [key,frame] of frames){frame.label.setAttribute('aria-current',String(id===key));paintPins(key);}
@@ -128,7 +183,8 @@ function addFrame(id){
     const iframe=element(viewport,'iframe','');
     iframe.title=routes[id];iframe.loading='lazy';iframe.src='../?design-board=1#'+id;
     const pins=element(viewport,'div','pins');
-    const frame={card,label,viewport,iframe,pins};
+    const selection=element(viewport,'div','target-outline');selection.hidden=true;
+    const frame={card,label,viewport,iframe,pins,outline:selection};
     frames.set(id,frame);
     iframe.addEventListener('load',()=>{
         style(frame,id);
@@ -138,14 +194,28 @@ function addFrame(id){
         observer.observe(iframe.contentDocument.body,{subtree:true,attributes:true,attributeFilter:['open']});
         paintPins(id);
     });
+    pins.addEventListener('pointermove',event=>{
+        if(armed!=='object'||active!==id)return;
+        const rect=viewport.getBoundingClientRect(),factor=draft.zoom/100;
+        const hit=iframe.contentDocument.elementFromPoint((event.clientX-rect.left)/factor,(event.clientY-rect.top)/factor);
+        const object=descriptor(hit);
+        outline(frame,object?findObject(frame,object):null);
+    });
+    pins.addEventListener('pointerleave',()=>{if(armed==='object')outline(frame,null);});
     pins.addEventListener('click',event=>{
         if(!armed||active!==id||event.target!==pins||state(id).notes.length>=100)return;
         const rect=viewport.getBoundingClientRect(),factor=draft.zoom/100;
         const x=(event.clientX-rect.left)/factor,y=(event.clientY-rect.top)/factor;
-        const dialog=iframe.contentDocument.elementFromPoint(x,y)?.closest('dialog[open][id]');
-        state(id).notes.push({device:draft.device,route:iframe.contentWindow.location.hash||'#'+id,
-            dialog:dialog?.id??null,x,y:y+(dialog?.scrollTop??iframe.contentWindow.scrollY),text:''});
-        armed=false;mark.setAttribute('aria-pressed','false');
+        const hit=iframe.contentDocument.elementFromPoint(x,y);
+        const note=objectNote(frame,id,hit,x,y);
+        if(armed==='object'){
+            note.object=descriptor(hit);
+            if(!note.object)return;
+            prepareInstruction(id,note);
+            return;
+        }
+        state(id).notes.push(note);
+        setMode(false);
         save();paintPins(id);renderNotes();notes.querySelector('li:last-child textarea')?.focus();
     });
 }
@@ -163,7 +233,15 @@ function scale(){
 }
 function render(){
     active=null;armed=false;inspector.hidden=true;frames.clear();board.replaceChildren();
-    draft.order.forEach(addFrame);scale();
+    target=null;instruction.hidden=true;
+    byId('pages').replaceChildren();
+    draft.order.forEach(id=>{
+        addFrame(id);
+        button(byId('pages'),routes[id],()=>{
+            select(id);frames.get(id).card.scrollIntoView({block:'nearest',inline:'center'});
+        }).dataset.route=id;
+    });
+    scale();
 }
 render();
 byId('device').addEventListener('change',event=>{
@@ -172,17 +250,59 @@ byId('device').addEventListener('change',event=>{
     scale();save();
 });
 zoom.addEventListener('input',()=>{draft.zoom=Number(zoom.value);scale();save();});
-mark.onclick=()=>{
+let noticeTimer;
+function report(text){
+    status.textContent=text;
+    clearTimeout(noticeTimer);
+    noticeTimer=setTimeout(()=>{status.textContent='';},4000);
+}
+function setMode(mode){
+    armed=mode;
+    mark.setAttribute('aria-pressed',String(mode==='pin'));
+    objects.setAttribute('aria-pressed',String(mode==='object'));
+    const picker=byId('object-picker');
+    picker.hidden=mode!=='object';
+    if(picker.hidden)return;
+    const select=byId('candidates'),frame=frames.get(active),doc=frame.iframe.contentDocument;
+    const scope=doc?.querySelector('dialog[open]')??doc;
+    const nodes=[...scope?.querySelectorAll('button,a,input,select,textarea,h1,h2,h3,h4,img,summary')??[]]
+        .filter(el=>el.getClientRects().length).slice(0,150);
+    select.replaceChildren(new Option('選一個物件',''));
+    for(const [index,el] of nodes.entries())select.add(new Option(descriptor(el)?.label??el.localName,String(index)));
+    select.onchange=()=>{
+        if(select.value==='')return;
+        const hit=nodes[Number(select.value)],object=descriptor(hit);
+        if(!object)return;
+        hit.scrollIntoView({block:'center'});
+        const rect=hit.getBoundingClientRect();
+        prepareInstruction(active,{...objectNote(frame,active,hit,rect.x+rect.width/2,rect.y+rect.height/2),object});
+    };
+}
+function toggleMode(mode){
     if(!active)return;
-    armed=!armed;
-    mark.setAttribute('aria-pressed',String(armed));
+    target=null;instruction.hidden=true;
+    setMode(armed===mode?false:mode);
     if(armed)frames.get(active).card.scrollIntoView({block:'nearest',inline:'center'});
     paintPins(active);
+}
+mark.onclick=()=>toggleMode('pin');
+objects.onclick=()=>toggleMode('object');
+instruction.onsubmit=event=>{
+    event.preventDefault();
+    if(!target||!command.value.trim()||state(target.id).notes.length>=100)return;
+    state(target.id).notes.push({...target.note,text:command.value.trim()});
+    const id=target.id;
+    target=null;instruction.hidden=true;save();renderNotes();paintPins(id);
+    notes.lastElementChild?.querySelector('textarea')?.focus();
+    report('已加入修改清單');
 };
 byId('close').onclick=()=>{
-    inspector.hidden=true;armed=false;mark.setAttribute('aria-pressed','false');
+    inspector.hidden=true;target=null;instruction.hidden=true;setMode(false);
     if(active){paintPins(active);frames.get(active).label.focus();}
 };
+window.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&armed){setMode(false);paintPins(active);objects.focus();}
+});
 byId('apply').onclick=()=>{
     state(active).css=css.value.slice(0,16000);
     style(frames.get(active),active);save();

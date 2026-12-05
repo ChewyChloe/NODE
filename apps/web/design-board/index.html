@@ -6,22 +6,41 @@
 <link rel="stylesheet" href="board.css">
 <script type="module" src="board.js"></script>
 <header>
-  <h1>NODE 設計白板</h1>
-  <label>畫面尺寸 <select id="device"><option value="mobile">手機 390 px</option><option value="desktop">電腦 1280 px</option></select></label>
-  <label>畫板縮放 <input id="zoom" type="range" min="25" max="100" value="55"><output id="scale">55%</output></label>
-  <button id="export">匯出修改與標記</button>
-  <label class="import">匯入白板 <input type="file" id="import" accept=".json,application/json"></label>
-  <span id="status" role="status"></span>
+  <div class="brand"><img src="../assets/icon-192.png" alt=""><h1>NODE 設計白板</h1></div>
+  <div class="files">
+    <label class="import">匯入 <input type="file" id="import" accept=".json,application/json"></label>
+    <button id="export">匯出修改</button>
+  </div>
 </header>
-<main id="board" aria-label="手機畫板"></main>
-<aside id="inspector" hidden aria-labelledby="title">
-  <div class="panel-head"><h2 id="title"></h2><button id="close">關閉</button></div>
-  <button id="mark" aria-pressed="false">在畫面上標記</button>
-  <ol id="notes"></ol>
-  <details>
-    <summary>調整頁面樣式</summary>
-    <label for="css">CSS 草稿</label>
-    <textarea id="css" rows="8" placeholder=".node-card { padding: 16px; }"></textarea>
-    <button id="apply">套用到這張畫板</button>
-  </details>
-</aside>
+<div class="workspace">
+  <nav id="pages" aria-label="頁面列表"></nav>
+  <section class="canvas" aria-label="預覽畫布">
+    <div class="toolbar">
+      <label><span class="sr">畫面尺寸</span><select id="device"><option value="mobile">手機 · 390 px</option><option value="desktop">電腦 · 1280 px</option></select></label>
+      <label class="zoom"><span class="sr">畫板縮放</span><input id="zoom" type="range" min="25" max="100" value="55"><output id="scale">55%</output></label>
+    </div>
+    <main id="board" aria-label="頁面畫板"></main>
+  </section>
+  <aside id="inspector" hidden aria-labelledby="title">
+    <div class="panel-head"><h2 id="title"></h2><button id="close" aria-label="關閉修改面板">×</button></div>
+    <div class="tools">
+      <button id="object" aria-pressed="false">選取物件</button>
+      <button id="mark" aria-pressed="false">位置標記</button>
+    </div>
+    <label id="object-picker" hidden>或從清單選取 <select id="candidates"></select></label>
+    <form id="instruction" hidden>
+      <p id="target"></p>
+      <label for="command">修改指令</label>
+      <textarea id="command" rows="4" required maxlength="1000" placeholder="例如：只縮小這個按鈕，保留文字和功能"></textarea>
+      <button class="primary" type="submit">加入修改清單</button>
+    </form>
+    <ol id="notes" aria-label="修改清單"></ol>
+    <details>
+      <summary>CSS 草稿</summary>
+      <label class="sr" for="css">CSS 草稿</label>
+      <textarea id="css" rows="5" placeholder=".node-card { padding: 16px; }"></textarea>
+      <button id="apply">套用到畫板</button>
+    </details>
+  </aside>
+</div>
+<div id="status" role="status"></div>
