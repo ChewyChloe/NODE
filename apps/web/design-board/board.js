@@ -5,6 +5,18 @@ const routes=Object.fromEntries([
     ['core-group','順路共遊'],['core-window','車窗導覽'],['core-city','我的小城市'],['local-journal','城市日誌'],
     ['local-share','分享紀念卡'],['local-avatar','更換大頭貼']
 ]);
+const completedNotes=new Set([
+    "0776d9643dfa33cc1ed3eadbe09aca51c63d55314acfe4fe89557d89c0f96a16",
+    "bb91ad2a02b9ac99ccae960e2016efbdac0080b669451d5c1b84ee7abd8b384e",
+    "58e531e7cd2f678a1928778ea75dc74d3e39c6c86cd1dd2c96dbf4042de8a970",
+    "82d65dfced63b6cc7c949293c9cedef8e39af0c546f40f9dd9179eea8ae20c92",
+    "12856e69cd1acbfd9efedc8e66b475d2ae676ca0c46362a1898e0cf05593503b",
+    "6d69553c176f8f8ed267c4280c7b92e1e1ee5f6902e63e5a2743b92976a92ff0",
+    "cdeff1d4b18e62a3f4a0499c8c669f2cccee7653c334f4955a532ab164cf4329",
+    "e416d0ee3066b2396a817153e9ebbf386b9f51a4a780a653fd63fd62aec5c583",
+    "2a1f1983d1bd484e6531e1796972f803ffdd8ca63e46431acb9cc52f2be639ad",
+    "ca9fd2286bbb8f0b337504a1e2b65890bda0eeb26099d957a39c8495e6115fab"
+]);
 const storageKey='node-design-board.v1';
 const byId=id=>document.getElementById(id);
 const board=byId('board'), inspector=byId('inspector'), mark=byId('mark'), notes=byId('notes');
@@ -14,7 +26,7 @@ const objects=byId('object'), instruction=byId('instruction'), command=byId('com
 let target=null;
 const widths={mobile:390,desktop:1280};
 const screenWidth=()=>widths[draft.device];
-const boardNotes=id=>state(id).notes.filter(note=>note.device===draft.device);
+const boardNotes=id=>state(id).notes.filter(note=>note.device===draft.device&&!note.archived);
 function validate(value){
     const fresh={order:Object.keys(routes),pages:{},zoom:55,device:'mobile'};
     if(value?.version!==1)return fresh;
@@ -28,13 +40,29 @@ function validate(value){
         fresh.pages[id]={css:typeof page.css==='string'?page.css.slice(0,16000):'',
             notes:(Array.isArray(page.notes)?page.notes:[]).filter(note=>note&&Number.isFinite(note.x)&&
                 Number.isFinite(note.y)&&note.x>=0&&note.x<=widths[note.device==='desktop'?'desktop':'mobile']&&note.y>=0&&typeof note.text==='string')
-                .slice(0,100).map(({x,y,text,device,route,dialog,object})=>({x,y,text:text.slice(0,1000),
+                .slice(0,100).map(({x,y,text,device,route,dialog,object,archived})=>({x,y,text:text.slice(0,1000),archived:archived===true,
                     object:object&&typeof object.selector==='string'&&typeof object.label==='string'?
                         {selector:object.selector.slice(0,500),label:object.label.slice(0,120)}:null,
                     dialog:typeof dialog==='string'&&/^[a-z0-9-]+$/.test(dialog)?dialog:null,device:device==='desktop'?'desktop':'mobile',
                     route:typeof route==='string'&&/^#[a-z0-9-]+$/.test(route)?route:'#'+id}))};
     }
     return fresh;
+}
+async function archiveCompleted(snapshot){
+    if(!globalThis.crypto?.subtle)return;
+    const jobs=Object.entries(snapshot.pages).flatMap(([page,record])=>record.notes
+        .filter(note=>!note.archived&&note.object).map(async note=>{
+            const key=JSON.stringify([page,note.device,note.route,note.text,note.object.selector]);
+            const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));
+            const digest=[...new Uint8Array(bytes)].map(byte=>byte.toString(16).padStart(2,'0')).join('');
+            return {note,digest};
+        }));
+    const matched=(await Promise.all(jobs)).filter(({digest})=>completedNotes.has(digest));
+    if(draft!==snapshot||!matched.length)return;
+    for(const {note} of matched)note.archived=true;
+    save();
+    if(active&&!inspector.hidden)renderNotes();
+    for(const id of frames.keys())paintPins(id);
 }
 function load(){
     try{return validate(JSON.parse(localStorage.getItem(storageKey)));}catch{return validate(null);}
@@ -127,6 +155,11 @@ function paintPins(id){
 }
 function renderNotes(){
     notes.replaceChildren();
+    const history=byId('history'), archive=byId('archived-notes');
+    const previous=state(active).notes.filter(note=>note.device===draft.device&&note.archived);
+    history.hidden=!previous.length;
+    archive.replaceChildren();
+    for(const note of previous)element(archive,'li','').textContent=note.text;
     for(const [index,note] of boardNotes(active).entries()){
         const item=element(notes,'li','');
         if(note.object){
@@ -250,6 +283,7 @@ function render(){
     scale();
 }
 render();
+archiveCompleted(draft);
 byId('device').addEventListener('change',event=>{
     draft.device=event.target.value;
     if(active)select(active);
@@ -338,7 +372,7 @@ byId('import').onchange=async event=>{
         if(file.size>2_000_000)throw new Error();
         const value=JSON.parse(await file.text());
         if(value?.version!==1)throw new Error();
-        draft=validate(value);render();save();status.textContent='白板已匯入。';
+        draft=validate(value);render();save();await archiveCompleted(draft);status.textContent='白板已匯入。';
     }catch{status.textContent='無法讀取這個白板檔案。';}
     finally{event.target.value='';}
 };
