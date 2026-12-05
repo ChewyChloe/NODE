@@ -59,7 +59,7 @@ function corridorSheet(parent,buttons,id,title,symbol,label,style){
     heading.id=id+'-title';
     const close=action(top,'關閉',()=>sheet.close(),'node-text');
     close.autofocus=true;
-    const trigger=decorate(action(buttons,label,()=>sheet.showModal(),style),symbol);
+    const trigger=decorate(action(buttons,label,()=>{sheet.scrollTop=0;sheet.showModal();},style),symbol);
     trigger.setAttribute('aria-haspopup','dialog');
     trigger.setAttribute('aria-controls',id);
     sheet.addEventListener('close',()=>trigger.focus({preventScroll:true}));
@@ -153,9 +153,12 @@ function renderPlaces(parent,ctx,data){
     const preview=embedded?node('section',null,parent,'map-preview'):null;
     const detailSheet=embedded?node('dialog',null,parent,'corridor-sheet map-station-sheet'):null;
     if(detailSheet){
+        detailSheet.id='map-station-details';
         sheetHandle(detailSheet);
         detailSheet.setAttribute('aria-label','站點與附近地方');
-        action(detailSheet,'關閉',()=>detailSheet.close(),'node-text');
+        const header=node('div',null,detailSheet,'corridor-sheet-head map-station-heading');
+        node('h3','站點與附近地方',header);
+        action(header,'關閉',()=>detailSheet.close(),'node-text').autofocus=true;
         detailSheet.addEventListener('close',()=>{ctx.ui.mapDetailsOpen=false;});
     }
     function openMapDetails(){
@@ -167,13 +170,17 @@ function renderPlaces(parent,ctx,data){
     const details=node('section',null,detailSheet??parent,'corridor-details');
     const summary=labels?decorate(action(labels,'',()=>panel.showModal(),'map-summary'),'filter'):null;
     if(embedded)action(panel,'套用篩選',()=>{draw();const point=stops.find(row=>row.id===station.value);if(point)map.focus(point);panel.close();},'node-action');
-    const routes=node('section',null,detailSheet??parent,'corridor-routes');
-    decorate(node('h3','路廊路線圖',routes),'pin');
+    const routeSheet=embedded?corridorSheet(parent,labels,'map-corridor-route','沿線站序','train','沿線站序','map-summary'):null;
+    const routes=node('section',null,routeSheet??parent,'corridor-routes');
+    if(!routeSheet)decorate(node('h3','路廊路線圖',routes),'pin');
     node('p','靜態站序・可點選站點。即時班次與接駁待確認。',routes,'node-note');
     const track=node('div',null,routes,'corridor-track');
     let trackedStation;
     const stationButtons=data.rail.map(stop=>{
-        const button=action(track,'',()=>selectStop(stop.id),'corridor-stop');
+        const button=action(track,'',()=>{
+            selectStop(stop.id);
+            if(routeSheet){routeSheet.close();openMapDetails();}
+        },'corridor-stop');
         node('span','站',button);
         node('small',stop.name,button);
         return [stop.id,button];
@@ -318,7 +325,6 @@ function renderPlaces(parent,ctx,data){
             if(verifiedStatus.blocks)node('p','地方資訊有異動或衝突，先暫停順訪。',box,'core-warning');
             const facts=node('dl',null,box,'corridor-facts');
             const crowd=crowdInformation(point.crowdEvidence);
-            placeFact(facts,'user','人潮',[crowd.message??'有來源資料可供核對']);
             const hours=(point.hours??'待確認').split(/[；，](?=假日 |每月|辦事處|假日與)/u);
             placeFact(facts,'clock','開放時間',hours,'corridor-fact-hours');
             placeFact(facts,'bag','費用',[point.price===0?'免費':'未知','當日狀態待確認']);
@@ -326,6 +332,7 @@ function renderPlaces(parent,ctx,data){
                 ? [point.walking.meters+' 公尺','約 '+Math.ceil(point.walking.seconds/60)+' 分']
                 : ['尚未驗證']);
             if(point.walking)placeFact(facts,'cal','核對日期',[point.walking.checkedOn]);
+            if(point.crowdEvidence?.length)placeFact(facts,'user','人潮',[crowd.message??'有來源資料可供核對']);
 
             if(point.id==='ceramics'){
                 const duration=field(box,'想停留多久','stay',{options:[15,30,60,90].map(n=>[String(n),n+' 分鐘']),value:preferences.stay??'30'});

@@ -70,15 +70,21 @@ export function placeMap(parent,{points,walks,boundary,onSelect,extraLayers=[],t
     }
     const locate=action(float??layers,'顯示我的位置',()=>{
         if(!window.nodeNative?.location&&!navigator.geolocation){locationStatus.textContent='裝置無法定位，可手動選擇站點。';return;}
+        locate.disabled=true;
+        locate.setAttribute('aria-busy','true');
+        locationStatus.textContent='正在取得位置…';
+        const finish=()=>{locate.disabled=false;locate.removeAttribute('aria-busy');};
         readDevicePosition(result=>{
+            finish();
             if(!board.isConnected)return;
             if(result.coords.accuracy>500){locationStatus.textContent='定位精確度不足，請手動選擇站點。';return;}
             position={lat:result.coords.latitude,lon:result.coords.longitude};
-            locationStatus.textContent='已定位。若記號未顯示，代表你在目前的地圖範圍外。';drawMarks();
-        },()=>{locationStatus.textContent='無法定位，可繼續手動選站。';},{timeout:8000,maximumAge:10000});
+            center=project(position,zoom);
+            locationStatus.textContent='已移到我的位置。';paint();
+        },error=>{finish();locationStatus.textContent=error.code===1?'定位權限未開啟，可繼續手動選站。':'無法定位，可繼續手動選站。';},{timeout:8000,maximumAge:10000});
     },'node-text');
     if(float){
-        locate.innerHTML=icon('pin');locate.setAttribute('aria-label','顯示我的位置');
+        locate.classList.add('map-locate');locate.innerHTML=icon('locate');locate.setAttribute('aria-label','顯示我的位置');
         float.insertBefore(locate,float.lastElementChild);
         const about=node('details',null,map,'map-attribution');
         node('summary','地圖資料來源',about);

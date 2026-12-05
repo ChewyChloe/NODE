@@ -1,0 +1,34 @@
+:root {color-scheme:dark;font:15px/1.5 system-ui,sans-serif;background:#202124;color:#f4f1ef}
+* {box-sizing:border-box}
+body {margin:0}
+header {position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;padding:.75rem 1rem;background:#292a2e;border-bottom:1px solid #494952}
+h1,h2 {font-size:1.1rem;margin:0}
+button,.import {font:inherit;cursor:pointer;color:inherit;background:#383942;border:1px solid #5e606e;border-radius:8px;padding:.42rem .75rem}
+button:focus-visible,.import:focus-within {outline:2px solid #d3f783;outline-offset:2px}
+header label {display:inline-flex;align-items:center;gap:.45rem}
+.import input {width:1px;height:1px;opacity:0;position:absolute}
+main {display:flex;gap:18px;align-items:start;overflow:auto;min-height:calc(100dvh - 66px);padding:1rem 1rem 3rem}
+.frame {flex:none;min-width:0}
+.frame-head {display:flex;gap:4px;align-items:center;margin-bottom:.35rem}
+.frame-head button:first-child {flex:1;text-align:start}
+.frame [aria-current=true],#mark[aria-pressed=true] {background:#d3f783;color:#242629}
+.viewport {position:relative;overflow:hidden;background:#faf2ef;border-radius:9px;outline:1px solid #555660}
+.viewport iframe {width:390px;height:844px;border:0;transform-origin:top left;transform:scale(var(--scale))}
+.pins {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pins.armed {pointer-events:auto;cursor:crosshair;background:#a69cff20}
+.pin {position:absolute;pointer-events:auto;transform:translate(-50%,-50%);background:#a436df;color:white;border:2px solid white;border-radius:99px;min-width:30px;height:30px;padding:0}
+aside {position:fixed;z-index:4;bottom:0;right:0;width:min(100%,350px);max-height:58dvh;overflow:auto;background:#292a2e;padding:1rem;border:1px solid #555660;border-radius:12px 0 0}
+.panel-head {display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+ol {padding-left:1.4rem}
+li {margin-bottom:.75rem}
+textarea {display:block;width:100%;min-height:70px;margin:.35rem 0;font:inherit}
+#css {font:13px monospace}
+[hidden] {display:none!important}
+select {font:inherit;color:inherit;background:#383942;border:1px solid #5e606e;border-radius:8px;padding:.3rem}
+@media(max-width:580px){
+    header {gap:.45rem;padding:.6rem}
+    header h1 {flex:1 0 100%}
+    main {padding:.65rem}
+    aside {max-height:44dvh;padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+    aside:has(#mark[aria-pressed=true]) :is(ol,details) {display:none}
+}

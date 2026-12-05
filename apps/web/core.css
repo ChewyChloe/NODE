@@ -415,3 +415,19 @@
 .core-city .growth-city {gap:.45rem}
 .core-city .city-mode :is(.node-text,.node-action) {margin-block:0 .2rem}
 .core-city .growth-city>.mobile-pill-field {margin-block:0 .25rem}
+
+/* Keep each filter group in its own row and leave the distance control full width. */
+#map-filters .corridor-fields {display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem}
+#map-filters .mobile-pill-field {margin:0}
+#map-filters .mobile-pill-options {flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 7px}
+#map-filters .mobile-pill-option {flex:none;white-space:nowrap}
+#map-filters .mobile-distance-field {margin:.3rem 0}
+#map-filters .corridor-sheet-head,.map-station-heading {
+    position:sticky;top:-1rem;z-index:2;background:#fff9f5;padding-block:.35rem;
+}
+.map-station-sheet .corridor-details {display:grid;gap:.75rem}
+.map-float-controls .map-locate {background:#e5f9b9;color:var(--ink);border:1px solid #8eb34e}
+.map-float-controls .map-locate[aria-busy=true] {opacity:.7}
+.map-location-status {max-width:calc(100% - 76px)}
+.group-availability {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+html:not([data-native-app]) #app > header {margin-block-start:env(safe-area-inset-top)}

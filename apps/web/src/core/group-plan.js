@@ -73,8 +73,9 @@ export function groupPlan(parent,ctx){
     });
     field(form,'暱稱','name',{required:true,max:30});
     field(form,'日期','date',{type:'date',value:localDay(),required:true});
-    for(const [key,label,value] of [['start','可用開始','10:00'],['end','可用結束','13:00']]){
-        field(form,label,key,{type:'time',value,required:true});
+    const availability=node('div',null,form,'group-availability');
+    for(const [key,label] of [['start','開始時間'],['end','結束時間']]){
+        field(availability,label,key,{type:'time',required:true});
     }
     for(const [key,label] of [['origin','出發地'],['destination','目的地'],['interest','探索偏好']]){
         field(form,label,key,{required:key!=='interest'});

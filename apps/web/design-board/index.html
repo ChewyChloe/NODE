@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NODE 設計白板</title>
+<link rel="stylesheet" href="board.css">
+<script type="module" src="board.js"></script>
+<header>
+  <h1>NODE 設計白板</h1>
+  <label>畫面尺寸 <select id="device"><option value="mobile">手機 390 px</option><option value="desktop">電腦 1280 px</option></select></label>
+  <label>畫板縮放 <input id="zoom" type="range" min="25" max="100" value="55"><output id="scale">55%</output></label>
+  <button id="export">匯出修改與標記</button>
+  <label class="import">匯入白板 <input type="file" id="import" accept=".json,application/json"></label>
+  <span id="status" role="status"></span>
+</header>
+<main id="board" aria-label="手機畫板"></main>
+<aside id="inspector" hidden aria-labelledby="title">
+  <div class="panel-head"><h2 id="title"></h2><button id="close">關閉</button></div>
+  <button id="mark" aria-pressed="false">在畫面上標記</button>
+  <ol id="notes"></ol>
+  <details>
+    <summary>調整頁面樣式</summary>
+    <label for="css">CSS 草稿</label>
+    <textarea id="css" rows="8" placeholder=".node-card { padding: 16px; }"></textarea>
+    <button id="apply">套用到這張畫板</button>
+  </details>
+</aside>

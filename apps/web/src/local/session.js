@@ -96,8 +96,8 @@ function expectArrow(button) {
     const lead=node('span','›',button,'node-menu-arrow');lead.setAttribute('aria-hidden','true');
 }
 
-export function mountLocal(storage,go,redraw,refreshCompanion=()=>{}) {
-    const repo=createWorkspaceRepository(storage);
+export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFactory) {
+    const repo=createWorkspaceRepository(storage,databaseFactory);
     const ui={};
     let data=empty(),error=null,needsRecovery=false,ready=false;
     let pending=Promise.resolve();

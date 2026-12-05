@@ -183,3 +183,11 @@
 .node-avatar-option {display:grid;justify-items:center;align-content:start;gap:.2rem;padding:.3rem .15rem .4rem;border:1px solid #b6a3da;border-radius:.75rem;background:#f4eaff;font-size:.75rem;text-align:center;color:inherit}
 .node-avatar-option .profile-avatar-image {width:min(100%,52px);height:auto}
 .node-avatar-option[aria-pressed=true] {border-color:#4b386b;background:#d9f8a0}
+
+/* Safari date controls retain an intrinsic width unless the editable value can shrink. */
+.node-field :is(input[type=date],input[type=time],input[type=datetime-local]),
+.plan-form :is(input[type=date],input[type=time],input[type=datetime-local]) {
+    box-sizing:border-box;display:block;inline-size:100%;min-inline-size:0;max-inline-size:100%;
+    text-align:start;
+}
+.node-field input::-webkit-date-and-time-value,.plan-form input::-webkit-date-and-time-value {text-align:start}
