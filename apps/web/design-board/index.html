@@ -3,8 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NODE 設計白板</title>
-<link rel="stylesheet" href="board.css">
-<script type="module" src="board.js"></script>
+<link rel="stylesheet" href="board.css?v=full-canvas">
+<script type="module" src="board.js?v=full-canvas"></script>
 <header>
   <div class="brand"><img src="../assets/icon-192.png" alt=""><h1>NODE 設計白板</h1></div>
   <div class="files">
@@ -13,14 +13,14 @@
   </div>
 </header>
 <div class="workspace">
-  <nav id="pages" aria-label="頁面列表"></nav>
   <section class="canvas" aria-label="預覽畫布">
     <div class="toolbar">
+      <label><span class="sr">跳到頁面</span><select id="pages"><option value="">跳到頁面</option></select></label>
       <button id="browse" type="button" aria-pressed="false">操作預覽</button>
       <label><span class="sr">畫面尺寸</span><select id="device"><option value="mobile">手機 · 390 px</option><option value="desktop">電腦 · 1280 px</option></select></label>
-      <label class="zoom"><span class="sr">畫板縮放</span><input id="zoom" type="range" min="25" max="100" value="55"><output id="scale">55%</output></label>
+      <label class="zoom"><span class="sr">畫板縮放</span><input id="zoom" type="range" min="10" max="100" value="55"><output id="scale">55%</output></label>
     </div>
-    <main id="board" aria-label="頁面畫板"></main>
+    <main id="board" aria-label="頁面畫板" tabindex="0"></main>
   </section>
   <aside id="inspector" hidden aria-labelledby="title">
     <div class="panel-head"><h2 id="title"></h2><button id="close" aria-label="關閉修改面板">×</button></div>

@@ -33,7 +33,7 @@ function validate(value){
     const order=Array.isArray(value.order)?value.order.filter(id=>Object.hasOwn(routes,id)):[];
     fresh.order=[...new Set([...order,...fresh.order])];
     if(Object.hasOwn(widths,value.device))fresh.device=value.device;
-    if(Number.isFinite(value.zoom))fresh.zoom=Math.max(25,Math.min(100,value.zoom));
+    if(Number.isFinite(value.zoom))fresh.zoom=Math.max(10,Math.min(100,value.zoom));
     for(const id of fresh.order){
         const page=value.pages?.[id];
         if(!page)continue;
@@ -144,7 +144,7 @@ function paintPins(id){
         const rect=note.object&&findObject(frame,note.object)?.getBoundingClientRect();
         const y=rect?rect.top+10:note.y-(dialog?.scrollTop??offset);
         const x=rect?Math.min(rect.right-8,screenWidth()-16):note.x;
-        if(y<0||y>844)return;
+        if(y<0||y>frame.height)return;
         const pin=button(frame.pins,index+1,event=>{
             event.stopPropagation();select(id);notes.querySelectorAll('textarea')[index]?.focus();
         });
@@ -180,8 +180,12 @@ function renderNotes(){
                     if(!dialog.open)dialog.showModal();
                     dialog.scrollTop=Math.max(0,note.y-200);
                 }else view.scrollTo(0,Math.max(0,note.y-200));
-                findObject(frame,note.object??{})?.scrollIntoView({block:'center'});
+                const target=findObject(frame,note.object??{});
+                if(dialog&&target)target.scrollIntoView({block:'center'});
                 paintPins(id);
+                const pin=frame.pins.querySelector('[aria-label="標記 '+(index+1)+'"]');
+                if(pin)pin.scrollIntoView({block:'center',inline:'center'});
+                else frame.card.scrollIntoView({block:'start',inline:'center'});
             },80);
         });
         const input=element(item,'textarea','');
@@ -193,7 +197,7 @@ function renderNotes(){
 }
 function select(id){
     active=id;target=null;instruction.hidden=true;setMode(false);inspector.hidden=false;
-    for(const entry of byId('pages').children)entry.setAttribute('aria-current',String(entry.dataset.route===id));
+    byId('pages').value=id;
     byId('title').textContent=routes[id];css.value=state(id).css;
     renderNotes();
     for(const [key,frame] of frames){frame.label.setAttribute('aria-current',String(id===key));paintPins(key);}
@@ -221,10 +225,33 @@ function addFrame(id){
     iframe.title=routes[id];iframe.loading='lazy';iframe.src='../?design-board=1#'+id;
     const pins=element(viewport,'div','pins');
     const selection=element(viewport,'div','target-outline');selection.hidden=true;
-    const frame={card,label,viewport,iframe,pins,outline:selection};
+    const frame={card,label,viewport,iframe,pins,outline:selection,height:480};
     frames.set(id,frame);
     iframe.addEventListener('load',()=>{
+        const doc=iframe.contentDocument;
+        if(!doc?.head||!doc.getElementById('app'))return;
+        const layout=element(doc.head,'style','');
+        layout.textContent=`
+            html {overflow:hidden}
+            #app, #app[data-page="core-companion"], #app .screen.core-companion {min-height:0}
+            #app[data-page] > nav {position:static}
+            #app .screen.map.corridor-page, #app .screen.local-activities, #app .screen.core-companion {padding-bottom:12px}
+            #app .map .node-map-viewport {height:480px}
+        `;
         style(frame,id);
+        frame.sizeObserver?.disconnect();
+        frame.sizeObserver=new ResizeObserver(()=>{
+            if(frames.get(id)!==frame){frame.sizeObserver.disconnect();return;}
+            const app=doc.getElementById('app');
+            if(!app)return;
+            const height=Math.max(160,Math.ceil(app.getBoundingClientRect().bottom+iframe.contentWindow.scrollY));
+            if(frame.height===height)return;
+            frame.height=height;
+            frame.iframe.style.height=height+'px';
+            frame.viewport.style.height=height*draft.zoom/100+'px';
+            paintPins(id);
+        });
+        frame.sizeObserver.observe(doc.getElementById('app'));
         iframe.contentWindow.addEventListener('hashchange',()=>paintPins(id));
         iframe.contentWindow.addEventListener('scroll',()=>paintPins(id),{passive:true,capture:true});
         const observer=new MutationObserver(()=>paintPins(id));
@@ -266,20 +293,26 @@ function scale(){
     for(const [id,frame] of frames){
         frame.iframe.style.width=screenWidth()+'px';
         frame.viewport.style.width=(screenWidth()*factor)+'px';
-        frame.viewport.style.height=(844*factor)+'px';
+        frame.iframe.style.height=frame.height+'px';
+        frame.viewport.style.height=(frame.height*factor)+'px';
         paintPins(id);
     }
 }
 function render(){
-    active=null;armed=false;inspector.hidden=true;frames.clear();board.replaceChildren();
+    active=null;armed=false;inspector.hidden=true;
+    for(const frame of frames.values())frame.sizeObserver?.disconnect();
+    frames.clear();board.replaceChildren();
     target=null;instruction.hidden=true;
-    byId('pages').replaceChildren();
-    draft.order.forEach(id=>{
-        addFrame(id);
-        button(byId('pages'),routes[id],()=>{
-            select(id);frames.get(id).card.scrollIntoView({block:'nearest',inline:'center'});
-        }).dataset.route=id;
-    });
+    const pages=byId('pages');
+    pages.replaceChildren(new Option('跳到頁面',''));
+    for(const id of draft.order){
+        addFrame(id);pages.add(new Option(routes[id],id));
+    }
+    pages.onchange=()=>{
+        if(!pages.value)return;
+        select(pages.value);
+        frames.get(pages.value).card.scrollIntoView({block:'start',inline:'center'});
+    };
     scale();
 }
 render();
