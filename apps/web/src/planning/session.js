@@ -73,13 +73,20 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         const node = el('p',text,parent);
         node.className = 'plan-state';
         node.setAttribute('role','status');
+        return node;
     }
     const current = () => corridors[id];
     const label = node => current()?.nodes.find(n=>n.id===node)?.name ?? node;
     function form(host) {
         if (!current()) {
-            status(host,'正在連線，準備你的行程設定…');
-            init.then(() => { if (!current() && host.isConnected) status(host,'目前無法連線到行程服務，稍後可重試。'); });
+            if(!document.body.hasAttribute('data-planning')){
+                status(host,'此版本可使用示意行程');
+                return;
+            }
+            const notice=status(host,'正在載入行程設定…');
+            init.then(() => {
+                if (!current() && notice.isConnected) notice.textContent='行程服務暫時無法連線';
+            });
             return;
         }
         const form = el('form',null,host);
@@ -498,9 +505,11 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         host.classList.add('plan-screen');
         if (page==='plan') {
             planHeading(host,'行程設定',{back:()=>go('home')});
-            form(host);
-            button(host,'開啟時間透鏡',()=>go('core-lens'));
-            sample(host);
+            const controls=el('section',null,host);
+            controls.className='plan-settings-content';
+            form(controls);
+            button(controls,'開啟時間透鏡',()=>go('core-lens'));
+            sample(controls);
             planAsset(host,'hills-settings','plan-hills');
             return;
         }

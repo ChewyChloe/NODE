@@ -265,7 +265,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             const month=today.slice(0,7);
             const visited=collection(data.visits.filter(record=>record.date.startsWith(month))).size;
             const progress=parent.querySelector('.home-cards button:last-child');
-            progress.querySelector('strong').textContent=visited+' 站';
+            progress.querySelector('[data-design-object=monthly-station-number]').textContent=String(visited);
             const meter=progress.querySelector('progress');
             meter.max=stations.length;meter.value=visited;
             const monthTasks=taskProgress(data.visits,month).filter(task=>task.period==='monthly');
@@ -292,7 +292,6 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             if(heading&&data.profile.name)heading.textContent=data.profile.name+'的節點';
             node('h2','把日常安排好',section);
             alert(section);
-            action(section,'重新開啟首次設定',()=>{ui.welcomeStep=0;go('core-welcome');},'node-text');
             if(data.stationBookmarks.length){
                 const saved=card(section,'收藏站點');
                 const ids=[...data.stationBookmarks];

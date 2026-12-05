@@ -30,7 +30,6 @@ export function groupPlan(parent,ctx){
     const overlap=groupIntersection(state.participants);
     card(parent,'共遊空檔',overlap?display.format(overlap.start)+' – '+display.format(overlap.end)+'・'+overlap.minutes+' 分，尚未扣除各自交通':
         '請新增參與者；沒有交集時不提供活動建議。','lime');
-    node('p','本頁資料留在目前工作階段。下方手動估算僅供比較。',parent,'node-note');
     const edit=state.participants.find(row=>row.id===state.edit);
     const active=state.participants.filter(row=>!['left','withdrawn','blocked'].includes(row.consent));
     const scenario=demo&&sampleScenario(demo.date);
@@ -56,7 +55,7 @@ export function groupPlan(parent,ctx){
         const shared=sharedMeeting(proposal);
         node('p','邀請預覽 · '+(stations.find(row=>row.id===shared.station)?.name??shared.station)+' · '+display.formatRange(shared.startsAt,shared.endsAt),tile,'node-note');
     }
-    if(!proposals.length)node('p','待全員接受邀請，並取得雙方均可往返的有效班次。',heading,'node-note');
+    if(!proposals.length)node('p','待全員接受邀請，並取得雙方均可往返的有效班次',heading,'node-note');
     if(active.length>=2)action(heading,'依目前交通重新規劃',()=>{state.votes={};ctx.redraw();},'node-text');
 
     const {form,finish}=formFor(parent,edit?'更新參與者':'新增參與者',values=>{

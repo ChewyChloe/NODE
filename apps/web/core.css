@@ -431,3 +431,11 @@
 .map-location-status {max-width:calc(100% - 76px)}
 .group-availability {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 html:not([data-native-app]) #app > header {margin-block-start:env(safe-area-inset-top)}
+
+.map-labels {align-items:center}
+.map-labels :is(.corridor-saved,.map-summary) {min-height:40px;line-height:1.25}
+.map-labels .corridor-symbol {display:grid;place-items:center;align-self:center}
+.map-labels .corridor-symbol .icon {display:block}
+.activity-facts {display:grid;gap:.18rem;margin:.4rem 0;font-size:.8rem;color:#514a67}
+.activity-facts div {display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:.3rem}
+.activity-facts dd {margin:0;overflow-wrap:anywhere}

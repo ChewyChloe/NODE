@@ -572,3 +572,5 @@
 .plan-results-layout .plan-result-heading {margin-block-end:.55rem}
 .plan-results-layout .plan-result-links {margin-block-end:1rem}
 .plan-replan .plan-result-heading {background:#f9e1e9;border-radius:18px;padding:.6rem .75rem}
+
+.plan-settings-content > :is(.plan-state,button) {margin-inline:clamp(12px,4cqw,20px)}

@@ -62,10 +62,13 @@ function style(frame,id){
 }
 function descriptor(element){
     if(!element)return null;
-    const target=element.closest('button,a,label,input,select,textarea,h1,h2,h3,h4,p,img,summary,[role=button]')??element;
+    const target=element.closest('[data-design-object],button,a,label,input,select,textarea,h1,h2,h3,h4,p,img,summary,[role=button]')??element;
     if(target.matches('body,html,#app'))return null;
     const path=[];
     for(let node=target;node&&node!==target.ownerDocument.body;node=node.parentElement){
+        if(node.dataset?.designObject){
+            path.unshift('[data-design-object="'+CSS.escape(node.dataset.designObject)+'"]');break;
+        }
         if(node.id){path.unshift('#'+CSS.escape(node.id));break;}
         const index=[...node.parentElement.children].indexOf(node)+1;
         path.unshift(node.localName+':nth-child('+index+')');
@@ -88,7 +91,7 @@ function findObject(frame,item){
         const el=frame.iframe.contentDocument?.querySelector(item.selector);
         if(!el)return null;
         const {label}=descriptor(el)??{};
-        return label===item.label?el:null;
+        return el.hasAttribute('data-design-object')||label===item.label?el:null;
     }catch{return null;}
 }
 function outline(frame,element){
@@ -268,7 +271,7 @@ function setMode(mode){
     if(picker.hidden)return;
     const select=byId('candidates'),frame=frames.get(active),doc=frame.iframe.contentDocument;
     const scope=doc?.querySelector('dialog[open]')??doc;
-    const nodes=[...scope?.querySelectorAll('button,a,input,select,textarea,h1,h2,h3,h4,img,summary')??[]]
+    const nodes=[...scope?.querySelectorAll('button,a,input,select,textarea,h1,h2,h3,h4,img,summary,[data-design-object]')??[]]
         .filter(el=>el.getClientRects().length).slice(0,150);
     select.replaceChildren(new Option('選一個物件',''));
     for(const [index,el] of nodes.entries())select.add(new Option(descriptor(el)?.label??el.localName,String(index)));

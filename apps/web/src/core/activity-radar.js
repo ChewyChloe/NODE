@@ -118,8 +118,15 @@ export function activityFilters(parent,ctx,items,feed){
             venue.insertAdjacentHTML('afterbegin',icon('pin'));
             node('p',item.start+' — '+item.end,copy,'node-note');
             tile.append(copy);
-            node('p','時間 '+(item.startTime&&item.endTime?item.startTime+'–'+item.endTime:'未提供')+
-                '・費用 '+(item.price??'未知')+'・預約 '+(item.reservation??'未知')+'・'+(item.attendance??'參與方式未知'),copy,'node-note');
+            const facts=node('dl',null,copy,'activity-facts');
+            for(const [label,value] of [
+                ['時間',item.startTime&&item.endTime?item.startTime+'–'+item.endTime:'未提供'],
+                ['費用',item.price??'未知'],['預約',item.reservation??'未知'],['參與方式',item.attendance??'未知']
+            ]){
+                const row=node('div',null,facts);
+                node('dt',label,row);
+                node('dd',value,row);
+            }
             const status=eventTime(item,Date.now()).state;
             node('p',({open:'來源時段涵蓋目前時間',upcoming:'尚未開始',unknown:'時段未確認'})[status]??'需重新核對',copy,'activity-status');
             if(item.admission)node('p','入場方式：'+({free:'免費入場',door:'現場購票',registration:'提前報名',reservation:'須預約',soldout:'額滿'})[item.admission],copy,'node-note');

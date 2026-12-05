@@ -8,7 +8,7 @@ const book = () => `<div class="passport-art">${image('passport-book')}</div>`;
 function passport({passportState}) {
     const {collected,total,complete}=passportState;
     const values=[collected.size+'/'+total,complete.length,complete.length];
-    return `<p class="passport-intro">走過的站點、收集的風景，都會變成這本旅途護照。</p>
+    return `<p class="passport-intro">走過的站點、收集的風景，都會變成這本旅途護照</p>
     <div class="twocol passport-top">${book()}<div class="stats">${stats.map(([key,label,color],i)=>
         `<button data-action="stat-${key}"><span class="stat-icon ${color}">${icon(key)}</span><span>${label}<strong>${values[i]}</strong></span></button>`
     ).join('')}</div></div>
