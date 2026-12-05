@@ -39,7 +39,7 @@ function validate(value){
 function load(){
     try{return validate(JSON.parse(localStorage.getItem(storageKey)));}catch{return validate(null);}
 }
-let draft=load(),active=null,armed=false;
+let draft=load(),active=null,armed=false,browsing=false;
 const state=(id)=>draft.pages[id]??={css:'',notes:[]};
 function save(){
     try{localStorage.setItem(storageKey,JSON.stringify({version:1,...draft}));}
@@ -99,7 +99,8 @@ function outline(frame,element){
 }
 function paintPins(id){
     const frame=frames.get(id);
-    frame.pins.classList.toggle('armed',Boolean(armed&&active===id));
+    frame.pins.classList.toggle('armed',!browsing);
+    frame.iframe.tabIndex=browsing?0:-1;
     outline(frame,target?.id===id?findObject(frame,target.note.object):null);
     frame.pins.replaceChildren();
     const window=frame.iframe.contentWindow;
@@ -195,20 +196,22 @@ function addFrame(id){
         paintPins(id);
     });
     pins.addEventListener('pointermove',event=>{
-        if(armed!=='object'||active!==id)return;
+        if(browsing||event.pointerType==='touch'||(armed==='pin'&&active===id))return;
         const rect=viewport.getBoundingClientRect(),factor=draft.zoom/100;
         const hit=iframe.contentDocument.elementFromPoint((event.clientX-rect.left)/factor,(event.clientY-rect.top)/factor);
         const object=descriptor(hit);
         outline(frame,object?findObject(frame,object):null);
     });
-    pins.addEventListener('pointerleave',()=>{if(armed==='object')outline(frame,null);});
+    pins.addEventListener('pointerleave',()=>{if(target?.id!==id)outline(frame,null);});
     pins.addEventListener('click',event=>{
-        if(!armed||active!==id||event.target!==pins||state(id).notes.length>=100)return;
+        if(browsing||event.target!==pins||state(id).notes.length>=100)return;
+        const pinMode=armed==='pin'&&active===id;
+        if(active!==id||inspector.hidden)select(id);
         const rect=viewport.getBoundingClientRect(),factor=draft.zoom/100;
         const x=(event.clientX-rect.left)/factor,y=(event.clientY-rect.top)/factor;
         const hit=iframe.contentDocument.elementFromPoint(x,y);
         const note=objectNote(frame,id,hit,x,y);
-        if(armed==='object'){
+        if(!pinMode){
             note.object=descriptor(hit);
             if(!note.object)return;
             prepareInstruction(id,note);
@@ -278,8 +281,20 @@ function setMode(mode){
         prepareInstruction(active,{...objectNote(frame,active,hit,rect.x+rect.width/2,rect.y+rect.height/2),object});
     };
 }
+function setBrowsing(value){
+    browsing=value;
+    byId('browse').setAttribute('aria-pressed',String(value));
+    byId('browse').textContent=value?'結束預覽':'操作預覽';
+    board.classList.toggle('browsing',value);
+    for(const id of frames.keys())paintPins(id);
+}
+byId('browse').onclick=()=>{
+    target=null;instruction.hidden=true;setMode(false);
+    setBrowsing(!browsing);
+};
 function toggleMode(mode){
     if(!active)return;
+    if(browsing)setBrowsing(false);
     target=null;instruction.hidden=true;
     setMode(armed===mode?false:mode);
     if(armed)frames.get(active).card.scrollIntoView({block:'nearest',inline:'center'});
