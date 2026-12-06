@@ -393,7 +393,7 @@ export function journal(parent,ctx) {
     field(filters,'查詢主題','theme',{max:40,value:filter.theme});
     apply();
     const records=ctx.data.entries.filter(e=>Object.keys(filter).every(key=>!filter[key]||e[key]===filter[key]));
-    if(!records.length)card(parent,'還沒有符合的日誌','把旅途中的小發現留在這裡。');
+    if(!records.length)card(parent,'還沒有符合的日誌','把旅途中的小發現留在這裡');
     for(const entry of [...records].sort((a,b)=>b.date.localeCompare(a.date))){
         const tile=card(parent,`${entry.date} · ${stationById(entry.station).name}`,entry.type+(entry.place?' · '+(placeById(entry.place)?.name??entry.place):''),'purple');
         if(entry.photo){const photo=picture(tile,entry.photo,'旅程日誌照片');photo.className='node-journal-photo';photo.loading='lazy';}

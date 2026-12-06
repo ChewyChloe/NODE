@@ -111,7 +111,6 @@ export function activityFilters(parent,ctx,items,feed){
                 ? 'assets/activity-pottery_workshop_'+(/泥塑/.test(item.title)?'v2':'v1')+'.webp'
                 : item.category==='市集'?'assets/activity-local_market_v1.webp':'assets/activity-urban_street_v1.webp';
             image.alt='';image.loading='lazy';image.decoding='async';
-            node('figcaption','地方情境插畫',visual);
             const copy=node('div',null,tile,'activity-feature-copy');
             node('h4',item.title,copy);
             const venue=node('p',item.venue||'場館待核對',copy,'activity-venue');
@@ -132,6 +131,7 @@ export function activityFilters(parent,ctx,items,feed){
             if(item.admission)node('p','入場方式：'+({free:'免費入場',door:'現場購票',registration:'提前報名',reservation:'須預約',soldout:'額滿'})[item.admission],copy,'node-note');
             const detail=node('details',null,copy,'activity-item-detail');
             node('summary','活動詳情與來源',detail);
+            node('p','縮圖為地方情境插畫',detail,'node-note');
             if(item.checkedAt)node('p','資料更新 '+item.checkedAt,detail,'node-note');
             const url=node('a','官方資料來源',detail,'node-text');url.href=item.originalSource??item.source??feed.sourceURL;
             const chosen=ctx.data.activityFavorites.includes(item.id);

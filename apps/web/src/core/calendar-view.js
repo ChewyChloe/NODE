@@ -128,10 +128,11 @@ export function calendarImport(parent,ctx){
         },'node-text');
     }
     for(const warning of state.warnings)node('p',warning,parent,'node-note');
-    action(parent,'新增人工核對列',()=>{
+    const manualRow=action(parent,'新增人工核對列',()=>{
         state.rows.push({title:'',date:localDay(),time:'09:00',endTime:'',location:'',repeat:'none',until:'',selected:true});
         ctx.redraw();
     });
+    manualRow.classList.add('calendar-manual-row');
     if(!state.rows.length)return;
     const {form,finish}=formFor(parent,'確認匯入已選行程',values=>{
         const selected=state.rows.filter(row=>row.selected).map(({selected,...row})=>row);

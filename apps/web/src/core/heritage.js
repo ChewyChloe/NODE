@@ -337,7 +337,7 @@ export function miniCity(parent,ctx){
                 const pins=data.profile.companionPins??[];
                 data.profile.companionPins=equipped?pins.filter(id=>id!==role):[...pins,role];
             },'旅伴配件已更新'),'node-text');
-        }else node('p','和這位旅伴在陶博館完成景點打卡，即可取得陶藝旅行徽章。',companion,'node-note');
+        }else node('p','和這位旅伴在陶博館完成景點打卡，即可取得陶藝旅行徽章',companion,'node-note');
         const met=ctx.data.profile.companionMet?.[role];
         if(met){
             const visits=verifiedVisits(ctx.data).filter(row=>row.role===role&&row.date>=met);

@@ -270,7 +270,6 @@
 .activity-feature:last-child {border-bottom:0}
 .activity-thumbnail {margin:0;align-self:start}
 .activity-thumbnail img {width:100%;aspect-ratio:1;object-fit:cover;border-radius:17px;background:#ebe2f5;display:block}
-.activity-thumbnail figcaption {font-size:.63rem;color:#645870;margin-top:3px}
 .activity-feature-copy {position:relative;min-width:0;padding-right:29px}
 .activity-feature h4 {margin:0;font-size:clamp(14px,4.5cqw,21px);line-height:1.36;overflow-wrap:anywhere}
 .activity-feature p {margin:4px 0;font-size:clamp(11px,3cqw,14px)}
@@ -398,6 +397,7 @@
 .calendar-import-options .node-file-display strong {color:var(--ink);background:var(--lime);padding:.5rem .7rem}
 .calendar-import-options .node-file-display span {max-width:10ch;font-size:.7rem}
 .calendar-import-options .node-note:empty {display:none}
+.calendar-manual-row {margin-block-start:.8rem}
 .design-companion-hero .node-companion {margin-inline:auto;max-width:230px;background:transparent}
 
 .city-mode {display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
@@ -439,7 +439,12 @@
 .group-availability {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 html:not([data-native-app]) #app > header {margin-block-start:env(safe-area-inset-top)}
 
-.map-labels {align-items:center}
+.map-labels {
+    display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;
+}
+.map-labels button[aria-controls="map-corridor-route"] {
+    grid-column:1/-1;justify-self:start;background:transparent;padding-inline:.55rem;
+}
 .map-labels :is(.corridor-saved,.map-summary) {min-height:40px;line-height:1.25}
 .map-labels .corridor-symbol {display:grid;place-items:center;align-self:center}
 .map-labels .corridor-symbol .icon {display:block}

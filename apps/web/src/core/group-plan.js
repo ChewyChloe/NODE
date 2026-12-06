@@ -81,7 +81,12 @@ export function groupPlan(parent,ctx){
     }
     field(form,'交通方式','mode',{options:[['rail,bus','鐵路與公車'],['rail','鐵路'],['bus','公車'],['rail,bus,bike','鐵路、公車與自行車']]});
     field(form,'最多繞路（分鐘）','detour',{type:'number',value:'40',required:true});
-    field(form,'步行上限（公尺，選填）','walk',{type:'number'});
+    const walkingOptions=[['','不限步行距離'],['500','不想走太多路（500 公尺）'],
+        ['1000','可以走一小段（1 公里）'],['2000','精力充沛（2 公里）']];
+    if(edit?.walk&&!walkingOptions.some(([value])=>value===edit.walk)){
+        walkingOptions.push([edit.walk,'原設定（'+edit.walk+' 公尺）']);
+    }
+    field(form,'步行偏好','walk',{options:walkingOptions});
     field(form,'車資上限（元，選填）','fare',{type:'number'});
     if(edit)for(const item of form.elements){if(item.name&&edit[item.name])item.value=edit[item.name];}
     finish();
