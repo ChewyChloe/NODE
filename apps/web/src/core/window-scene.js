@@ -15,7 +15,7 @@ export async function attachWindowScene(parent,ctx,state,station){
         if(!container.isConnected)return;
         parent.querySelector('.core-window')?.classList.add('has-scene-preview');
         const copy=node('p','場景插畫示意，與真實車窗位置無關。',container,'node-note');
-        const badge=node('span',state.sim?'模擬情境':'手動瀏覽');
+        const badge=state.sim?node('span','模擬情境'):null;
         const role=node('div');role.dataset.companion='';
         const button=node('button',null,role);button.type='button';button.dataset.companionTap='';
         const img=node('img',null,button);img.alt='';img.dataset.companionImage='';

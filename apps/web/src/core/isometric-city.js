@@ -115,7 +115,7 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
     state.zoom??=initialZoom;
     state.x??=0;
     state.y??=0;
-    const status=node('p',building?'拖曳收藏物件，或選擇素材後點按場景。':'拖曳背景移動畫面。',panel,'node-note');
+    const status=node('p',building?'拖曳收藏物件，或選擇素材後點按場景。':null,panel,'node-note');
     status.setAttribute('role','status');
     let gesture=null;
     let animation=0,started=0,elapsed=0;
@@ -284,7 +284,7 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
         }
         draw();
     });
-    const controls=node('div',null,panel);
+    const controls=node('div',null,panel,'iso-view-controls');
     if(audit){
         const label=node('label','建築試擺（不儲存）',panel);
         const picker=node('select',null,label);
@@ -298,18 +298,32 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
             draw();
         });
     }
-    for(const [title,change] of [
-        ['放大',()=>{state.zoom=Math.min(2,state.zoom+.2);}],
-        ['縮小',()=>{state.zoom=Math.max(.6,state.zoom-.2);}],
+    for(const [title,change,glyph] of [
+        ['放大',()=>{state.zoom=Math.min(2,state.zoom+.2);},'+'],
+        ['縮小',()=>{state.zoom=Math.max(.6,state.zoom-.2);},'−'],
         ['回到中央',()=>{Object.assign(state,{x:0,y:0,zoom:initialZoom});}],
-        ['切換日／夜',()=>{state.night=!state.night;}],
+        ['切換日／夜',()=>{state.night=!state.night;},()=>state.night?'☾':'☀︎'],
         ['Ground Anchor 與佔地格線',()=>{state.debug=!state.debug;}],
         ['播放／暫停測試動態',()=>{
             state.playing=!state.playing;
             if(state.playing&&!motion.matches){started=0;animation=requestAnimationFrame(animate);}
             else if(animation){cancelAnimationFrame(animation);animation=0;}
         }]
-    ])action(controls,title,()=>{change();draw();},'node-text');
+    ]){
+        const label=()=>typeof glyph==='function'?glyph():glyph??title;
+        const control=action(controls,label(),()=>{
+            change();
+            if(typeof glyph==='function'){
+                control.textContent=label();
+                control.setAttribute('aria-pressed',String(state.night));
+            }
+            draw();
+        },glyph?'node-text iso-icon-control':'node-text');
+        if(glyph){
+            control.setAttribute('aria-label',title);
+            if(typeof glyph==='function')control.setAttribute('aria-pressed',String(Boolean(state.night)));
+        }
+    }
     state.playing??=!building;
     if(state.playing&&!motion.matches)animation=requestAnimationFrame(animate);
     draw();

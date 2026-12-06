@@ -1,3 +1,4 @@
+import {icon} from '../icons.js';
 import {eventFingerprint} from '../planning/journey.js';
 import {withStateTimeout} from './state-panel.js';
 import {addReviewedEvents,calendarWindow,parseICS,reviewImport,suggestScheduleText,timetableDrafts} from './calendar-import.js';
@@ -47,8 +48,22 @@ export async function localTextFromImage(file,mode='text'){
 export function calendarImport(parent,ctx){
     const state=ctx.ui.calendarImport??={rows:[],warnings:[]};
     const picker=node('section',null,parent,'calendar-import-options');
-    const file=field(picker,'ICS 行事曆','ics',{type:'file'});file.accept='.ics,text/calendar';
-    const photo=field(picker,'課表圖片','image',{type:'file'});
+    function source(title,name,symbol,actionLabel,accept){
+        const input=field(picker,title,name,{type:'file'});
+        input.accept=accept;
+        const label=input.closest('label');
+        const display=label.querySelector('.node-file-display');
+        display.querySelector('strong').textContent=actionLabel;
+        const filename=display.querySelector('span');
+        filename.hidden=true;
+        input.addEventListener('change',()=>{filename.hidden=!input.files.length;});
+        const mark=node('span',null,label,'calendar-source-icon');
+        mark.innerHTML=icon(symbol);
+        label.prepend(mark);
+        return input;
+    }
+    const file=source('ICS 行事曆','ics','cal','選擇 ICS','.ics,text/calendar');
+    const photo=source('課表圖片','image','passport','選擇圖片','image/png,image/jpeg,image/webp');
     const notice=node('p',null,picker,'node-note');notice.setAttribute('role','status');
     let activeFile;
     let revision=0;

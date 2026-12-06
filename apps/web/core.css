@@ -386,11 +386,18 @@
 .core-city .growth-canvas {min-height:285px}
 .core-city .growth-objects article {background:#fff9f4;border-radius:15px}
 .core-city .iso-prototype {background:#f1ecd8;padding:.5rem;border-radius:18px}
-.calendar-import-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
-.calendar-import-options .node-field {border-radius:18px;background:#f1e9f9;padding:.7rem;overflow-wrap:anywhere}
-.calendar-import-options .node-field:nth-child(2) {background:#fff0c8}
-.calendar-import-options .node-file-display {flex-wrap:wrap}
-.calendar-import-options .node-note {grid-column:1/-1}
+.calendar-import-options {display:grid;gap:.65rem}
+.calendar-import-options .node-field {
+    display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:.55rem;
+    min-height:64px;padding:.55rem .7rem;border-radius:16px;background:#f4ecfb;border:1px solid #e1d4ef;
+}
+.calendar-import-options .node-field:nth-child(2) {background:#fff3d5;border-color:#f0dfb5}
+.calendar-source-icon {display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fffaf2}
+.calendar-source-icon .icon {width:22px;height:22px}
+.calendar-import-options .node-file-display {grid-column:3;grid-row:1;background:none;border:0;padding:0;min-width:0;justify-content:end;flex-wrap:wrap}
+.calendar-import-options .node-file-display strong {color:var(--ink);background:var(--lime);padding:.5rem .7rem}
+.calendar-import-options .node-file-display span {max-width:10ch;font-size:.7rem}
+.calendar-import-options .node-note:empty {display:none}
 .design-companion-hero .node-companion {margin-inline:auto;max-width:230px;background:transparent}
 
 .city-mode {display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
@@ -439,3 +446,7 @@ html:not([data-native-app]) #app > header {margin-block-start:env(safe-area-inse
 .activity-facts {display:grid;gap:.18rem;margin:.4rem 0;font-size:.8rem;color:#514a67}
 .activity-facts div {display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:.3rem}
 .activity-facts dd {margin:0;overflow-wrap:anywhere}
+
+.city-stage .iso-prototype>.iso-view-controls {justify-content:flex-end;align-items:center;padding:.25rem .45rem;gap:.35rem}
+.iso-view-controls .iso-icon-control {min-width:44px;min-height:44px;font-size:1.12rem;padding:0 .4rem}
+.iso-prototype > p:empty {display:none}

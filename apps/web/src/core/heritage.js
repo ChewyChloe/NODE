@@ -74,7 +74,7 @@ export function windowGuide(parent,ctx){
     const scene=node('section',null,parent,'core-window');
     appendArtwork(scene,'window.station.'+station.id);
     appendArtwork(scene,'companion.window');
-    node('p',state.sim?'模擬旅程・第 '+(state.index+1)+' 站':observedNext===station&&!state.manual?'依已驗證班次預覽下一站':'手動瀏覽・目前查看',scene);
+    node('p',state.sim?'模擬旅程・第 '+(state.index+1)+' 站':observedNext===station&&!state.manual?'依已驗證班次預覽下一站':'目前查看',scene);
     node('h3',station.name,scene);
     node('p',state.selectedStation?'由地理路廊手動開啟':next?'下一站 '+next.name:'已到本次導覽末站',scene);
     attachWindowScene(parent,ctx,state,station);
