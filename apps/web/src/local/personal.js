@@ -5,11 +5,12 @@ import {roleNames,interests,localDay,moveMonth,monthDays,eventsInMonth,newId} fr
 import {node,action,field,opts,formFor,card,photoData,download} from './ui.js';
 
 const days = ['日','一','二','三','四','五','六'];
-export function drawCompanion(parent, data, mood, onTap) {
+export function drawCompanion(parent, data, mood, onTap, label='和旅伴互動') {
     const hero=node('div',null,parent,'node-companion');
     hero.dataset.companion='';
     const button=action(hero,'',onTap,'node-buddy');
     button.dataset.companionTap='';
+    button.setAttribute('aria-label',label);
     node('span',null,button).dataset.companionName='';
     const image=node('img',null,button);
     image.alt='';image.dataset.companionImage='';
@@ -35,7 +36,7 @@ export function personalSettings(parent,ctx) {
     });
     const identity=node('div',null,form,'settings-identity');
     if(p.avatar){const img=node('img',null,identity,'node-avatar');img.alt='本機頭像';img.src=p.avatar;}
-    else drawCompanion(identity,ctx.data,ctx.mood,()=>ctx.go('local-avatar'));
+    else drawCompanion(identity,ctx.data,ctx.mood,()=>ctx.go('local-avatar'),'更換大頭貼');
     const copy=node('div',null,identity);
     node('strong',p.name||'我的節點',copy);
     node('p',roleNames[p.role],copy,'node-note');

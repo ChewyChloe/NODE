@@ -1,3 +1,4 @@
+import {privacyView} from './privacy-view.js';
 import {accountView} from './account-view.js';
 import {buildCompanionContext,companionSuggestion,contextCompanionMood} from '../core/companion-context.js';
 import {demoWorkspace,persistDemo} from '../core/demo-workspace.js';
@@ -48,6 +49,7 @@ const sections = {
     'core-city':['我的小城市','',miniCity],
     'core-companion':['旅行小旅伴','',companionConversation],
     'local-avatar':['更換大頭貼','',avatarSettings],
+    'local-privacy':['隱私與使用條款','',privacyView],
     'local-account':['登入','',accountView],
     'local-settings':['個人設定','',personalSettings],
     'local-commute':['常用通勤','',commute],
@@ -304,7 +306,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 }).catch(()=>{if(saved.isConnected)node('p','站點名稱暫時無法載入',saved,'node-note');});
                 action(saved,'清除站點收藏',()=>ctx.change(d=>{d.stationBookmarks=[];},'已清除站點收藏'),'node-text');
             }
-            navigationCards(section,['local-account','local-settings','local-commute','local-calendar','core-reminders','core-install','local-favorites','local-backup'],go);
+            navigationCards(section,['local-account','local-settings','local-commute','local-calendar','core-reminders','core-install','local-favorites','local-backup','local-privacy'],go);
         } else if(page==='passport'){
             node('h2','探索留下了什麼？',section);
             navigationCards(section,['local-history','local-checkin','local-share','local-passport','local-memory','local-journal','core-city','core-stats','local-tasks'],go);

@@ -15,6 +15,7 @@ export function accountView(parent,ctx){
     const status=node('p','正在確認登入狀態…',parent,'node-note');
     status.setAttribute('role','status');
     node('p','行事曆、打卡和繪本目前保存在這台裝置。登入或登出都不會移除本機紀錄。',parent,'node-note');
+    node('a','隱私與使用條款',parent,'node-text').href='#local-privacy';
     if(ctx.ui.demoWorkspace){status.textContent='請先離開示意工作區。';return;}
     if(!navigator.onLine||!window.isSecureContext||!document.body.hasAttribute('data-planning')){
         status.textContent='此版本可繼續使用本機紀錄。登入需要連上 NODE 安全伺服器。';

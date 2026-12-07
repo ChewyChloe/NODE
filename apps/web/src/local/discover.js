@@ -415,7 +415,7 @@ export function journal(parent,ctx) {
 
 export function memoryWall(parent,ctx){
     if(ctx.ui.demoWorkspace){
-        card(parent,'鶯歌陶藝小展 · 示意心得','展示範例：可先閱讀展場介紹，再觀察陶器釉色。','cream');
+        card(parent,'目前沒有地方心得','可在正式工作區查看自己的私人日誌與投稿草稿。','cream');
         action(parent,'回到示意工作區',()=>ctx.go('core-demo'));
         return;
     }
@@ -437,10 +437,13 @@ export function memoryWall(parent,ctx){
             if(preview.minutes!==null)node('p','停留 '+preview.minutes+' 分鐘',dialog);
             if(preview.photo)picture(dialog,preview.photo,'選擇附上的地方照片').className='node-journal-photo';
             if(preview.photo)node('p','請檢查照片是否含有可識別的臉孔或住址。',dialog,'node-note');
-            action(dialog,'只存本機待審草稿',()=>{
+            const consent=field(dialog,'我已確認上述內容與照片的公開範圍','confirmScope',{type:'checkbox'});
+            const save=action(dialog,'只存本機待審草稿',()=>{
                 dialog.close();
                 ctx.change(draft=>{const row=draft.entries.find(item=>item.id===entry.id);if(row)row.memory=details;},'已保存本機投稿草稿');
             });
+            save.disabled=true;
+            consent.addEventListener('change',()=>{save.disabled=!consent.checked;});
             action(dialog,'返回修改',()=>dialog.close(),'node-text');
             dialog.addEventListener('close',()=>dialog.remove(),{once:true});
             dialog.showModal();

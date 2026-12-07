@@ -186,6 +186,7 @@ export function placeMap(parent,{points,walks,boundary,onSelect,extraLayers=[],t
                 const tile=tiles.querySelector('[data-tile="'+key+'"]')??node('img',null,tiles,'node-geo-tile');
                 if(!tile.dataset.tile){
                     tile.alt='';tile.dataset.tile=key;tile.draggable=false;
+                    tile.crossOrigin='anonymous';tile.referrerPolicy='no-referrer';
                     tile.addEventListener('error',()=>{
                         if(!tile.isConnected)return;
                         status.textContent='部分道路圖磚無法載入，仍可查看站點及步行資料。';
