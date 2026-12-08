@@ -1,5 +1,5 @@
 // Bump the cache version when changing the precached application shell.
-const VERSION="node-shell-20261208-41";
+const VERSION="node-shell-20261208-42";
 const SHELL=[
   "index.html",
   "manifest.webmanifest",
@@ -18,6 +18,7 @@ const SHELL=[
   "core.css",
   "scene.css",
   "desktop.css",
+  "touch.css",
   "companion.css",
   "src/app.js",
   "src/art.js",
