@@ -22,7 +22,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as 
         base = f'http://127.0.0.1:{server.server_port}/apps/web/'
         def visit(route):
             page.goto(base+'#'+route)
-            expect(page.get_by_text('場景插畫示意',exact=False) if route=='core-window' else page.get_by_text('功能測試介面・正式設計待提供')).to_be_visible()
+            expect(page.get_by_role('heading',name='準備上車') if route=='core-window' else page.get_by_text('功能測試介面・正式設計待提供')).to_be_visible()
         def click(name):
             page.get_by_role('button',name=name,exact=True).click()
 
@@ -40,15 +40,16 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as 
         click('模擬經過 10 分鐘')
         expect(page.get_by_text('不使用背景定位',exact=False)).to_be_visible()
         visit('core-window')
-        click('開啟模擬')
+        click('上車')
+        expect(page.get_by_role('heading',name='臺北車站')).to_be_visible()
         click('下一站')
-        expect(page.get_by_text('新北市立鶯歌陶瓷博物館',exact=True)).to_be_visible()
-        click('朗讀故事')
-        expect(page.get_by_text('裝置沒有可用的繁體中文離線語音',exact=False)).to_be_visible()
-        click('收藏故事與地點')
-        expect(page.get_by_text('已加入探索收藏')).to_be_visible()
-        click('城市時光機')
-        expect(page.get_by_text('還沒有可展示的歷史照片')).to_be_visible()
+        expect(page.get_by_role('heading',name='萬華車站')).to_be_visible()
+        click('🔈 安靜')
+        expect(page.get_by_role('button',name='🔇 安靜中')).to_be_visible()
+        click('收藏地方')
+        expect(page.get_by_text('地方已收藏')).to_be_visible()
+        click('下車')
+        expect(page.get_by_role('heading',name='已下車')).to_be_visible()
         visit('core-camera')
         page.locator('[name=image]').set_input_files(ROOT/'apps/web/assets/town.png')
         expect(page.get_by_alt_text('編輯後的照片')).to_be_visible()

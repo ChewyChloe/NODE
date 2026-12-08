@@ -17,7 +17,8 @@ import {rankForProfile,recommendationPage} from '../core/recommendation-view.js'
 import {calendarImport,calendarPlanFor} from '../core/calendar-view.js';
 import {avatarSettings} from './avatar.js';
 import {lens,lensRoute,lensActive} from '../core/lens.js';
-import {windowGuide,miniCity} from '../core/heritage.js';
+import {miniCity} from '../core/heritage.js';
+import {windowPlayer} from '../core/window-player.js';
 import {storyEditor} from '../share/story-editor.js';
 import {camera} from '../core/camera.js';
 import {companionConversation} from '../core/companion-conversation.js';
@@ -45,7 +46,7 @@ const sections = {
     'core-lens':['時間透鏡','',lens],
     'core-lens-route':['探索路線','',lensRoute],
     'core-lens-active':['行程守護','示意旅程',lensActive],
-    'core-window':['車窗探索','',windowGuide],
+    'core-window':['車窗導覽','一站一站聽地方故事',windowPlayer],
     'core-camera':['探索相機','',camera],
     'core-city':['我的小城市','',miniCity],
     'core-companion':['和旅伴聊聊','',companionConversation],
