@@ -25,7 +25,7 @@ async function cardPhoto(file){
 // Share studio: the card is a stack of separate layers (art, photos, stickers, text).
 // Generated text comes from the user's records; photos and extra text are added by the user.
 export function share(parent,ctx){
-    const state=ctx.ui.card??={template:'route',format:'story',kind:ctx.ui.shareTheme??'month',station:'yingge',edits:{},added:[],selected:null};
+    const state=ctx.ui.card??={template:'zine',kind:ctx.ui.shareTheme??'month',station:'yingge',edits:{},added:[],selected:null};
     if(ctx.ui.shareTheme&&state.kind!==ctx.ui.shareTheme){state.kind=ctx.ui.shareTheme;}
     const entry=ctx.data.entries.find(row=>row.id===ctx.ui.shareEntry);
     const images=new Map();
@@ -47,17 +47,30 @@ export function share(parent,ctx){
     const layout=sheetRow(sheets,'版型',{key:'share-layout'});layout.row.hidden=true;
     const lf=node('div',null,layout,'node-form');
     const tpl=field(lf,'版型','cardTemplate',{options:TEMPLATES,value:state.template});
-    const size=field(lf,'圖片尺寸','cardFormat',{options:[['story','限時動態 1080 × 1920'],['square','正方形 1080 × 1080']],value:state.format});
     const kind=field(lf,'主題','cardKind',{options:shareKinds,value:state.kind});
     const station=field(lf,'主角站點','cardStation',{options:stations.map(s=>[s.id,s.name]),value:state.station});
     action(layout,'還原這個版型的排版與文字',()=>{state.edits={};state.added=[];state.selected=null;rebuild();},'node-text');
-    for(const [el,key] of [[tpl,'template'],[size,'format'],[kind,'kind'],[station,'station']])
-        el.addEventListener('change',()=>{state[key]=el.value;if(key==='template'||key==='format'){state.edits={};state.added=[];}state.selected=null;rebuild();});
+    for(const [el,key] of [[tpl,'template'],[kind,'kind'],[station,'station']])
+        el.addEventListener('change',()=>{state[key]=el.value;if(key==='template'){state.edits={};state.added=[];}state.selected=null;rebuild();});
 
     // ---- 照片 sheet: every photo slot can take the user's own picture.
     const photo=sheetRow(sheets,'照片',{key:'share-photo'});photo.row.hidden=true;
-    node('p','每個照片格都能換成你自己的照片。照片只存在這台裝置，只有輸出的圖片會包含它。',photo,'node-note');
+    node('p','把你的照片加成一個獨立圖層，可拖動位置。照片只存在這台裝置，只有輸出的圖片會包含它。',photo,'node-note');
     const photoList=node('div',null,photo,'card-slot-list');
+    const addPhoto=node('div',null,photo,'card-add-row');
+    const addPick=node('label',null,addPhoto,'node-chip card-file');
+    node('span','加入一張照片',addPick);
+    const addInput=node('input',null,addPick);addInput.type='file';addInput.accept='image/jpeg,image/png,image/webp';
+    const addImage=src=>{
+        const id='add-photo-'+Date.now().toString(36);
+        state.added.push({id,group:'photo',type:'image',src,x:540,y:card.height/2,w:420,h:315,shape:'rect',seed:3,rot:-.04,user:true,movable:true,label:'我的照片'});
+        state.selected=id;paint().then(fillSheets);
+    };
+    addInput.addEventListener('change',async()=>{
+        try{const src=await cardPhoto(addInput.files[0]);if(src)addImage(src);}catch(error){status.textContent=error.message;}
+        addInput.value='';
+    });
+    if(entry?.photo)action(addPhoto,'加入日誌照片',()=>addImage(entry.photo),'node-chip');
     // ---- 貼紙 sheet
     const sticker=sheetRow(sheets,'貼紙',{key:'share-sticker'});sticker.row.hidden=true;
     const stickerList=node('div',null,sticker,'card-slot-list');
@@ -139,9 +152,8 @@ export function share(parent,ctx){
         }catch{status.textContent='圖片輸出失敗，請再試一次。';return null;}
     }
     function rebuild(){
-        card=buildCard({template:state.template,format:state.format,kind:state.kind,data:ctx.data,day:localDay(),stationId:state.station,role:ctx.data.profile.role});
+        card=buildCard({template:state.template,kind:state.kind,data:ctx.data,day:localDay(),stationId:state.station,role:ctx.data.profile.role});
         for(const b of pillButtons)b.setAttribute('aria-pressed',String(b.dataset.template===state.template));
-        preview.classList.toggle('is-square',state.format==='square');
         paint();
     }
     function fillSheets(){
@@ -158,9 +170,8 @@ export function share(parent,ctx){
                 try{const src=await cardPhoto(input.files[0]);if(src){edit(layer.id,{src,user:true,dim:false});await paint();fillSheets();}}
                 catch(error){status.textContent=error.message;}
             });
-            if(entry?.photo&&!layer.user)action(row,'用日誌照片',async()=>{edit(layer.id,{src:entry.photo,user:true,dim:false});await paint();fillSheets();},'node-chip');
-            if(layer.user)action(row,'還原插畫',async()=>{const e=state.edits[layer.id];delete e.src;delete e.user;delete e.dim;await paint();fillSheets();},'node-chip');
             hideToggle(row,layer);
+            if(layer.id.startsWith('add-'))action(row,'移除',()=>{state.added=state.added.filter(l=>l.id!==layer.id);state.selected=null;refresh();fillSheets();},'node-chip');
         }
         stickerList.replaceChildren();
         for(const layer of all.filter(l=>l.group==='sticker')){
