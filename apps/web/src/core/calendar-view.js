@@ -10,6 +10,11 @@ const datetime=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',dateStyle
 export function earlyOptions(){
     return [0,5,10,15,20,30,45,60,90,120].map(value=>[String(value),value+' 分鐘']);
 }
+export function calendarPlanFor({next,deadline,freeFrom,commute},profile){
+    return {eventId:next.id,eventVersion:eventFingerprint(next),origin:commute?.origin??profile.origin,
+        destination:next.location??'',depart:datetime.format(Math.ceil(freeFrom/60_000)*60_000).replace(' ','T'),
+        arrive:datetime.format(deadline).replace(' ','T')};
+}
 export function addCalendarOpportunity(parent,ctx){
     const window=calendarWindow(ctx.data);
     if(!window)return;
@@ -18,8 +23,7 @@ export function addCalendarOpportunity(parent,ctx){
     node('p','抵達期限 '+datetime.format(deadline)+'。'+(freeMinutes===null?'前一個行程缺少結束時間，空檔待確認。':'行事曆空檔 '+freeMinutes+' 分鐘，尚未扣除交通。'),box);
     if(commute)node('p','相符的常用路線：'+commute.origin+' → '+commute.destination+'，平常 '+commute.time+' 出發。',box);
     const prepare=route=>{
-        ctx.ui.calendarPlan={eventId:next.id,eventVersion:eventFingerprint(next),origin:commute?.origin??ctx.data.profile.origin,destination:next.location??'',
-            depart:datetime.format(Math.ceil(freeFrom/60_000)*60_000).replace(' ','T'),arrive:datetime.format(deadline).replace(' ','T')};
+        ctx.ui.calendarPlan=calendarPlanFor(window,ctx.data.profile);
         ctx.go(route);
     };
     if(freeMinutes>0){

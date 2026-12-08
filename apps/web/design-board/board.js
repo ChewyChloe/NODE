@@ -254,7 +254,7 @@ function addFrame(id){
     }
     const viewport=element(card,'div','viewport');
     const iframe=element(viewport,'iframe','');
-    iframe.title=routes[id];iframe.loading='lazy';iframe.src='../?design-board=1#'+id;
+    iframe.title=routes[id];iframe.loading='lazy';iframe.src='../?design-board=1&review=home-recommendation#'+id;
     const pins=element(viewport,'div','pins');
     const selection=element(viewport,'div','target-outline');selection.hidden=true;
     const frame={card,label,viewport,iframe,pins,outline:selection,height:480};

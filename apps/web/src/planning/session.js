@@ -14,6 +14,11 @@ const clock = new Intl.DateTimeFormat('zh-TW', {timeZone:'Asia/Taipei',hour:'2-d
 const daily = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'});
 const time = value => value == null ? '待確認' : clock.format(value);
 const minutes = value => Math.floor(value / 60);
+const stationMatch=(corridor,text)=>{
+    const name=text?.trim();
+    const aliases={'台北車站':'taipei','中央大學':'ncu','國立中央大學':'ncu'};
+    return corridor?.nodes.find(node=>node.kind!=='place'&&[node.id,node.name].includes(aliases[name]??name))?.id;
+};
 const boardingReasons={'not-dispatched':'尚未發車','stop-skipped':'交管期間不停靠','last-service-passed':'該站末班車已過','not-operating-today':'今日未營運','prediction-elapsed':'預估時刻已過，請重新查詢','null-estimate':'來源目前沒有有效預估','no-active-vehicle':'來源尚無有效營運車輛','missing-estimate-field':'來源未提供到站分鐘數'};
 const modeNames = {rail:'台鐵',bus:'公車',bike:'YouBike',walk:'步行',wait:'候車／轉乘',visit:'探索停留'};
 
@@ -113,7 +118,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         const corridor = field('驗證路廊','corridor',Object.entries(corridors).map(([k,v])=>[k,v.name]),id);
         const preferred = preferences();
         const calendarPlan=preferred.calendarPlan;
-        const match = text => current().nodes.find(n=>n.kind!=='place'&&n.name===text)?.id;
+        const match = text => stationMatch(current(),text);
         const choices = current().nodes.filter(n=>n.kind!=='place').map(n=>[n.id,n.name]);
         field('出發地','origin',choices,match(calendarPlan?.origin) ?? trip?.origin ?? match(preferred.origin) ?? current().defaults.origin);
         const destinations=calendarPlan?[['','請選擇對應站點'],...choices]:choices;
@@ -643,6 +648,39 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             button(host,'我已超過停留時間／交通有變',()=>calculate(true));
         }
     }
+    let homeLookup;
+    async function recommendHome(window){
+        await init;
+        if(!available||!navigator.onLine||window.next.occurrence!==localDay()||!(window.freeMinutes>=15))return null;
+        const profile=preferences();
+        const corridor=corridors['taipei-ncu'];
+        const match=text=>stationMatch(corridor,text);
+        const origin=match(window.commute?.origin??profile.origin),destination=match(window.next.location);
+        if(!origin||!destination||origin===destination)return null;
+        const key=[window.next.occurrence,origin,destination].join('/');
+        const started=Date.now();
+        if(homeLookup?.key!==key||started-homeLookup.at>=300000){
+            homeLookup={key,at:started,pending:withStateTimeout(async signal=>{
+                const params=new URLSearchParams({id:'taipei-ncu',date:window.next.occurrence,origin,destination});
+                const response=await nodeApi('/api/corridor-evidence?'+params,{signal,cache:'no-store'});
+                return response.ok?response.json():null;
+            }).catch(()=>null)};
+        }
+        const loaded=await homeLookup.pending;
+        const now=Date.now();
+        if(!navigator.onLine||!loaded?.planning?.complete||loaded.planning.archive||now>=window.deadline)return null;
+        const station=corridor.defaults.weather;
+        const weather=currentWeather({...loaded.weather,station},{now,station});
+        const places=(loaded.planning.places??[]).filter(place=>
+            !advisoryFor(profile.announcementDrafts??[],{id:place.id,day:window.next.occurrence}).blocks&&
+            !(place.outdoor&&weather?.rain==='rain'&&station===place.station));
+        const request={origin,destination,now,departAt:Math.max(window.freeFrom,now),arriveBy:window.deadline,
+            bufferSeconds:(profile.buffer??5)*60,modes:['rail','bus'],
+            maxWalkMeters:profile.recommendation?.walkMeters??null,maxFare:profile.recommendation?.budget??null};
+        const evidence={...loaded.planning,places};
+        if(weather)evidence.weatherByStation={...evidence.weatherByStation,[station]:weather};
+        return {weather,result:{...planTrip(request,evidence),arriveBy:request.arriveBy}};
+    }
     function enhance(host,page){
         if(page!=='home'||!available||!navigator.onLine||evidence?.weather?.status!=='ok')return;
         const w=evidence.weather;
@@ -651,5 +689,5 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         const conditions=host.querySelector('.conditions');
         conditions.children[0].textContent=label(current().defaults.weather)+' '+w.temperature+'°C · '+w.observationTime.replace('T',' ');
     }
-    return {render,enhance};
+    return {render,enhance,recommendHome};
 }

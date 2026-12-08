@@ -191,3 +191,10 @@
     text-align:start;
 }
 .node-field input::-webkit-date-and-time-value,.plan-form input::-webkit-date-and-time-value {text-align:start}
+
+.home-auto-recommendation {
+    margin-block:.75rem;
+    background:#f0f7df;
+}
+.home-auto-recommendation h3 {margin-block:0 .35rem}
+.home-auto-recommendation p {margin-block:.35rem .65rem}

@@ -14,7 +14,7 @@ import {explorationAtlas} from '../core/exploration-profile.js';
 import {announcementDrafts} from '../core/activity-radar.js';
 import {reminderCenter} from '../core/reminders.js';
 import {rankForProfile,recommendationPage} from '../core/recommendation-view.js';
-import {calendarImport} from '../core/calendar-view.js';
+import {calendarImport,calendarPlanFor} from '../core/calendar-view.js';
 import {avatarSettings} from './avatar.js';
 import {lens,lensRoute,lensActive} from '../core/lens.js';
 import {windowGuide,miniCity} from '../core/heritage.js';
@@ -197,7 +197,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         build(parent,ctx);
         if(page==='core-lens-active')drawCompanion(parent,data,ctx.mood,()=>ctx.react('tap'));
     }
-    function enhance(parent,page) {
+    function enhance(parent,page,recommendHome,designPreview=false) {
         if(page==='home'){
             const today=localDay();
             parent.querySelector('.greeting p').textContent=today+'（臺灣）';
@@ -215,7 +215,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             }
             const spotlight=parent.querySelector('.poster');
             const handoff=window.nodePlanningContext;
-            let prompt;
+            let prompt, automaticPanel;
             const refreshPrompt=(catalog,activityFeed)=>{
                 prompt?.remove();
                 const context=buildCompanionContext(data,{handoff,catalog,activityFeed,online:navigator.onLine,demo:Boolean(ui.demoWorkspace)});
@@ -223,7 +223,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 if(contextMood&&contextMood!==mood)ctx.react(contextMood);
                 const suggestion=companionSuggestion(context,{paused:data.profile.companionPrompt?.paused||data.profile.reminders?.muted||!data.profile.notices,
                     history:data.profile.companionPrompt});
-                if(suggestion&&spotlight){
+                if(suggestion&&spotlight&&!automaticPanel){
                     prompt=node('aside',null,spotlight.parentElement,'node-note');
                     spotlight.before(prompt);
                     node('strong',suggestion.title,prompt);
@@ -241,7 +241,42 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                     },'今天已略過探索提示'),'node-text');
                 }
             };
+            const recommendationCard=(title,details,open,skip)=>{
+                prompt?.remove();
+                const panel=automaticPanel=node('section',null,parent,'node-card home-auto-recommendation');
+                spotlight.before(panel);
+                node('h3',title,panel);
+                for(const line of details)node('p',line,panel);
+                action(panel,'查看行程',open);
+                action(panel,'今天略過',skip,'node-text');
+                return panel;
+            };
+            if(designPreview)recommendationCard('鶯歌陶瓷博物館',[
+                '版面示意・可停 30 分鐘・最晚 11:15 離開',
+                '預估 12:20 抵達・班表推估示意'
+            ],()=>go('plan'),()=>{automaticPanel.remove();automaticPanel=null;});
             refreshPrompt();
+            if(upcoming&&recommendHome&&!ui.demoWorkspace&&data.profile.notices&&!data.profile.companionPrompt?.paused&&
+                !data.profile.reminders?.muted&&data.profile.companionPrompt?.dismissedDay!==today){
+                recommendHome(upcoming).then(current=>{
+                    if(!current||!spotlight?.isConnected||!navigator.onLine)return;
+                    const suggestion=rankForProfile(current.result,data,{weather:current.weather}).ranked[0];
+                    if(!suggestion&&!current.result.baseline)return;
+                    const leave=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+                    const details=suggestion?[
+                        '可停 '+Math.floor(suggestion.visitSeconds/60)+' 分鐘・最晚 '+leave.format(suggestion.leaveBy)+' 離開',
+                        '預估 '+leave.format(suggestion.arrival)+' 抵達・'+suggestion.reasons.slice(0,2).join('。')
+                    ]:['沒有符合抵達期限與偏好的探索方案。'];
+                    const panel=recommendationCard(suggestion?.title??'這次建議直接前往',details,
+                        ()=>{ui.calendarPlan=calendarPlanFor(upcoming,data.profile);go('plan');},
+                        ()=>ctx.change(draft=>{
+                            draft.profile.companionPrompt={...draft.profile.companionPrompt,dismissedDay:today};
+                        },'今天已略過探索提示'));
+                    setTimeout(()=>{if(panel.isConnected){panel.remove();automaticPanel=null;refreshPrompt();}},
+                        Math.max(0,Math.min(current.result.validUntil,current.weather?.validUntil??Infinity)-Date.now()));
+                }).catch(()=>{});
+            }
+
             Promise.all([loadPlaceData(),loadActivities()]).then(([catalog,activities])=>{
                 if(spotlight?.isConnected)refreshPrompt(catalog,activities);
             }).catch(()=>{});
