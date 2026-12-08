@@ -1,6 +1,6 @@
 /* Touch targets: every control the finger can hit is at least 44px tall.
    Loaded last so earlier compact sizes do not shrink them again. */
-#app summary:not(.plan-step summary) { min-height:44px;align-content:center; }
+
 #app :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select) { min-height:44px; }
 #app :is(button,a).node-text,
 #app .node-action,

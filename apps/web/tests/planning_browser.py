@@ -46,13 +46,10 @@ with sync_playwright() as pw:
     expect(page.get_by_text('示意班次，不能作為出行建議。')).to_be_visible()
     page.screenshot(path=str(CAPTURE/'route-demo.png'),full_page=True)
     assert page.get_by_role('button',name='開始探索').count()==0
-    steps = page.locator('.plan-timeline details')
+    steps = page.locator('.plan-timeline .plan-step-card')
     expect(steps).to_have_count(9)
-    steps.nth(3).locator('summary').tap()
-    expect(steps.nth(3)).to_have_attribute('open','')
     expect(steps.nth(3)).to_contain_text('45 分鐘')
-    steps.nth(3).locator('summary').press('Enter')
-    assert steps.nth(3).get_attribute('open') is None
+    expect(steps.nth(3).locator('.plan-step-meta')).to_be_visible()
     page.goto(BASE+'/apps/web/#plan-active')
     expect(page.get_by_text('目前沒有已開始的可驗證探索。')).to_be_visible()
     for width in (320,390,430,1280):

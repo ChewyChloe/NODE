@@ -48,7 +48,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root))) as 
                 page.get_by_role('button',name='執行示意驗證',exact=False).tap()
                 page.get_by_role('button',name='探索路線詳情',exact=True).tap()
                 expect(page.locator('.plan-step')).to_have_count(9)
-                check_slots(page,'.plan-step summary','.plan-step-icon',center_x=False)
+                check_slots(page,'.plan-step-head','.plan-step-icon',center_x=False)
                 check_slots(page,'.plan-step-icon','img')
                 check_slots(page,'.plan-route-note','.plan-note-art',center_x=False)
                 visit = page.locator('.plan-step[data-mode="visit"]')

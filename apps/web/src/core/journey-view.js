@@ -2,7 +2,7 @@ import {createJourneyMemory} from './journey-memory.js';
 import {currentTrafficHandoff} from '../planning/handoff.js';
 import {guardianPanel} from './guardian-view.js';
 import {localDay,newId,stations,places} from '../local/domain.js';
-import {action,card,field,formFor,node} from '../local/ui.js';
+import {action,card,field,formFor,node,sheetRow} from '../local/ui.js';
 import {availableJourneyStates,eventFingerprint,journeyLabels,moveJourney,newJourney,reconfirmJourney,refreshJourney,validJourney} from '../planning/journey.js';
 
 const format=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short'});
@@ -94,8 +94,7 @@ function detail(parent,ctx,row){
         data.journeys[index]=reconfirmJourney(data.journeys[index],null);
     },'已撤回舊方案，請重新確認草稿'),'node-action');
     if(current.status==='draft'&&!current.review){
-        const editor=node('details',null,panel);
-        node('summary','調整時間與緩衝',editor);
+        const editor=sheetRow(panel,'調整時間與緩衝',{key:'journey-edit-'+row.id});
         const {form,finish}=formFor(editor,'更新草稿時間',values=>ctx.change(data=>{
             const index=data.journeys.findIndex(item=>item.id===row.id);
             const draft=data.journeys[index];
@@ -179,8 +178,7 @@ function detail(parent,ctx,row){
     },'node-text');
     if(current.status==='completed'&&ctx.data.entries.some(entry=>entry.journeyId===row.id))
         action(panel,'查看旅行回憶',()=>ctx.go('local-journal'),'node-text');
-    const audit=node('details',null,parent,'node-card');
-    node('summary','行程異動紀錄',audit);
+    const audit=sheetRow(parent,'行程異動紀錄',{subtitle:current.history.length+' 筆',key:'journey-audit-'+row.id});
     for(const item of [...current.history].reverse())node('p',format.format(item.at)+' · '+journeyLabels[item.state]+' · '+item.reason,audit);
     const timer=setInterval(()=>{
         if(!parent.isConnected){clearInterval(timer);return;}

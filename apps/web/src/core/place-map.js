@@ -1,7 +1,7 @@
 import {readDevicePosition} from './device-position.js';
 import {loadCorridorBoundary} from '../repository.js';
 import {icon} from '../icons.js';
-import {node,action} from '../local/ui.js';
+import {node,action,sheetRow} from '../local/ui.js';
 
 const size=256;
 const origin={lat:24.996,lon:121.35};
@@ -83,11 +83,11 @@ export function placeMap(parent,{points,walks,boundary,onSelect,extraLayers=[],t
             locationStatus.textContent='已移到我的位置。';paint();
         },error=>{finish();locationStatus.textContent=error.code===1?'定位權限未開啟，可繼續手動選站。':'無法定位，可繼續手動選站。';},{timeout:8000,maximumAge:10000});
     },'node-text');
+    let about=null;
     if(float){
         locate.classList.add('map-locate');locate.innerHTML=icon('locate');locate.setAttribute('aria-label','顯示我的位置');
         float.insertBefore(locate,float.lastElementChild);
-        const about=node('details',null,map,'map-attribution');
-        node('summary','地圖資料來源',about);
+        about=sheetRow(map,'地圖資料來源',{className:'map-attribution'});
         node('p','定位只在裝置上繪出記號，不會移動圖磚請求範圍。',about,'node-note');
     }else node('p','定位只在裝置上繪出記號，不會移動圖磚請求範圍。',map,'node-note');
     const baseAttribution=node('a','底圖：內政部國土測繪中心',map,'node-text');
@@ -237,7 +237,7 @@ export function placeMap(parent,{points,walks,boundary,onSelect,extraLayers=[],t
         fallbackLabel.textContent='2010 區界暫時無法載入';
     });
     if(float){
-        map.querySelector('.map-attribution').append(baseAttribution,fallbackLabel,attribution,bar);
+        about.append(baseAttribution,fallbackLabel,attribution,bar);
         status.classList.add('map-status');locationStatus.classList.add('map-location-status');
         // Keep messages and the retry button stacked in one box so nothing overlaps the attribution.
         const box=node('div',null,null,'map-status-box');

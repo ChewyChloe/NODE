@@ -6,7 +6,7 @@ import {eligibleActivities,loadActivities} from '../repository.js';
 import {loadPlaceData} from '../core/local-places.js';
 import {activityFilters,announcementDrafts} from '../core/activity-radar.js';
 import {heritage,heritageCard} from '../core/heritage.js';
-import {node,action,field,formFor,card,photoData,capsuleField} from './ui.js';
+import {node,action,field,formFor,card,photoData,capsuleField,sheetRow} from './ui.js';
 import {newId,localDay} from './domain.js';
 
 const operator='https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951';
@@ -166,8 +166,7 @@ export function activities(parent,ctx) {
     loadActivities().then(feed=>{
         if(!status.isConnected)return;
         status.remove();
-        const sources=node('details',null,parent,'activity-sources');
-        node('summary','資料來源與更新時間',sources);
+        const sources=sheetRow(parent,'資料來源與更新時間',{className:'activity-sources'});
         for(const source of feed.sources??[feed]){
             link(sources,source.source+'・來源與授權',source.sourceURL);
             node('p',[source.retrievedAt,source.license].filter(Boolean).join('・'),sources,'node-note');

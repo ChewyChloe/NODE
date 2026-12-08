@@ -48,9 +48,8 @@ export function storyEditor(parent,ctx){
         ['往下一層',()=>layer(-1)],['往上一層',()=>layer(1)],['刪除貼紙',()=>remove()]
     ].map(([label,fn])=>action(toolbar,label,fn,'node-text'));
 
-    const library=node('details',null,parent,'node-card cream story-library');
-    library.open=true;
-    node('summary','加入貼紙',library);
+    const library=node('section',null,parent,'node-card cream story-library');
+    node('h3','加入貼紙',library,'node-section-title');
     const photoPanel=node('div',null,library,'story-photo');
     const cut=field(photoPanel,'自動去背並加白邊','storyCutout',{type:'checkbox',value:true});
     const upload=node('label','從手機相簿選擇照片',photoPanel,'node-action story-upload');

@@ -10,7 +10,7 @@ import {journeyReminders} from '../planning/guardian.js';
 import {attachWindowScene} from './window-scene.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
 import {stations,newId} from '../local/domain.js';
-import {node,action} from '../local/ui.js';
+import {node,action,sheetRow} from '../local/ui.js';
 import {icon} from '../icons.js';
 
 const LENGTHS=[[30,'30 秒'],[60,'60 秒'],[90,'90 秒']];
@@ -190,12 +190,9 @@ function mount(root,ctx,state,data){
         else riding();
     }
 
-    const opened=state.opened??={};
-    function section(parent,key,title,className,openByDefault=false){
-        const box=node('details',null,parent,className);
-        box.open=opened[key]??openByDefault;
-        box.addEventListener('toggle',()=>{opened[key]=box.open;});
-        node('summary',title,box);
+    function section(parent,title,className){
+        const box=node('section',null,parent,className);
+        node('h3',title,box,'node-section-title');
         return box;
     }
     /** A button drawn with an icon; the visible label (if any) sits beside it. */
@@ -222,7 +219,7 @@ function mount(root,ctx,state,data){
         }
     }
     function voicePicker(parent){
-        const box=section(parent,'voice','語音：'+(chosenVoice()?.name??'裝置沒有繁體中文語音'),'ride-voice');
+        const box=sheetRow(parent,'語音',{className:'ride-voice',subtitle:chosenVoice()?.name??'裝置沒有繁體中文語音',key:'ride-voice'});
         const list=voiceList();
         if(!list.length){node('p','這台裝置目前沒有繁體中文語音。iPhone 可到「設定 > 輔助使用 > 朗讀內容 > 聲音 > 中文（台灣）」下載「增強品質」聲音；Android 可安裝 Google 文字轉語音的中文（台灣）語音。',box,'node-note');return;}
         const current=chosenVoice()?.voiceURI;
@@ -297,7 +294,7 @@ function mount(root,ctx,state,data){
         status.setAttribute('role','status');
 
         if(current){
-            const text=section(root,'text','導覽文字','ride-text',state.quiet||!window.speechSynthesis);
+            const text=section(root,'導覽文字','ride-text');
             for(const paragraph of current.text.split('\n\n'))node('p',paragraph,text);
             const source=node('a','地方原始來源',text,'node-text');source.href=current.source;source.target='_blank';source.rel='noopener noreferrer';
             if(state.rewrite?.station===station.id)node('p','上方文字由 AI 依地方資料改寫，內容以原始來源為準。',text,'node-note');
@@ -315,7 +312,7 @@ function mount(root,ctx,state,data){
             });
         }
 
-        const queue=section(root,'queue','沿途站點','ride-queue',true);
+        const queue=section(root,'沿途站點','ride-queue');
         const list=node('ol',null,queue);
         route.forEach((stop,index)=>{
             const item=node('li',null,list);

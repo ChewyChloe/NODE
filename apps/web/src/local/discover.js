@@ -9,7 +9,7 @@ import {growthTasks,verifiedVisits} from '../core/growth.js';
 import {loadPlaceData} from '../repository.js';
 import {statePanel} from '../core/state-panel.js';
 import {stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,earnedBadges,collection,newVisit,checkPosition,newId} from './domain.js';
-import {node,action,field,opts,formFor,card,photoData} from './ui.js';
+import {node,action,field,opts,formFor,card,photoData,sheetRow} from './ui.js';
 
 const stationOptions=stations.map(s=>[s.id,s.name]);
 const placeOptions=[['','未指定'],...places.map(s=>[s.id,s.name])];
@@ -286,8 +286,7 @@ function renderFavorites(parent,ctx,catalog) {
         .map(item=>({id:item.place,name:item.place,type:'地方'}))];
     if(!ctx.data.favorites.length)statePanel(parent,{type:'empty_favorites',actions:[{label:'瀏覽探索地點',run:()=>ctx.go('explore')}]});
     const savedSection=node('section',null,parent,'favorites-saved');
-    const more=node('details',null,parent,'favorites-discover');
-    node('summary','瀏覽其他地方',more);
+    const more=sheetRow(parent,'瀏覽其他地方',{className:'favorites-discover',subtitle:'加入想去的地方'});
     for(const p of rows){
         const item=ctx.data.favorites.find(v=>v.place===p.id);
         const tile=card(item?savedSection:more,p.name,p.type+' · '+(item?(item.status==='wish'?'想去':'已去過（手動）'):'未收藏'),'purple');
@@ -399,10 +398,8 @@ export function journal(parent,ctx) {
     if(old?.photo)field(form,'移除既有照片','deletePhoto',{type:'checkbox',value:false});
     field(form,'同時加入繪本','addToBook',{type:'checkbox',value:old?(ctx.data.profile.bookPages??[]).includes(old.id):true});
     finish();
-    const filterBox=node('details',null,parent,'node-filter-box');
     const filterActive=Object.values(ctx.ui.journalFilter??{}).some(Boolean);
-    filterBox.open=filterActive;
-    node('summary',filterActive?'篩選日誌（已套用）':'篩選日誌',filterBox);
+    const filterBox=sheetRow(parent,'篩選日誌',{className:'node-filter-box',subtitle:filterActive?'已套用篩選':'依日期、站點、類別或旅伴查詢'});
     const {form:filters,finish:apply}=formFor(filterBox,'套用篩選',values=>{
         ctx.ui.journalFilter=Object.fromEntries(values);ctx.redraw();
     });

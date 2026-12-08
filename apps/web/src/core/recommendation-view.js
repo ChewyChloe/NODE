@@ -5,7 +5,7 @@ import {rankExploration,preferenceOptions} from './recommendation.js';
 import {currentTrafficHandoff} from '../planning/handoff.js';
 import {lensResult,range} from './lens.js';
 import {localDay,taskProgress} from '../local/domain.js';
-import {node,action,field,formFor,card} from '../local/ui.js';
+import {node,action,field,formFor,card,sheetRow} from '../local/ui.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
 
 export function rankForProfile(result,data,options={}){
@@ -48,8 +48,7 @@ export function recommendationPage(parent,ctx){
     range(controls,'探索陌生程度',ui.novelty,{min:0,max:100},label,value=>{ui.novelty=value;ui.random=null;refresh();});
     field(controls,'當次交通方式','sessionMode',{options:preferenceOptions.transport.map(value=>[value,display(value)]),value:ui.transport??'不限'})
         .addEventListener('change',event=>{ui.transport=event.target.value==='不限'?undefined:event.target.value;refresh();});
-    const currentContext=node('details',null,controls);
-    node('summary','只調整這次探索',currentContext);
+    const currentContext=sheetRow(controls,'只調整這次探索',{subtitle:'預算與步行上限'});
     for(const [key,label] of [['budget','本次預算上限（元）'],['walkMeters','本次步行上限（公尺）']]){
         const input=field(currentContext,label,key,{type:'number',value:ui[key]??''});
         input.min='0';input.max='100000';
@@ -98,8 +97,7 @@ export function recommendationPage(parent,ctx){
         }
         if(ui.skip.length)action(output,'清除本次略過',()=>{ui.skip=[];refresh();},'node-text');
         if(outcome.excluded.length){
-            const list=node('details',null,output);
-            node('summary','未推薦的原因',list);
+            const list=sheetRow(output,'未推薦的原因',{subtitle:outcome.excluded.length+' 個地點未列入'});
             for(const item of outcome.excluded){
                 const row=node('div',null,list,'node-excluded');
                 node('p',item.title+'：'+item.reasons.join('、'),row);
@@ -109,8 +107,7 @@ export function recommendationPage(parent,ctx){
     }
     refresh();
     loadPlaceData().then(value=>{if(output.isConnected){catalog=value;refresh();}}).catch(()=>{});
-    const section=node('details',null,parent,'node-card cream');
-    node('summary','長期推薦偏好',section);
+    const section=sheetRow(parent,'長期推薦偏好',{subtitle:'類別、飲食、交通與預算'});
     const {form,finish}=formFor(section,'儲存推薦偏好',values=>{
         const optional=name=>values.get(name)===''?null:Number(values.get(name));
         const next={category:values.getAll('category'),food:values.get('food'),transport:values.get('transport'),

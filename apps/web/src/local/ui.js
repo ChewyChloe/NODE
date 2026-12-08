@@ -1,3 +1,4 @@
+import {icon} from '../icons.js';
 export function node(tag,text,parent,cls='') {
     const el=document.createElement(tag);
     if(text!=null)el.textContent=text;
@@ -26,6 +27,42 @@ export function sheetHandle(sheet){
     });
     handle.addEventListener('pointercancel',()=>{start=null;});
     return handle;
+}
+let sheetCount=0;
+const openSheets=new Set();
+globalThis.window?.addEventListener('hashchange',()=>openSheets.clear());
+/**
+ * Native-style list row with a chevron that opens a bottom sheet; replaces web-style
+ * expand/collapse sections. Returns the sheet body to fill. A sheet that was open stays
+ * open when the page redraws (keyed by page and `key`, default the title).
+ */
+export function sheetRow(parent,title,{className='',subtitle='',key=title}={}){
+    const row=action(parent,'',()=>open(),'node-row'+(className?' '+className:''));
+    row.setAttribute('aria-haspopup','dialog');
+    const text=node('span',null,row,'node-row-text');
+    node('span',title,text,'node-row-title');
+    const sub=node('span',subtitle||null,text,'node-row-sub');sub.hidden=!subtitle;
+    row.insertAdjacentHTML('beforeend',icon('chevron'));
+    const sheet=node('dialog',null,parent,'corridor-sheet node-sheet');
+    sheetHandle(sheet);
+    const head=node('div',null,sheet,'corridor-sheet-head');
+    const heading=node('h3',title,head);
+    heading.id='node-sheet-'+(++sheetCount);
+    sheet.setAttribute('aria-labelledby',heading.id);
+    action(head,'關閉',()=>sheet.close(),'node-text');
+    const body=node('div',null,sheet,'node-sheet-body');
+    const id=location.hash+'|'+key;
+    function open(){sheet.scrollTop=0;sheet.showModal();openSheets.add(id);}
+    sheet.addEventListener('close',()=>{openSheets.delete(id);if(row.isConnected)row.focus({preventScroll:true});});
+    // Tapping the dimmed area above the sheet closes it, as in native sheets.
+    sheet.addEventListener('click',event=>{
+        const box=sheet.getBoundingClientRect();
+        if(event.target===sheet&&(event.clientY<box.top||event.clientX<box.left||event.clientX>box.right))sheet.close();
+    });
+    if(openSheets.has(id))setTimeout(()=>{if(sheet.isConnected&&!sheet.open)sheet.showModal();});
+    body.row=row;body.sheet=sheet;
+    body.setSubtitle=value=>{sub.textContent=value;sub.hidden=!value;};
+    return body;
 }
 let hintCount=0;
 export function field(form,label,name,{type='text',value='',options,required=false,max=200,hint}={}) {

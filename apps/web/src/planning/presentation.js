@@ -38,9 +38,11 @@ export function planTimeline(parent, legs, {modeNames,time,label}) {
         entry.className = 'plan-step';
         entry.dataset.mode = leg.mode;
         timeline.append(entry);
-        const details = document.createElement('details');
+        const details = document.createElement('div');
+        details.className = 'plan-step-card';
         entry.append(details);
-        const summary = document.createElement('summary');
+        const summary = document.createElement('div');
+        summary.className = 'plan-step-head';
         details.append(summary);
         const glyph = leg.mode === 'wait' ? 'rail' : leg.mode==='bike'?'walk':leg.mode;
         planAsset(summary,'icon-'+glyph,'plan-step-icon');
@@ -60,6 +62,7 @@ export function planTimeline(parent, legs, {modeNames,time,label}) {
         body.append(range,heading,line);
         if (leg.mode==='visit') planAsset(summary,'leg-visit-art','plan-step-visit-art');
         const caption = document.createElement('p');
+        caption.className = 'plan-step-meta';
         caption.textContent = `第 ${index+1} 段 · ${Math.round((leg.arrive-leg.depart)/60000)} 分鐘${leg.status==='delayed'?' · 已按延誤更新':''}`;
         details.append(caption);
         if(leg.conditional){const note=document.createElement('p');note.textContent='租借及還車空位為查核時狀態，抵達前請重新確認。';details.append(note);}

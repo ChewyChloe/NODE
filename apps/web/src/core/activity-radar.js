@@ -4,7 +4,7 @@ import {eventTime,localEncounters,normalizeActivities} from './local-intelligenc
 import {calendarWindow} from './calendar-import.js';
 import {advisoryCopy,advisoryFor} from './place-intelligence.js';
 import {loadActivities,loadPlaceData} from '../repository.js';
-import {node,field,action,formFor,card,photoData,capsuleField} from '../local/ui.js';
+import {node,field,action,formFor,card,photoData,capsuleField,sheetRow} from '../local/ui.js';
 import {localDay,newId} from '../local/domain.js';
 import {addReviewedEvents} from './calendar-import.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
@@ -39,16 +39,15 @@ export function activityFilters(parent,ctx,items,feed){
     const resultsHead=node('h3','沿線活動',parent,'activity-list-heading');
     parent.insertBefore(resultsHead,result);
     const filters={};
-    const encounters=node('details',null,parent,'activity-encounters');
-    parent.insertBefore(encounters,resultsHead);
+    const encounters=sheetRow(parent,'地方偶遇',{className:'activity-encounters',subtitle:'核對通勤與停留時間'});
+    parent.insertBefore(encounters.row,resultsHead);parent.insertBefore(encounters.sheet,resultsHead);
     const chips=[['全部','',''],['展覽','展覽',''],['市集','市集',''],['音樂','音樂節',''],['免費','','免費']]
         .map(([label,category,price])=>{
             const chip=action(categories,label,()=>{Object.assign(filters,{category,price});draw();},'activity-chip');
             return {chip,category,price};
         });
-    node('summary','地方偶遇・核對通勤與停留時間',encounters);
     let availableOrder=[];
-    encounters.hidden=true;
+    encounters.row.hidden=true;
     const results=node('div',null,encounters);
     const notes=()=>ctx.data.announcementDrafts??[];
     loadPlaceData().then(catalog=>{
@@ -61,7 +60,7 @@ export function activityFilters(parent,ctx,items,feed){
             notices:notes(),interests:ctx.data.profile.interests,
             stationIds:ctx.ui.placeStation?[ctx.ui.placeStation]:[...catalog.rail,...catalog.bus].map(row=>row.id)});
         if(!eligible.length)return;
-        encounters.hidden=false;
+        encounters.row.hidden=false;
         availableOrder=eligible.map(row=>row.event.id);
         draw();
         const clock=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -130,8 +129,7 @@ export function activityFilters(parent,ctx,items,feed){
             const status=eventTime(item,Date.now()).state;
             node('p',({open:'來源時段涵蓋目前時間',upcoming:'尚未開始',unknown:'時段未確認'})[status]??'需重新核對',copy,'activity-status');
             if(item.admission)node('p','入場方式：'+({free:'免費入場',door:'現場購票',registration:'提前報名',reservation:'須預約',soldout:'額滿'})[item.admission],copy,'node-note');
-            const detail=node('details',null,copy,'activity-item-detail');
-            node('summary','活動詳情與來源',detail);
+            const detail=sheetRow(copy,'活動詳情與來源',{className:'activity-item-detail',key:'activity-detail-'+item.id});
             node('p','縮圖為地方情境插畫',detail,'node-note');
             if(item.checkedAt)node('p','資料更新 '+item.checkedAt,detail,'node-note');
             const url=node('a','官方資料來源',detail,'node-text');url.href=item.originalSource??item.source??feed.sourceURL;
@@ -154,7 +152,7 @@ export function activityFilters(parent,ctx,items,feed){
                 },'已收錄活動紀念章'));
             }).catch(()=>{});
             action(detail,'規劃共遊',()=>ctx.go('core-group'),'node-text');
-            const schedule=node('details',null,detail);node('summary','加入本機行事曆',schedule);
+            const schedule=node('section',null,detail);node('h4','加入本機行事曆',schedule,'node-section-title');
             const {form,finish}=formFor(schedule,'確認活動時間',values=>{
                 const date=values.get('date'),time=values.get('time'),endTime=values.get('endTime');
                 if(date<item.start.replaceAll('/','-')||date>item.end.replaceAll('/','-')||date<localDay())throw new Error('請選擇活動仍有效的日期');

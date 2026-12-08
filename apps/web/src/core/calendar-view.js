@@ -2,7 +2,7 @@ import {icon} from '../icons.js';
 import {eventFingerprint} from '../planning/journey.js';
 import {withStateTimeout} from './state-panel.js';
 import {addReviewedEvents,calendarWindow,parseICS,reviewImport,suggestScheduleText,timetableDrafts} from './calendar-import.js';
-import {node,action,field,formFor,card,photoData} from '../local/ui.js';
+import {node,action,field,formFor,card,photoData,sheetRow} from '../local/ui.js';
 import {localDay} from '../local/domain.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
 
@@ -108,8 +108,7 @@ export function calendarImport(parent,ctx){
             ctx.ui.announcementText=text.value.trim().slice(0,3000);
             ctx.go('local-announcement');
         },'node-text');
-        const weekly=node('details',null,parent,'node-card cream');
-        node('summary','把課表欄位整理成每週草稿',weekly);
+        const weekly=sheetRow(parent,'整理課表',{subtitle:'把課表欄位整理成每週草稿'});
         node('p','請先核對星期欄與跨節時間，每行整理為「週一 09:00–11:00 課程｜教室」。',weekly,'node-note');
         const monday=field(weekly,'課表首週星期一','firstMonday',{type:'date'});
         action(weekly,'建立每週待核對列',()=>{

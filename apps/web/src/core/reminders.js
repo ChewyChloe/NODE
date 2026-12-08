@@ -1,5 +1,5 @@
 import {dayAt,eventsInMonth,localDay,moveMonth} from '../local/domain.js';
-import {node,action,field,formFor,card} from '../local/ui.js';
+import {node,action,field,formFor,card,sheetRow} from '../local/ui.js';
 
 export function remindersFor(data,{now=Date.now(),demo=false,plan}={}){
     const month=localDay(now).slice(0,7);
@@ -85,7 +85,7 @@ export function reminderCenter(parent,ctx){
         field(form,label,name,{options:[0,5,10,15,30,60].map(n=>[n,n+' 分鐘']),value:prefs[name]});
     }
     finish();
-    const history=node('details',null,parent,'node-card cream');node('summary','本機提醒歷史',history);
+    const history=sheetRow(parent,'本機提醒歷史',{subtitle:ctx.data.reminderHistory.length+' 則'});
     for(const item of [...ctx.data.reminderHistory].reverse()){
         const line=node('p',item.title+'・'+new Date(item.at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}),history);
         if(item.journeyId&&item.read===false)action(line,'標為已讀',()=>ctx.change(data=>{

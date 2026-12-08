@@ -8,7 +8,7 @@ import {statePanel} from './state-panel.js';
 import {eligibleActivities,loadActivities,loadPlaceData,validatePlaceData} from '../repository.js';
 export {loadPlaceData,validatePlaceData};
 import {placeMap} from './place-map.js';
-import {node,action,field,card,capsuleField,distanceField,sheetHandle} from '../local/ui.js';
+import {node,action,field,card,capsuleField,distanceField,sheetHandle,sheetRow} from '../local/ui.js';
 
 function link(host,label,url){
     const anchor=node('a',label,host,'node-text');
@@ -180,8 +180,7 @@ function renderPlaces(parent,ctx,data){
     const checks=node('div',null,panel,'corridor-checks');
     const free=field(checks,'只顯示確認免費','free',{type:'checkbox',value:preferences.free});
     const open=field(checks,'只顯示已確認開放','open',{type:'checkbox',value:preferences.open});
-    const comfort=node('details',null,panel,'corridor-comfort');
-    node('summary','探索舒適度',comfort);
+    const comfort=sheetRow(panel,'探索舒適度',{className:'corridor-comfort',subtitle:'室內優先、安靜地點'});
     const indoor=field(comfort,'室內優先（只顯示室內）','indoor',{type:'checkbox',value:preferences.indoor});
     const quiet=field(comfort,'只顯示有安靜證據的地點','quiet',{type:'checkbox',value:preferences.quiet});
     node('p','缺少可靠人潮資訊的地點會顯示未知。',comfort,'node-note');

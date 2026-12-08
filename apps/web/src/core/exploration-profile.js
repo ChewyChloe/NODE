@@ -1,7 +1,7 @@
 import {loadPlaceData} from '../repository.js';
 import {verifiedVisits} from './growth.js';
 import {badgeProgress,badgeRules} from './badge-rules.js';
-import {node,action,field,formFor,card} from '../local/ui.js';
+import {node,action,field,formFor,card,sheetRow} from '../local/ui.js';
 import {localDay,newId,stations} from '../local/domain.js';
 
 export const explorationLevels={pass:'曾經過',alight:'曾下車',explore:'實際探索',deep:'深度探索',culture:'文化收藏',community:'自願公益參與'};
@@ -51,8 +51,7 @@ export function explorationAtlas(parent,ctx){
     field(form,'站點','station',{options:stations.map(s=>[s.id,s.name]),value:stations[0].id});
     field(form,'日期','date',{type:'date',required:true,value:localDay()});
     field(form,'探索層級','level',{options:Object.entries(explorationLevels),value:'pass'});finish();
-    const badges=node('details',null,parent,'node-card cream');
-    node('summary','印章徽章試規則進度',badges);
+    const badges=sheetRow(parent,'印章徽章進度',{subtitle:'依規則核對的累積次數'});
     node('p','自述紀錄不會解鎖徽章。',badges,'node-note');
     for(const id of Object.keys(badgeRules)){
         const progress=badgeProgress(ctx.data,id,localDay());
@@ -87,8 +86,7 @@ export function routeRecords(parent,ctx){
         const matches=completed.filter(item=>!route||samePlace(item.origin,route.origin)&&samePlace(item.destination,route.destination));
         if(!matches.length)node('p','這條路線還沒有已完成的旅程。',content);
         for(const journey of matches.slice().sort((a,b)=>b.depart-a.depart).slice(0,10)){
-            const entry=node('details',null,content);
-            node('summary',localDay(journey.depart)+'・'+routeName(journey.origin)+' → '+routeName(journey.destination),entry);
+            const entry=sheetRow(content,routeName(journey.origin)+' → '+routeName(journey.destination),{subtitle:localDay(journey.depart),key:'journey-'+journey.id});
             if(!journey.legs.length)node('p','這趟沒有保存交通分段。',entry);
             else{
                 const list=node('ol',null,entry);

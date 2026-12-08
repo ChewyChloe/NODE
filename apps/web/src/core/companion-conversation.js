@@ -5,7 +5,7 @@ import {loadActivities,loadPlaceData} from '../repository.js';
 import {localEncounters} from './local-intelligence.js';
 import {icon} from '../icons.js';
 import {resolveCompanion,roleNames} from '../local/companion.js';
-import {node,action} from '../local/ui.js';
+import {node,action,sheetRow} from '../local/ui.js';
 import {buildCompanionContext} from './companion-context.js';
 import {submitCompanionIntent} from './companion-intent.js';
 import {runAgentTool} from './agent-tools.js';
@@ -146,8 +146,7 @@ export function companionConversation(parent,ctx){
                     node('p',plan.title+'・可停 '+Math.floor(plan.visitSeconds/60)+' 分・最晚 '+time(plan.leaveBy)+' 離開',tile);
                 }
                 if(answer.result?.baseline){
-                    const comparison=node('details',null,tile);
-                    node('summary','比較抵達時間',comparison);
+                    const comparison=sheetRow(tile,'比較抵達時間',{subtitle:'直接前往與各方案'});
                     node('p','直接前往 '+time(answer.result.baseline.arrival),comparison);
                     for(const plan of answer.result.recommendations)node('p',plan.title+' '+time(plan.arrival),comparison);
                 }

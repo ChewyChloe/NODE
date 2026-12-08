@@ -3,7 +3,7 @@ import {cityEvidence,placeCityObject,verifiedVisits} from './growth.js';
 import {loadPlaceData} from './local-places.js';
 import {drawCompanion} from '../local/personal.js';
 import {stations,newId,localDay,roleNames} from '../local/domain.js';
-import {node,action,card,capsuleField} from '../local/ui.js';
+import {node,action,card,capsuleField,sheetRow} from '../local/ui.js';
 
 export const museumSource='https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951';
 export const heritage={
@@ -12,8 +12,7 @@ export const heritage={
         source:museumSource,rights:'館方公開網頁。本站僅自撰摘要與連結，插圖非史料。'}
 };
 function sourceLink(parent,entry){
-    const source=node('details',null,parent,'node-story-source');
-    node('summary','資料來源',source);
+    const source=sheetRow(parent,'資料來源',{className:'node-story-source',subtitle:entry.building,key:'source-'+entry.building});
     node('p',entry.building+'官方網站。'+entry.rights,source,'node-note');
     const link=node('a','開啟館方官網（新分頁）',source,'node-text');
     link.href=entry.source;link.target='_blank';link.rel='noopener noreferrer';
@@ -61,13 +60,10 @@ export function miniCity(parent,ctx){
         const expand=ctx.data.profile.cityExpanded??[];
         const protoBody=node('div',null,content,'city-stage');
         const status=node('p',null,content,'node-note');status.setAttribute('aria-live','polite');
-        const keyboard=node('details',null,content,'city-keyboard');
-        node('summary','以格位編輯',keyboard);
-        keyboard.open=ctx.ui.cityKeyboard??false;
-        keyboard.addEventListener('toggle',()=>{if(keyboard.isConnected)ctx.ui.cityKeyboard=keyboard.open;});
+        const keyboard=sheetRow(content,'以格位編輯',{className:'city-keyboard',subtitle:'用按鈕逐格擺放，不必拖曳',key:'city-keyboard'});
         const cells=node('div',null,keyboard,'growth-cells');
         cells.setAttribute('aria-label','城市配置');
-        if(!building)keyboard.hidden=true;
+        if(!building)keyboard.row.hidden=true;
         const drawer=node('dialog',null,content,'corridor-sheet city-library-sheet');
         drawer.setAttribute('aria-label','城市素材庫');
         const drawerHeader=node('div',null,drawer,'corridor-sheet-head');
@@ -76,11 +72,9 @@ export function miniCity(parent,ctx){
         const openLibrary=action(controls,'素材庫',()=>drawer.showModal());
         drawer.addEventListener('close',()=>openLibrary.focus({preventScroll:true}));
         const list=node('div',null,drawer,'growth-objects');
-        const archive=node('details',null,drawer);
-        node('summary','瀏覽全部 81 件素材',archive);
-        const catalogSlot=node('div',null,archive);
-        archive.addEventListener('toggle',async()=>{
-            if(!archive.open||catalogSlot.childElementCount)return;
+        const catalogSlot=node('div',null,drawer,'city-catalog');
+        const browseAll=action(catalogSlot,'瀏覽全部 81 件素材',async()=>{
+            browseAll.remove();
             const pending=node('p','讀取素材…',catalogSlot,'node-note');
             try{
                 const response=await fetch('assets/city/library.json');
@@ -88,21 +82,17 @@ export function miniCity(parent,ctx){
                 const rows=await response.json();
                 pending.remove();
                 for(const [kind,label] of [['Buildings','建築'],['Terrain','地形'],['Transportation','交通'],['Nature','自然'],['Furniture','街道物件']]){
-                    const shelf=node('details',null,catalogSlot);
                     const category=rows.filter(row=>row.category===kind);
-                    node('summary',label+' '+category.length,shelf);
-                    shelf.addEventListener('toggle',()=>{
-                        if(!shelf.open||shelf.childElementCount>1)return;
-                        const grid=node('div',null,shelf,'city-catalog-grid');
-                        for(const row of category){
-                            const tile=node('figure',null,grid);
-                            const img=node('img',null,tile);img.src=row.src;img.alt='';img.loading='lazy';
-                            node('figcaption',row.name,tile);
-                        }
-                    });
+                    node('h4',label+' '+category.length,catalogSlot,'node-section-title');
+                    const grid=node('div',null,catalogSlot,'city-catalog-grid');
+                    for(const row of category){
+                        const tile=node('figure',null,grid);
+                        const img=node('img',null,tile);img.src=row.src;img.alt='';img.loading='lazy';
+                        node('figcaption',row.name,tile);
+                    }
                 }
             }catch{pending.textContent='目前無法讀取素材，可稍後再試。';}
-        });
+        },'node-row');
         const history=ctx.ui.isoHistory??={undo:[],redo:[]};
         let updating=false;
         async function apply(id,slot,historyDirection){

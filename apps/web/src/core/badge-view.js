@@ -1,5 +1,5 @@
 import {badgeProgress,claimBadge} from './badge-rules.js';
-import {node,action} from '../local/ui.js';
+import {node,action,sheetRow} from '../local/ui.js';
 import {stationById,placeById,localDay} from '../local/domain.js';
 import {canUseArtwork} from './location-assets.js';
 
@@ -30,7 +30,7 @@ export function badgeDetail(parent,{asset,ctx,source,preview=false,today=localDa
         const related=key==='station'?stationById(value)?.name:placeById(value)?.name;
         if(related)node('p','關聯 '+related,tile);
     }
-    const log=node('details',null,tile);node('summary','相關探索紀錄',log);
+    const log=sheetRow(tile,'相關探索紀錄',{subtitle:state.relevant.length+' 筆',key:'badge-log-'+asset.id});
     for(const row of state.relevant)node('p',row.date+'・'+(stationById(row.station)?.name??'站點')+'・'+(row.origin==='manual'?'手動記錄':'定位紀錄'),log);
     if(state.status==='UNCLAIMED')action(tile,'領取收藏',()=>ctx.change(draft=>{
         if(!claimBadge(draft,asset.id,today))throw new Error('收藏已領取或條件尚未達成');

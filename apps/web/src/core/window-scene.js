@@ -1,6 +1,6 @@
 import {resolveScene,sceneView} from './scenes.js';
 import {paintCompanion} from '../local/companion-view.js';
-import {node,action} from '../local/ui.js';
+import {node,action,sheetRow} from '../local/ui.js';
 
 let registry;
 export async function attachWindowScene(parent,ctx,state,station){
@@ -21,10 +21,7 @@ export async function attachWindowScene(parent,ctx,state,station){
         const img=node('img',null,button);img.alt='';img.dataset.companionImage='';
         button.addEventListener('click',()=>ctx.react('tap'));
         paintCompanion(role,ctx.data.profile.role,ctx.mood);
-        const controls=node('details',null,container,'scene-picker');
-        const trigger=node('summary',null,controls);
-        node('span','車窗場景',trigger,'scene-picker-label');
-        const selected=node('strong',null,trigger);
+        const controls=sheetRow(container,'車窗場景',{className:'scene-picker',subtitle:'自動選景',key:'scene-picker'});
         const body=node('div',null,controls,'scene-picker-body');
         const filters=node('div',null,body,'scene-picker-filters');
         filters.setAttribute('role','group');
@@ -37,7 +34,7 @@ export async function attachWindowScene(parent,ctx,state,station){
         const src=asset=>new URL(asset.src,manifestUrl).href;
         let filter=assets.find(asset=>asset.id===state.sceneChoice)?.category??'railway';
         function choose(id){
-            state.sceneChoice=id;controls.open=false;trigger.focus();update();
+            state.sceneChoice=id;controls.sheet.close();update();drawChoices();
         }
         const automatic=action(body,'自動選景',()=>choose(''),'scene-picker-auto');
         body.insertBefore(automatic,filters);
@@ -60,16 +57,13 @@ export async function attachWindowScene(parent,ctx,state,station){
         function update(){
             const asset=resolveScene(manifest,{manualId:state.sceneChoice,transport:'rail',feature:'window',
                 stationId:station.id,explore:state.sim?(station.id==='yingge'?'platform':'window'):undefined});
-            selected.textContent=state.sceneChoice?asset?.name??'選擇場景':'自動選景';
+            controls.setSubtitle(state.sceneChoice?asset?.name??'選擇場景':'自動選景');
             automatic.setAttribute('aria-pressed',String(!state.sceneChoice));
             scene.show(asset,asset?src(asset):'');
             const next=assets.find(item=>item.sceneType==='railway_platform'&&item.id!==asset?.id);
             if(next)scene.preload(src(next));
         }
-        controls.addEventListener('toggle',()=>{if(controls.open)drawChoices();});
-        controls.addEventListener('keydown',event=>{
-            if(event.key==='Escape'&&controls.open){controls.open=false;trigger.focus();}
-        });
+        drawChoices();
         copy.dataset.mode=state.sim?'simulation':'manual';
         update();
     } catch {

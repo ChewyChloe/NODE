@@ -155,8 +155,7 @@
     font-size: clamp(14px,4.4cqw,22px);
 }
 .plan-field select { appearance: none; }
-.plan-field-control:has(select)::after,
-.plan-step:not([data-mode="visit"]) summary::after {
+.plan-field-control:has(select)::after {
     content: '';
     width: 1.45cqw;
     height: 1.45cqw;
@@ -256,16 +255,16 @@
     width: 2px;
     background: #f764af;
 }
-.plan-step details {
+.plan-step .plan-step-card {
     border-radius: 7cqw;
     background: #fffaf8;
     box-shadow: 0 2px 6px #25204222;
     overflow: hidden;
 }
-.plan-step:first-child[data-mode="walk"] details { background: #fff0bf; }
-.plan-step[data-mode="rail"] + .plan-step[data-mode="walk"] details { background: #fff0bf; }
-.plan-step[data-mode="visit"] details { background: #ffdced; }
-.plan-step summary {
+.plan-step:first-child[data-mode="walk"] .plan-step-card { background: #fff0bf; }
+.plan-step[data-mode="rail"] + .plan-step[data-mode="walk"] .plan-step-card { background: #fff0bf; }
+.plan-step[data-mode="visit"] .plan-step-card { background: #ffdced; }
+.plan-step .plan-step-head {
     position: relative;
     display: grid;
     grid-template-columns: 9cqw minmax(0,1fr);
@@ -274,16 +273,12 @@
     padding: 1.8cqw 8.5cqw 1.8cqw 5cqw;
     min-height: 20.4cqw;
     min-width: 0;
-    cursor: pointer;
-    list-style: none;
 }
-.plan-step summary::-webkit-details-marker { display: none; }
-.plan-step[data-mode="visit"] summary {
+.plan-step[data-mode="visit"] .plan-step-head {
     grid-template-columns: 9cqw minmax(0,1fr) 20cqw;
     padding-inline-end: 2.5cqw;
     column-gap: 2cqw;
 }
-.plan-step details[open] summary::after { transform: rotate(225deg); }
 .plan-step-copy { position: relative; z-index: 1; display: grid; line-height: 1.24; min-width: 0; }
 .plan-step-copy strong { font-size: clamp(15px,4.45cqw,22px); }
 .plan-step-time,.plan-step-line { font-size: clamp(13px,4.02cqw,20px); font-weight: 800; }
@@ -304,7 +299,7 @@
     pointer-events: none;
 }
 .plan-step-visit-art .art { width: 100%; height: auto; object-fit: contain; }
-.plan-screen .plan-step details > p { padding: .4rem 1.1rem .8rem; margin: 0; font-size: .85rem; }
+.plan-screen .plan-step .plan-step-card > p { padding: .4rem 1.1rem .8rem; margin: 0; font-size: .85rem; }
 .plan-route-note {
     position: relative;
     display: flex;
@@ -334,14 +329,14 @@
 .plan-field-control { min-height: max(44px,12.85cqw); }
 .plan-field select,.plan-field input { height: max(44px,12.85cqw); }
 .plan-screen .plan-submit { margin-top: 2.9cqw; }
-.plan-step[data-mode="visit"] summary { min-height: 27.9cqw; }
+.plan-step[data-mode="visit"] .plan-step-head { min-height: 27.9cqw; }
 .plan-step[data-mode="visit"] + .plan-step { margin-top: 1.3cqw; }
-.plan-step:nth-child(n+5):not([data-mode="visit"]) summary { min-height: 18.7cqw; }
-.plan-step:last-child[data-mode="bus"] summary { min-height: 24.7cqw; }
+.plan-step:nth-child(n+5):not([data-mode="visit"]) .plan-step-head { min-height: 18.7cqw; }
+.plan-step:last-child[data-mode="bus"] .plan-step-head { min-height: 24.7cqw; }
 @media (max-width: 360px) {
-    .plan-step:nth-child(n+5):not([data-mode="visit"]) summary { min-height: 66px; }
+    .plan-step:nth-child(n+5):not([data-mode="visit"]) .plan-step-head { min-height: 66px; }
 }
-.plan-step:nth-child(n+5):not(:last-child):not([data-mode="visit"]) summary {
+.plan-step:nth-child(n+5):not(:last-child):not([data-mode="visit"]) .plan-step-head {
     padding-block: 1.1cqw;
 }
 

@@ -80,7 +80,6 @@
 .conversation-result-icon {width:44px;height:44px;background:#d7f6a0;display:grid;place-items:center;border-radius:13px;font-size:23px}
 .conversation-result h3,.conversation-suggestions h3 {margin:0;font-size:clamp(17px,4.55cqw,23px)}
 .conversation-result p {margin:.22em 0;color:#515875;font-size:.9rem}
-.conversation-result details {margin:8px 0;font-size:.9rem}
 .conversation-result-actions {display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:10px}
 .conversation-primary {background:#c6f957;border-radius:24px;min-height:44px;padding:8px clamp(12px,5cqw,24px);font-weight:900;color:#272a41}
 .conversation-suggestions {margin-top:auto}

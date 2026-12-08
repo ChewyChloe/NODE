@@ -205,8 +205,6 @@
     background:var(--surface-raised);
     color:var(--ink);
 }
-.passport-route-records summary {cursor:pointer;min-height:44px;padding-block:.55rem}
-.passport-route-records details {border-bottom:1px solid var(--line-accessible)}
 .passport-route-records select {max-width:100%}
 
 /* IG story editor */
@@ -240,7 +238,6 @@
 @keyframes node-toast-in { from { opacity:0;translate:0 12px; } }
 .node-field-hint { display:block;font-weight:500;font-size:.82rem;color:#4b4e6a;margin-top:.2rem; }
 .node-filter-box { border:2px solid #d9d4ec;border-radius:16px;padding:.4rem .8rem;margin-block:.6rem; }
-.node-filter-box summary { min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer; }
 .story-export-note:empty { display:none; }
 /* Calendar: whole month on wider screens; one week as a list on narrow phones. */
 .node-week-bar,.node-day-name,.node-day-count { display:none; }
@@ -262,3 +259,14 @@
 .node-ai-result:not(:empty) { display:grid;gap:.3rem;padding:.7rem;border-radius:14px;background:#fff8f1;border:1px solid #e1d1e9; }
 .node-ai-heading { margin:0;font-weight:900; }
 .node-ai-result blockquote { margin:0;padding:.3rem .6rem;border-inline-start:4px solid #b59be6;background:#f4ecff;border-radius:6px; }
+/* Native-style list row that opens a bottom sheet. */
+.node-row { display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:56px;margin:.5rem 0;padding:.75rem 1rem;border-radius:16px;background:#fffaf5;border:1px solid #e6dbef;color:var(--ink);text-align:start;font:inherit;cursor:pointer; }
+.node-row:active { background:#f4ecff; }
+.node-row-text { display:grid;gap:.15rem;min-width:0; }
+.node-row-title { font-weight:800; }
+.node-row-sub { font-size:.85rem;color:#5b5577; }
+.node-row > .icon { flex:none;width:20px;height:20px;color:#7a7391; }
+.node-sheet-body { display:grid;gap:.5rem; }
+.node-sheet-body > :first-child { margin-top:0; }
+.node-sheet .node-card { margin-inline:0; }
+.node-section-title { margin:1rem 0 .4rem;font-size:1rem;font-weight:900; }
