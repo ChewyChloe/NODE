@@ -66,6 +66,41 @@ function corridorSheet(parent,buttons,id,title,symbol,label,style){
     return sheet;
 }
 
+function taoyuanDirectory(parent,controls){
+    const sheet=corridorSheet(parent,controls,'taoyuan-directory','全桃園景點','map','全桃園景點','node-text');
+    let loaded=false;
+    sheet.addEventListener('toggle',async()=>{
+        if(!sheet.open||loaded)return;
+        loaded=true;
+        const status=node('p','正在載入景點…',sheet);
+        try{
+            const response=await fetch('assets/data/taoyuan-places.json');
+            if(!response.ok)throw new Error('catalog');
+            const catalog=await response.json();
+            const districts=Object.keys(catalog.districts);
+            status.textContent='依行政區瀏覽。開放時間與交通請另行確認。';
+            const filter=field(sheet,'行政區','district',{options:districts.map(name=>[name,name]),value:districts[0]});
+            const rows=node('ul',null,sheet,'taoyuan-place-list');
+            const draw=()=>{
+                rows.replaceChildren();
+                for(const place of catalog.places.filter(item=>item.district===filter.value)){
+                    const row=node('li',null,rows);
+                    node('strong',place.name,row);
+                    if(place.address)node('p',place.address,row);
+                    const query=new URLSearchParams({api:'1',query:place.lat+','+place.lon});
+                    link(row,'在地圖查看 '+place.name,'https://www.google.com/maps/search/?'+query);
+                }
+            };
+            filter.addEventListener('change',draw);
+            draw();
+            link(sheet,'觀光署開放資料來源',catalog.sourceURL);
+        }catch{
+            status.textContent='景點資料暫時無法讀取。';
+            loaded=false;
+        }
+    });
+}
+
 function renderPlaces(parent,ctx,data){
     const embedded=parent.classList.contains('map');
     const stops=[...data.rail,...data.bus];
@@ -171,6 +206,7 @@ function renderPlaces(parent,ctx,data){
     const summary=labels?decorate(action(labels,'',()=>panel.showModal(),'map-summary'),'filter'):null;
     if(embedded)action(panel,'套用篩選',()=>{draw();const point=stops.find(row=>row.id===station.value);if(point)map.focus(point);panel.close();},'node-action');
     const routeSheet=embedded?corridorSheet(parent,labels,'map-corridor-route','沿線站序','train','沿線站序','map-summary'):null;
+    taoyuanDirectory(parent,labels??parent);
     const routes=node('section',null,routeSheet??parent,'corridor-routes');
     if(!routeSheet)decorate(node('h3','路廊路線圖',routes),'pin');
     node('p','靜態站序・可點選站點。即時班次與接駁待確認。',routes,'node-note');

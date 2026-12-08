@@ -10,7 +10,7 @@ import {statsPage} from '../core/exploration-stats.js';
 import {localPlaces} from '../core/local-places.js';
 import {appInstall} from '../core/pwa.js';
 import {groupPlan} from '../core/group-plan.js';
-import {explorationAtlas} from '../core/exploration-profile.js';
+import {explorationAtlas,routeRecords} from '../core/exploration-profile.js';
 import {announcementDrafts} from '../core/activity-radar.js';
 import {reminderCenter} from '../core/reminders.js';
 import {rankForProfile,recommendationPage} from '../core/recommendation-view.js';
@@ -343,6 +343,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             }
             navigationCards(section,['local-account','local-settings','local-commute','local-calendar','core-reminders','core-install','local-favorites','local-backup','local-privacy'],go);
         } else if(page==='passport'){
+            routeRecords(parent.querySelector('.records'),ctx);
             node('h2','探索留下了什麼？',section);
             navigationCards(section,['local-history','local-checkin','local-share','local-passport','local-memory','local-journal','core-city','core-stats','local-tasks'],go);
         } else {

@@ -198,3 +198,13 @@
 }
 .home-auto-recommendation h3 {margin-block:0 .35rem}
 .home-auto-recommendation p {margin-block:.35rem .65rem}
+
+.passport-route-records {
+    padding:.75rem;
+    border-radius:var(--radius-panel);
+    background:var(--surface-raised);
+    color:var(--ink);
+}
+.passport-route-records summary {cursor:pointer;min-height:44px;padding-block:.55rem}
+.passport-route-records details {border-bottom:1px solid var(--line-accessible)}
+.passport-route-records select {max-width:100%}

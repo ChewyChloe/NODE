@@ -61,3 +61,52 @@ export function explorationAtlas(parent,ctx){
     }
     action(parent,'查看既有城市護照',()=>ctx.go('local-passport'),'node-text');
 }
+
+
+export function routeRecords(parent,ctx){
+    const {routes,journeys}=ctx.data;
+    const completed=journeys.filter(journey=>journey.status==='completed');
+    if(!routes.length&&!completed.length){
+        action(parent,'新增常用路線',()=>ctx.go('local-commute'),'node-text');
+        return;
+    }
+    const panel=node('div',null,parent,'passport-route-records');
+    const choices=[['','所有已完成旅程'],...routes.map(route=>[route.id,route.origin+' → '+route.destination])];
+    const picker=field(panel,'查看路線','route',{options:choices});
+    if(choices.some(([id])=>id===ctx.ui.passportRoute))picker.value=ctx.ui.passportRoute;
+    const content=node('div',null,panel);
+    const modeNames={rail:'鐵路',bus:'公車',bike:'YouBike',walk:'步行',wait:'候車',visit:'探索'};
+    const normalize=value=>value.trim().replaceAll('台','臺').replace(/（.*）$/,'').replace(/車站$/,'').replace(/^國立/,'');
+    const routeName=id=>stations.find(station=>station.id===id)?.name??(id==='ncu'?'國立中央大學':id);
+    const samePlace=(left,right)=>normalize(routeName(left))===normalize(routeName(right));
+    const visits=verifiedVisits(ctx.data);
+    function draw(){
+        ctx.ui.passportRoute=picker.value;
+        content.replaceChildren();
+        const route=routes.find(item=>item.id===picker.value);
+        const matches=completed.filter(item=>!route||samePlace(item.origin,route.origin)&&samePlace(item.destination,route.destination));
+        if(!matches.length)node('p','這條路線還沒有已完成的旅程。',content);
+        for(const journey of matches.slice().sort((a,b)=>b.depart-a.depart).slice(0,10)){
+            const entry=node('details',null,content);
+            node('summary',localDay(journey.depart)+'・'+routeName(journey.origin)+' → '+routeName(journey.destination),entry);
+            if(!journey.legs.length)node('p','這趟沒有保存交通分段。',entry);
+            else{
+                const list=node('ol',null,entry);
+                for(const leg of journey.legs)node('li',(modeNames[leg.mode]??'交通')+'・'+routeName(leg.from)+' → '+routeName(leg.to),list);
+            }
+            const verified=visits.filter(visit=>journey.visitIds.includes(visit.id));
+            for(const visit of verified)node('p','已定位打卡・'+routeName(visit.station),entry);
+            const interchange=journey.legs.filter(leg=>['rail','bus','bike'].includes(leg.mode));
+            const stationsToBrowse=[...new Set(interchange.flatMap(leg=>[leg.from,leg.to]))]
+                .filter(id=>stations.some(station=>station.id===id)&&!verified.some(visit=>visit.station===id));
+            if(stationsToBrowse.length)node('p','沿線可瀏覽的站點',entry);
+            for(const id of stationsToBrowse)action(entry,'探索 '+routeName(id)+' 附近',()=>{
+                ctx.ui.placeStation=id;
+                ctx.go('map');
+            },'node-text');
+        }
+    }
+    picker.addEventListener('change',draw);
+    draw();
+    action(panel,'管理常用路線',()=>ctx.go('local-commute'),'node-text');
+}

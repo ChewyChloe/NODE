@@ -1,0 +1,2818 @@
+{
+  "sourceURL": "https://data.gov.tw/dataset/7777",
+  "snapshot": {
+    "download": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+    "count": 5942,
+    "sha256": "f0394a92c154375914c1d4be93b3512c21561a2ccca7b502a69af601e7a0fe6c",
+    "sourceUpdated": "2026-12-03T14:30:04+08:00",
+    "fetchedAt": "2026-12-03T22:35:03+08:00",
+    "license": "政府資料開放授權條款第 1 版（觀光署供應資料）"
+  },
+  "districts": {
+    "中壢區": 38,
+    "八德區": 13,
+    "大園區": 10,
+    "大溪區": 49,
+    "平鎮區": 15,
+    "復興區": 28,
+    "新屋區": 17,
+    "桃園區": 24,
+    "楊梅區": 14,
+    "蘆竹區": 20,
+    "觀音區": 12,
+    "龍潭區": 24,
+    "龜山區": 15
+  },
+  "places": [
+    {
+      "id": "tour-attraction_345040000g_000004",
+      "name": "東眼山國家森林遊樂區",
+      "district": "復興區",
+      "address": "霞雲里成福路600號",
+      "lat": 24.831409228116122,
+      "lon": 121.40794297727716,
+      "source": "https://recreation.forest.gov.tw/Forest/RA?typ_id=0200003",
+      "sourceUpdated": "2026-12-03T12:20:24+08:00"
+    },
+    {
+      "id": "tour-attraction_345040000g_000006",
+      "name": "拉拉山國家森林遊樂區",
+      "district": "復興區",
+      "address": "華陵里13鄰巴崚205號",
+      "lat": 24.710258290540935,
+      "lon": 121.4327802792125,
+      "source": "https://recreation.forest.gov.tw/Forest/RA?typ_id=0200005",
+      "sourceUpdated": "2026-12-03T12:20:24+08:00"
+    },
+    {
+      "id": "tour-attraction_345040000g_030027",
+      "name": "東眼山自然教育中心",
+      "district": "復興區",
+      "address": "霞雲里成福路600號",
+      "lat": 24.82501763742406,
+      "lon": 121.41755757108434,
+      "source": "https://recreation.forest.gov.tw/Education/NC?typ_id=DYS",
+      "sourceUpdated": "2026-12-03T12:20:24+08:00"
+    },
+    {
+      "id": "tour-attraction_345040000g_120043",
+      "name": "拉拉山生態教育館",
+      "district": "復興區",
+      "address": "華陵村巴陵207號",
+      "lat": 24.710997427408195,
+      "lon": 121.43319794948789,
+      "source": "https://recreation.forest.gov.tw/Education/EE?typ_id=LLS",
+      "sourceUpdated": "2026-12-03T12:20:24+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000011",
+      "name": "桃園火車站前商圈",
+      "district": "桃園區",
+      "address": "桃園火車站前中正路延伸至中山路景福宮段的熱鬧商圈",
+      "lat": 24.98921,
+      "lon": 121.31354,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-11-07T15:18:04+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000012",
+      "name": "桃園忠烈祠暨神社文化園區",
+      "district": "桃園區",
+      "address": "成功路三段200號",
+      "lat": 25.00629,
+      "lon": 121.32528,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-11-07T15:25:19+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000013",
+      "name": "景福宮",
+      "district": "桃園區",
+      "address": "中正路208號",
+      "lat": 24.99468,
+      "lon": 121.31102,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T13:17:28+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000014",
+      "name": "奧爾森林學堂",
+      "district": "桃園區",
+      "address": "公園路42號",
+      "lat": 25.00185,
+      "lon": 121.32756,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-20T10:25:44+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000050",
+      "name": "角板山行館",
+      "district": "復興區",
+      "address": "澤仁里中正路133-1號",
+      "lat": 24.81626,
+      "lon": 121.34889,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-06T15:47:34+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000054",
+      "name": "三民蝙蝠洞",
+      "district": "復興區",
+      "address": "三民里東側五寮溪溪谷內",
+      "lat": 24.8381,
+      "lon": 121.3503,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:22:51+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000061",
+      "name": "北橫三橋（羅浮橋、復興橋、巴陵橋）",
+      "district": "復興區",
+      "address": "七號省道21公里處",
+      "lat": 24.80037,
+      "lon": 121.36692,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:21:36+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000063",
+      "name": "拉拉山巨木區（拉拉山國家森林遊樂區）",
+      "district": "復興區",
+      "address": "華陵里11鄰205號",
+      "lat": 24.70992,
+      "lon": 121.43678,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:18:56+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000086",
+      "name": "綠光森林",
+      "district": "復興區",
+      "address": "成福路328號",
+      "lat": 24.81742,
+      "lon": 121.37498,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-06-24T17:11:39+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000104",
+      "name": "國立中央大學",
+      "district": "中壢區",
+      "address": "中大路300號",
+      "lat": 24.96816,
+      "lon": 121.19525,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-25T18:38:46+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000106",
+      "name": "大江國際購物中心",
+      "district": "中壢區",
+      "address": "中園路二段501號",
+      "lat": 25.00072,
+      "lon": 121.22917,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-14T16:52:33+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000108",
+      "name": "黑松飲料博物館",
+      "district": "中壢區",
+      "address": "中園路178號",
+      "lat": 24.97715,
+      "lon": 121.23706,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-16T16:07:32+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000118",
+      "name": "郭元益糕餅博物館",
+      "district": "楊梅區",
+      "address": "幼獅工業區青年路9巷3號",
+      "lat": 24.92809,
+      "lon": 121.16753,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-02-23T09:40:18+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000119",
+      "name": "雅聞魅力博覽館",
+      "district": "楊梅區",
+      "address": "中山北路一段21巷1號",
+      "lat": 24.90676,
+      "lon": 121.15079,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-08T13:34:29+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000134",
+      "name": "台塑企業文物館",
+      "district": "龜山區",
+      "address": "文化一路259號",
+      "lat": 25.03459,
+      "lon": 121.38812,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-16T16:08:00+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000135",
+      "name": "桃園酒廠",
+      "district": "龜山區",
+      "address": "文化一路55號",
+      "lat": 25.05694,
+      "lon": 121.37473,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-03-25T16:19:54+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000137",
+      "name": "南僑桃園生活體驗園區",
+      "district": "龜山區",
+      "address": "龜山工業區興邦路35號",
+      "lat": 24.98238,
+      "lon": 121.32477,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-03-25T16:01:50+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000186",
+      "name": "台茂購物中心",
+      "district": "蘆竹區",
+      "address": "南崁路一段112號",
+      "lat": 25.05344,
+      "lon": 121.28842,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-15T10:58:32+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000188",
+      "name": "竹圍漁港",
+      "district": "大園區",
+      "address": "沙崙里1鄰漁港路451巷25號",
+      "lat": 25.11686,
+      "lon": 121.24416,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-10-16T14:05:16+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000248",
+      "name": "溪海休閒農業區",
+      "district": "大園區",
+      "address": "溪海里16鄰聖德北路828號",
+      "lat": 25.03242,
+      "lon": 121.19563,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-08-11T11:16:25+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000276",
+      "name": "白沙岬燈塔",
+      "district": "觀音區",
+      "address": "光明路216號",
+      "lat": 25.04131,
+      "lon": 121.07624,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-27T15:45:37+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000283",
+      "name": "觀音自行車道",
+      "district": "觀音區",
+      "address": "新路122巷3號",
+      "lat": 25.02283,
+      "lon": 121.16007,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000292",
+      "name": "甘泉寺",
+      "district": "觀音區",
+      "address": "甘泉街一號",
+      "lat": 25.03709,
+      "lon": 121.08164,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-09T17:23:55+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000308",
+      "name": "范姜老屋群",
+      "district": "新屋區",
+      "address": "中正路110巷9號",
+      "lat": 24.97619,
+      "lon": 121.10444,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-27T14:48:54+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000309",
+      "name": "老K舒眠文化館",
+      "district": "新屋區",
+      "address": "梅高路三段97號",
+      "lat": 24.95382,
+      "lon": 121.14685,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-11-28T11:19:39+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000311",
+      "name": "新屋綠色走廊",
+      "district": "新屋區",
+      "address": "觀海路一段",
+      "lat": 24.96945,
+      "lon": 121.01234,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-04-07T17:05:59+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000314",
+      "name": "永安漁港",
+      "district": "新屋區",
+      "address": "永安里中山西路3段1165號",
+      "lat": 24.98773,
+      "lon": 121.01578,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-26T18:07:44+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000330",
+      "name": "龍潭三水里茶園",
+      "district": "龍潭區",
+      "address": "三水里大北坑",
+      "lat": 24.86849,
+      "lon": 121.1615,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-26T14:17:56+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000332",
+      "name": "龍潭觀光大池",
+      "district": "龍潭區",
+      "address": "上林里中豐路上林段115巷11號",
+      "lat": 24.86356,
+      "lon": 121.20944,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-08-04T12:00:48+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000333",
+      "name": "桃園客家文化館",
+      "district": "龍潭區",
+      "address": "中正路三林段500號",
+      "lat": 24.8452,
+      "lon": 121.23463,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-16T14:03:07+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000334",
+      "name": "龍潭聖蹟亭",
+      "district": "龍潭區",
+      "address": "段二十地號",
+      "lat": 24.86646,
+      "lon": 121.20774,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-26T14:36:35+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000335",
+      "name": "八德三元宮",
+      "district": "八德區",
+      "address": "中山路2號",
+      "lat": 24.93024,
+      "lon": 121.28458,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-07T16:30:24+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000337",
+      "name": "三坑老街",
+      "district": "龍潭區",
+      "address": "三坑老街",
+      "lat": 24.84435,
+      "lon": 121.24842,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-26T14:50:11+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000347",
+      "name": "小人國",
+      "district": "龍潭區",
+      "address": "高原里高原路891號",
+      "lat": 24.83195,
+      "lon": 121.18711,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-09T17:28:06+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000351",
+      "name": "石門水庫",
+      "district": "大溪區",
+      "address": "復興里環湖路一段68號",
+      "lat": 24.81323,
+      "lon": 121.24589,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T17:04:51+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000356",
+      "name": "小粗坑古道",
+      "district": "龍潭區",
+      "address": "高平里粗坑2鄰",
+      "lat": 24.81214,
+      "lon": 121.22149,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-26T15:15:27+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000359",
+      "name": "平鎮褒忠祠(義民廟)",
+      "district": "平鎮區",
+      "address": "復旦路二段23巷8號",
+      "lat": 24.94739,
+      "lon": 121.205,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-11T15:02:24+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000373",
+      "name": "大溪陵寢",
+      "district": "大溪區",
+      "address": "復興路一段兩蔣文化園區",
+      "lat": 24.84843,
+      "lon": 121.28603,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T17:07:54+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000376",
+      "name": "慈湖紀念雕塑公園",
+      "district": "大溪區",
+      "address": "復興路一段1097號",
+      "lat": 24.84156,
+      "lon": 121.2937,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T17:09:02+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000381",
+      "name": "慈湖遊客中心",
+      "district": "大溪區",
+      "address": "復興路一段1097號",
+      "lat": 24.84037,
+      "lon": 121.29427,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T17:09:58+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000383",
+      "name": "慈湖陵寢（前慈湖）",
+      "district": "大溪區",
+      "address": "復興路一段1097號",
+      "lat": 24.84037,
+      "lon": 121.29427,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T17:11:45+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000386",
+      "name": "後慈湖",
+      "district": "大溪區",
+      "address": "桃118-1鄉道",
+      "lat": 24.84527,
+      "lon": 121.30239,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-30T11:57:46+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000389",
+      "name": "大溪木藝生態博物館﹣大溪公會堂",
+      "district": "大溪區",
+      "address": "普濟路21-3號",
+      "lat": 24.88189,
+      "lon": 121.28507,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:49:46+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000392",
+      "name": "大溪木藝生態博物館﹣武德殿",
+      "district": "大溪區",
+      "address": "普濟路33-3號",
+      "lat": 24.88105,
+      "lon": 121.28609,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:59:32+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000395",
+      "name": "大溪中正公園",
+      "district": "大溪區",
+      "address": "普濟路",
+      "lat": 24.88335,
+      "lon": 121.28471,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-19T10:36:22+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000398",
+      "name": "頭寮大池賞鳥",
+      "district": "大溪區",
+      "address": "頭寮新福圳",
+      "lat": 24.83684,
+      "lon": 121.28302,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T14:36:15+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000400",
+      "name": "百吉林蔭步道",
+      "district": "大溪區",
+      "address": "北橫公路，過慈湖，約台七線5公里處",
+      "lat": 24.83579,
+      "lon": 121.30234,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-22T13:12:30+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000403",
+      "name": "齋明寺古道",
+      "district": "大溪區",
+      "address": "齋明街",
+      "lat": 24.88905,
+      "lon": 121.27487,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-16T14:02:19+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000405",
+      "name": "御成路古道",
+      "district": "大溪區",
+      "address": "瑞安路一段268號進入或桃園市國防大學中正嶺旁進入",
+      "lat": 24.88432,
+      "lon": 121.27699,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-16T14:03:10+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000407",
+      "name": "富田香草休閒農場(富田花園農場)",
+      "district": "大溪區",
+      "address": "福安里3鄰頭寮一路29巷59號",
+      "lat": 24.83951,
+      "lon": 121.28812,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T11:36:48+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000411",
+      "name": "李騰芳古宅",
+      "district": "大溪區",
+      "address": "月眉路198巷32號",
+      "lat": 24.89097,
+      "lon": 121.29552,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T11:58:47+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000414",
+      "name": "大溪老街",
+      "district": "大溪區",
+      "address": "和平路、中山路",
+      "lat": 24.8847,
+      "lon": 121.28867,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T17:14:49+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000423",
+      "name": "東和音樂體驗館",
+      "district": "大溪區",
+      "address": "信義路226號",
+      "lat": 24.88605,
+      "lon": 121.29492,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-07T10:10:48+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000477",
+      "name": "龜山第一河濱公園",
+      "district": "龜山區",
+      "address": "同心二路旁",
+      "lat": 24.99581,
+      "lon": 121.32967,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-11T15:25:33+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000478",
+      "name": "五酒桶山步道",
+      "district": "蘆竹區",
+      "address": "長興路一段230巷",
+      "lat": 25.06638,
+      "lon": 121.29711,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-12T10:30:39+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000479",
+      "name": "台灣高鐵桃園站",
+      "district": "中壢區",
+      "address": "高鐵北路一段6號",
+      "lat": 25.01299,
+      "lon": 121.21486,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-25T21:00:55+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000481",
+      "name": "林家古厝休閒農場",
+      "district": "觀音區",
+      "address": "大富路221號",
+      "lat": 24.99904,
+      "lon": 121.1291,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-27T19:26:38+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000483",
+      "name": "蓮荷園休閒農場",
+      "district": "觀音區",
+      "address": "藍埔里11鄰金華路690號",
+      "lat": 25.01346,
+      "lon": 121.11581,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-15T16:36:26+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000487",
+      "name": "九斗休閒農場",
+      "district": "新屋區",
+      "address": "九斗里五谷路205號",
+      "lat": 24.9607,
+      "lon": 121.1288,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-04-07T17:12:16+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000494",
+      "name": "溪口台地",
+      "district": "復興區",
+      "address": "溪口部落",
+      "lat": 24.8092,
+      "lon": 121.34658,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-06-24T17:36:36+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000499",
+      "name": "蓮座山觀音寺",
+      "district": "大溪區",
+      "address": "瑞安路二段48巷28號",
+      "lat": 24.8721,
+      "lon": 121.28078,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-12T21:19:35+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000502",
+      "name": "光泉牛奶園地（大園廠）",
+      "district": "大園區",
+      "address": "大觀路1249號",
+      "lat": 25.05532,
+      "lon": 121.16082,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-20T10:40:37+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000503",
+      "name": "金車咖啡文教館",
+      "district": "中壢區",
+      "address": "榮民南路412號",
+      "lat": 24.94818,
+      "lon": 121.25445,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-16T16:06:23+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000505",
+      "name": "八德埤塘自然生態公園",
+      "district": "八德區",
+      "address": "興豐路1315號",
+      "lat": 24.94166,
+      "lon": 121.31125,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T13:35:58+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000506",
+      "name": "青塘園",
+      "district": "中壢區",
+      "address": "高鐵南路二段旁",
+      "lat": 25.00556,
+      "lon": 121.2061,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-15T11:39:10+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000511",
+      "name": "桃園藝文廣場",
+      "district": "桃園區",
+      "address": "中正路1188號",
+      "lat": 25.0175,
+      "lon": 121.29998,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:41:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000536",
+      "name": "南崁五福宮",
+      "district": "蘆竹區",
+      "address": "五福里五福路1號",
+      "lat": 25.05373,
+      "lon": 121.29516,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-29T17:12:09+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000537",
+      "name": "壽山巖觀音寺",
+      "district": "龜山區",
+      "address": "嶺頂里萬壽路二段6巷111號",
+      "lat": 25.00337,
+      "lon": 121.36601,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T13:57:53+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000538",
+      "name": "大溪齋明寺",
+      "district": "大溪區",
+      "address": "員林里齋明街153號",
+      "lat": 24.88892,
+      "lon": 121.27459,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-12T21:25:25+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000583",
+      "name": "小烏來天空步道",
+      "district": "復興區",
+      "address": "義盛里下宇內1鄰4-6號",
+      "lat": 24.79064,
+      "lon": 121.37519,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-02T14:27:01+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000588",
+      "name": "原住民族文化會館",
+      "district": "大溪區",
+      "address": "員林路一段29巷101號",
+      "lat": 24.89614,
+      "lon": 121.28198,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T14:31:00+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000589",
+      "name": "佳安里(石門十一份)",
+      "district": "龍潭區",
+      "address": "佳安里",
+      "lat": 24.83509,
+      "lon": 121.24165,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-26T15:32:14+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000591",
+      "name": "觀音濱海遊憩區",
+      "district": "觀音區",
+      "address": "中興路469號",
+      "lat": 25.04702,
+      "lon": 121.07623,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000598",
+      "name": "大溪河濱公園",
+      "district": "大溪區",
+      "address": "大鶯路60巷89弄75號",
+      "lat": 24.89327,
+      "lon": 121.28363,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-13T17:33:13+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000600",
+      "name": "77巧克力共和國",
+      "district": "八德區",
+      "address": "巧克力街177號",
+      "lat": 24.94174,
+      "lon": 121.29292,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-14T14:50:28+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000601",
+      "name": "經國紀念館﹙北橫遊客中心﹚",
+      "district": "大溪區",
+      "address": "復興路一段896號‎",
+      "lat": 24.8493,
+      "lon": 121.28539,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:46:14+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000602",
+      "name": "老街溪河川教育中心",
+      "district": "中壢區",
+      "address": "中原路58號",
+      "lat": 24.95365,
+      "lon": 121.2183,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-10-03T10:26:31+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000603",
+      "name": "江記豆腐乳文化館",
+      "district": "中壢區",
+      "address": "月眉路2段248巷85號",
+      "lat": 25.00648,
+      "lon": 121.18478,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-11-28T13:41:24+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000604",
+      "name": "太平洋自行車博物館",
+      "district": "新屋區",
+      "address": "永福路686號",
+      "lat": 24.98586,
+      "lon": 121.03231,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-06-11T14:32:51+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000605",
+      "name": "巴陵古道生態園區",
+      "district": "復興區",
+      "address": "華陵里7鄰29號",
+      "lat": 24.6796,
+      "lon": 121.38315,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-20T16:30:43+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000616",
+      "name": "桃園1-4號生態埤塘",
+      "district": "桃園區",
+      "address": "國際路一段863號",
+      "lat": 24.97999,
+      "lon": 121.28955,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-11T15:53:13+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000617",
+      "name": "好時節休閒農場 (好時節農莊)",
+      "district": "大溪區",
+      "address": "康莊路三段225號",
+      "lat": 24.85463,
+      "lon": 121.2824,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T14:22:29+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000618",
+      "name": "老街溪水岸自行車道",
+      "district": "中壢區",
+      "address": "環北路87號",
+      "lat": 24.96739,
+      "lon": 121.2187,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-26T18:23:40+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000619",
+      "name": "新勢公園",
+      "district": "平鎮區",
+      "address": "延平路一段與中豐路口",
+      "lat": 24.95186,
+      "lon": 121.21671,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T13:10:25+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000651",
+      "name": "大古山步道",
+      "district": "蘆竹區",
+      "address": "大古路228號",
+      "lat": 25.10127,
+      "lon": 121.29034,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000652",
+      "name": "羊稠森林步道",
+      "district": "蘆竹區",
+      "address": "中山路羊稠街",
+      "lat": 25.05069,
+      "lon": 121.30291,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000653",
+      "name": "長流當代美術館(桃園館)",
+      "district": "蘆竹區",
+      "address": "中山路21號",
+      "lat": 25.04988,
+      "lon": 121.30168,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-22T14:48:16+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000655",
+      "name": "龍情‧魔幻豆子主題館",
+      "district": "大溪區",
+      "address": "復興路一段900號",
+      "lat": 24.84809,
+      "lon": 121.28475,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-09T17:46:53+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000957",
+      "name": "祥儀機器人夢工廠",
+      "district": "桃園區",
+      "address": "桃鶯路461號",
+      "lat": 24.97544,
+      "lon": 121.32379,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-19T18:27:57+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000958",
+      "name": "卡司‧蒂菈樂園（金格觀光工廠）",
+      "district": "蘆竹區",
+      "address": "大竹北路90-66號",
+      "lat": 25.03153,
+      "lon": 121.25349,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-15T15:15:20+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000959",
+      "name": "興仁夜市",
+      "district": "八德區",
+      "address": "長興路46號",
+      "lat": 24.93076,
+      "lon": 121.28317,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T13:39:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000960",
+      "name": "霄裡大池(霄裡池)",
+      "district": "八德區",
+      "address": "龍南路與洪圳路交叉口",
+      "lat": 24.91197,
+      "lon": 121.25401,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-11T18:07:00+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000961",
+      "name": "許厝港濕地",
+      "district": "大園區",
+      "address": "老街溪河口右岸",
+      "lat": 25.08786,
+      "lon": 121.17559,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-11T18:20:33+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000963",
+      "name": "大溪老茶廠",
+      "district": "大溪區",
+      "address": "新峰里1鄰復興路二段732巷80號",
+      "lat": 24.83065,
+      "lon": 121.32838,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-03-25T11:09:57+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000964",
+      "name": "馬祖新村眷村文創園區",
+      "district": "中壢區",
+      "address": "龍吉二街155號",
+      "lat": 24.9356,
+      "lon": 121.23779,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T11:41:08+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000965",
+      "name": "中壢觀光夜市",
+      "district": "中壢區",
+      "address": "新明路",
+      "lat": 24.96085,
+      "lon": 121.21524,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-30T16:21:38+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000966",
+      "name": "中原商圈 (中原夜市)",
+      "district": "中壢區",
+      "address": "中原大學周邊(實踐路與日新路)",
+      "lat": 24.95543,
+      "lon": 121.24062,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-26T20:37:07+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000967",
+      "name": "中平路商圈",
+      "district": "中壢區",
+      "address": "中平路周邊",
+      "lat": 24.95561,
+      "lon": 121.2229,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-26T20:45:19+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000968",
+      "name": "羊世界牧場",
+      "district": "中壢區",
+      "address": "三芝路169號",
+      "lat": 24.98201,
+      "lon": 121.21029,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000969",
+      "name": "桃園觀光夜市",
+      "district": "桃園區",
+      "address": "中正路與北埔路口",
+      "lat": 25.00271,
+      "lon": 121.30599,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:39:05+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000970",
+      "name": "孔廟",
+      "district": "桃園區",
+      "address": "公園路42號",
+      "lat": 25.00099,
+      "lon": 121.32762,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-15T11:56:41+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000971",
+      "name": "虎頭山環保公園",
+      "district": "桃園區",
+      "address": "成功路三段",
+      "lat": 25.01204,
+      "lon": 121.32837,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-20T10:19:25+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000972",
+      "name": "楓樹坑",
+      "district": "龜山區",
+      "address": "楓樹里中坑街、風尾街",
+      "lat": 25.01507,
+      "lon": 121.34082,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-12T17:48:59+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000973",
+      "name": "忠貞商圈",
+      "district": "平鎮區",
+      "address": "由龍岡圓環的龍南路延伸至新生路、龍東路延伸至中山東路三段",
+      "lat": 24.93001,
+      "lon": 121.25347,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-22T17:37:24+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000974",
+      "name": "比亞外部落",
+      "district": "復興區",
+      "address": "北部橫貫公路（台7線）36公里",
+      "lat": 24.72454,
+      "lon": 121.35638,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-06-26T15:09:19+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000975",
+      "name": "義興吊橋",
+      "district": "復興區",
+      "address": "羅浮(羅馬公路桃118線起點)",
+      "lat": 24.79031,
+      "lon": 121.36683,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-03T15:01:03+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000977",
+      "name": "富岡老街",
+      "district": "楊梅區",
+      "address": "中正路、信義路、民生街",
+      "lat": 24.93642,
+      "lon": 121.08227,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-08T13:48:28+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000978",
+      "name": "秀才登山步道",
+      "district": "楊梅區",
+      "address": "秀才路845巷(天德堂後方)",
+      "lat": 24.88823,
+      "lon": 121.13981,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T13:45:22+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000979",
+      "name": "大平紅橋",
+      "district": "龍潭區",
+      "address": "石門路53號",
+      "lat": 24.83126,
+      "lon": 121.24554,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-13T14:01:15+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000980",
+      "name": "憲光二村",
+      "district": "龜山區",
+      "address": "大同路138巷",
+      "lat": 24.99197,
+      "lon": 121.34174,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-09-11T10:58:58+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000981",
+      "name": "眷村故事館",
+      "district": "龜山區",
+      "address": "光峰路43號",
+      "lat": 24.99847,
+      "lon": 121.34046,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-12T18:22:41+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000983",
+      "name": "GFun機能生活館",
+      "district": "觀音區",
+      "address": "觀音工業區工業六路3號",
+      "lat": 25.04753,
+      "lon": 121.117,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-03-25T11:09:16+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000984",
+      "name": "巴陵橋_巴陵大橋_巴陵舊橋",
+      "district": "復興區",
+      "address": "經台7線公路往宜蘭方向，約48.5公里處",
+      "lat": 24.68107,
+      "lon": 121.37798,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:10:56+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000987",
+      "name": "竹圃茶園小木屋休閒農場",
+      "district": "蘆竹區",
+      "address": "坑子里貓尾崎1-6號",
+      "lat": 25.08178,
+      "lon": 121.34482,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-15T15:34:02+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000988",
+      "name": "戀戀空港灣休閒農場",
+      "district": "蘆竹區",
+      "address": "坑口里小古山路183-1號",
+      "lat": 25.10811,
+      "lon": 121.28543,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000989",
+      "name": "泉園休閒農場",
+      "district": "蘆竹區",
+      "address": "坑口里小古山路183號",
+      "lat": 25.10857,
+      "lon": 121.28473,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000991",
+      "name": "耀輝牧場",
+      "district": "楊梅區",
+      "address": "楊湖路一段654巷81弄88號",
+      "lat": 24.9173,
+      "lon": 121.12281,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-08T14:16:08+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000992",
+      "name": "圓光禪寺",
+      "district": "中壢區",
+      "address": "聖德路一段888巷11號",
+      "lat": 25.0021,
+      "lon": 121.19481,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-26T21:00:53+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000993",
+      "name": "中壢仁海宮",
+      "district": "中壢區",
+      "address": "延平路198號",
+      "lat": 24.96234,
+      "lon": 121.22794,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-13T15:08:19+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000994",
+      "name": "大溪木藝生態博物館﹣壹號館",
+      "district": "大溪區",
+      "address": "中正路68號",
+      "lat": 24.88332,
+      "lon": 121.28543,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:47:54+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000996",
+      "name": "樂天桃園棒球場",
+      "district": "中壢區",
+      "address": "領航北路一段1號",
+      "lat": 25.00033,
+      "lon": 121.20156,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:43:48+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000997",
+      "name": "中平路故事館",
+      "district": "中壢區",
+      "address": "復興路99號",
+      "lat": 24.95536,
+      "lon": 121.22444,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-14T16:46:16+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_000999",
+      "name": "楓樹腳公園",
+      "district": "八德區",
+      "address": "金鎰街14巷",
+      "lat": 24.9347,
+      "lon": 121.29575,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-29T17:26:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001000",
+      "name": "大園公園",
+      "district": "大園區",
+      "address": "大觀路117號旁",
+      "lat": 25.06586,
+      "lon": 121.19392,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-30T17:24:51+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001001",
+      "name": "大溪埔頂公園",
+      "district": "大溪區",
+      "address": "公園路與埔仁路交叉口",
+      "lat": 24.90772,
+      "lon": 121.28065,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-13T18:43:42+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001002",
+      "name": "三坑自然生態公園",
+      "district": "龍潭區",
+      "address": "三坑里堤防旁",
+      "lat": 24.83895,
+      "lon": 121.25738,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-12-25T14:24:41+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001003",
+      "name": "大溪橋",
+      "district": "大溪區",
+      "address": "瑞安路一段273號",
+      "lat": 24.88482,
+      "lon": 121.2839,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T17:02:03+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001005",
+      "name": "龍岡國旗屋",
+      "district": "中壢區",
+      "address": "龍平路215號",
+      "lat": 24.92897,
+      "lon": 121.25412,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T17:32:25+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001006",
+      "name": "中壢六和商圈",
+      "district": "中壢區",
+      "address": "中豐路、環北路、延平路及中美路所包圍之街區範圍",
+      "lat": 24.96215,
+      "lon": 121.2242,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T17:30:39+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001008",
+      "name": "龜山楓樹坑步道",
+      "district": "龜山區",
+      "address": "楓樹里光峰路281巷12弄",
+      "lat": 25.00633,
+      "lon": 121.34325,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-13T17:56:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001009",
+      "name": "虎頭山公園",
+      "district": "桃園區",
+      "address": "公園路42號",
+      "lat": 25.00167,
+      "lon": 121.3343,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-20T10:20:06+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001010",
+      "name": "大溪慈湖步道",
+      "district": "大溪區",
+      "address": "復興路一段1097號",
+      "lat": 24.84037,
+      "lon": 121.29427,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T17:03:58+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001011",
+      "name": "小烏來風景特定區",
+      "district": "復興區",
+      "address": "義盛里下宇內1鄰4-6號",
+      "lat": 24.79064,
+      "lon": 121.37517,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-30T11:52:39+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001012",
+      "name": "小烏來天空繩橋",
+      "district": "復興區",
+      "address": "義盛里42號",
+      "lat": 24.79033,
+      "lon": 121.37548,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-25T18:34:40+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001013",
+      "name": "龍岡清真寺",
+      "district": "中壢區",
+      "address": "龍東路216號",
+      "lat": 24.93005,
+      "lon": 121.25365,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-10T11:54:24+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001014",
+      "name": "新街國小日式宿舍群",
+      "district": "中壢區",
+      "address": "延平路176號",
+      "lat": 24.96426,
+      "lon": 121.22816,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T17:27:18+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001015",
+      "name": "中壢老街溪步道、新街溪步道",
+      "district": "平鎮區",
+      "address": "八字圳水岸公園至中壢環北路老街溪橋",
+      "lat": 24.95053,
+      "lon": 121.21503,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T11:47:07+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001017",
+      "name": "三龜戲水",
+      "district": "復興區",
+      "address": "巴陵道路59號",
+      "lat": 24.68328,
+      "lon": 121.39279,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-25T18:36:44+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001018",
+      "name": "大慶洞",
+      "district": "大溪區",
+      "address": "大溪橋步道35號",
+      "lat": 24.88624,
+      "lon": 121.28521,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-11-25T13:40:03+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001019",
+      "name": "爺亨梯田",
+      "district": "復興區",
+      "address": "爺亨道路",
+      "lat": 24.67529,
+      "lon": 121.37287,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-06T15:51:13+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001118",
+      "name": "華泰名品城",
+      "district": "中壢區",
+      "address": "春德路189號",
+      "lat": 25.01366,
+      "lon": 121.21264,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T17:25:42+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001161",
+      "name": "龍元宮商圈",
+      "district": "龍潭區",
+      "address": "東龍路246號(龍元宮)",
+      "lat": 24.86528,
+      "lon": 121.21393,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-26T18:02:55+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001162",
+      "name": "大湳圖書館",
+      "district": "八德區",
+      "address": "重慶街53巷2號",
+      "lat": 24.95692,
+      "lon": 121.30188,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-25T16:20:53+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001163",
+      "name": "阿姆坪薑母島",
+      "district": "大溪區",
+      "address": "環湖路",
+      "lat": 24.81469,
+      "lon": 121.30391,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T17:17:17+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001164",
+      "name": "養樂多工廠",
+      "district": "中壢區",
+      "address": "自強一路4號",
+      "lat": 24.96944,
+      "lon": 121.24452,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-16T16:07:15+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001165",
+      "name": "歐萊德綠建築總部",
+      "district": "龍潭區",
+      "address": "中豐路高平段18號",
+      "lat": 24.84068,
+      "lon": 121.21098,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-16T16:05:44+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001166",
+      "name": "福源茶廠",
+      "district": "龍潭區",
+      "address": "竹龍路590巷56號",
+      "lat": 24.86305,
+      "lon": 121.19349,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-08-06T09:53:07+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001167",
+      "name": "中台環境資源教育中心",
+      "district": "觀音區",
+      "address": "環科路328號",
+      "lat": 25.03682,
+      "lon": 121.06018,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-16T16:03:00+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001168",
+      "name": "CAFE!N x DICKIES 聯名咖啡觀光工廠 (源友咖啡文化園區)",
+      "district": "平鎮區",
+      "address": "工業五路8號",
+      "lat": 24.9023,
+      "lon": 121.19817,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-28T13:38:32+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001169",
+      "name": "渴望園區",
+      "district": "龍潭區",
+      "address": "渴望路428號",
+      "lat": 24.8396,
+      "lon": 121.18384,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-29T11:59:40+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001171",
+      "name": "南崁溪水岸公園",
+      "district": "蘆竹區",
+      "address": "南崁溪沿岸",
+      "lat": 25.04642,
+      "lon": 121.28732,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-16T15:54:05+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001172",
+      "name": "福仁宮",
+      "district": "大溪區",
+      "address": "和平路100號",
+      "lat": 24.88587,
+      "lon": 121.28656,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T14:34:41+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001173",
+      "name": "新南老街",
+      "district": "大溪區",
+      "address": "興和里中山路",
+      "lat": 24.88174,
+      "lon": 121.28656,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001174",
+      "name": "迷宮巷-鳳飛飛故居",
+      "district": "大溪區",
+      "address": "草店尾(福仁宮後)",
+      "lat": 24.88584,
+      "lon": 121.28682,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001176",
+      "name": "八德茄苳霄裡陽光鐵馬道",
+      "district": "八德區",
+      "address": "竹園里魚池下14號(起點)",
+      "lat": 24.93622,
+      "lon": 121.26465,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001177",
+      "name": "舊百吉隧道",
+      "district": "大溪區",
+      "address": "北橫公路，過慈湖，約台七線5公里處",
+      "lat": 24.83544,
+      "lon": 121.30218,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-25T18:37:41+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001178",
+      "name": "青林農場",
+      "district": "觀音區",
+      "address": "大堀里大湖路二段131-1號",
+      "lat": 24.99514,
+      "lon": 121.13332,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-03-15T12:33:06+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001179",
+      "name": "大艽芎古道",
+      "district": "大溪區",
+      "address": "頭寮竹篙厝",
+      "lat": 24.83075,
+      "lon": 121.28434,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001180",
+      "name": "大漢橋",
+      "district": "復興區",
+      "address": "北橫公路約50公里處",
+      "lat": 24.67473,
+      "lon": 121.40457,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-25T18:38:29+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001181",
+      "name": "大溪月眉至龍潭三坑水岸觀光綠廊",
+      "district": "大溪區",
+      "address": "大溪橋(起點)",
+      "lat": 24.8851,
+      "lon": 121.28262,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T17:19:02+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001182",
+      "name": "優霞雲瀑布、嘎嘎生態池",
+      "district": "復興區",
+      "address": "霞雲里",
+      "lat": 24.81385,
+      "lon": 121.38476,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-06-24T17:31:56+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001183",
+      "name": "石門山步道",
+      "district": "龍潭區",
+      "address": "石門登山口",
+      "lat": 24.82059,
+      "lon": 121.23734,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-07T14:05:01+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001184",
+      "name": "羅馬公路自行車路線",
+      "district": "復興區",
+      "address": "羅馬公路",
+      "lat": 24.79609,
+      "lon": 121.31238,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-25T18:39:11+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001185",
+      "name": "角板山形象商圈",
+      "district": "復興區",
+      "address": "中正路",
+      "lat": 24.81612,
+      "lon": 121.35127,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-27T11:24:25+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001186",
+      "name": "彩韻廣場",
+      "district": "桃園區",
+      "address": "國際路二段546號",
+      "lat": 25.00279,
+      "lon": 121.28695,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-19T20:31:13+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001187",
+      "name": "新屋百年石滬群",
+      "district": "新屋區",
+      "address": "蚵間里蚵殼港北岸",
+      "lat": 24.94824,
+      "lon": 120.98951,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-27T17:25:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001264",
+      "name": "龍岡森林公園",
+      "district": "中壢區",
+      "address": "龍岡路三段",
+      "lat": 24.93391,
+      "lon": 121.23574,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001265",
+      "name": "南崁溪水岸自行車道",
+      "district": "蘆竹區",
+      "address": "南崁溪沿岸",
+      "lat": 25.04642,
+      "lon": 121.28732,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-07-06T10:42:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001266",
+      "name": "桃園中正藝文特區商圈",
+      "district": "桃園區",
+      "address": "桃園藝文廣場周邊",
+      "lat": 25.01749,
+      "lon": 121.3,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-19T20:37:20+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001268",
+      "name": "龍岡圖書館(桃園市立圖書館龍岡分館)",
+      "district": "中壢區",
+      "address": "台貿一街100號",
+      "lat": 24.93768,
+      "lon": 121.2559,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-10T14:17:45+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001269",
+      "name": "虎頭山公園全齡友善步道",
+      "district": "桃園區",
+      "address": "公園路42號(主入口)",
+      "lat": 25.00181,
+      "lon": 121.32757,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-20T10:21:23+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001271",
+      "name": "溪口部落",
+      "district": "復興區",
+      "address": "澤仁里4鄰溪口台59-1號",
+      "lat": 24.80363,
+      "lon": 121.34708,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-27T11:26:56+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001272",
+      "name": "石門水庫步道",
+      "district": "大溪區",
+      "address": "環湖公路",
+      "lat": 24.81365,
+      "lon": 121.23844,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001273",
+      "name": "北橫公路自行車路線起點",
+      "district": "大溪區",
+      "address": "康莊路(起點)",
+      "lat": 24.88456,
+      "lon": 121.28909,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-27T11:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001274",
+      "name": "大棟山系登山步道",
+      "district": "龜山區",
+      "address": "兔坑里",
+      "lat": 24.99835,
+      "lon": 121.40056,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T14:23:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001276",
+      "name": "永安北岸濱海遊憩區",
+      "district": "新屋區",
+      "address": "永安漁港北側",
+      "lat": 24.9952,
+      "lon": 121.02027,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001370",
+      "name": "大溪木藝生態博物館﹣大溪歷史館",
+      "district": "大溪區",
+      "address": "普濟路23號",
+      "lat": 24.8809,
+      "lon": 121.2865,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:52:44+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001371",
+      "name": "大溪木藝生態博物館﹣藝師館",
+      "district": "大溪區",
+      "address": "普濟路52號",
+      "lat": 24.88099,
+      "lon": 121.28667,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:53:40+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001372",
+      "name": "桃園慈護宮",
+      "district": "桃園區",
+      "address": "復興路275號",
+      "lat": 24.98882,
+      "lon": 121.3067,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T13:12:36+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001373",
+      "name": "大溪普濟堂",
+      "district": "大溪區",
+      "address": "普濟路124號",
+      "lat": 24.88653,
+      "lon": 121.28608,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-18T17:31:37+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001374",
+      "name": "赫威神木群",
+      "district": "復興區",
+      "address": "霞雲里",
+      "lat": 24.79036,
+      "lon": 121.43755,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-06T16:21:09+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001375",
+      "name": "乳姑山",
+      "district": "龍潭區",
+      "address": "楊銅路二段712-1號",
+      "lat": 24.86806,
+      "lon": 121.18413,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-18T18:06:36+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001376",
+      "name": "國立體育大學",
+      "district": "龜山區",
+      "address": "文化一路250號",
+      "lat": 25.03203,
+      "lon": 121.38667,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-15T16:00:03+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001377",
+      "name": "Global Mall 桃園A8",
+      "district": "龜山區",
+      "address": "復興一路8號",
+      "lat": 25.0606,
+      "lon": 121.37007,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001378",
+      "name": "中壢藝術館",
+      "district": "中壢區",
+      "address": "中美路16號",
+      "lat": 24.95826,
+      "lon": 121.22748,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-10T14:30:03+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001379",
+      "name": "桃園國際機場",
+      "district": "大園區",
+      "address": "航站南路9號",
+      "lat": 25.07701,
+      "lon": 121.23198,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-19T13:54:03+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001380",
+      "name": "茄苳里埤塘公園",
+      "district": "八德區",
+      "address": "茄苳里東泰街",
+      "lat": 24.96557,
+      "lon": 121.27264,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-25T16:42:34+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001381",
+      "name": "魅力金三角商圈 (魅力金三角地方特色產業發展協會)",
+      "district": "平鎮區",
+      "address": "中山路68號周邊",
+      "lat": 24.92792,
+      "lon": 121.25438,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-29T14:10:28+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001382",
+      "name": "雲南文化公園",
+      "district": "平鎮區",
+      "address": "龍平路、忠貞一街交叉口",
+      "lat": 24.92872,
+      "lon": 121.25506,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-19T14:07:43+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001383",
+      "name": "蘆竹德馨堂",
+      "district": "蘆竹區",
+      "address": "南山路三段68號",
+      "lat": 25.07931,
+      "lon": 121.28603,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-09T16:09:50+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001384",
+      "name": "外社輕便車站",
+      "district": "蘆竹區",
+      "address": "山林路二段525號對面",
+      "lat": 25.08233,
+      "lon": 121.30569,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-09T14:03:27+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001404",
+      "name": "桃園市土地公文化館",
+      "district": "桃園區",
+      "address": "三民路一段100號",
+      "lat": 24.99819,
+      "lon": 121.32125,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-11-28T11:23:05+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001405",
+      "name": "葡萄王健康活力能量館",
+      "district": "平鎮區",
+      "address": "金陵路二段402號",
+      "lat": 24.93401,
+      "lon": 121.22531,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-03-24T15:40:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001407",
+      "name": "大園國際商圈",
+      "district": "大園區",
+      "address": "國際路一段、大觀路、中正東路、民生路、民生南路所包圍的區域範圍",
+      "lat": 25.06498,
+      "lon": 121.19705,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-10-16T15:08:12+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001408",
+      "name": "樂信瓦旦紀念公園",
+      "district": "復興區",
+      "address": "羅馬公路118號",
+      "lat": 24.79178,
+      "lon": 121.36396,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-06T16:22:05+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001414",
+      "name": "千郁休閒農場",
+      "district": "蘆竹區",
+      "address": "八德二路288號",
+      "lat": 25.06958,
+      "lon": 121.33922,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-26T13:25:19+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001418",
+      "name": "台灣高鐵探索館",
+      "district": "中壢區",
+      "address": "高鐵北路一段2號1樓",
+      "lat": 25.01187,
+      "lon": 121.2139,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-05-25T15:49:31+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001420",
+      "name": "新溪口吊橋",
+      "district": "復興區",
+      "address": "澤仁里中山路8號",
+      "lat": 24.81044,
+      "lon": 121.34833,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-11T15:48:53+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001421",
+      "name": "泰雅故事公園",
+      "district": "復興區",
+      "address": "羅浮里5鄰140號",
+      "lat": 24.79249,
+      "lon": 121.36619,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-10T16:39:06+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001423",
+      "name": "桃園軌道願景館",
+      "district": "桃園區",
+      "address": "萬壽路3段245號",
+      "lat": 24.98994,
+      "lon": 121.31553,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-03-19T09:33:35+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001424",
+      "name": "桃園77藝文町",
+      "district": "桃園區",
+      "address": "中正路77巷5號",
+      "lat": 24.99172,
+      "lon": 121.3115,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-07T11:56:10+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001425",
+      "name": "桃園防災教育館",
+      "district": "八德區",
+      "address": "介壽路二段901巷49弄35號",
+      "lat": 24.93668,
+      "lon": 121.29828,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T13:34:18+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001427",
+      "name": "圳頭里軍史公園",
+      "district": "大園區",
+      "address": "古亭路(台61線高架橋下)",
+      "lat": 25.09342,
+      "lon": 121.1967,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001442",
+      "name": "草漯沙丘地質公園",
+      "district": "大園區",
+      "address": "老街溪口南岸至觀音區大堀溪口北岸",
+      "lat": 25.08023,
+      "lon": 121.16669,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-08-03T15:13:02+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001446",
+      "name": "保甲古道",
+      "district": "楊梅區",
+      "address": "老莊路783巷",
+      "lat": 24.88244,
+      "lon": 121.16534,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001450",
+      "name": "福人登山步道",
+      "district": "楊梅區",
+      "address": "福人路",
+      "lat": 24.89567,
+      "lon": 121.15236,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001454",
+      "name": "觀新藻礁生態系野生動物保護區",
+      "district": "觀音區",
+      "address": "保生里、新屋區永興里",
+      "lat": 25.01253,
+      "lon": 121.0302,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-30T14:16:14+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001461",
+      "name": "菱潭街興創基地",
+      "district": "龍潭區",
+      "address": "龍元路45之31號",
+      "lat": 24.8648,
+      "lon": 121.21259,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001465",
+      "name": "新民老街",
+      "district": "桃園區",
+      "address": "新民街",
+      "lat": 24.99409,
+      "lon": 121.31151,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-23T18:01:59+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001474",
+      "name": "A8藝文中心",
+      "district": "龜山區",
+      "address": "復興一路8號3樓",
+      "lat": 25.06051,
+      "lon": 121.36998,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-15T10:48:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001478",
+      "name": "桃園光影文化館(光影二館)",
+      "district": "桃園區",
+      "address": "埔新路12號",
+      "lat": 24.99918,
+      "lon": 121.30752,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-11-28T11:24:41+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001482",
+      "name": "中壢光影電影館(光影一館)",
+      "district": "中壢區",
+      "address": "龍清街116巷31號",
+      "lat": 24.93551,
+      "lon": 121.23781,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-23T18:24:06+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001490",
+      "name": "南興落羽松（原 八德落羽松森林）",
+      "district": "大溪區",
+      "address": "浮筧街158之1號",
+      "lat": 24.91719,
+      "lon": 121.26243,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001496",
+      "name": "桃蘆坑休閒農場",
+      "district": "蘆竹區",
+      "address": "山林路三段885-1號",
+      "lat": 25.07896,
+      "lon": 121.33235,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-15T14:23:45+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001531",
+      "name": "侏羅紀博物館",
+      "district": "蘆竹區",
+      "address": "新南路一段125號B1",
+      "lat": 25.0435,
+      "lon": 121.29534,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-30T15:29:23+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001564",
+      "name": "大溪木藝生態博物館﹣鳳飛飛故事館",
+      "district": "大溪區",
+      "address": "普濟路5號",
+      "lat": 24.87992,
+      "lon": 121.28714,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:54:42+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001567",
+      "name": "楊梅四維商圈",
+      "district": "楊梅區",
+      "address": "四維路",
+      "lat": 24.91326,
+      "lon": 121.18111,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T13:43:12+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001568",
+      "name": "棒球名人堂",
+      "district": "龍潭區",
+      "address": "民生路141巷150號",
+      "lat": 24.84625,
+      "lon": 121.22778,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001569",
+      "name": "粼粼波光、翩翩白影(地景藝術節白鷺鷥)",
+      "district": "楊梅區",
+      "address": "新明街 172 號",
+      "lat": 24.93385,
+      "lon": 121.07583,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001571",
+      "name": "壢小故事森林",
+      "district": "中壢區",
+      "address": "博愛路52號",
+      "lat": 24.95392,
+      "lon": 121.22054,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-23T18:38:08+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001572",
+      "name": "壢景町",
+      "district": "中壢區",
+      "address": "延平路627號",
+      "lat": 24.95362,
+      "lon": 121.22211,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-07-25T17:42:46+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001574",
+      "name": "新屋農博環境教育園區",
+      "district": "新屋區",
+      "address": "東興路二段888號",
+      "lat": 25.00571,
+      "lon": 121.04772,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001575",
+      "name": "自然接觸保養品亮點體驗園",
+      "district": "楊梅區",
+      "address": "楊湖路一段351號",
+      "lat": 24.91174,
+      "lon": 121.13444,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-11-30T16:10:54+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001576",
+      "name": "Xpark 八景島水族館",
+      "district": "中壢區",
+      "address": "春德路105號",
+      "lat": 25.01723,
+      "lon": 121.21427,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-05-06T10:20:06+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001578",
+      "name": "桃園新光影城",
+      "district": "中壢區",
+      "address": "春德路107號1-2樓",
+      "lat": 25.01677,
+      "lon": 121.21341,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T17:22:47+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001586",
+      "name": "大溪木藝生態博物館﹣木生活館",
+      "district": "大溪區",
+      "address": "普濟路21-3號",
+      "lat": 24.88173,
+      "lon": 121.28497,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-30T16:56:11+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001587",
+      "name": "利百代彩筆文創館",
+      "district": "桃園區",
+      "address": "大誠路2號",
+      "lat": 24.98156,
+      "lon": 121.31965,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-14T15:42:45+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001588",
+      "name": "雄獅文具想像力製造所",
+      "district": "龍潭區",
+      "address": "中原路二段188號",
+      "lat": 24.84187,
+      "lon": 121.19627,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-16T16:43:56+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001589",
+      "name": "勝昌中草藥探索館",
+      "district": "中壢區",
+      "address": "民族路六段 436號",
+      "lat": 24.96281,
+      "lon": 121.15688,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-30T09:57:37+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001599",
+      "name": "崙坪文化地景園區",
+      "district": "觀音區",
+      "address": "崙坪里16鄰學府路350巷120號",
+      "lat": 24.99923,
+      "lon": 121.1659,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-09T17:10:22+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001600",
+      "name": "鍾肇政文學生活園區",
+      "district": "龍潭區",
+      "address": "南龍路1號",
+      "lat": 24.86433,
+      "lon": 121.21418,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-05-14T11:01:09+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001601",
+      "name": "手信霧隱城",
+      "district": "龍潭區",
+      "address": "民豐一街99號",
+      "lat": 24.8803,
+      "lon": 121.24265,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-03-21T11:48:16+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001607",
+      "name": "新屋石滬故事館",
+      "district": "新屋區",
+      "address": "觀海路一段2180巷70號",
+      "lat": 24.95115,
+      "lon": 120.99603,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-27T16:53:16+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001616",
+      "name": "後湖溪生態園區",
+      "district": "新屋區",
+      "address": "永安里新港路166號",
+      "lat": 24.9952,
+      "lon": 121.02041,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-04-29T11:07:53+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001617",
+      "name": "海洋客家牽罟文化館",
+      "district": "新屋區",
+      "address": "觀海路二段278號",
+      "lat": 24.97608,
+      "lon": 121.01578,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-27T15:40:30+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001618",
+      "name": "新屋濱海植物園",
+      "district": "新屋區",
+      "address": "觀海路二段618號對面",
+      "lat": 24.98159,
+      "lon": 121.01731,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-27T18:00:23+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001619",
+      "name": "藻礁生態環境教室",
+      "district": "新屋區",
+      "address": "東興路二段1800巷160號",
+      "lat": 25.01629,
+      "lon": 121.03677,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-10-20T11:57:56+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001629",
+      "name": "鑊篤陂塘生態公園",
+      "district": "平鎮區",
+      "address": "新光路五段352號",
+      "lat": 24.9082,
+      "lon": 121.20254,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-05T13:46:42+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001634",
+      "name": "巧虎夢想樂園",
+      "district": "中壢區",
+      "address": "春德路103號1樓",
+      "lat": 25.01695,
+      "lon": 121.21267,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-13T17:13:22+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001635",
+      "name": "Global Mall 桃園A19",
+      "district": "中壢區",
+      "address": "高鐵南路二段352號",
+      "lat": 25.00198,
+      "lon": 121.20244,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-08-27T16:27:21+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001637",
+      "name": "永安海螺文化體驗園區",
+      "district": "新屋區",
+      "address": "新港路85號",
+      "lat": 24.98977,
+      "lon": 121.01549,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-10-08T11:52:49+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001639",
+      "name": "十一份觀光文化園區",
+      "district": "龍潭區",
+      "address": "佳安西路5號",
+      "lat": 24.83583,
+      "lon": 121.23905,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2024-06-19T16:27:52+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001643",
+      "name": "1895乙未保台紀念公園",
+      "district": "平鎮區",
+      "address": "復旦路二段66號",
+      "lat": 24.94827,
+      "lon": 121.20551,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T11:53:47+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001646",
+      "name": "異域故事館",
+      "district": "平鎮區",
+      "address": "中山路70號",
+      "lat": 24.92791,
+      "lon": 121.25439,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-02-02T15:32:37+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001651",
+      "name": "大溪落羽松公園",
+      "district": "大溪區",
+      "address": "員林路三段、落羽松路口",
+      "lat": 24.8725,
+      "lon": 121.25518,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-06-16T18:36:03+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001654",
+      "name": "楊梅故事園區",
+      "district": "楊梅區",
+      "address": "校前路49號",
+      "lat": 24.9051,
+      "lon": 121.14557,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-08T15:46:36+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001658",
+      "name": "桃園北區客家會館",
+      "district": "八德區",
+      "address": "崁頂路60號",
+      "lat": 24.93436,
+      "lon": 121.26221,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-08-25T17:08:42+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001659",
+      "name": "忠貞新村文化園區",
+      "district": "平鎮區",
+      "address": "中山路70號",
+      "lat": 24.92764,
+      "lon": 121.25432,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-12-08T13:06:25+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001660",
+      "name": "八塊厝民俗藝術村(大湳森林公園)",
+      "district": "八德區",
+      "address": "重慶街36-1號 (大湳森林公園內)",
+      "lat": 24.95482,
+      "lon": 121.30162,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2025-09-19T08:55:01+08:00"
+    },
+    {
+      "id": "tour-attraction_376430000a_001667",
+      "name": "竹峰茗茶休閒農場",
+      "district": "蘆竹區",
+      "address": "坑子里貓尾崎1號",
+      "lat": 25.08239,
+      "lon": 121.34678,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-01-27T18:20:54+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000023",
+      "name": "桃園：雅聞魅力博覽館",
+      "district": "楊梅區",
+      "address": "中山北路1段21巷1號",
+      "lat": 24.907143,
+      "lon": 121.149866,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000027",
+      "name": "桃園：祥儀機器人夢工廠",
+      "district": "桃園區",
+      "address": "桃鶯路461號",
+      "lat": 24.975435,
+      "lon": 121.32379,
+      "source": "https://robot.shayangye.com",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000029",
+      "name": "桃園：東和音樂體驗館",
+      "district": "大溪區",
+      "address": "信義路226號",
+      "lat": 24.886028,
+      "lon": 121.29493,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000066",
+      "name": "桃園：77巧克力共和國",
+      "district": "八德區",
+      "address": "瑞興里4鄰巧克力街177號",
+      "lat": 24.943325,
+      "lon": 121.297187,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000084",
+      "name": "桃園：江記豆腐乳文化館",
+      "district": "中壢區",
+      "address": "月眉路2段248巷85號",
+      "lat": 25.006634,
+      "lon": 121.185164,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000087",
+      "name": "桃園：大溪老茶廠",
+      "district": "大溪區",
+      "address": "復興路二段732巷80號",
+      "lat": 24.83067,
+      "lon": 121.32837,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000089",
+      "name": "桃園：太平洋自行車博物館",
+      "district": "新屋區",
+      "address": "永安里永福路686號",
+      "lat": 24.986481,
+      "lon": 121.029649,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000095",
+      "name": "桃園：南僑桃園生活體驗園區",
+      "district": "龜山區",
+      "address": "興邦路35號",
+      "lat": 24.983481,
+      "lon": 121.32509,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000105",
+      "name": "桃園：GFUN機能紡織生活館",
+      "district": "觀音區",
+      "address": "工業區工業六路3號",
+      "lat": 25.04753,
+      "lon": 121.117,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000114",
+      "name": "桃園：老K舒眠文化館",
+      "district": "新屋區",
+      "address": "梅高路3段97號",
+      "lat": 24.953769,
+      "lon": 121.146603,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000128",
+      "name": "桃園：CAFE!N 觀光工廠",
+      "district": "平鎮區",
+      "address": "工業五路8號",
+      "lat": 24.9015164,
+      "lon": 121.1966708,
+      "source": "https://www.cafein.com.tw/page/coffeefactory",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000131",
+      "name": "桃園：臺灣菸酒(股)公司桃園觀光酒廠",
+      "district": "龜山區",
+      "address": "文化一路55號",
+      "lat": 25.056168,
+      "lon": 121.375231,
+      "source": "https://event.ttl.com.tw/lk/",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000134",
+      "name": "桃園：金格〡卡司．蒂菈樂園",
+      "district": "蘆竹區",
+      "address": "宏竹村大竹北路90-66號",
+      "lat": 25.03186,
+      "lon": 121.253461,
+      "source": "https://castellaland.com/",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000138",
+      "name": "桃園：義美生產‧生態‧生活廠區",
+      "district": "蘆竹區",
+      "address": "南工路一段11號",
+      "lat": 25.0595,
+      "lon": 121.27863,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000139",
+      "name": "桃園：郭元益糕餅博物館",
+      "district": "楊梅區",
+      "address": "幼獅工業區青年路9巷3號",
+      "lat": 24.928066,
+      "lon": 121.167525,
+      "source": "https://www.kuos.com//museum/museum_yangmei.html",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000165",
+      "name": "桃園：葡萄王健康活力能量館",
+      "district": "平鎮區",
+      "address": "金陵路二段402號",
+      "lat": 24.93395,
+      "lon": 121.2253,
+      "source": "https://www.grapekingmuseum.com.tw",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000182",
+      "name": "桃園：自然接觸保養品亮點體驗園",
+      "district": "楊梅區",
+      "address": "楊湖路一段351號",
+      "lat": 24.91211,
+      "lon": 121.134,
+      "source": "https://www.ntnt.com.tw/",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000193",
+      "name": "桃園：利百代彩筆文創館",
+      "district": "桃園區",
+      "address": "大誠路2號",
+      "lat": 24.981904903691,
+      "lon": 121.319938866167,
+      "source": "https://www.libertycc.com.tw/blog/2022/10/06/%E5%88%A9%E7%99%BE%E4%BB%A3%E5%BD%A9%E7%AD%86%E6%96%87%E5%89%B5%E9%A4%A8",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000194",
+      "name": "桃園：雄獅文具想像力製造所",
+      "district": "龍潭區",
+      "address": "中原路二段188號",
+      "lat": 24.8418343280031,
+      "lon": 121.196338194998,
+      "source": "https://www.simbalionartstudio.com",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000195",
+      "name": "桃園：勝昌中草藥探索館",
+      "district": "中壢區",
+      "address": "民族路六段436號",
+      "lat": 24.9635,
+      "lon": 121.15689,
+      "source": "https://www.scherb.com.tw",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000199",
+      "name": "桃園：手信霧隱城",
+      "district": "龍潭區",
+      "address": "民豐一街99號",
+      "lat": 24.88031,
+      "lon": 121.24262,
+      "source": "https://www.sswyc.com.tw",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000205",
+      "name": "桃園：國巨洋傘文創園區",
+      "district": "大園區",
+      "address": "國際路一段105巷18號",
+      "lat": 25.068175,
+      "lon": 121.187485,
+      "source": "https://www.yamaiji-umbrella.com",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a13020000g_000215",
+      "name": "桃園：阿媽牌生鐵鍋幸福旗艦館",
+      "district": "平鎮區",
+      "address": "桃園市平鎮區平東路573巷68號",
+      "lat": 24.91124,
+      "lon": 121.24289,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-09-29T13:34:00+08:00"
+    },
+    {
+      "id": "tour-attraction_a25000000e_000001",
+      "name": "源古本舖",
+      "district": "大溪區",
+      "address": "和平路48號",
+      "lat": 24.88511,
+      "lon": 121.28784,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-06-11T14:52:38+08:00"
+    },
+    {
+      "id": "tour-attraction_a25000000e_000045",
+      "name": "米倉劇場",
+      "district": "桃園區",
+      "address": "新生路169號",
+      "lat": 24.99563,
+      "lon": 121.30774,
+      "source": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+      "sourceUpdated": "2026-03-09T17:41:54+08:00"
+    }
+  ]
+}
