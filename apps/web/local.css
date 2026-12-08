@@ -1173,3 +1173,23 @@
 #app .share-studio-pill { padding:0 4px; }
 #app .share-studio .share-preview { background:none;padding:0;border:0;box-shadow:none; }
 #app .share-studio .node-share-canvas { border:0;border-radius:24px; }
+/* Softer timeline: filled dots joined only between records. */
+#app .node-history { border:0;margin:14px 0 0;padding-inline-start:24px; }
+#app .node-history li::before { content:'';position:absolute;left:-21px;top:50%;transform:translateY(-50%);width:12px;height:12px;border:0;border-radius:50%;background:#8e8ad2;box-shadow:0 0 0 4px #ece8fb;z-index:1; }
+#app .node-history li:not(:last-child)::after { content:'';position:absolute;left:-16px;top:50%;width:2px;height:calc(100% + 10px);background:#d9d3f3; }
+/* Book on shelf: smaller, centred, framed by the board. */
+#app .journal-hero { padding:8px 22px 0; }
+#app .journal-book { width:min(46%,176px);aspect-ratio:3/3.9;padding:12px 10px 12px 20px;margin:0 auto;background:linear-gradient(90deg,#6f86d8 0 10px,#cfe2f8 10px);box-shadow:8px 10px 0 rgba(33,25,71,.10); }
+#app .journal-book-title { font-size:1rem; }
+#app .journal-book-art { object-fit:cover;border-radius:8px; }
+#app .journal-shelf-board { height:22px;margin-top:-8px;border-radius:8px;box-shadow:0 5px 0 #b38f63; }
+.journal-memory-link { margin-top:12px; }
+/* Compact companion card on 我的小城市. */
+#app .city-companion { display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:14px;align-items:center;padding:14px;border-radius:20px; }
+#app .city-companion>h3 { grid-column:2;grid-row:1;margin:0;font-size:1rem; }
+#app .city-companion>.node-companion { grid-column:1;grid-row:1/span 3;width:88px;height:88px;min-height:0;margin:0;padding:4px;border-radius:50%;background:#ece6fb;overflow:visible; }
+#app .city-companion .node-buddy { width:100%;height:100%;min-height:0;padding:0; }
+#app .city-companion .node-buddy img { width:100%;height:100%;object-fit:contain; }
+#app .city-companion .node-buddy [data-companion-name],#app .city-companion .node-speech { display:none; }
+#app .city-companion>p,#app .city-companion>button { grid-column:2;margin:4px 0 0;justify-self:start; }
+#app .city-companion>p { font-size:.82rem; }

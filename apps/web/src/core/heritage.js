@@ -271,7 +271,7 @@ export function miniCity(parent,ctx){
                 choose.setAttribute('aria-pressed',String(ctx.ui.cityObject===item.id));
             }
         }
-        const companion=card(content,roleNames[ctx.data.profile.role]+'的旅行回憶',null,'cream');
+        const companion=card(content,roleNames[ctx.data.profile.role]+'的旅行回憶',null,'cream');companion.classList.add('city-companion');
         drawCompanion(companion,ctx.data,ctx.mood,()=>ctx.react('tap'));
         const role=ctx.data.profile.role;
         const unlocked=verifiedVisits(ctx.data).some(row=>row.role===role&&row.station==='yingge'&&row.place==='ceramics');

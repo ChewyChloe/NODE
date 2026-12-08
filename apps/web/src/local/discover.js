@@ -411,7 +411,7 @@ export function journal(parent,ctx) {
     book.setAttribute('aria-label','我的旅遊繪本，'+included.length+' 頁');
     book.setAttribute('aria-pressed',String(ctx.ui.shelf==='book'));
     node('span','我的旅遊繪本',book,'journal-book-title');
-    const cover=node('img',null,book,'journal-book-art');cover.src='assets/corridor-railway.png';cover.alt='';
+    const cover=node('img',null,book,'journal-book-art');cover.src='assets/scenes/assets/railway/urban_rail_v2.png';cover.alt='';
     node('span',null,hero,'journal-shelf-board').setAttribute('aria-hidden','true');
     const status=node('div',null,parent,'journal-status');
     if(!ctx.data.entries.length){
@@ -552,7 +552,8 @@ export function journal(parent,ctx) {
         action(tile,'編輯日誌',()=>{ctx.ui.editEntry=entry.id;ctx.redraw();});
         action(tile,'刪除日誌',()=>ctx.remove(d=>{d.entries=d.entries.filter(e=>e.id!==entry.id);d.profile.bookPages=d.profile.bookPages?.filter(id=>id!==entry.id);},'日誌已刪除，也已從繪本移除'),'node-text');
     }
-    action(parent,'前往地方留言牆',()=>{ctx.ui.memoryPlace=null;ctx.go('local-memory');},'node-text journal-memory-link');
+    const wall=linkRow(parent,'地方留言牆','看看自己在各地留下的心得',()=>{ctx.ui.memoryPlace=null;ctx.go('local-memory');},'journal-memory-link');
+    wall.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('chat')+'</span>');
 }
 
 export function memoryWall(parent,ctx){
