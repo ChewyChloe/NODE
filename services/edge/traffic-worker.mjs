@@ -1,38 +1,57 @@
-const trafficPaths = new Set(['/api/corridors', '/api/corridor-evidence', '/api/boarding-arrivals']);
-const noStore = {'Cache-Control': 'no-store'};
+// NODE Worker: static Web App plus read-only traffic evidence computed at the edge.
+import {TRAFFIC_PATHS, trafficResponse} from './traffic/handler.mjs';
+import {jsonTransport, Memo, publicSources, tdxFromEnv} from './traffic/providers.mjs';
 
-function unavailable(status) {
-    return Response.json({error: 'traffic-unavailable'}, {status, headers: noStore});
+const noStore = {'Cache-Control': 'no-store'};
+// Services that only exist on the full planning server answer "not configured" here.
+const OFFLINE_SERVICES = {
+    '/api/account/session': {available: false, user: null},
+    '/api/companion/status': {available: false}
+};
+
+let shared = null;
+
+/** Per-isolate clients, rebuilt when the secrets change. */
+function services(env) {
+    const signature = [env.TDX_CLIENT_ID, env.TDX_CLIENT_SECRET, env.NODE_TDX_HOURLY_BUDGET,
+        env.NODE_TDX_MINUTE_BUDGET, env.NODE_DISABLE_PUBLIC_WEATHER].join('\u0000');
+    if (shared?.signature !== signature) {
+        const transport = jsonTransport();
+        shared = {signature, tdx: tdxFromEnv(env, transport),
+            ...publicSources({transport, memo: new Memo(), weatherDisabled: env.NODE_DISABLE_PUBLIC_WEATHER === '1'})};
+    }
+    return shared;
+}
+
+export const trafficConfigured = env => Boolean(env.TDX_CLIENT_ID && env.TDX_CLIENT_SECRET);
+
+function json(body, status = 200, extra = {}) {
+    return Response.json(body, {status, headers: {...noStore, ...extra}});
 }
 
 export default {
     async fetch(request, env) {
         const url = new URL(request.url);
-        if (trafficPaths.has(url.pathname)) {
-            if (request.method !== 'GET') {
-                return new Response(null, {status: 405, headers: {Allow: 'GET', ...noStore}});
-            }
-            if (!env.NODE_TRAFFIC_ORIGIN || !env.NODE_TRAFFIC_KEY) return unavailable(503);
+        if (TRAFFIC_PATHS.has(url.pathname)) {
+            if (request.method !== 'GET') return new Response(null, {status: 405, headers: {Allow: 'GET', ...noStore}});
+            if (!trafficConfigured(env)) return json({error: 'traffic-unavailable'}, 503);
             try {
-                const origin = new URL(env.NODE_TRAFFIC_ORIGIN);
-                if (origin.protocol !== 'https:' || origin.origin === url.origin) return unavailable(503);
-                const response = await fetch(new URL(url.pathname + url.search, origin), {
-                    headers: {'X-Node-Traffic-Key': env.NODE_TRAFFIC_KEY, Accept: 'application/json'},
-                    redirect: 'error',
-                    signal: AbortSignal.timeout(12000)
-                });
-                if (!response.headers.get('content-type')?.startsWith('application/json')) return unavailable(502);
-                return new Response(response.body, {status: response.status, headers: {
-                    'Content-Type': 'application/json; charset=utf-8', ...noStore
-                }});
-            } catch {
-                return unavailable(502);
+                const [status, body] = await trafficResponse(url, services(env));
+                return json(body, status);
+            } catch (error) {
+                console.error('traffic evidence failed', error?.name);
+                return json({error: 'traffic-unavailable'}, 502);
             }
         }
+        if (Object.hasOwn(OFFLINE_SERVICES, url.pathname)) {
+            if (request.method !== 'GET') return json({error: 'not configured'}, 503);
+            return json(OFFLINE_SERVICES[url.pathname]);
+        }
+        if (url.pathname.startsWith('/api/')) return json({error: 'not found'}, 404);
 
         const response = await env.ASSETS.fetch(request);
         const appShell = url.pathname === '/' || url.pathname === '/index.html';
-        if (!appShell || !response.ok || !env.NODE_TRAFFIC_ORIGIN || !env.NODE_TRAFFIC_KEY ||
+        if (!appShell || !response.ok || !trafficConfigured(env) ||
             !response.headers.get('content-type')?.includes('text/html')) return response;
         return new HTMLRewriter().on('body', {
             element(body) { body.setAttribute('data-planning', ''); }

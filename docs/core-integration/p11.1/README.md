@@ -23,11 +23,15 @@
 
 ## 公開 Workers 網址的交通 API
 
-根目錄的 `wrangler.jsonc` 將首頁與 `/api/*` 交由 Worker 處理。交通代理僅開放 `/api/corridors`、`/api/corridor-evidence` 和 `/api/boarding-arrivals` 的 GET，日期、班次及 TDX 用量仍由原本的 Python 後端管控。登入、OCR 和模型服務不經此代理開放。
+2026-12-08 起，交通證據改由 Worker 直接計算，不再需要另一台持續運行的 Python 主機。`services/edge/traffic/` 逐模組移植 `services/planning/` 的 `traffic.py`、`tdx_client.py`、`bus_planning.py`、`guardian_evidence.py`、`bike_evidence.py` 與 `server.py` 的三個 GET 端點：`/api/corridors`、`/api/corridor-evidence`、`/api/boarding-arrivals`。Python 服務仍是本機開發與登入、OCR、模型服務的實作，兩者以一致性測試比對。
 
-1. 在可持續執行的主機上，使用既有 `TDX_CLIENT_ID` 與 `TDX_CLIENT_SECRET`，另產生一組至少 32 位元組的 `NODE_TRAFFIC_KEY`。執行 `python services/planning/traffic_origin.py --port 3312`。
-2. 將持續運行的 HTTPS 來源（例如命名 Cloudflare Tunnel）連到本機的 3312。將該根網址設為 Worker 的 `NODE_TRAFFIC_ORIGIN`，同一組 `NODE_TRAFFIC_KEY` 設成 Worker 機密。
-3. Workers Builds 由儲存庫根目錄執行 `npx wrangler deploy`。未設定來源和機密時，交通端點回傳 503，首頁仍可使用本機功能。
-4. 從公開 HTTPS 站點確認 `/api/corridors` 回傳 JSON，再查一次 `/api/corridor-evidence`。使用帶有已匯入行程的既有裝置檢查首頁推薦。檢查完成前保留為待驗收。
+1. 在 Cloudflare Worker `node` 的設定中加入機密 `TDX_CLIENT_ID` 與 `TDX_CLIENT_SECRET`（`npx wrangler secret put TDX_CLIENT_ID`，或儀表板的 Settings → Variables and Secrets）。憑證不進 Git、前端或部署命令。
+2. 選填：`NODE_TDX_HOURLY_BUDGET`（預設 120）、`NODE_TDX_MINUTE_BUDGET`（預設 20）是每個 Worker 執行個體的本機上限，不等於 TDX 配額；`NODE_DISABLE_PUBLIC_WEATHER=1` 停用 Open-Meteo。
+3. Workers Builds 由儲存庫根目錄執行 `npx wrangler deploy`。未設定 TDX 機密時，交通端點回傳 503，首頁不加 `data-planning`，仍可使用本機功能。
+4. 部署後從公開 HTTPS 站點確認 `/api/corridors` 回傳 JSON，再查 `/api/corridor-evidence?id=taipei-ncu`，核對 `transit.feeds.timetable.status` 為 `verified-sample`。以帶有已匯入行程的既有裝置檢查首頁推薦。檢查完成前保留為待驗收。
 
-來源主機只接受帶有 Worker 機密的請求。正式憑證保存在各自後端，無需放入 Git、前端或部署命令。
+Worker 只開放上述 GET。`/api/account/session` 與 `/api/companion/status` 回傳「未設定」，登入、OCR 與模型服務不在 Worker 上提供。TDX 回應、步行路徑（FOSSGIS，每執行個體約每秒一次）與天氣在各執行個體內依原 TTL 快取；跨執行個體不共享。
+
+驗證：`node --test services/edge/traffic/test/*.test.mjs`。`unit.test.mjs` 是 `test_traffic.py` 的移植加上傳輸層與 Worker 入口測試；`parity.test.mjs` 以 `parity/scenarios.py` 的合成 TDX 情境（非真實班表）分別執行 Python `server.py` 與 Worker，要求回應 JSON 與送出的 TDX 查詢完全相同。
+
+先前的 `traffic_origin.py` 加 HTTPS 通道方式保留於本機使用，Worker 不再轉送到外部來源。
