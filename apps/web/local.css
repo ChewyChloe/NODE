@@ -909,3 +909,44 @@
 #app .map-preview{margin-top:-18px}
 }
 @media (max-width:1023px) and (min-height:700px){#app .map-preview{position:sticky;bottom:calc(63px + env(safe-area-inset-bottom,0px))}}
+
+/* Batch 3b: passport, stamps and records */
+.passport-tools { margin-bottom:12px; }
+.passport-tools svg,.passport-links svg,.passport-mark-icon svg,.passport-total svg,.node-stamp svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
+.passport-tools .explore-tool:nth-child(1)>span { background:#dcedc0; }
+.passport-tools .explore-tool:nth-child(2)>span { background:#fbd3e6; }
+.passport-tools .explore-tool:nth-child(3)>span { background:#fff0b8; }
+.passport-links { display:grid;gap:8px; }
+.passport-tabs { margin:12px 0 10px; }
+.passport-tab h3 { margin:16px 2px 8px;font-size:1.05rem; }
+#app .node-stamp { border:1.5px solid #f2bcd6;min-height:104px;color:var(--ink); }
+#app .node-stamp.is-locked { background:#f6f2f8;border:1.5px dashed #c9bfd8;color:#6b6385; }
+#app .node-stamp[aria-pressed=true] { box-shadow:0 0 0 3px var(--ink); }
+#app .node-stamp small { font-size:.72rem;color:#6b6385;font-weight:800; }
+.passport-marks { display:grid;gap:8px; }
+.passport-mark { display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border-radius:18px;background:#eefad9;border:1.5px solid #c9e79a; }
+.passport-mark.is-locked { background:#f6f2f8;border:1.5px dashed #c9bfd8;color:#5d5578; }
+.passport-mark-icon { width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#c8f773; }
+.passport-mark.is-locked .passport-mark-icon { background:#e7e1ef; }
+.passport-mark-icon svg.is-filled path { fill:currentColor; }
+.passport-mark strong,.passport-mark small { display:block; }
+.passport-mark small { font-weight:700;font-size:.8rem;margin-top:2px; }
+.passport-total { display:flex;align-items:center;gap:10px;margin:16px 0 8px;padding:12px 16px;border-radius:999px;background:var(--ink);color:#fffaf4;font-weight:900; }
+.passport-total svg { color:#c8f773; }
+.passport-total svg.is-filled path { fill:currentColor; }
+#app .node-geo svg { width:100%;height:auto;aspect-ratio:420/205;max-height:none; }
+.history-kinds { margin:10px 0 6px; }
+.history-filters { display:grid;gap:8px; }
+#app .history-filters .node-choice-options { display:flex;flex-wrap:wrap;gap:6px; }
+#app .history-filters .node-choice-option { width:auto;flex:none; }
+#app .node-history { margin-top:12px;padding-inline-start:1rem; }
+.history-row { display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px;padding:12px;border-radius:18px;background:#fffaf4;border:1px solid #efe6ef; }
+.history-row.is-manual { background:#f7f4fb;border-style:dashed; }
+.history-when strong,.history-when small,.history-text strong,.history-text small { display:block; }
+.history-when strong { font-size:1rem; }
+.history-when small,.history-text small { color:#6b6385;font-weight:700;font-size:.78rem; }
+.history-text strong { overflow-wrap:anywhere; }
+.history-tag { padding:4px 10px;border-radius:999px;background:#c8f773;font-size:.74rem;font-weight:900;white-space:nowrap; }
+.history-row.is-manual .history-tag { background:#e2d7fa; }
+.node-history .history-row::before { top:50%;transform:translateY(-50%); }
+#app .node-geo svg text { stroke:none;fill:var(--ink);font-weight:800; }

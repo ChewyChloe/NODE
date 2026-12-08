@@ -8,7 +8,7 @@ import {localMemoryPreview} from '../core/history-source.js';
 import {growthTasks,verifiedVisits} from '../core/growth.js';
 import {loadPlaceData} from '../repository.js';
 import {statePanel} from '../core/state-panel.js';
-import {stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,earnedBadges,collection,newVisit,checkPosition,newId} from './domain.js';
+import {stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,checkPosition,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
 import {pageTop,pills,glyph,linkRow} from '../core/place-ui.js';
 
@@ -32,52 +32,81 @@ export function passportPanel(parent,ctx) {
         node('strong',value,tile);
         node('span',label,tile);
     }
-    node('h3','站點印章',parent);
-    const grid=node('div',null,parent,'node-stamps');
-    for (const station of stations) {
-        const got=collected.has(station.id);
-        const btn=action(grid,'',()=>{ctx.ui.stamp=station.id;ctx.redraw();},'node-stamp');
-        btn.setAttribute('aria-label',station.name+'印章：'+(got?'已解鎖':'未解鎖'));
-        const image=got&&artByStation[station.id] ? picture(btn,(ctx.webRoot??'')+'assets/'+artByStation[station.id]+'.png') : (()=>{const mark=node('strong',got?null:'？',btn);if(got)mark.innerHTML=icon('check');return mark;})();
-        image.className='node-stamp-art';
-        node('span',station.name,btn);
-    }
-    const selected = stationById(ctx.ui.stamp);
-    if(selected) {
-        const found=ctx.data.visits.find(r=>r.station===selected.id&&r.origin==='device');
-        const tile=card(parent,selected.name+'印章',found?'首次取得 · '+found.date:'尚未解鎖 · 在站點附近以裝置定位打卡','pink');
-        if(selected.id==='yingge')action(tile,'閱讀陶藝地方故事',()=>ctx.go('local-culture'));
-    }
     const placesEarned=new Map();
     for(const visit of verifiedVisits(ctx.data))if(visit.place&&!placesEarned.has(visit.place))placesEarned.set(visit.place,visit);
-    loadPlaceData().then(catalog=>{
-        if(!grid.isConnected)return;
-        const section=node('section');
-        grid.after(section);
-        const corridor=corridorMark(ctx.data,catalog.rail.filter(row=>stationById(row.id)));
-        card(section,'路廊探索紀念章',corridor?corridor.date+' · '+corridor.count+' 站有定位證據':'臺北、鶯歌、中壢均完成定位打卡後取得','lime');
-        if(placesEarned.size)node('h3','景點印章',section);
-        for(const [id,visit] of placesEarned){
-            const place=catalog.places.find(row=>row.id===id&&row.station===visit.station);
-            if(place)card(section,place.name,visit.date+' · 景點附近裝置定位','lime');
+    const marks=(ctx.data.profile.activityMarks??[]).filter(mark=>ctx.data.visits.some(row=>row.id===mark.visitId&&row.origin==='device'&&row.kind==='visit'&&row.place===mark.place));
+    const tab=ctx.ui.passportTab??='station';
+    pills(parent,'印章分類',[['station','站點章 '+collected.size],['place','景點章 '+placesEarned.size],['badge','徽章 '+badges.length]],tab,
+        value=>{ctx.ui.passportTab=value;ctx.redraw();}).classList.add('is-lime','passport-tabs');
+    const body=node('section',null,parent,'passport-tab');
+    if(tab==='station'){
+        const grid=node('div',null,body,'node-stamps');
+        for (const station of stations) {
+            const got=collected.has(station.id);
+            const btn=action(grid,'',()=>{ctx.ui.stamp=station.id;ctx.redraw();},'node-stamp'+(got?'':' is-locked'));
+            btn.setAttribute('aria-label',station.name+'印章：'+(got?'已解鎖':'未解鎖'));
+            btn.setAttribute('aria-pressed',String(ctx.ui.stamp===station.id));
+            const image=got&&artByStation[station.id] ? picture(btn,(ctx.webRoot??'')+'assets/'+artByStation[station.id]+'.png') : (()=>{const mark=node('strong',null,btn);mark.innerHTML=got?icon('check'):glyph('pin');return mark;})();
+            image.className='node-stamp-art';
+            node('span',station.name,btn);
         }
-    }).catch(()=>{});
-    if(ctx.data.profile.activityMarks?.length){
-        node('h3','活動紀念章',parent);
-        for(const mark of ctx.data.profile.activityMarks){
-            if(!ctx.data.visits.some(row=>row.id===mark.visitId&&row.origin==='device'&&row.kind==='visit'&&row.place===mark.place))continue;
-            const tile=card(parent,mark.title,mark.date+' · 活動時段有場館附近定位紀錄','cream');
-            const link=node('a','查閱活動來源',tile,'node-text');link.href=mark.source;
+        const selected=stationById(ctx.ui.stamp);
+        if(selected){
+            const found=ctx.data.visits.find(r=>r.station===selected.id&&r.origin==='device');
+            const tile=card(body,selected.name+'印章',found?'首次取得 · '+found.date:'尚未解鎖 · 在站點附近以裝置定位打卡','pink');
+            if(selected.id==='yingge')action(tile,'閱讀陶藝地方故事',()=>ctx.go('local-culture'),'node-text');
         }
+        node('h3','紀念章',body);
+        const list=node('div',null,body,'passport-marks');
+        loadPlaceData().then(catalog=>{
+            if(!list.isConnected)return;
+            const corridor=corridorMark(ctx.data,catalog.rail.filter(row=>stationById(row.id)));
+            mark(list,'路廊探索紀念章',corridor?corridor.date+' · '+corridor.count+' 站有定位證據':'臺北、鶯歌、中壢都以裝置定位打卡後取得',!!corridor);
+        }).catch(()=>node('p','紀念章資料暫時無法載入。',list,'node-note'));
+        for(const item of marks){
+            const row=mark(list,item.title,item.date+' · 活動時段有場館附近定位紀錄',true);
+            if(/^https:\/\//.test(item.source??'')){const link=node('a','活動來源',row,'node-text');link.href=item.source;link.target='_blank';link.rel='noopener noreferrer';}
+        }
+    } else if(tab==='place'){
+        const grid=node('div',null,body,'node-stamps');
+        if(!placesEarned.size){
+            node('p','還沒有景點章。在景點附近用裝置定位打卡，就會出現在這裡；手動補記不會產生印章。',body,'node-note');
+        }
+        loadPlaceData().then(catalog=>{
+            if(!grid.isConnected)return;
+            for(const [id,visit] of placesEarned){
+                const place=catalog.places.find(row=>row.id===id&&row.station===visit.station);
+                if(!place)continue;
+                const tile=node('article',null,grid,'node-stamp');
+                node('strong',null,tile,'node-stamp-art').innerHTML=glyph('pin');
+                node('span',place.name,tile);
+                node('small',visit.date,tile);
+            }
+        }).catch(()=>node('p','景點資料暫時無法載入。',body,'node-note'));
+    } else {
+        const list=node('div',null,body,'passport-marks');
+        const earned=new Set(badges.map(b=>b.reward));
+        for(const rule of taskRules){
+            const got=badges.filter(b=>b.reward===rule.reward);
+            mark(list,rule.reward,got.length?(rule.period==='monthly'?'已取得 '+got.length+' 次 · 最近 '+got.at(-1).earnedMonth:'已取得 · 一次限定'):'未取得 · '+rule.label+(rule.period==='monthly'?'（每月）':''),earned.has(rule.reward));
+        }
+        ctx.badgeCollection?.(body,'passport');
     }
-    if(badges.length) {
-        node('h3','已取得徽章',parent);
-        for(const badge of badges)card(parent,badge.reward,badge.earnedMonth??'一次限定任務','lime');
-    }
-    ctx.badgeCollection?.(parent,'passport');
+    const total=collected.size+placesEarned.size+badges.length+marks.length;
+    const bar=node('div',null,parent,'passport-total');
+    bar.innerHTML=glyph('star',true);
+    node('span',total?'已取得 '+total+' 枚印章與徽章':'還沒有印章，先到站點打卡吧',bar);
     const actions=node('div',null,parent,'node-bar node-wrap');
-    action(actions,'站點打卡',()=>ctx.go('local-checkin'));
+    const go=action(actions,'',()=>ctx.go('local-checkin'),'node-primary is-dark');go.innerHTML=glyph('pin')+'<span>站點打卡</span>';
     action(actions,'探索紀錄',()=>ctx.go('local-history'),'node-text');
+}
+function mark(parent,title,sub,got){
+    const row=node('article',null,parent,'passport-mark'+(got?'':' is-locked'));
+    node('span',null,row,'passport-mark-icon').innerHTML=got?glyph('star',true):glyph('shield');
+    const text=node('div',null,row);
+    node('strong',title,text);
+    node('small',sub,text);
+    return row;
 }
 export function checkin(parent,ctx) {
     // Station picture and name, as in the approved check-in mockup. Brand art for 鶯歌; other stations use the railway scene, tagged.
@@ -219,20 +248,37 @@ function plot(parent,records) {
     }
     node('p','站點資料 © OpenStreetMap contributors',parent,'node-note');
 }
+const historyKinds={all:['全部',()=>true],station:['車站',row=>row.kind==='visit'&&!row.place],place:['景點',row=>!!row.place],task:['任務',row=>row.kind!=='visit']};
 export function history(parent,ctx) {
     plot(parent,ctx.data.visits);
     // Filters apply as soon as they change; no separate 查詢 button.
+    const kind=historyKinds[ctx.ui.historyKind]?ctx.ui.historyKind:'all';
+    pills(parent,'紀錄類型',Object.entries(historyKinds).map(([id,[label]])=>[id,label]),kind,
+        value=>{ctx.ui.historyKind=value;ctx.ui.historyId=null;ctx.redraw();}).classList.add('is-lime','history-kinds');
     const filters=node('div',null,parent,'history-filters');
-    const station=field(filters,'站點','station',{options:[['','全部'],...stationOptions],value:ctx.ui.historyStation});
+    const station=field(filters,'站點','station',{options:[['','全部站點'],...stationOptions],value:ctx.ui.historyStation});
     const date=field(filters,'日期（選填）','date',{type:'date',value:ctx.ui.historyDate});
     const apply=()=>{ctx.ui.historyId=null;ctx.ui.historyDate=date.value;ctx.ui.historyStation=station.value;ctx.redraw();};
     station.addEventListener('change',apply);date.addEventListener('change',apply);
-    const rows=ctx.data.visits.filter(v=>(!ctx.ui.historyId||v.id===ctx.ui.historyId)&&(!ctx.ui.historyDate||v.date===ctx.ui.historyDate)&&(!ctx.ui.historyStation||v.station===ctx.ui.historyStation));
-    if(!rows.length)statePanel(parent,{type:'empty_history',actions:[{label:'開始探索',run:()=>ctx.go('explore')}]});
+    const rows=ctx.data.visits.filter(v=>(!ctx.ui.historyId||v.id===ctx.ui.historyId)&&(!ctx.ui.historyDate||v.date===ctx.ui.historyDate)&&(!ctx.ui.historyStation||v.station===ctx.ui.historyStation)&&historyKinds[kind][1](v));
+    if(ctx.ui.historyId)action(parent,'顯示全部紀錄',()=>{ctx.ui.historyId=null;ctx.redraw();},'node-text');
+    if(!rows.length){
+        statePanel(parent,{type:'empty_history',actions:[{label:'去站點打卡',run:()=>ctx.go('local-checkin')},{label:'看探索建議',run:()=>ctx.go('explore')}]});
+        return;
+    }
+    const clock=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false});
     const timeline=node('ol',null,parent,'node-history');
     for(const row of [...rows].sort((a,b)=>b.at.localeCompare(a.at))) {
-        const entry=node('li',null,timeline);
-        card(entry,stationById(row.station).name,row.date+' · '+labels[row.kind]+(row.origin==='manual'?' · 手動記錄':' · 裝置定位'));
+        const entry=node('li',null,timeline,'history-row'+(row.origin==='manual'?' is-manual':''));
+        const when=node('div',null,entry,'history-when');
+        node('strong',row.date.slice(5).replace('-','/'),when);
+        const at=Date.parse(row.at);
+        node('small',Number.isFinite(at)?clock.format(at):'時間未記錄',when);
+        const text=node('div',null,entry,'history-text');
+        const place=row.place?placeById(row.place)?.name:null;
+        node('strong',place??stationById(row.station)?.name??'未知站點',text);
+        node('small',(place?stationById(row.station)?.name+' · ':'')+(labels[row.kind]??row.kind),text);
+        node('span',row.origin==='manual'?'手動記錄':row.origin==='demo'?'練習':'裝置定位',entry,'history-tag');
     }
 }
 export function tasks(parent,ctx) {

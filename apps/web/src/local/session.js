@@ -32,7 +32,7 @@ import {favorites} from './favorites-view.js';
 import {share} from './share.js';
 import {culture,timeMachine,community,communityDetail,activities} from './sources.js';
 import {node,action,card} from './ui.js';
-import {pageTop,glyph,PlaceThumbnail,artworkResolver,loadScenes} from '../core/place-ui.js';
+import {pageTop,glyph,linkRow,PlaceThumbnail,artworkResolver,loadScenes} from '../core/place-ui.js';
 
 const sections = {
     'core-demo':['示意工作區','競賽展示・與正式紀錄隔離',demoWorkspace],
@@ -59,7 +59,7 @@ const sections = {
     'local-commute':['常用通勤','',commute],
     'local-calendar-import':['匯入行事曆','',calendarImport],
     'local-calendar':['我的行事曆','',calendar],
-    'local-passport':['印章與紀念章','護照裡每個印章的取得紀錄',passportPanel],
+    'local-passport':['印章收藏','護照裡每個印章的取得紀錄',passportPanel],
     'local-checkin':['站點打卡','',checkin],
     'local-history':['探索紀錄','',history],
     'local-tasks':['探索任務','',tasks],
@@ -457,8 +457,14 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             navigationCards(section,['local-account','local-settings','local-commute','local-calendar','core-reminders','core-install','local-favorites','local-backup','local-privacy'],go);
         } else if(page==='passport'){
             routeRecords(parent.querySelector('.records'),ctx);
-            node('h2','探索留下了什麼？',section);
-            navigationCards(section,['local-history','local-checkin','local-story','local-share','local-passport','local-memory','local-journal','core-city','core-stats','local-tasks'],go);
+            node('h2','探索留下了什麼？',section,'explore-mag-head');
+            const tiles=node('div',null,section,'explore-tools passport-tools');
+            for(const [icon,label,route] of [['book','日誌繪本','local-journal'],['external','分享紀念','local-share'],['grid','小城市','core-city'],['flag','探索任務','local-tasks']]){
+                const tile=action(tiles,'',()=>go(route),'explore-tool');tile.innerHTML='<span>'+glyph(icon)+'</span>'+label;
+            }
+            const more=node('div',null,section,'passport-links');
+            for(const key of ['local-history','local-passport','local-checkin','local-story','local-memory','core-stats'])
+                linkRow(more,sections[key][0],sections[key][1]||{'local-history':'依時間回看每次打卡與手動紀錄','local-checkin':'在站點附近以裝置定位取得印章','local-story':'用自己的照片與紀錄做分享卡','core-stats':'依月份或年度回顧自己的探索紀錄'}[key]||'',()=>go(key));
         } else {
             exploreMagazine(section,ctx);
 

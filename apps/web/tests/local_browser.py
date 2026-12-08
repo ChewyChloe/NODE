@@ -155,7 +155,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as 
             expect(page.get_by_text('演練紀錄 1 筆 · 正式紀錄 1 筆')).to_be_visible()
             snap('07-checkin-complete')
 
-            visit('local-passport','印章與紀念章')
+            visit('local-passport','印章收藏')
             tap('鶯歌車站印章：已解鎖')
             expect(page.get_by_text('首次取得',exact=False)).to_be_visible()
             snap('08-passport')
@@ -278,7 +278,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as 
             for width in (320,390,430,1280):
                 page.set_viewport_size({'width':width,'height':844})
                 for path,title in [('local-settings','個人設定'),('local-calendar','我的行事曆'),('local-journal','日誌與繪本'),
-                    ('local-share','分享紀念卡'),('local-passport','印章與紀念章'),('local-tasks','探索任務'),('local-history','探索紀錄')]:
+                    ('local-share','分享紀念卡'),('local-passport','印章收藏'),('local-tasks','探索任務'),('local-history','探索紀錄')]:
                     visit(path,title)
                     assert page.evaluate('document.documentElement.scrollWidth===innerWidth && app.scrollWidth===app.clientWidth'),(width,path)
             assert not errors,errors
