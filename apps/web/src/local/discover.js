@@ -10,7 +10,7 @@ import {loadPlaceData} from '../repository.js';
 import {statePanel} from '../core/state-panel.js';
 import {stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,checkPosition,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
-import {pageTop,pills,glyph,linkRow} from '../core/place-ui.js';
+import {pageTop,pills,glyph,linkRow,EmptyState} from '../core/place-ui.js';
 
 const stationOptions=stations.map(s=>[s.id,s.name]);
 const placeOptions=[['','未指定'],...places.map(s=>[s.id,s.name])];
@@ -381,11 +381,29 @@ export function journal(parent,ctx) {
     const journeys=ctx.data.journeys.filter(row=>row.status==='completed'&&row.visitIds.length);
     const verified=verifiedVisits(ctx.data);
     let journalPlaces=places;
-    node('h3','我的繪本',parent);
     const comparison=ctx.ui.historyPair;
     const included=(ctx.data.profile.bookPages??[]).map(id=>ctx.data.entries.find(row=>row.id===id)).filter(Boolean);
-    if(!included.length)card(parent,'繪本還是空的','按「寫一篇日誌」寫下第一頁，預設會放進繪本。','cream');
-    if(included.length){
+    // Bookshelf: the private picture book first, then one volume per month of journal entries.
+    node('h3','我的書架',parent,'shelf-title');
+    const shelf=node('div',null,parent,'journal-shelf');
+    shelf.setAttribute('role','group');shelf.setAttribute('aria-label','我的書架');
+    const months=[...new Set(ctx.data.entries.map(e=>e.date.slice(0,7)))].sort().reverse();
+    const pick=ctx.ui.shelf??'book';
+    let openCompose;
+    const book=(key,title,sub,tone)=>{
+        const spine=action(shelf,'',()=>{ctx.ui.shelf=pick===key?'none':key;ctx.redraw();},'shelf-book is-'+tone);
+        spine.setAttribute('aria-pressed',String(pick===key));
+        node('strong',title,spine);node('small',sub,spine);
+    };
+    book('book','私人繪本',included.length+' 頁','pink');
+    months.forEach((month,i)=>book('m:'+month,month.replace('-',' 年 ')+' 月',ctx.data.entries.filter(e=>e.date.startsWith(month)).length+' 篇日誌',['lime','lavender','yellow'][i%3]));
+    const blank=action(shelf,'',()=>openCompose?.(),'shelf-book is-blank');
+    node('strong','＋',blank);node('small','寫一篇',blank);
+    blank.setAttribute('aria-label','寫一篇日誌');
+    node('div',null,parent,'shelf-plank').setAttribute('aria-hidden','true');
+    const shelfMonth=pick.startsWith('m:')?pick.slice(2):'';
+    if(pick==='book'&&!included.length)card(parent,'繪本還是空的','按書架上的「寫一篇」寫下第一頁，預設會放進繪本。','cream');
+    if(pick==='book'&&included.length){
         const preview=card(parent,'繪本預覽',included.length+' 頁','cream');
         const index=Math.min(ctx.ui.bookIndex??0,included.length-1),entry=included[index];
         node('h4','第 '+(index+1)+' 頁 · '+entry.date+' · '+stationById(entry.station).name,preview);
@@ -406,6 +424,7 @@ export function journal(parent,ctx) {
         }
     }
     const compose=sheetRow(parent,old?'編輯這篇日誌':'寫一篇日誌',{className:'journal-compose',subtitle:old?old.date:'放一張照片、寫幾句，選個站就好',key:'journal-compose'});
+    openCompose=()=>openSheet(compose);
     if(old||comparison)openSheet(compose);
     const {form,finish}=formFor(compose,old?'更新日誌':'儲存日誌',async values=>{
         const photo=await photoData(values.get('photo'));
@@ -478,7 +497,8 @@ export function journal(parent,ctx) {
     field(filters,'查詢旅伴','role',{options:[['','全部'],...Object.entries(roleNames)],value:filter.role});
     field(filters,'查詢主題','theme',{max:40,value:filter.theme});
     apply();
-    const records=ctx.data.entries.filter(e=>Object.keys(filter).every(key=>!filter[key]||e[key]===filter[key]));
+    const records=ctx.data.entries.filter(e=>(!shelfMonth||e.date.startsWith(shelfMonth))&&Object.keys(filter).every(key=>!filter[key]||e[key]===filter[key]));
+    if(shelfMonth)node('h3',shelfMonth.replace('-',' 年 ')+' 月的日誌',parent,'shelf-title');
     if(!records.length&&ctx.data.entries.length)card(parent,'還沒有符合的日誌','換個篩選條件看看。');
     for(const entry of [...records].sort((a,b)=>b.date.localeCompare(a.date))){
         const tile=card(parent,`${entry.date} · ${stationById(entry.station).name}`,entry.type+(entry.place?' · '+(placeById(entry.place)?.name??entry.place):''),'purple');
@@ -511,10 +531,17 @@ export function memoryWall(parent,ctx){
         return;
     }
     const placeId=ctx.ui.memoryPlace;
+    node('p','地方心得來自你有標記景點的日誌。投稿草稿只存在這台裝置待審，不會自動公開。',parent,'node-note memory-intro');
+    if(placeId)action(parent,'顯示全部地方',()=>{ctx.ui.memoryPlace=null;ctx.redraw();},'node-text');
+    const wall=node('div',null,parent,'memory-wall');
     for(const entry of ctx.data.entries.filter(row=>row.place&&(!placeId||row.place===placeId))){
-        const panel=card(parent,placeById(entry.place)?.name??stationById(entry.station)?.name,entry.date+' · '+(entry.memory?.status==='pending'?'待審草稿':'私人日誌'),'cream');
-        node('p',entry.text,panel);
-        const {form,finish}=formFor(panel,'檢查公開範圍',values=>{
+        const panel=card(wall,placeById(entry.place)?.name??stationById(entry.station)?.name,entry.date+' · '+(placeById(entry.place)?stationById(entry.station)?.name:''),'cream');
+        panel.classList.add('memory-note');
+        node('span',entry.memory?.status==='pending'?'待審草稿':'私人日誌',panel,'memory-tag'+(entry.memory?' is-draft':''));
+        if(entry.photo){const photo=picture(panel,entry.photo,'日誌照片');photo.className='memory-photo';photo.loading='lazy';}
+        if(entry.text)node('p',entry.text,panel,'memory-text');
+        const draftRow=sheetRow(panel,entry.memory?'修改投稿草稿':'整理成投稿草稿',{subtitle:entry.memory?'已存本機待審，可再調整':'加上參觀建議、環境狀況與推薦理由',key:'memory-'+entry.id});
+        const {form,finish}=formFor(draftRow,'檢查公開範圍',values=>{
             const minutes=values.get('minutes')===''?null:Number(values.get('minutes'));
             if(minutes!==null&&(!Number.isInteger(minutes)||minutes<0||minutes>1440))throw new Error('請輸入 0 到 1440 分鐘');
             const details={tips:values.get('tips').trim(),conditions:values.get('conditions').trim(),
@@ -548,6 +575,7 @@ export function memoryWall(parent,ctx){
             const row=draft.entries.find(item=>item.id===entry.id);if(row)delete row.memory;
         },'已撤回，私人日誌仍可編輯'),'node-text');
     }
-    if(!ctx.data.entries.some(row=>row.place&&(!placeId||row.place===placeId)))card(parent,'還沒有地方心得','可在繪本新增有地點的探索日誌。','pink');
-    action(parent,'回到私人繪本',()=>ctx.go('local-journal'));
+    if(!ctx.data.entries.some(row=>row.place&&(!placeId||row.place===placeId)))EmptyState(wall,{icon:'pencil',title:'還沒有地方心得',
+        text:'寫日誌時選一個景點，就會出現在這裡。',actions:[['寫一篇日誌',()=>ctx.go('local-journal')],['去站點打卡',()=>ctx.go('local-checkin')]]});
+    else action(parent,'回到日誌與繪本',()=>ctx.go('local-journal'),'node-text');
 }

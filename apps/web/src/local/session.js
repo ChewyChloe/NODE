@@ -440,21 +440,38 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             const personal=parent.querySelector('.profile-page');
             const heading=personal?.querySelector('h2');
             if(heading&&data.profile.name)heading.textContent=data.profile.name+'的節點';
-            node('h2','把日常安排好',section);
             alert(section);
+            const counts=node('div',null,section,'user-stats');
+            for(const [label,value,route] of [['站點印章',collection(data.visits).size+'/'+stations.length,'local-passport'],['我的收藏',new Set([...data.favorites.map(f=>f.place),...data.stationBookmarks]).size,'local-favorites'],['我的行程',data.journeys.length,'core-journeys']]){
+                const tile=action(counts,'',()=>go(route),'user-stat');
+                node('strong',String(value),tile);node('span',label,tile);
+            }
+            const group=(title,rows)=>{
+                const box=node('section',null,section,'user-group');
+                node('h3',title,box);
+                for(const [key,icon,sub] of rows){
+                    const row=linkRow(box,sections[key][0],sub,()=>go(key),'user-row');
+                    row.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph(icon)+'</span>');
+                }
+                return box;
+            };
+            group('行程與提醒',[['local-commute','train','設定常用出發地與目的地'],['local-calendar','cal','匯入或新增要守住的行程'],['core-reminders','clock','行程提醒與通知權限']]);
+            const saved=group('收藏',[['local-favorites','bookmark','收藏的地方與活動']]);
             if(data.stationBookmarks.length){
-                const saved=card(section,'收藏站點');
                 const ids=[...data.stationBookmarks];
+                const list=node('div',null,saved,'user-stations');
+                node('p','收藏站點',list,'node-note');
                 loadPlaceData().then(catalog=>{
-                    if(!saved.isConnected)return;
+                    if(!list.isConnected)return;
                     for(const id of ids){
                         const station=[...catalog.rail,...catalog.bus].find(row=>row.id===id);
-                        action(saved,station?.name??id,()=>{ui.placeStation=id;go('map');},'node-text');
+                        action(list,station?.name??id,()=>{ui.placeStation=id;go('map');},'place-pill');
                     }
-                }).catch(()=>{if(saved.isConnected)node('p','站點名稱暫時無法載入',saved,'node-note');});
-                action(saved,'清除站點收藏',()=>ctx.change(d=>{d.stationBookmarks=[];},'已清除站點收藏'),'node-text');
+                    action(list,'清除站點收藏',()=>ctx.change(d=>{d.stationBookmarks=[];},'已清除站點收藏'),'node-text');
+                }).catch(()=>{if(list.isConnected)node('p','站點名稱暫時無法載入',list,'node-note');});
             }
-            navigationCards(section,['local-account','local-settings','local-commute','local-calendar','core-reminders','core-install','local-favorites','local-backup','local-privacy'],go);
+            group('帳號與設定',[['local-account','users','帳號登入，需連上安全伺服器'],['local-settings','sliders','頭像、暱稱、興趣與預設路線'],['core-install','external','加到主畫面與通知測試']]);
+            group('資料與隱私',[['local-backup','folder','備份與還原這台裝置的資料'],['local-privacy','shield','隱私說明與使用條款']]);
         } else if(page==='passport'){
             routeRecords(parent.querySelector('.records'),ctx);
             node('h2','探索留下了什麼？',section,'explore-mag-head');

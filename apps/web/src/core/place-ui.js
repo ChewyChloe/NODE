@@ -219,13 +219,13 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
 export function pageTop(parent,ctx,title,{fallback='explore',action:right,lead,art}={}){
     const goBack=()=>{if(window.history.state?.nodeFrom)window.history.back();else ctx.go(fallback);};
     const brand=parent.closest('#app')?.querySelector(':scope > header');
-    const inline=fallback==='passport'&&brand;
+    const inline=['passport','user'].includes(fallback)&&brand;
     const top=node('header',null,parent,'place-top page-head'+(inline?' is-inline':'')+(art?' has-art':''));
     if(inline){
         brand.classList.add('has-page-title');
         const back=action(null,'',goBack,'page-back is-pill');back.innerHTML=glyph('back')+'<span>返回</span>';
         brand.prepend(back);
-        const h1=brand.querySelector('h1');if(h1)h1.textContent=title;
+        const h1=brand.querySelector('h1');if(h1){h1.textContent=title;h1.classList.toggle('is-long',[...title].length>5);}
         node('h2',title,top,'visually-hidden');
     }else{
         const back=action(top,'',goBack,'page-back');back.innerHTML=glyph('back')+'<span>返回</span>';

@@ -28,7 +28,7 @@ export async function drawShare(canvas,kind,format,data,stationId,privatePhoto,e
     const catalog=kind==='city'?await loadPlaceData().catch(()=>null):null;
     const objects=kind==='city'?cityObjects(data,catalog):[];
     const {desc,count}=shareContent(kind,data,stationId,entry,objects);
-    await renderTestShare(canvas,kind,shareKinds.find(([id])=>id===kind)[1],desc,count,objects,privatePhoto);
+    await renderTestShare(canvas,kind,shareKinds.find(([id])=>id===kind)[1],desc,count,objects,privatePhoto,{stationId,day:localDay()});
 }
 
 function png(canvas) {return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('無法輸出圖片')),'image/png'));}
@@ -43,6 +43,7 @@ export function share(parent,ctx) {
     const consent=field(fields,'同意將所選照片放入公開分享圖片','photoConsent',{type:'checkbox'});
     const canvas=node('canvas',null,parent,'node-share-canvas');canvas.setAttribute('aria-label','分享圖片預覽');
     const status=node('p',null,parent,'node-note');status.setAttribute('role','status');
+    const preview=node('div',null,parent,'share-preview');fields.before(preview);preview.append(canvas,status);
     let blob = null;
     let revision = 0;
     const save = action(parent,'儲存 PNG',async()=>{
