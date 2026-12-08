@@ -1193,6 +1193,16 @@
 #app .city-companion .node-buddy [data-companion-name],#app .city-companion .node-speech { display:none; }
 #app .city-companion>p,#app .city-companion>button { grid-column:2;margin:4px 0 0;justify-self:start; }
 #app .city-companion>p { font-size:.82rem; }
-/* The preview leans out of the studio panel instead of sitting square in it. */
-#app .share-studio .node-share-canvas { transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.35); }
-@media (prefers-reduced-motion:reduce){ #app .share-studio .node-share-canvas { transform:none; } }
+#app .share-studio .node-share-canvas { box-shadow:0 18px 40px rgba(0,0,0,.35); }
+/* Share card layer sheets */
+.card-slot-list { display:grid;gap:8px;margin:8px 0 12px; }
+.card-slot { display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;border-radius:14px;background:#fffaf4;border:1px solid #efe6ef; }
+.card-slot strong { flex:1 1 120px;min-width:0; }
+.card-slot-thumb { width:52px;height:52px;border-radius:12px;object-fit:cover;background:#eee; }
+.card-text-slot input { flex:1 1 180px;min-width:0;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #d9d0e6;font:inherit; }
+.card-file { position:relative;overflow:hidden;cursor:pointer; }
+.card-file input { position:absolute;inset:0;opacity:0;cursor:pointer; }
+.card-add-row { display:flex;flex-wrap:wrap;gap:8px;align-items:center; }
+.card-add-row .node-note { width:100%;margin:0; }
+#app .node-chip { min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #d9d0e6;background:#fff;font-weight:800; }
+#app .share-studio .node-share-canvas { cursor:grab; }

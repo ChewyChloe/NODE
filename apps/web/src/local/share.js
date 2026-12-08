@@ -1,184 +1,198 @@
-import {renderTestShare} from '../core/share-test-renderer.js';
-import {loadPlaceData} from '../repository.js';
-import {cityObjects} from '../core/heritage.js';
-import {collection,stations,stationById,placeById,localDay,taskProgress} from './domain.js';
+import {stations,localDay} from './domain.js';
 import {node,action,field,download,sheetRow} from './ui.js';
 import {linkRow} from '../core/place-ui.js';
 import {svg as uiIcon} from '../share/story-editor.js';
+import {buildCard,applyEdits,drawLayers,loadImages,layerBox,TEMPLATES,KIND_TITLES} from '../share/card-layers.js';
 
-export const shareKinds=[
-    ['station','站點探索紀念卡'],['stamp','地方印章收藏卡'],['today','今日旅程回顧'],
-    ['month','本月探索紀錄'],['task','任務完成紀念卡'],['map','個人探索地圖'],['city','我的小城市'],['journal','照片日誌紀念卡']
-];
-function shareContent(kind,data,stationId,entry,objects) {
-    const station=stationById(stationId);
-    const day=localDay();
-    const month=day.slice(0,7);
-    const count=collection(data.visits);
-    const desc={
-        station:[station.name,count.has(station.id)?'在這一站留下了足跡':'把下一站留給自己'],
-        stamp:[station.name,count.has(station.id)?'已收集站點印章':'這枚印章等你來'],
-        today:['今天的探索',data.visits.filter(v=>v.date===day).length+' 筆探索紀錄'],
-        month:[month.slice(0,4)+' 年 '+Number(month.slice(5))+' 月',data.visits.filter(v=>v.date.startsWith(month)).length+' 筆探索紀錄'],
-        task:['慢慢走也算前進',taskProgress(data.visits,month).filter(x=>x.complete).length+' 個已完成任務'],
-        map:['沿線足跡',count.size+' 個已打卡站點'],city:['地方收藏',objects.filter(o=>o.unlocked).length+' 件已收藏'],journal:entry?.journeyId?[stationById(entry.station)?.name??'旅行回憶','留下一筆探索紀錄']:['散步相片','一張照片的旅程']
-    }[kind];
-    const headline={station:station.name.replace('車站',''),stamp:station.name.replace('車站',''),today:'今日',month:Number(month.slice(5))+'月',
-        task:'任務',map:'沿線',city:'小城',journal:'日誌'}[kind];
-    return {desc,count,headline,lines:shareLines(kind,data,stationId,entry,count,day,month),frames:shareFrames(kind,data,stationId,entry,count,day,month)};
-}
-// Typewriter lines for the poster: date, place, how it was recorded. Only real records.
-const dotDate=date=>date?date.replaceAll('-','.'):'';
-function shareLines(kind,data,stationId,entry,count,day,month){
-    const live=data.visits.filter(v=>v.origin!=='demo').sort((a,b)=>(b.at??b.date).localeCompare(a.at??a.date));
-    const row=v=>[dotDate(v.date),placeById(v.place)?.name??stationById(v.station)?.name??'',v.origin==='device'?'定位打卡':'自行記錄'];
-    if(kind==='station'||kind==='stamp')return live.filter(v=>v.station===stationId).slice(0,6).map(row);
-    if(kind==='today')return live.filter(v=>v.date===day).slice(0,6).map(row);
-    if(kind==='month')return live.filter(v=>v.date.startsWith(month)).slice(0,6).map(row);
-    if(kind==='map')return stations.map(s=>{const last=live.find(v=>v.station===s.id&&v.origin==='device'&&v.kind==='visit');return [last?dotDate(last.date):'—',s.name,count.has(s.id)?'已打卡':'未打卡'];});
-    if(kind==='task')return taskProgress(data.visits,month).filter(x=>x.complete).slice(0,6).map(t=>[month.replace('-','.'),t.reward,t.label]);
-    if(kind==='journal'&&entry)return [[dotDate(entry.date),stationById(entry.station)?.name??'','照片日誌']];
-    return [];
-}
-// Retro-style recap: one Polaroid per real record (newest first, at most three).
-// A frame only names a place and date that exist in the user's own data.
-const placeScene={ceramics:'culture/pottery_workshop_v1','yingge-walk':'culture/historic_street_v1'};
-const stationScene={yingge:'culture/pottery_workshop_v1',taipei:'railway/urban_rail_v2',zhongli:'railway/station_exterior_v2'};
-const shortDate=date=>date?Number(date.slice(5,7))+'/'+Number(date.slice(8,10)):'';
-function visitFrame(row){
-    const name=placeById(row.place)?.name??stationById(row.station)?.name??'探索紀錄';
-    return {scene:placeScene[row.place]??stationScene[row.station],caption:name,note:shortDate(row.date)+(row.origin==='device'?'':'・自行記錄')};
-}
-function shareFrames(kind,data,stationId,entry,count,day,month){
-    const live=data.visits.filter(v=>v.origin!=='demo').sort((a,b)=>(b.at??b.date).localeCompare(a.at??a.date));
-    const recent=rows=>{
-        const seen=new Set();
-        return rows.filter(row=>{const key=row.place||row.station;if(seen.has(key))return false;seen.add(key);return true;}).slice(0,3).map(visitFrame);
-    };
-    if(kind==='station'||kind==='stamp'){
-        const last=live.find(v=>v.station===stationId&&v.origin==='device'&&v.kind==='visit');
-        return [{scene:stationScene[stationId],caption:stationById(stationId)?.name,note:last?shortDate(last.date)+' 打卡':'尚未打卡',stamp:stationId,got:count.has(stationId)}];
-    }
-    if(kind==='today'||kind==='month'){
-        const rows=recent(live.filter(v=>kind==='today'?v.date===day:v.date.startsWith(month)));
-        return rows.length?rows:[{scene:'railway/train_window_v1',caption:kind==='today'?'今天還沒有紀錄':'這個月還沒有紀錄',note:''}];
-    }
-    if(kind==='map')return [...stations].reverse().map(row=>({scene:stationScene[row.id],caption:row.name,note:count.has(row.id)?'已打卡':'未打卡',dim:!count.has(row.id)}));
-    if(kind==='task'){
-        const done=taskProgress(data.visits,month).filter(x=>x.complete).slice(0,3);
-        return done.length?done.map(task=>({scene:'culture/historic_street_v1',caption:task.reward,note:task.label})):[{scene:'culture/historic_street_v1',caption:'本月還沒有完成任務',note:''}];
-    }
-    if(kind==='city')return [{scene:'nature/urban_park_v2',caption:'我的小城市',note:''}];
-    if(kind==='journal'){
-        const where=entry?stationById(entry.station)?.name:'';
-        return [{scene:'nature/riverside_v1',photo:true,caption:where||'照片日誌',note:shortDate(entry?.date)}];
-    }
-    return [];
-}
-export async function drawShare(canvas,kind,format,data,stationId,privatePhoto,entry) {
-    canvas.width=1080;canvas.height=format==='story'?1920:1080;
-    const catalog=kind==='city'?await loadPlaceData().catch(()=>null):null;
-    const objects=kind==='city'?cityObjects(data,catalog):[];
-    const {desc,count,frames,headline,lines}=shareContent(kind,data,stationId,entry,objects);
-    await renderTestShare(canvas,kind,shareKinds.find(([id])=>id===kind)[1],desc,count,objects,privatePhoto,{stationId,day:localDay(),role:data.profile?.role,frames,headline,lines});
+export const shareKinds=Object.entries(KIND_TITLES);
+const STICKERS=[['postmark','郵戳'],['vase','陶瓶'],['train','小火車'],['sign','站牌']];
+
+function png(canvas){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('無法輸出圖片')),'image/png'));}
+// The user's own photo, kept large enough for a 1080 px card; it never leaves the device unless exported.
+async function cardPhoto(file){
+    if(!file?.size)return null;
+    if(file.size>15_000_000||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('請選擇 15 MB 內的 JPG、PNG 或 WebP');
+    const url=URL.createObjectURL(file);
+    try{
+        const img=new Image();img.src=url;await img.decode();
+        const scale=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
+        const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        return c.toDataURL('image/jpeg',.88);
+    }finally{URL.revokeObjectURL(url);}
 }
 
-function png(canvas) {return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('無法輸出圖片')),'image/png'));}
-export function share(parent,ctx) {
-    // Mockup 4-8: dark studio with theme pills, a large preview, four tool tiles and two exports.
+// Share studio: the card is a stack of separate layers (art, photos, stickers, text).
+// Generated text comes from the user's records; photos and extra text are added by the user.
+export function share(parent,ctx){
+    const state=ctx.ui.card??={template:'route',format:'story',kind:ctx.ui.shareTheme??'month',station:'yingge',edits:{},added:[],selected:null};
+    if(ctx.ui.shareTheme&&state.kind!==ctx.ui.shareTheme){state.kind=ctx.ui.shareTheme;}
+    const entry=ctx.data.entries.find(row=>row.id===ctx.ui.shareEntry);
+    const images=new Map();
+    let card=null,layers=[];
+
     const studio=node('section',null,parent,'share-studio');
     studio.setAttribute('aria-label','分享工作室');
     const pills=node('div',null,studio,'share-studio-pills');
-    pills.setAttribute('role','group');pills.setAttribute('aria-label','紀念卡主題');
+    pills.setAttribute('role','group');pills.setAttribute('aria-label','版型');
     const preview=node('div',null,studio,'share-preview');
-    const canvas=node('canvas',null,preview,'node-share-canvas');canvas.setAttribute('aria-label','分享圖片預覽');
+    const canvas=node('canvas',null,preview,'node-share-canvas');
+    canvas.setAttribute('role','img');canvas.style.touchAction='none';
+    const hint=node('p','點選文字、照片或貼紙後可直接拖動位置。',studio,'share-studio-status');
     const status=node('p',null,studio,'share-studio-status');status.setAttribute('role','status');
     const toolRow=node('div',null,studio,'share-studio-tools');
     const sheets=node('div',null,parent,'share-studio-sheets');
+
+    // ---- 版型 sheet
     const layout=sheetRow(sheets,'版型',{key:'share-layout'});layout.row.hidden=true;
-    const fields=node('div',null,layout,'node-form');
-    const type=field(fields,'圖片主題','shareKind',{options:shareKinds,value:ctx.ui.shareTheme??'station'});
-    const format=field(fields,'圖片尺寸','shareFormat',{options:[['story','限時動態 1080 × 1920'],['square','正方形 1080 × 1080']],value:'story'});
-    const sticker=sheetRow(sheets,'印章貼紙',{key:'share-sticker'});sticker.row.hidden=true;
-    const station=field(node('div',null,sticker,'node-form'),'卡片上的站點印章','shareStation',{options:stations.map(s=>[s.id,s.name]),value:'yingge'});
+    const lf=node('div',null,layout,'node-form');
+    const tpl=field(lf,'版型','cardTemplate',{options:TEMPLATES,value:state.template});
+    const size=field(lf,'圖片尺寸','cardFormat',{options:[['story','限時動態 1080 × 1920'],['square','正方形 1080 × 1080']],value:state.format});
+    const kind=field(lf,'主題','cardKind',{options:shareKinds,value:state.kind});
+    const station=field(lf,'主角站點','cardStation',{options:stations.map(s=>[s.id,s.name]),value:state.station});
+    action(layout,'還原這個版型的排版與文字',()=>{state.edits={};state.added=[];state.selected=null;rebuild();},'node-text');
+    for(const [el,key] of [[tpl,'template'],[size,'format'],[kind,'kind'],[station,'station']])
+        el.addEventListener('change',()=>{state[key]=el.value;if(key==='template'||key==='format'){state.edits={};state.added=[];}state.selected=null;rebuild();});
+
+    // ---- 照片 sheet: every photo slot can take the user's own picture.
     const photo=sheetRow(sheets,'照片',{key:'share-photo'});photo.row.hidden=true;
-    const selected=ctx.data.entries.find(row=>row.id===ctx.ui.shareEntry);
-    const privatePhoto=selected?.photo;
-    node('p',privatePhoto?'已選取一張日誌照片。照片只會用在「照片日誌紀念卡」主題，且需要你同意。':'目前沒有選取照片。可從日誌挑一張照片再回來製作。',photo,'node-note');
-    const consent=field(node('div',null,photo,'node-form'),'同意將所選照片放入公開分享圖片','photoConsent',{type:'checkbox'});
-    action(photo,privatePhoto?'改用照片日誌主題':'前往日誌選照片',()=>{
-        if(!privatePhoto){ctx.go('local-journal');return;}
-        type.value='journal';type.sync?.();type.dispatchEvent(new Event('change'));photo.sheet.close();
-    });
+    node('p','每個照片格都能換成你自己的照片。照片只存在這台裝置，只有輸出的圖片會包含它。',photo,'node-note');
+    const photoList=node('div',null,photo,'card-slot-list');
+    // ---- 貼紙 sheet
+    const sticker=sheetRow(sheets,'貼紙',{key:'share-sticker'});sticker.row.hidden=true;
+    const stickerList=node('div',null,sticker,'card-slot-list');
+    const addRow=node('div',null,sticker,'card-add-row');
+    node('p','加入貼紙',addRow,'node-note');
+    for(const [name,label] of STICKERS)action(addRow,label,()=>{
+        const id='add-'+name+'-'+Date.now().toString(36);
+        state.added.push({id,group:'sticker',type:'doodle',name,x:540,y:card.height/2,s:120,rot:-.08,color:'#1c1a24',movable:true,label});
+        state.selected=id;refresh();fillSheets();
+    },'node-chip');
+    action(addRow,'旅伴',()=>{
+        const id='add-buddy-'+Date.now().toString(36);
+        state.added.push({id,group:'sticker',type:'sticker',src:'assets/characters/'+(ctx.data.profile.role||'green_explorer')+'/wave.png',x:540,y:card.height/2,w:200,h:200,rot:0,movable:true,label:'旅伴'});
+        state.selected=id;refresh();fillSheets();
+    },'node-chip');
+    // ---- 文字 sheet
     const words=sheetRow(sheets,'文字',{key:'share-words'});words.row.hidden=true;
-    node('p','紀念卡上的文字來自你的紀錄（站點、日期、筆數），不會自動編寫。想加上自己的話，可以到限時動態編輯器新增文字圖層。',words,'node-note');
-    action(words,'開啟限時動態編輯器',()=>ctx.go('local-story'));
-    for(const [icon,label,sheet] of [['layout','版型',layout],['photo','照片',photo],['sticker','貼紙',sticker],['text','文字',words]]){
-        const tile=action(toolRow,'',()=>sheet.row.click(),'share-studio-tool');
-        tile.innerHTML=uiIcon(icon)+'<span>'+label+'</span>';
-        tile.setAttribute('aria-haspopup','dialog');
-    }
-    const quick=[['month','本月'],['today','今日'],['station','站點']];
-    const pillButtons=quick.map(([id,label])=>{
-        const button=action(pills,label,()=>{type.value=id;type.sync?.();type.dispatchEvent(new Event('change'));},'share-studio-pill');
-        button.dataset.kind=id;return button;
+    node('p','卡片上的文字都是獨立圖層，可以改寫、隱藏或新增。自動文字只來自你的紀錄。',words,'node-note');
+    const textList=node('div',null,words,'card-slot-list');
+    action(words,'新增一段文字',()=>{
+        const id='add-text-'+Date.now().toString(36);
+        state.added.push({id,group:'text',type:'text',text:'',x:540,y:card.height/2,size:56,weight:900,color:'#1c1a24',align:'center',font:'sans',rot:-.03,movable:true});
+        state.selected=id;fillSheets();
+        setTimeout(()=>textList.querySelector('[data-layer="'+id+'"] input')?.focus());
     });
-    const morePill=action(pills,'更多',()=>layout.row.click(),'share-studio-pill');
+
+    for(const [icon,label,sheet] of [['layout','版型',layout],['photo','照片',photo],['sticker','貼紙',sticker],['text','文字',words]]){
+        const tile=action(toolRow,'',()=>{fillSheets();sheet.row.click();},'share-studio-tool');
+        tile.innerHTML=uiIcon(icon)+'<span>'+label+'</span>';tile.setAttribute('aria-haspopup','dialog');
+    }
+    const pillButtons=TEMPLATES.map(([id,label])=>{
+        const b=action(pills,label,()=>{if(state.template===id)return;state.template=id;tpl.value=id;state.edits={};state.added=[];state.selected=null;rebuild();},'share-studio-pill');
+        b.dataset.template=id;return b;
+    });
+    action(pills,'更多',()=>layout.row.click(),'share-studio-pill');
+
     const exports=node('div',null,studio,'share-studio-actions');
-    let blob = null;
-    let revision = 0;
-    const native = action(exports,'',async()=>{
-        if(!blob)return;
+    let blob=null;
+    const native=action(exports,'',async()=>{
+        const file=await exportFile();if(!file)return;
         try{
-            if(window.nodeNative){
-                await window.nodeNative.shareFile(blob,'node-share.png','節點探索紀念');
-                return;
-            }
-            const file=new File([blob],'node-share.png',{type:'image/png'});
-            if(!navigator.canShare?.({files:[file]})){status.textContent='此裝置不支援檔案分享，請使用儲存。';return;}
-            await navigator.share({files:[file],title:'節點探索紀念'});
+            if(window.nodeNative){await window.nodeNative.shareFile(file,'node-share.png','節點探索紀念');return;}
+            const shared=new File([file],'node-share.png',{type:'image/png'});
+            if(!navigator.canShare?.({files:[shared]})){status.textContent='此裝置不支援檔案分享，請使用儲存。';return;}
+            await navigator.share({files:[shared],title:'節點探索紀念'});
         }catch(error){status.textContent=error.name==='AbortError'?'已取消分享。':'分享未完成，可改用儲存。';}
     },'share-studio-ig');
-    native.innerHTML=uiIcon('instagram')+'<span>Instagram</span>';
-    native.setAttribute('aria-label','透過裝置分享到 Instagram 或其他 App');
-    const save = action(exports,'',async()=>{
-        if(!blob)return;
+    native.innerHTML=uiIcon('instagram')+'<span>Instagram</span>';native.setAttribute('aria-label','透過裝置分享到 Instagram 或其他 App');
+    const save=action(exports,'',async()=>{
+        const file=await exportFile();if(!file)return;
         try{
-            if(window.nodeNative)await window.nodeNative.shareFile(blob,'node-'+type.value+'.png','儲存節點紀念卡');
-            else download(blob,'node-'+type.value+'.png');
-            status.textContent='PNG 已產生。';
+            if(window.nodeNative)await window.nodeNative.shareFile(file,'node-card.png','儲存節點紀念卡');
+            else download(file,'node-card.png');
+            status.textContent='PNG 已產生（'+card.width+' × '+card.height+'）。';
         }catch{status.textContent='未完成儲存。';}
     },'share-studio-save');
-    save.innerHTML=uiIcon('save')+'<span>儲存</span>';
-    save.setAttribute('aria-label','儲存 PNG');
+    save.innerHTML=uiIcon('save')+'<span>儲存</span>';save.setAttribute('aria-label','儲存 PNG');
     linkRow(parent,'製作 IG 限動：我的探索路徑','可加入文字、貼紙與照片圖層',()=>ctx.go('local-story'),'share-story-link');
-    async function update(){
-        const token=++revision;
-        blob=null;
-        save.disabled=native.disabled=true;
-        ctx.ui.shareTheme=type.value;
-        for(const button of pillButtons)button.setAttribute('aria-pressed',String(button.dataset.kind===type.value));
-        morePill.setAttribute('aria-pressed',String(!quick.some(([id])=>id===type.value)));
-        preview.classList.toggle('is-square',format.value==='square');
-        status.textContent='正在準備圖片…';
+
+    function current(){return applyEdits(card.layers,state.edits,state.added);}
+    function edit(id,patch){state.edits[id]={...(state.edits[id]??{}),...patch};const added=state.added.find(l=>l.id===id);if(added)Object.assign(added,patch);}
+    async function paint({selection=true}={}){
+        layers=current();
+        await loadImages(layers,images);
+        canvas.width=card.width;canvas.height=card.height;
+        drawLayers(canvas.getContext('2d'),card,layers,images,{selected:selection?state.selected:null});
+        const userPhotos=layers.some(l=>l.type==='image'&&l.user&&!l.hidden);
+        status.textContent=card.width+' × '+card.height+'・'+(userPhotos?'輸出會包含你選的照片，請確認沒有敏感資訊。':'不包含私人照片、行事曆或即時位置。');
+        canvas.setAttribute('aria-label','紀念卡預覽，'+layers.filter(l=>l.type==='text'&&l.text&&!l.hidden).map(l=>l.text).join('，'));
+    }
+    let frame=0;
+    function refresh(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;paint();});}
+    async function exportFile(){
         try{
-            consent.parentElement.hidden=type.value!=='journal';
-            const frame=document.createElement('canvas');
-            await drawShare(frame,type.value,format.value,ctx.data,station.value,consent.checked?privatePhoto:null,selected);
-            const result=await png(frame);
-            if(token===revision){
-                canvas.width=frame.width;canvas.height=frame.height;
-                canvas.getContext('2d').drawImage(frame,0,0);
-                blob=result;
-                save.disabled=native.disabled=false;
-                const size=format.value==='story'?'1080 × 1920':'1080 × 1080';
-                status.textContent=size+'・'+(type.value==='journal'&&consent.checked&&privatePhoto?'輸出包含你選取的照片，請確認照片中無敏感資訊。':'不包含照片、私人行事曆或即時位置。');
-            }
-        }catch{
-            if(token===revision)status.textContent='圖片輸出失敗，請切換尺寸再試。';
+            const out=document.createElement('canvas');out.width=card.width;out.height=card.height;
+            await loadImages(layers,images);
+            drawLayers(out.getContext('2d'),card,current(),images,{selected:null});
+            return blob=await png(out);
+        }catch{status.textContent='圖片輸出失敗，請再試一次。';return null;}
+    }
+    function rebuild(){
+        card=buildCard({template:state.template,format:state.format,kind:state.kind,data:ctx.data,day:localDay(),stationId:state.station,role:ctx.data.profile.role});
+        for(const b of pillButtons)b.setAttribute('aria-pressed',String(b.dataset.template===state.template));
+        preview.classList.toggle('is-square',state.format==='square');
+        paint();
+    }
+    function fillSheets(){
+        const all=current();
+        photoList.replaceChildren();
+        for(const layer of all.filter(l=>l.type==='image')){
+            const row=node('div',null,photoList,'card-slot');
+            const thumb=node('img',null,row,'card-slot-thumb');thumb.src=layer.src;thumb.alt='';
+            node('strong',layer.label||'照片',row);
+            const pick=node('label',null,row,'node-chip card-file');
+            node('span',layer.user?'換一張':'用我的照片',pick);
+            const input=node('input',null,pick);input.type='file';input.accept='image/jpeg,image/png,image/webp';
+            input.addEventListener('change',async()=>{
+                try{const src=await cardPhoto(input.files[0]);if(src){edit(layer.id,{src,user:true,dim:false});await paint();fillSheets();}}
+                catch(error){status.textContent=error.message;}
+            });
+            if(entry?.photo&&!layer.user)action(row,'用日誌照片',async()=>{edit(layer.id,{src:entry.photo,user:true,dim:false});await paint();fillSheets();},'node-chip');
+            if(layer.user)action(row,'還原插畫',async()=>{const e=state.edits[layer.id];delete e.src;delete e.user;delete e.dim;await paint();fillSheets();},'node-chip');
+            hideToggle(row,layer);
+        }
+        stickerList.replaceChildren();
+        for(const layer of all.filter(l=>l.group==='sticker')){
+            const row=node('div',null,stickerList,'card-slot');
+            node('strong',layer.label||'貼紙',row);
+            hideToggle(row,layer);
+            if(layer.id.startsWith('add-'))action(row,'移除',()=>{state.added=state.added.filter(l=>l.id!==layer.id);refresh();fillSheets();},'node-chip');
+        }
+        textList.replaceChildren();
+        for(const layer of all.filter(l=>l.type==='text')){
+            const row=node('div',null,textList,'card-slot card-text-slot');row.dataset.layer=layer.id;
+            const input=node('input',null,row);input.value=layer.text??'';input.placeholder='輸入文字';input.setAttribute('aria-label','文字圖層');
+            input.addEventListener('input',()=>{edit(layer.id,{text:input.value});state.selected=layer.id;refresh();});
+            hideToggle(row,layer);
+            if(layer.id.startsWith('add-'))action(row,'移除',()=>{state.added=state.added.filter(l=>l.id!==layer.id);refresh();fillSheets();},'node-chip');
         }
     }
-    [type,format,station].forEach(el=>el.addEventListener('change',update));
-    consent.addEventListener('change',update);
-    update();
+    function hideToggle(row,layer){
+        const b=action(row,layer.hidden?'顯示':'隱藏',()=>{edit(layer.id,{hidden:!layer.hidden});layer.hidden=!layer.hidden;b.textContent=layer.hidden?'顯示':'隱藏';refresh();},'node-chip');
+    }
+    // Drag any movable layer directly on the preview.
+    let drag=null;
+    const point=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*card.width/r.width,(e.clientY-r.top)*card.height/r.height];};
+    canvas.addEventListener('pointerdown',e=>{
+        const [x,y]=point(e);const c=canvas.getContext('2d');
+        const hit=[...layers].reverse().find(l=>l.movable&&!l.hidden&&(l.type!=='text'||l.text)&&(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h)(layerBox(c,l)));
+        state.selected=hit?.id??null;
+        if(hit){drag={id:hit.id,dx:x-hit.x,dy:y-hit.y};canvas.setPointerCapture(e.pointerId);}
+        refresh();
+    });
+    canvas.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=point(e);edit(drag.id,{x:x-drag.dx,y:y-drag.dy});refresh();});
+    const end=()=>{drag=null;};
+    canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);
+    rebuild();
 }
