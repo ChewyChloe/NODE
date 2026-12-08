@@ -72,3 +72,10 @@ test('OCR text generates only an unselected single dated draft',()=>{
     assert.equal(draft.location,'陶博館');assert.equal(draft.selected,false);
     assert.equal(suggestScheduleText(input+'\n2026/12/04'),null);
 });
+
+test('budget and walking use whole-trip totals; any missing piece is unknown',async()=>{
+    const {tripTotals}=await import('../src/core/recommendation.js');
+    assert.deepEqual(tripTotals({price:100,metrics:{fare:62,walkMeters:840}}),{cost:162,walk:840});
+    assert.deepEqual(tripTotals({price:undefined,metrics:{fare:62,walkMeters:null}}),{cost:null,walk:null});
+    assert.deepEqual(tripTotals({price:0,metrics:{fare:null,walkMeters:0}}),{cost:null,walk:0});
+});

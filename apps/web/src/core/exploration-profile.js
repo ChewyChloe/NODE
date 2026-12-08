@@ -51,8 +51,7 @@ export function explorationAtlas(parent,ctx){
     field(form,'站點','station',{options:stations.map(s=>[s.id,s.name]),value:stations[0].id});
     field(form,'日期','date',{type:'date',required:true,value:localDay()});
     field(form,'探索層級','level',{options:Object.entries(explorationLevels),value:'pass'});finish();
-    const badges=sheetRow(parent,'印章徽章進度',{subtitle:'依規則核對的累積次數'});
-    node('p','自述紀錄不會解鎖徽章。',badges,'node-note');
+    const badges=sheetRow(parent,'印章徽章進度',{});
     for(const id of Object.keys(badgeRules)){
         const progress=badgeProgress(ctx.data,id,localDay());
         if(progress.status==='HIDDEN')continue;

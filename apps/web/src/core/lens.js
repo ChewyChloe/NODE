@@ -138,9 +138,9 @@ export function lens(parent,ctx){
         if(selected&&!state.demo&&['live','scheduled'].includes(result.source)&&selected.leaveBy>Date.now()){
             const seen=verifiedVisits(ctx.data);
             if(!seen.some(row=>row.station===selected.station)){
-                node('p','順路任務 · 首次探索這一站。可依上方的最晚離開時間安排。',panel,'node-note');
+                node('p','順路任務 · 首次探索這一站',panel,'node-note');
             }else if(!seen.some(row=>row.place===selected.id)){
-                node('p','順路任務 · 探索新的地方。可依上方的最晚離開時間安排。',panel,'node-note');
+                node('p','順路任務 · 探索新的地方',panel,'node-note');
             }
         }
         if(selected)action(panel,'看探索路線',()=>ctx.go('core-lens-route'));

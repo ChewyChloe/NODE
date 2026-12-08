@@ -42,7 +42,7 @@ export function recommendationPage(parent,ctx){
         ui.demo=!ui.demo;ui.skip=[];ui.recent=[];ui.random=null;ctx.redraw();
     });
     action(tools,'回到時間透鏡',()=>ctx.go('core-lens'),'node-text');
-    node('p',ui.demo?'示意班表及熟悉地點，不能作為出行建議。':'僅使用時間透鏡或規劃引擎的可行結果。',parent,'node-note');
+    node('p',ui.demo?'示意班表及熟悉地點，不能作為出行建議。':'',parent,'node-note');
     const label=value=>value<34?'熟悉日常':value<67?'半陌生探索':'完全陌生';
     const controls=node('div',null,parent,'core-controls');
     range(controls,'探索陌生程度',ui.novelty,{min:0,max:100},label,value=>{ui.novelty=value;ui.random=null;refresh();});
@@ -106,7 +106,7 @@ export function recommendationPage(parent,ctx){
     }
     refresh();
     loadPlaceData().then(value=>{if(output.isConnected){catalog=value;refresh();}}).catch(()=>{});
-    const section=sheetRow(parent,'長期推薦偏好',{subtitle:'類別、飲食、交通與預算'});
+    const section=sheetRow(parent,'長期推薦偏好',{});
     const {form,finish}=formFor(section,'儲存推薦偏好',values=>{
         const optional=name=>tierValue(name,values.get(name))??null;
         const next={category:values.getAll('category'),food:values.get('food'),transport:values.get('transport'),
@@ -131,10 +131,8 @@ export function recommendationPage(parent,ctx){
 }
 // Price and walking levels shown like a delivery app; each level is a fixed cap the engine filters on.
 export const tiers={
-    budget:{label:'預算',options:[['','不限',null],['1','$',150],['2','$$',400],['3','$$$',800],['4','$$$$',1500]],
-        hint:'$ 約 150 元內・$$ 400 元內・$$$ 800 元內・$$$$ 1500 元內（車資加景點費用）'},
-    walkMeters:{label:'步行',options:[['','不限',null],['1','輕鬆',500],['2','中等',1500],['3','困難',3000]],
-        hint:'輕鬆 500 公尺內・中等 1.5 公里內・困難 3 公里內'}
+    budget:{label:'預算',options:[['','不限',null],['1','$',150],['2','$$',400],['3','$$$',800],['4','$$$$',1500]],},
+    walkMeters:{label:'步行',options:[['','不限',null],['1','輕鬆',500],['2','中等',1500],['3','困難',3000]],}
 };
 export const tierValue=(key,id)=>tiers[key].options.find(([value])=>value===id)?.[2]??undefined;
 /** The smallest level that still covers a saved amount, so older numeric settings keep working. */
@@ -144,7 +142,6 @@ export function tierId(key,amount){
 }
 function tierPicker(parent,key,amount){
     const input=capsuleField(parent,tiers[key].label,tiers[key].options.map(([id,title])=>[id,title]),tierId(key,amount));
-    node('p',tiers[key].hint,parent,'node-note');
     return input;
 }
 const tierName=(key,amount)=>tiers[key].options.find(([id])=>id===tierId(key,amount))?.[1]??'不限';

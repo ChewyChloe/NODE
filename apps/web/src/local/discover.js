@@ -83,7 +83,6 @@ export function checkin(parent,ctx) {
     const choose=field(controls,'選擇站點','station',{options:stationOptions,value:ctx.ui.checkStation??'yingge'});
     const linked=ctx.data.journeys.find(row=>row.id===ctx.ui.checkinJourney);
     if(linked){
-        node('p','打卡將連結至這趟旅程。',controls,'node-note');
         action(controls,'改為獨立打卡',()=>{ctx.ui.checkinJourney=null;ctx.redraw();},'node-text');
     }
     const spot=field(controls,'打卡地點','check-place',{options:[['','車站']],value:''});
@@ -186,7 +185,7 @@ function plot(parent,records) {
         title.setAttribute('text-anchor','middle');title.setAttribute('font-size','15');
         svg.append(pin,title);
     }
-    node('p','站點資料 © OpenStreetMap contributors。粉色表示已定位打卡。',parent,'node-note');
+    node('p','站點資料 © OpenStreetMap contributors',parent,'node-note');
 }
 export function history(parent,ctx) {
     plot(parent,ctx.data.visits);
@@ -208,7 +207,6 @@ export function tasks(parent,ctx) {
     const period=localDay().slice(0,7);
     const rules=taskProgress(ctx.data.visits,period);
     if(ctx.data.profile.goal)card(parent,'你的探索目標',ctx.data.profile.goal,'pink');
-    node('p','有空再完成就好。行程或交通不確定時，先照顧原定計畫。',parent,'node-note');
     for(const rule of rules){
         const item=card(parent,rule.label,`${rule.period==='monthly'?'每月重算':'一次限定'} · ${rule.reward}`,rule.complete?'lime':'purple');
         const progress=node('progress',null,item);
@@ -258,7 +256,6 @@ export function tasks(parent,ctx) {
     field(form,'探索站點','station',{options:stationOptions,value:'yingge'});
     field(form,'對應景點或路線','place',{options:placeOptions,value:''});
     finish();
-    node('p','每月任務依紀錄日期重算，歷史紀錄仍可查閱。',parent,'node-note');
     const months=[...new Set(ctx.data.visits.map(v=>v.date.slice(0,7)))].reverse();
     if(months.length) {
         const {form,finish}=formFor(parent,'查詢任務歷史',values=>{ctx.ui.taskMonth=values.get('month');ctx.redraw();});
@@ -286,7 +283,7 @@ function renderFavorites(parent,ctx,catalog) {
         .map(item=>({id:item.place,name:item.place,type:'地方'}))];
     if(!ctx.data.favorites.length)statePanel(parent,{type:'empty_favorites',actions:[{label:'瀏覽探索地點',run:()=>ctx.go('explore')}]});
     const savedSection=node('section',null,parent,'favorites-saved');
-    const more=sheetRow(parent,'瀏覽其他地方',{className:'favorites-discover',subtitle:'加入想去的地方'});
+    const more=sheetRow(parent,'瀏覽其他地方',{className:'favorites-discover'});
     for(const p of rows){
         const item=ctx.data.favorites.find(v=>v.place===p.id);
         const tile=card(item?savedSection:more,p.name,p.type+' · '+(item?(item.status==='wish'?'想去':'已去過（手動）'):'未收藏'),'purple');
@@ -325,7 +322,6 @@ export function journal(parent,ctx) {
     let journalPlaces=places;
     node('h3','我的繪本',parent);
     const comparison=ctx.ui.historyPair;
-    if(comparison)node('p','將已核對的今昔來源加入新頁。',parent,'node-note');
     const included=(ctx.data.profile.bookPages??[]).map(id=>ctx.data.entries.find(row=>row.id===id)).filter(Boolean);
     if(!included.length)card(parent,'繪本還是空的','繪本由日誌頁組成。在下方寫第一篇日誌，保留「同時加入繪本」的勾選，就會出現在這裡。','cream');
     if(included.length){
@@ -443,7 +439,6 @@ export function memoryWall(parent,ctx){
         return;
     }
     const placeId=ctx.ui.memoryPlace;
-    node('p','地方心得預設私人。這裡可以預覽投稿，所有操作都留在本機。',parent,'node-note');
     for(const entry of ctx.data.entries.filter(row=>row.place&&(!placeId||row.place===placeId))){
         const panel=card(parent,placeById(entry.place)?.name??stationById(entry.station)?.name,entry.date+' · '+(entry.memory?.status==='pending'?'待審草稿':'私人日誌'),'cream');
         node('p',entry.text,panel);

@@ -39,7 +39,7 @@ export function activityFilters(parent,ctx,items,feed){
     const resultsHead=node('h3','沿線活動',parent,'activity-list-heading');
     parent.insertBefore(resultsHead,result);
     const filters={};
-    const encounters=sheetRow(parent,'地方偶遇',{className:'activity-encounters',subtitle:'核對通勤與停留時間'});
+    const encounters=sheetRow(parent,'地方偶遇',{className:'activity-encounters'});
     parent.insertBefore(encounters.row,resultsHead);parent.insertBefore(encounters.sheet,resultsHead);
     const chips=[['全部','',''],['展覽','展覽',''],['市集','市集',''],['音樂','音樂節',''],['免費','','免費']]
         .map(([label,category,price])=>{
@@ -130,7 +130,6 @@ export function activityFilters(parent,ctx,items,feed){
             node('p',({open:'來源時段涵蓋目前時間',upcoming:'尚未開始',unknown:'時段未確認'})[status]??'需重新核對',copy,'activity-status');
             if(item.admission)node('p','入場方式：'+({free:'免費入場',door:'現場購票',registration:'提前報名',reservation:'須預約',soldout:'額滿'})[item.admission],copy,'node-note');
             const detail=sheetRow(copy,'活動詳情與來源',{className:'activity-item-detail',key:'activity-detail-'+item.id});
-            node('p','縮圖為地方情境插畫',detail,'node-note');
             if(item.checkedAt)node('p','資料更新 '+item.checkedAt,detail,'node-note');
             const url=node('a','官方資料來源',detail,'node-text');url.href=item.originalSource??item.source??feed.sourceURL;
             const chosen=ctx.data.activityFavorites.includes(item.id);
@@ -248,7 +247,7 @@ export function announcementDrafts(parent,ctx){
         }));
     });
     field(form,'來源網址（選填）','source',{type:'url'});
-    node('p','隱私：僅存目前裝置。草稿在正式投稿前須經審查。',form,'node-note');
+    node('p','僅存本機',form,'node-note');
     finish();
     for(const item of ctx.data.announcementDrafts){
         const tile=card(parent,item.title,item.confirmed?'已由本人核對・僅供本機參考':'未核對・僅本人可見','cream');

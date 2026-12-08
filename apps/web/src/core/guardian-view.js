@@ -15,7 +15,7 @@ export function guardianPanel(parent,ctx,journey,event) {
     const label=node('h3','行程守護',panel);
     const status=node('p','請核對目前所在站點後更新交通。',panel,'guardian-status');
     status.setAttribute('role','status');
-    const source=node('p','只在此畫面位於前景時更新。',panel,'node-note');
+    const source=node('p','App 需保持開啟才會更新',panel,'node-note');
     const remaining=node('p',null,panel,'guardian-remaining');
     const actions=node('div',null,panel,'core-segments');
     const needsLocation=['commuting','exploring','paused','warning','replanning'].includes(journey.status);

@@ -130,7 +130,7 @@ app.addEventListener('click',event=>{
   case 'profile': go('local-avatar');break;
   case 'passport': go('passport');break;
   case 'notifications':show('通知',local.notifications());break;
-  case 'conditions':show('為什麼顯示「待確認」？','即時交通與天氣的來源目前沒有提供可核對的資料，可能是服務尚未連線，不是你的操作問題。節點不會把沒核對過的班次或天氣當成真的。搭車前請查臺鐵、高鐵或公車的官方資訊；也可以到「行程設定」用示意行程練習。');break;
+  case 'conditions':show('為什麼顯示「待確認」？','即時交通與天氣暫無資料。搭車前請查官方資訊。');break;
   case 'schedule':go('local-calendar');break;
   case 'stat-pin': go('local-passport');break;
   case 'stat-task': case 'stat-star': go('local-tasks');break;

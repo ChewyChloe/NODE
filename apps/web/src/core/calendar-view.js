@@ -108,8 +108,8 @@ export function calendarImport(parent,ctx){
             ctx.ui.announcementText=text.value.trim().slice(0,3000);
             ctx.go('local-announcement');
         },'node-text');
-        const weekly=sheetRow(parent,'整理課表',{subtitle:'把課表欄位整理成每週草稿'});
-        node('p','請先核對星期欄與跨節時間，每行整理為「週一 09:00–11:00 課程｜教室」。',weekly,'node-note');
+        const weekly=sheetRow(parent,'整理課表',{});
+        node('p','格式：週一 09:00–11:00 課程｜教室',weekly,'node-note');
         const monday=field(weekly,'課表首週星期一','firstMonday',{type:'date'});
         action(weekly,'建立每週待核對列',()=>{
             const result=timetableDrafts(text.value,monday.value);

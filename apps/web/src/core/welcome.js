@@ -32,8 +32,8 @@ export function welcome(parent,ctx){
             },message))ctx.ui.welcomeStep=1;
         });
         field(form,'旅伴','role',{options:Object.entries(roleNames),value:profile.role});
-        field(form,'常用出發地','origin',{value:profile.origin,hint:'例如：臺北車站。不通勤可留空。'});
-        field(form,'常用目的地','destination',{value:profile.destination,hint:'例如：國立中央大學'});
+        field(form,'常用出發地','origin',{value:profile.origin});
+        field(form,'常用目的地','destination',{value:profile.destination});
         field(form,'通常幾點出發','time',{type:'time',value:'08:00'});
         const week=node('fieldset',null,form,'node-checks');
         node('legend','通勤星期',week);
@@ -43,10 +43,8 @@ export function welcome(parent,ctx){
         const group=node('fieldset',null,form,'node-checks');
         node('legend','探索興趣',group);
         for(const value of interests)field(group,value,'interest',{type:'checkbox',value:profile.interests.includes(value)}).value=value;
-        field(form,'轉乘多留時間','buffer',{options:[0,5,10,15,20].map(n=>[String(n),n+' 分鐘']),value:String(profile.buffer),
-            hint:'換車時預留的時間，避免一誤點就錯過下一班。'});
-        field(form,'提早到達','early',{options:[...new Set([0,5,10,15,30,60,profile.early??0])].sort((a,b)=>a-b).map(n=>[String(n),n+' 分鐘']),value:String(profile.early??0),
-            hint:'希望比行程開始時間早幾分鐘到。'});
+        field(form,'轉乘多留時間','buffer',{options:[0,5,10,15,20].map(n=>[String(n),n+' 分鐘']),value:String(profile.buffer),});
+        field(form,'提早到達','early',{options:[...new Set([0,5,10,15,30,60,profile.early??0])].sort((a,b)=>a-b).map(n=>[String(n),n+' 分鐘']),value:String(profile.early??0),});
         finish();
     }else{
         card(parent,'安排下一個行程','新增行程後，首頁會顯示下一件事與目前的空檔。','purple');

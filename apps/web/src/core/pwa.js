@@ -13,7 +13,7 @@ export function registerPwa(){
 }
 export function appInstall(parent){
     if(window.nodeNative){
-        node('p','已安裝節點。交通守護需在前景重新核對，鎖定後可測試裝置本機通知。',parent,'node-note');
+        node('p','已安裝節點',parent,'node-note');
         const status=node('p',null,parent,'node-note');
         status.setAttribute('role','status');
         action(parent,'15 秒後測試通知',async()=>{
@@ -23,7 +23,6 @@ export function appInstall(parent){
         });
         return;
     }
-    node('p','可從瀏覽器的安裝功能或分享選單加入主畫面。離線可查看本機資料和已快取故事，交通與天氣時效需重新確認。',parent,'node-note');
     const version=document.body.dataset.privatePreview;
     if(version){
         node('p','私人測試版 '+version,parent,'node-note');

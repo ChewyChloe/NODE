@@ -163,7 +163,7 @@ function detail(parent,ctx,row){
         const remaining=Math.max(0,Math.floor((current.leaveBy-Date.now())/60000));
         node('p',remaining?'距規劃的最晚離開時間約 '+remaining+' 分鐘':'已到規劃的最晚離開時間。請重新核對接駁。',panel);
     }
-    node('p','提醒需保持 App 在前景。下車及轉乘由你核對車次與站點。',panel,'node-note');
+    node('p','App 需保持開啟才會提醒',panel,'node-note');
     if(current.status==='replanning')action(panel,'回到手動草稿',()=>ctx.change(data=>{
         const index=data.journeys.findIndex(item=>item.id===row.id);
         data.journeys[index]=reconfirmJourney(data.journeys[index],null);

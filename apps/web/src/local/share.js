@@ -42,7 +42,7 @@ export function share(parent,ctx) {
     const privatePhoto=selected?.photo;
     const consent=field(fields,'同意將所選照片放入公開分享圖片','photoConsent',{type:'checkbox'});
     const canvas=node('canvas',null,parent,'node-share-canvas');canvas.setAttribute('aria-label','分享圖片預覽');
-    const status=node('p','輸出只包含公開站名與探索摘要。',parent,'node-note');status.setAttribute('role','status');
+    const status=node('p',null,parent,'node-note');status.setAttribute('role','status');
     let blob = null;
     let revision = 0;
     const save = action(parent,'儲存 PNG',async()=>{

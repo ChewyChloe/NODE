@@ -180,10 +180,9 @@ function renderPlaces(parent,ctx,data){
     const checks=node('div',null,panel,'corridor-checks');
     const free=field(checks,'只顯示確認免費','free',{type:'checkbox',value:preferences.free});
     const open=field(checks,'只顯示已確認開放','open',{type:'checkbox',value:preferences.open});
-    const comfort=sheetRow(panel,'探索舒適度',{className:'corridor-comfort',subtitle:'室內優先、安靜地點'});
+    const comfort=sheetRow(panel,'探索舒適度',{className:'corridor-comfort'});
     const indoor=field(comfort,'室內優先（只顯示室內）','indoor',{type:'checkbox',value:preferences.indoor});
     const quiet=field(comfort,'只顯示有安靜證據的地點','quiet',{type:'checkbox',value:preferences.quiet});
-    node('p','缺少可靠人潮資訊的地點會顯示未知。',comfort,'node-note');
     const preview=embedded?node('section',null,parent,'map-preview'):null;
     const detailSheet=embedded?node('dialog',null,parent,'corridor-sheet map-station-sheet'):null;
     if(detailSheet){
@@ -208,7 +207,7 @@ function renderPlaces(parent,ctx,data){
     taoyuanDirectory(parent,labels??parent);
     const routes=node('section',null,routeSheet??parent,'corridor-routes');
     if(!routeSheet)decorate(node('h3','路廊路線圖',routes),'pin');
-    node('p','靜態站序・可點選站點。即時班次與接駁待確認。',routes,'node-note');
+    node('p','即時班次待確認',routes,'node-note');
     const track=node('div',null,routes,'corridor-track');
     let trackedStation;
     const stationButtons=data.rail.map(stop=>{

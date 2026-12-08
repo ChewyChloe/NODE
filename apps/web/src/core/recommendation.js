@@ -27,8 +27,9 @@ export function rankExploration(result,{now=Date.now(),demo=false,preferences={}
         const canConsiderHours=candidate.openState==='confirmed'||allowScheduled&&result.source==='scheduled'&&candidate.openState==='scheduled';
         if(candidate.safety==='blocked'||!canConsiderHours||candidate.risk==='elevated')reason.push('營業或交通安全條件未通過');
         if(candidate.charity&&!preferences.community)reason.push('未開啟公益推薦');
-        if(Number.isFinite(cap)&&(!Number.isFinite(candidate.price)||candidate.price>cap))reason.push('費用未知或超出預算');
-        if(Number.isFinite(walkCap)&&(!Number.isFinite(candidate.walkMeters)||candidate.walkMeters>walkCap))reason.push('步行距離未知或超出偏好');
+        const {cost,walk}=tripTotals(candidate);
+        if(Number.isFinite(cap))reason.push(...(cost===null?['車資或門票未知']:cost>cap?['超出預算']:[]));
+        if(Number.isFinite(walkCap))reason.push(...(walk===null?['步行距離未知']:walk>walkCap?['步行超出偏好']:[]));
         const modePreference=session.transport??preferences.transport;
         if(modePreference&&modePreference!=='不限'&&!candidate.legs?.some(row=>row.mode===modePreference))reason.push('不符合指定交通方式');
         if(session.skip?.includes(id))reason.push('這次已略過');
@@ -69,4 +70,15 @@ export function rankExploration(result,{now=Date.now(),demo=false,preferences={}
         pool.unshift(...pool.splice(pool.indexOf(picked),1));
     }
     return {ranked:pool,excluded,reason:pool.length?null:'目前沒有符合所選條件的探索方案'};
+}
+
+/**
+ * Whole-trip cost and walking from the planned route: every fare on the way there and back plus the
+ * place's admission, and every routed walking leg. Any missing piece makes the total unknown (null).
+ */
+export function tripTotals(candidate){
+    const fare=candidate.metrics?.fare,admission=candidate.price;
+    const walk=candidate.metrics?.walkMeters;
+    return {cost:Number.isFinite(fare)&&Number.isFinite(admission)?fare+admission:null,
+        walk:Number.isFinite(walk)?walk:null};
 }

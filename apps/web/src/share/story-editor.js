@@ -26,8 +26,6 @@ const nextId=()=>'sticker-'+(++counter);
 export function storyEditor(parent,ctx){
     const state=ctx.ui.story??={stickers:[],images:new Map(),selected:null,period:'month',styleId:'',showText:true};
     parent.classList.add('story-page');
-    const intro=node('p','文字和數字由你的本機紀錄自動產生；可以加入照片和素材貼紙，拖曳、旋轉、縮放後輸出 1080 × 1920 圖片。',parent,'node-note');
-    intro.id='story-intro';
     const controls=node('div',null,parent,'node-form story-controls');
     const period=field(controls,'統計範圍','storyPeriod',{options:[['month','本月'],['year','今年'],['all','全部紀錄']],value:state.period});
     const style=field(controls,'探索路徑','storyStyle',{options:[['','依紀錄自動判定'],...explorationStyles.map(row=>[row.id,row.title])],value:state.styleId});
@@ -36,7 +34,7 @@ export function storyEditor(parent,ctx){
     const canvas=node('canvas',null,stage,'story-canvas');
     canvas.width=1080;canvas.height=1920;canvas.tabIndex=0;
     canvas.setAttribute('role','img');
-    canvas.setAttribute('aria-describedby','story-intro');
+    
     const status=node('p','正在載入模板…',parent,'node-note');status.setAttribute('role','status');
 
     const toolbar=node('div',null,parent,'story-toolbar');
@@ -139,7 +137,7 @@ export function storyEditor(parent,ctx){
         const selected=state.stickers.find(s=>s.id===state.selected);
         for(const button of tools)button.disabled=!selected;
         layerList.replaceChildren();
-        if(state.stickers.length)node('p','貼紙圖層（點選後可用方向鍵移動、+/- 縮放、[ ] 旋轉、Delete 刪除）',layerList,'node-note');
+        if(state.stickers.length)node('p','貼紙圖層',layerList,'node-note');
         state.stickers.slice().reverse().forEach(s=>{
             const button=action(layerList,s.label,()=>{state.selected=s.id;describe();schedule();canvas.focus();},'node-chip');
             button.setAttribute('aria-pressed',String(s.id===state.selected));
@@ -290,7 +288,7 @@ export function storyEditor(parent,ctx){
         template=loaded;
         background=await loadImage(loaded.background);
         if(document.fonts?.load)await Promise.allSettled([document.fonts.load('900 40px "Noto Sans TC"'),document.fonts.load('800 40px "Noto Sans TC"')]);
-        status.textContent='模板已載入。點選貼紙即可移動；雙指可縮放與旋轉。';
+        status.textContent='模板已載入';
         render();
     }).catch(()=>{status.textContent='模板無法載入，請稍後再試。';});
 }

@@ -60,7 +60,7 @@ export function miniCity(parent,ctx){
         const expand=ctx.data.profile.cityExpanded??[];
         const protoBody=node('div',null,content,'city-stage');
         const status=node('p',null,content,'node-note');status.setAttribute('aria-live','polite');
-        const keyboard=sheetRow(content,'以格位編輯',{className:'city-keyboard',subtitle:'用按鈕逐格擺放，不必拖曳',key:'city-keyboard'});
+        const keyboard=sheetRow(content,'以格位編輯',{className:'city-keyboard',key:'city-keyboard'});
         const cells=node('div',null,keyboard,'growth-cells');
         cells.setAttribute('aria-label','城市配置');
         if(!building)keyboard.row.hidden=true;

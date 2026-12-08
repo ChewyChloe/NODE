@@ -88,8 +88,7 @@ export function placeMap(parent,{points,walks,boundary,onSelect,extraLayers=[],t
         locate.classList.add('map-locate');locate.innerHTML=icon('locate');locate.setAttribute('aria-label','顯示我的位置');
         float.insertBefore(locate,float.lastElementChild);
         about=sheetRow(map,'地圖資料來源',{className:'map-attribution'});
-        node('p','定位只在裝置上繪出記號，不會移動圖磚請求範圍。',about,'node-note');
-    }else node('p','定位只在裝置上繪出記號，不會移動圖磚請求範圍。',map,'node-note');
+    }
     const baseAttribution=node('a','底圖：內政部國土測繪中心',map,'node-text');
     baseAttribution.href='https://wmts.nlsc.gov.tw/wmts/1.0.0/WMTSCapabilities.xml';
     const fallbackLabel=node('a','離線區界參考（2010・CC0）',map,'node-text');

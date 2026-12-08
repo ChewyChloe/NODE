@@ -221,7 +221,7 @@ function mount(root,ctx,state,data){
     function voicePicker(parent){
         const box=sheetRow(parent,'語音',{className:'ride-voice',subtitle:chosenVoice()?.name??'裝置沒有繁體中文語音',key:'ride-voice'});
         const list=voiceList();
-        if(!list.length){node('p','這台裝置目前沒有繁體中文語音。iPhone 可到「設定 > 輔助使用 > 朗讀內容 > 聲音 > 中文（台灣）」下載「增強品質」聲音；Android 可安裝 Google 文字轉語音的中文（台灣）語音。',box,'node-note');return;}
+        if(!list.length){node('p','這台裝置沒有繁體中文語音',box,'node-note');return;}
         const current=chosenVoice()?.voiceURI;
         for(const {voice,online,quality} of list){
             const row=node('div',null,box,'ride-voice-row');
@@ -229,14 +229,12 @@ function mount(root,ctx,state,data){
             pick.setAttribute('aria-pressed',String(voice.voiceURI===current));
             action(row,'試聽',()=>{storeVoice(voice.voiceURI);speak('窗外的風景，正一站一站往後退。');draw();},'node-text');
         }
-        node('p','「線上」聲音通常比較自然，但導覽文字會送到瀏覽器或系統的語音服務（例如 Google）。導覽文字只有公開的地方介紹，不含你的行程或位置。',box,'node-note');
-        node('p','iPhone 可到「設定 > 輔助使用 > 朗讀內容 > 聲音 > 中文（台灣）」下載「增強品質」或「高品質」聲音，下載後就會出現在這裡。',box,'node-note');
+        node('p','線上聲音會把導覽文字送到語音服務',box,'node-note');
     }
     window.speechSynthesis?.addEventListener('voiceschanged',()=>{if(alive()&&!speech.utterance)draw();},{signal:listeners.signal});
 
     function setup(){
         node('h3','準備上車',root,'ride-heading');
-        node('p','選好上車站和下車站，每經過一站就播放一段有來源的地方故事。',root,'node-note');
         const pair=node('div',null,root,'ride-pair');
         chooser(pair,'上車站','rideFrom',state.from,value=>{state.from=value;draw();});
         iconButton(pair,'swap','起訖對調',()=>{[state.from,state.to]=[state.to,state.from];draw();},'ride-swap',{hidden:true});
@@ -297,7 +295,7 @@ function mount(root,ctx,state,data){
             const text=section(root,'導覽文字','ride-text');
             for(const paragraph of current.text.split('\n\n'))node('p',paragraph,text);
             const source=node('a','地方原始來源',text,'node-text');source.href=current.source;source.target='_blank';source.rel='noopener noreferrer';
-            if(state.rewrite?.station===station.id)node('p','上方文字由 AI 依地方資料改寫，內容以原始來源為準。',text,'node-note');
+            if(state.rewrite?.station===station.id)node('p','AI 改寫，以原始來源為準',text,'node-note');
             const saved=ctx.data.favorites.some(item=>item.place===current.place.id);
             action(text,saved?'已收藏地方':'收藏地方',()=>{if(!saved)ctx.change(d=>d.favorites.push({id:newId(),place:current.place.id,status:'wish'}),'地方已收藏');},'node-text');
             action(text,'城市時光機',()=>{silence();ctx.ui.historyPlace=current.place.id;ctx.ui.knowledgeId=null;ctx.go('local-time');},'node-text');

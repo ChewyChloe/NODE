@@ -17,7 +17,7 @@ export function camera(parent,ctx){
     const holder=node('div',null,parent,'core-camera-frame');
     const video=node('video',null,holder);video.autoplay=true;video.muted=true;video.playsInline=true;video.hidden=true;
     const photo=node('img',null,holder);photo.alt='編輯後的照片';photo.hidden=true;
-    const status=node('p','選擇照片，或在支援相機的裝置上拍一張。',parent,'node-note');status.setAttribute('role','status');
+    const status=node('p',null,parent,'node-note');status.setAttribute('role','status');
     const row=node('div',null,parent,'core-segments');
     let stream,image,metadata,zoom=1,turns=0,request=0;
     function stop(){request++;stream?.getTracks().forEach(track=>track.stop());stream=null;video.srcObject=null;video.hidden=true;}

@@ -43,7 +43,6 @@ export function dispatchTool(call,env,confirmed=false){
     return committed instanceof Promise?committed.then(receipt):receipt(committed);
 }
 export function companionTools(parent,ctx){
-    node('p','規則式工具 · 此頁的資料留在裝置。',parent,'node-note');
     const pane=card(parent,'今天想怎麼安排？',null,'purple');
     const consent=field(pane,'允許本頁讀取個人行程、偏好和護照','allowPrivate',{type:'checkbox'});
     const picker=field(pane,'請小旅伴協助','tool',{options:Object.entries(toolSchema).map(([id,s])=>[id,s.label]),value:'itinerary'});

@@ -14,7 +14,6 @@ export async function attachWindowScene(parent,ctx,state,station){
         const manifest=await registry;
         if(!container.isConnected)return;
         parent.querySelector('.core-window')?.classList.add('has-scene-preview');
-        const copy=node('p','場景插畫示意，與真實車窗位置無關。',container,'node-note');
         const badge=state.sim?node('span','模擬情境'):null;
         const role=node('div');role.dataset.companion='';
         const button=node('button',null,role);button.type='button';button.dataset.companionTap='';
@@ -64,7 +63,6 @@ export async function attachWindowScene(parent,ctx,state,station){
             if(next)scene.preload(src(next));
         }
         drawChoices();
-        copy.dataset.mode=state.sim?'simulation':'manual';
         update();
     } catch {
         if(container.isConnected)node('p','目前無法載入場景，仍可瀏覽站序與地方故事。',container,'node-note');

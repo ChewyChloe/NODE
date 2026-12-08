@@ -31,7 +31,7 @@ export function reminderCenter(parent,ctx){
     const prefs=ctx.data.profile.reminders??{muted:false,lead:10,frequency:15};
     const row=node('div',null,parent,'core-segments');
     const pane=node('div',null,parent);
-    const notice=node('p','只在此頁前景開啟時檢查提醒。真實下車、轉乘與背景通知尚不可用。',parent,'node-note');
+    const notice=node('p','App 需保持開啟才會提醒',parent,'node-note');
     notice.setAttribute('role','status');
     action(row,'確認瀏覽器通知權限',async()=>{
         if(!globalThis.Notification){notice.textContent='此瀏覽器不支援裝置通知，可以使用頁內提醒。';return;}

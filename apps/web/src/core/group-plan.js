@@ -109,7 +109,6 @@ export function groupPlan(parent,ctx){
     }
     if(!overlap||demo||active.length!==state.participants.length)return;
     node('h3','手動估算',parent);
-    node('p','以下估計只供比較。可行性請依上方交通提案。',parent,'node-note');
     const {form:cost,finish:add}=formFor(parent,'加入集合點比較',values=>{
         const station=values.get('station');
         const activity=values.get('activity').trim();

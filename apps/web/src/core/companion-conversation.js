@@ -81,7 +81,7 @@ export function companionConversation(parent,ctx){
             const check=node('input',null,row);
             check.type='checkbox';check.checked=Boolean(state.permissions.external);
             row.append(document.createTextNode('允許將我送出的句子傳給外部模型解讀'));
-            node('p','模型只會收到你送出的句子。請勿輸入地址或其他不想傳出的資訊。',dialog,'node-note');
+            node('p','訊息會傳給 AI，請勿輸入地址',dialog,'node-note');
             check.onchange=()=>{
                 state.permissions.external=check.checked;
                 mode.textContent=check.checked?'已允許外部模型解讀訊息':'本機規則模式';
@@ -146,7 +146,7 @@ export function companionConversation(parent,ctx){
                     node('p',plan.title+'・可停 '+Math.floor(plan.visitSeconds/60)+' 分・最晚 '+time(plan.leaveBy)+' 離開',tile);
                 }
                 if(answer.result?.baseline){
-                    const comparison=sheetRow(tile,'比較抵達時間',{subtitle:'直接前往與各方案'});
+                    const comparison=sheetRow(tile,'比較抵達時間',{});
                     node('p','直接前往 '+time(answer.result.baseline.arrival),comparison);
                     for(const plan of answer.result.recommendations)node('p',plan.title+' '+time(plan.arrival),comparison);
                 }
