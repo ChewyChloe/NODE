@@ -1193,3 +1193,6 @@
 #app .city-companion .node-buddy [data-companion-name],#app .city-companion .node-speech { display:none; }
 #app .city-companion>p,#app .city-companion>button { grid-column:2;margin:4px 0 0;justify-self:start; }
 #app .city-companion>p { font-size:.82rem; }
+/* The preview leans out of the studio panel instead of sitting square in it. */
+#app .share-studio .node-share-canvas { transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.35); }
+@media (prefers-reduced-motion:reduce){ #app .share-studio .node-share-canvas { transform:none; } }

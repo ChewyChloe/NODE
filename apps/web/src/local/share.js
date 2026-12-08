@@ -19,11 +19,26 @@ function shareContent(kind,data,stationId,entry,objects) {
         station:[station.name,count.has(station.id)?'在這一站留下了足跡':'把下一站留給自己'],
         stamp:[station.name,count.has(station.id)?'已收集站點印章':'這枚印章等你來'],
         today:['今天的探索',data.visits.filter(v=>v.date===day).length+' 筆探索紀錄'],
-        month:[Number(month.slice(5))+' 月的探索',month.slice(0,4)+' 年・'+data.visits.filter(v=>v.date.startsWith(month)).length+' 筆探索紀錄'],
+        month:[month.slice(0,4)+' 年 '+Number(month.slice(5))+' 月',data.visits.filter(v=>v.date.startsWith(month)).length+' 筆探索紀錄'],
         task:['慢慢走也算前進',taskProgress(data.visits,month).filter(x=>x.complete).length+' 個已完成任務'],
         map:['沿線足跡',count.size+' 個已打卡站點'],city:['地方收藏',objects.filter(o=>o.unlocked).length+' 件已收藏'],journal:entry?.journeyId?[stationById(entry.station)?.name??'旅行回憶','留下一筆探索紀錄']:['散步相片','一張照片的旅程']
     }[kind];
-    return {desc,count,frames:shareFrames(kind,data,stationId,entry,count,day,month)};
+    const headline={station:station.name.replace('車站',''),stamp:station.name.replace('車站',''),today:'今日',month:Number(month.slice(5))+'月',
+        task:'任務',map:'沿線',city:'小城',journal:'日誌'}[kind];
+    return {desc,count,headline,lines:shareLines(kind,data,stationId,entry,count,day,month),frames:shareFrames(kind,data,stationId,entry,count,day,month)};
+}
+// Typewriter lines for the poster: date, place, how it was recorded. Only real records.
+const dotDate=date=>date?date.replaceAll('-','.'):'';
+function shareLines(kind,data,stationId,entry,count,day,month){
+    const live=data.visits.filter(v=>v.origin!=='demo').sort((a,b)=>(b.at??b.date).localeCompare(a.at??a.date));
+    const row=v=>[dotDate(v.date),placeById(v.place)?.name??stationById(v.station)?.name??'',v.origin==='device'?'定位打卡':'自行記錄'];
+    if(kind==='station'||kind==='stamp')return live.filter(v=>v.station===stationId).slice(0,6).map(row);
+    if(kind==='today')return live.filter(v=>v.date===day).slice(0,6).map(row);
+    if(kind==='month')return live.filter(v=>v.date.startsWith(month)).slice(0,6).map(row);
+    if(kind==='map')return stations.map(s=>{const last=live.find(v=>v.station===s.id&&v.origin==='device'&&v.kind==='visit');return [last?dotDate(last.date):'—',s.name,count.has(s.id)?'已打卡':'未打卡'];});
+    if(kind==='task')return taskProgress(data.visits,month).filter(x=>x.complete).slice(0,6).map(t=>[month.replace('-','.'),t.reward,t.label]);
+    if(kind==='journal'&&entry)return [[dotDate(entry.date),stationById(entry.station)?.name??'','照片日誌']];
+    return [];
 }
 // Retro-style recap: one Polaroid per real record (newest first, at most three).
 // A frame only names a place and date that exist in the user's own data.
@@ -64,8 +79,8 @@ export async function drawShare(canvas,kind,format,data,stationId,privatePhoto,e
     canvas.width=1080;canvas.height=format==='story'?1920:1080;
     const catalog=kind==='city'?await loadPlaceData().catch(()=>null):null;
     const objects=kind==='city'?cityObjects(data,catalog):[];
-    const {desc,count,frames}=shareContent(kind,data,stationId,entry,objects);
-    await renderTestShare(canvas,kind,shareKinds.find(([id])=>id===kind)[1],desc,count,objects,privatePhoto,{stationId,day:localDay(),role:data.profile?.role,frames});
+    const {desc,count,frames,headline,lines}=shareContent(kind,data,stationId,entry,objects);
+    await renderTestShare(canvas,kind,shareKinds.find(([id])=>id===kind)[1],desc,count,objects,privatePhoto,{stationId,day:localDay(),role:data.profile?.role,frames,headline,lines});
 }
 
 function png(canvas) {return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('無法輸出圖片')),'image/png'));}
