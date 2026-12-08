@@ -29,7 +29,7 @@ export function storyEditor(parent,ctx){
     intro.id='story-intro';
     const controls=node('div',null,parent,'node-form story-controls');
     const period=field(controls,'統計範圍','storyPeriod',{options:[['month','本月'],['year','今年'],['all','全部紀錄']],value:state.period});
-    const style=field(controls,'探索風格','storyStyle',{options:[['','依紀錄自動判定'],...explorationStyles.map(row=>[row.id,row.title])],value:state.styleId});
+    const style=field(controls,'探索路徑','storyStyle',{options:[['','依紀錄自動判定'],...explorationStyles.map(row=>[row.id,row.title])],value:state.styleId});
     const reason=node('p',null,controls,'node-note');reason.setAttribute('aria-live','polite');
     const stage=node('div',null,parent,'story-stage');
     const canvas=node('canvas',null,stage,'story-canvas');
@@ -258,10 +258,10 @@ export function storyEditor(parent,ctx){
                 status.textContent='PNG 已產生，可在 Instagram 限動選取這張圖片。';
                 return;
             }
-            if(window.nodeNative){await window.nodeNative.shareFile(blob,name,'節點探索風格');return;}
+            if(window.nodeNative){await window.nodeNative.shareFile(blob,name,'節點探索路徑');return;}
             const file=new File([blob],name,{type:'image/png'});
             if(!navigator.canShare?.({files:[file]})){status.textContent='此裝置不支援檔案分享，請使用儲存 PNG。';return;}
-            await navigator.share({files:[file],title:'我的探索風格'});
+            await navigator.share({files:[file],title:'我的探索路徑'});
         }catch(error){status.textContent=error?.name==='AbortError'?'已取消分享。':'分享未完成，可使用儲存 PNG。';}
     }
 
