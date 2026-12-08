@@ -19,11 +19,10 @@ export function fitShareTitle(title,measure,width,limit=2){
 
 const stampArt={yingge:'stamp-0',zhongli:'stamp-1',taipei:'stamp-2'};
 const sceneDir='assets/scenes/assets/';
-const FONT='"Noto Sans TC","PingFang TC","Round",system-ui,sans-serif';
+const FONT='"Noto Sans TC","PingFang TC",system-ui,sans-serif';
 const MONO='ui-monospace,"SFMono-Regular","Courier New",monospace';
-const INK='#16151d', PAPER='#f2efe8';
-const ACCENT={station:'#ff3b8d',stamp:'#ff3b8d',today:'#ff6a2b',month:'#3a4fd8',task:'#ff3b8d',map:'#3a4fd8',city:'#2f9e5b',journal:'#ff6a2b'};
-function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+const INK='#1a1822', PAPER='#f3efe6';
+const ACCENT={station:'#ff4f93',stamp:'#ff4f93',today:'#ff7a33',month:'#4457e0',task:'#ff4f93',map:'#4457e0',city:'#35a463',journal:'#ff7a33'};
 async function loadImage(src){const image=new Image();image.src=src;await image.decode();return image;}
 const tryImage=src=>src?loadImage(src).catch(()=>null):Promise.resolve(null);
 function seeded(n){let seed=n;return ()=>(seed=(seed*16807)%2147483647)/2147483647;}
@@ -36,119 +35,151 @@ function cover(ctx,image,x,y,w,h){
 function grain(ctx,w,h){
     const rand=seeded(11);
     for(let i=0;i<w*h/700;i++){
-        ctx.fillStyle=rand()>.5?'rgba(40,30,20,.06)':'rgba(255,255,255,.18)';
+        ctx.fillStyle=rand()>.5?'rgba(40,30,20,.06)':'rgba(255,255,255,.2)';
         ctx.fillRect(rand()*w,rand()*h,1.8,1.8);
     }
 }
-// Paper torn along the top edge; the scene has no frame, it bleeds off both sides.
-function tornRect(ctx,x,y,w,h,rand,depth){
-    ctx.beginPath();ctx.moveTo(x,y+h);ctx.lineTo(x,y);
-    for(let px=x;px<=x+w;px+=18)ctx.lineTo(px,y+(rand()-.5)*depth);
-    ctx.lineTo(x+w,y+h);ctx.closePath();
+// Organic closed shape: no straight edge anywhere.
+function blob(ctx,cx,cy,rx,ry,rand,rough=.12,points=16){
+    const pts=[];
+    for(let i=0;i<points;i++){
+        const a=i/points*Math.PI*2, r=1+(rand()-.5)*rough*2;
+        pts.push([cx+Math.cos(a)*rx*r,cy+Math.sin(a)*ry*r]);
+    }
+    ctx.beginPath();
+    const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+    let m=mid(pts[points-1],pts[0]);ctx.moveTo(m[0],m[1]);
+    for(let i=0;i<points;i++){const q=pts[i],n=mid(q,pts[(i+1)%points]);ctx.quadraticCurveTo(q[0],q[1],n[0],n[1]);}
+    ctx.closePath();
 }
-// A loose hand-drawn underline, never perfectly straight.
-function scribble(ctx,x,y,w,color,rand,size){
-    ctx.save();ctx.strokeStyle=color;ctx.lineWidth=size;ctx.lineCap='round';ctx.lineJoin='round';
-    for(let pass=0;pass<2;pass++){
-        ctx.beginPath();ctx.moveTo(x,y+pass*size*1.4);
-        for(let px=x;px<=x+w;px+=w/8)ctx.lineTo(px,y+pass*size*1.4+(rand()-.5)*size*1.6);
-        ctx.stroke();
+// Catmull-Rom curve sampled into points with running length.
+function curve(points,steps=40){
+    const out=[];
+    for(let i=0;i<points.length-1;i++){
+        const p0=points[Math.max(0,i-1)],p1=points[i],p2=points[i+1],p3=points[Math.min(points.length-1,i+2)];
+        for(let t=0;t<1;t+=1/steps){
+            const t2=t*t,t3=t2*t;
+            const f=(a,b,c,d)=>.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);
+            out.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])]);
+        }
+    }
+    out.push(points.at(-1));
+    let len=0;out[0][2]=0;
+    for(let i=1;i<out.length;i++){len+=Math.hypot(out[i][0]-out[i-1][0],out[i][1]-out[i-1][1]);out[i][2]=len;}
+    return out;
+}
+function at(path,f){
+    const target=path.at(-1)[2]*f;
+    const i=Math.max(1,path.findIndex(p=>p[2]>=target));
+    const [x,y]=path[i],[px,py]=path[i-1];
+    return {x,y,angle:Math.atan2(y-py,x-px)};
+}
+// Hand-laid word: each character tilts and hops a little, like cut letters glued down.
+function handWord(ctx,word,x,y,size,color,rand,{spread=.9}={}){
+    ctx.save();ctx.fillStyle=color;ctx.textBaseline='alphabetic';ctx.textAlign='left';
+    ctx.font='900 '+size+'px '+FONT;
+    let cx=x;
+    for(const ch of [...word]){
+        const w=ctx.measureText(ch).width;
+        ctx.save();ctx.translate(cx+w/2,y+(rand()-.5)*size*.16);ctx.rotate((rand()-.5)*.26);
+        ctx.fillText(ch,-w/2,0);ctx.restore();
+        cx+=w*spread;
     }
     ctx.restore();
-}
-// Cut-out photo slapped on at an angle; it is allowed to run off the canvas edge.
-function cutout(ctx,image,cx,cy,w,h,angle,{dim}={}){
-    ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);
-    ctx.shadowColor='rgba(20,15,10,.28)';ctx.shadowBlur=24;ctx.shadowOffsetY=10;
-    ctx.fillStyle='#ffffff';ctx.fillRect(-w/2-10,-h/2-10,w+20,h+20);
-    ctx.shadowColor='transparent';
-    ctx.save();ctx.beginPath();ctx.rect(-w/2,-h/2,w,h);ctx.clip();
-    if(dim)ctx.filter='grayscale(1)';
-    if(image)cover(ctx,image,-w/2,-h/2,w,h);
-    ctx.restore();ctx.restore();
+    return cx-x;
 }
 // Memorial card drawn only from the user's own records; no sample numbers or placeholder copy.
-// Composition breaks its own frame: giant type bleeds off the edge, the companion steps out of
-// the scene in front of the type, cut-outs and the stamp hang over the canvas edges.
+// Nothing sits in a box: a hand-drawn railway winds through the page and off its edges, each
+// real record hangs on it as an organic cut-out, and the type is laid by hand.
 export async function renderTestShare(canvas,kind,themeLabel,desc,count,objects,privatePhoto,{stationId,day,role,frames=[],headline,lines=[]}={}) {
     const ctx=canvas.getContext('2d');
-    const h=canvas.height, story=h>1080, k=story?1:0.62;
-    const accent=ACCENT[kind]??'#ff3b8d';
+    const h=canvas.height, story=h>1080;
+    const S=v=>story?v:v*0.56;
+    const Y=v=>story?v:v*0.5625;
+    const accent=ACCENT[kind]??'#ff4f93';
     const rand=seeded(29);
     ctx.fillStyle=PAPER;ctx.fillRect(0,0,1080,h);
     const images=await Promise.all(frames.map(f=>f.photo&&privatePhoto?tryImage(privatePhoto):tryImage(f.scene?sceneDir+f.scene+'.png':null)));
     const photoMode=kind==='journal'&&privatePhoto;
-    // 1. Scene: full width, torn top, bleeding past both sides.
-    const sceneTop=story?760:440, sceneBottom=story?1600:930;
-    ctx.save();tornRect(ctx,-20,sceneTop,1120,sceneBottom-sceneTop,rand,26*k+8);ctx.clip();
-    ctx.fillStyle=accent;ctx.fillRect(0,sceneTop-30,1080,sceneBottom-sceneTop+30);
-    if(images[0]){
-        if(frames[0]?.dim)ctx.filter='grayscale(1)';
-        cover(ctx,images[0],-20,sceneTop-20,1120,sceneBottom-sceneTop+20);ctx.filter='none';
+    // 1. Railway ribbon, entering from the left edge and leaving off the bottom.
+    const path=curve([[-120,Y(620)],[520,Y(560)],[960,Y(860)],[620,Y(1180)],[140,Y(1260)],[260,Y(1640)],[1200,Y(1720)]].map(([x,y])=>[x,y]));
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.strokeStyle=accent;ctx.globalAlpha=.9;ctx.lineWidth=S(64);
+    ctx.beginPath();path.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
+    ctx.globalAlpha=1;ctx.strokeStyle=PAPER;ctx.lineWidth=S(5);
+    for(let d=0;d<path.at(-1)[2];d+=S(34)){
+        const p=at(path,d/path.at(-1)[2]), nx=-Math.sin(p.angle), ny=Math.cos(p.angle), r=S(20);
+        ctx.beginPath();ctx.moveTo(p.x-nx*r,p.y-ny*r);ctx.lineTo(p.x+nx*r,p.y+ny*r);ctx.stroke();
     }
     ctx.restore();
-    // 2. Extra records as cut-outs hanging off the right and left edges.
-    if(story&&images[1])cutout(ctx,images[1],story?930:960,story?300:150,story?360:240,story?280:180,.09,{dim:frames[1]?.dim});
-    if(story&&images[2])cutout(ctx,images[2],110,1450,story?320:220,story?250:170,-.08,{dim:frames[2]?.dim});
-    // 3. Giant headline, bigger than the page, crossing into the scene.
-    const word=headline||desc[0];
-    let size=story?560:360;
-    ctx.font='900 '+size+'px '+FONT;
-    const squeeze=.86;
-    const wordW=ctx.measureText(word).width*squeeze;
-    const fit=Math.min(1,(1080*1.08)/wordW);
-    size=Math.round(size*Math.max(fit,.55));
-    ctx.save();ctx.font='900 '+size+'px '+FONT;
-    ctx.fillStyle=accent;ctx.textBaseline='alphabetic';ctx.textAlign='left';
-    ctx.translate(story?-28:-18,sceneTop+size*(story?.30:.30));ctx.scale(squeeze,1);
-    ctx.fillText(word,0,0);
+    // 3. White paint blob with the subtitle written on it.
+    ctx.save();ctx.translate(story?330:300,Y(story?175:170));ctx.rotate(-.05);
+    ctx.fillStyle='#ffffff';blob(ctx,0,0,S(300),S(84),rand,.18,22);ctx.fill();
+    ctx.fillStyle=accent;ctx.font='900 '+Math.round(S(52))+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';
+    const [sub]=fitShareTitle(desc[1]??'',v=>ctx.measureText(v).width,S(520),1);
+    ctx.fillText(sub,0,0);
     ctx.restore();
-    // 4. Companion steps out of the scene, in front of the type, off the right edge.
+    // 2. Headline laid by hand across the top, running off the right edge.
+    const word=headline||desc[0];
+    let size=S(380);
+    ctx.font='900 '+size+'px '+FONT;
+    const natural=[...word].reduce((a,c)=>a+ctx.measureText(c).width*.9,0);
+    if(natural>1180)size*=1180/natural;
+    handWord(ctx,word,S(40),Y(story?610:600),size,INK,rand);
+    // 4. Each record hangs on the line as an organic cut-out with a handwritten label.
+    const spots=story?[.24,.5,.8]:[.22,.52,.82];
+    const used=frames.slice(0,3);
+    const single=used.length===1;
+    for(const [i,frame] of used.entries()){
+        const f=single?.52:spots[i];
+        const p=at(path,f);
+        const r=S(single?300:200);
+        const cx=p.x+(single?0:(i%2?-1:1)*S(30)), cy=p.y;
+        const tilt=(rand()-.5)*.3;
+        ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+        ctx.shadowColor='rgba(30,20,10,.25)';ctx.shadowBlur=S(30);ctx.shadowOffsetY=S(12);
+        ctx.fillStyle='#ffffff';blob(ctx,0,0,r+S(14),r*.86+S(14),seeded(40+i),.1,14);ctx.fill();
+        ctx.shadowColor='transparent';
+        ctx.save();blob(ctx,0,0,r,r*.86,seeded(40+i),.1,14);ctx.clip();
+        ctx.fillStyle='#ddd5c6';ctx.fillRect(-r,-r,r*2,r*2);
+        if(frame.dim)ctx.filter='grayscale(1)';
+        if(images[i])cover(ctx,images[i],-r,-r*.86,r*2,r*1.72);
+        ctx.restore();ctx.restore();
+        // label beside the cut-out, on whichever side has room, never off the page
+        ctx.font='900 '+Math.round(S(40))+'px '+FONT;
+        const labelW=Math.max(ctx.measureText(frame.caption??'').width,S(160));
+        const onRight=cx+r*.55+labelW<1080-S(40);
+        const lx=onRight?cx+r*.55:Math.max(cx-r*.55,labelW+S(40));
+        const ly=Math.min(cy+r*.86+S(46),h-S(90));
+        ctx.save();ctx.translate(lx,ly);ctx.rotate(onRight?-.06:.06);
+        ctx.fillStyle=PAPER;blob(ctx,(onRight?1:-1)*labelW/2,S(6),labelW/2+S(26),S(frame.note?66:42),seeded(70+i),.1,14);ctx.fill();
+        ctx.fillStyle=INK;ctx.textAlign=onRight?'left':'right';ctx.textBaseline='alphabetic';
+        ctx.fillText(frame.caption??'',0,0);
+        if(frame.note){ctx.font='700 '+Math.round(S(28))+'px '+MONO;ctx.fillStyle=accent;ctx.fillText(frame.note,0,S(40));}
+        ctx.restore();
+        if(frame.stamp){
+            const art=frame.got&&stampArt[frame.stamp]?await tryImage('assets/'+stampArt[frame.stamp]+'.png'):null;
+            const sw=S(230), sh=sw*.66;
+            ctx.save();ctx.translate(cx-r*.75,cy-r*.7);ctx.rotate(-.22);
+            ctx.shadowColor='rgba(30,20,10,.3)';ctx.shadowBlur=S(16);ctx.shadowOffsetY=S(6);
+            if(art)ctx.drawImage(art,-sw/2,-sh/2,sw,sh);
+            else{ctx.fillStyle='#fff';blob(ctx,0,0,sw*.5,sh*.5,rand,.15,12);ctx.fill();ctx.shadowColor='transparent';
+                ctx.fillStyle=INK;ctx.font='900 '+Math.round(sw*.17)+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('待打卡',0,0);}
+            ctx.restore();
+        }
+    }
+    // 5. Companion perches on the line beside the headline, half off the right edge.
     if(!photoMode){
         const buddy=await tryImage('assets/characters/'+(role||'green_explorer')+'/happy.png');
-        // Only the head and shoulder cross the type, so the word stays readable.
-        const b=story?520:330;
-        if(buddy)ctx.drawImage(buddy,1080-b*0.66,sceneTop-b*0.34,b,b);
+        const b=S(380);
+        if(buddy){ctx.save();ctx.translate(1080-b*.32,Y(story?610:600)-b*.2);ctx.rotate(-.14);ctx.drawImage(buddy,-b/2,-b/2,b,b);ctx.restore();}
     }
-    // 5. Stamp slapped over the torn edge, half outside the page.
-    const frame0=frames[0];
-    if(frame0?.stamp){
-        const art=frame0.got&&stampArt[frame0.stamp]?await tryImage('assets/'+stampArt[frame0.stamp]+'.png'):null;
-        const sw=story?330:220, sh=sw*.66;
-        ctx.save();ctx.translate(story?150:96,sceneBottom-(story?130:80));ctx.rotate(-.18);
-        ctx.shadowColor='rgba(20,15,10,.3)';ctx.shadowBlur=20;ctx.shadowOffsetY=8;
-        ctx.fillStyle='#fff';ctx.fillRect(-sw/2-12,-sh/2-12,sw+24,sh+24);ctx.shadowColor='transparent';
-        if(art)ctx.drawImage(art,-sw/2,-sh/2,sw,sh);
-        else{ctx.fillStyle=INK;ctx.font='900 '+Math.round(sw*.17)+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('待打卡',0,0);}
-        ctx.restore();
-    }
-    // 6. Small editorial labels at the corners.
-    ctx.fillStyle=INK;ctx.textBaseline='alphabetic';
-    ctx.font='800 '+(story?30:22)+'px '+FONT;ctx.textAlign='left';
-    ctx.fillText('NODE 節點',64,story?110:70);
-    ctx.font='700 '+(story?26:20)+'px '+MONO;ctx.textAlign='right';
-    ctx.fillText(themeLabel,1016,story?110:70);
-    ctx.fillRect(64,story?134:88,952,3);
-    // Subtitle with a hand-drawn underline.
-    ctx.textAlign='left';ctx.font='900 '+(story?64:42)+'px '+FONT;
-    const [sub]=fitShareTitle(desc[1]??'',v=>ctx.measureText(v).width,story?620:600,1);
-    const subY=story?250:150;
-    ctx.fillText(sub,64,subY);
-    scribble(ctx,60,subY+(story?22:14),Math.min(ctx.measureText(sub).width+10,story?640:620),accent,rand,story?7:5);
-    if(desc[0]&&desc[0]!==word){ctx.font='700 '+(story?34:24)+'px '+FONT;ctx.fillText(desc[0],64,subY+(story?84:54));}
-    // 7. Typewriter record lines below the scene, spread edge to edge.
-    ctx.font='700 '+(story?28:20)+'px '+MONO;
-    const rows=(lines.length?lines:[['—','還沒有可分享的紀錄','']]).slice(0,story?4:2);
-    let ly=sceneBottom+(story?70:48);
-    for(const row of rows){
-        const cells=row.filter(Boolean);
-        const widths=cells.map(c=>ctx.measureText(c).width);
-        const gap=cells.length>1?(952-widths.reduce((a,b)=>a+b,0))/(cells.length-1):0;
-        let x=64;
-        cells.forEach((c,i)=>{ctx.textAlign='left';ctx.fillText(c,x,ly);x+=widths[i]+gap;});
-        ly+=story?44:30;
-    }
-    ctx.textAlign='right';ctx.font='700 '+(story?24:18)+'px '+MONO;
-    ctx.fillText((day??'').replaceAll('-','.')+' · 個人探索紀錄',1016,h-(story?44:26));
+    // 6. Brand and date written loosely in the corners.
+    ctx.save();ctx.translate(S(56),Y(story?70:62));ctx.rotate(-.03);
+    ctx.fillStyle=INK;ctx.font='900 '+Math.round(S(30))+'px '+FONT;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    ctx.fillText('NODE 節點 · '+themeLabel,0,0);ctx.restore();
+    ctx.save();ctx.translate(1080-S(56),h-S(40));ctx.rotate(-.04);
+    ctx.fillStyle=INK;ctx.font='700 '+Math.round(S(26))+'px '+MONO;ctx.textAlign='right';
+    ctx.fillText((day??'').replaceAll('-','.'),0,0);ctx.restore();
     grain(ctx,1080,h);
 }
