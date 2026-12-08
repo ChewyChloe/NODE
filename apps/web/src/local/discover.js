@@ -10,7 +10,7 @@ import {loadPlaceData} from '../repository.js';
 import {statePanel} from '../core/state-panel.js';
 import {stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,checkPosition,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
-import {pageTop,pills,glyph,linkRow,EmptyState} from '../core/place-ui.js';
+import {pageTop,pills,glyph,linkRow,EmptyState,PlaceThumbnail,loadScenes,artworkResolver} from '../core/place-ui.js';
 
 const stationOptions=stations.map(s=>[s.id,s.name]);
 const placeOptions=[['','未指定'],...places.map(s=>[s.id,s.name])];
@@ -24,54 +24,37 @@ function picture(parent,src,title='') {
 
 export function passportPanel(parent,ctx) {
     const collected=collection(ctx.data.visits);
-    const month=localDay().slice(0,7);
     const badges=earnedBadges(ctx.data.visits);
-    const metrics=node('div',null,parent,'node-metrics');
-    for (const [label,value] of [['站點印章',collected.size+'/'+stations.length],['本月探索',ctx.data.visits.filter(r=>r.date.startsWith(month)).length],['任務徽章',badges.length]]) {
-        const tile=node('article',null,metrics);
-        node('strong',value,tile);
-        node('span',label,tile);
-    }
     const placesEarned=new Map();
     for(const visit of verifiedVisits(ctx.data))if(visit.place&&!placesEarned.has(visit.place))placesEarned.set(visit.place,visit);
     const marks=(ctx.data.profile.activityMarks??[]).filter(mark=>ctx.data.visits.some(row=>row.id===mark.visitId&&row.origin==='device'&&row.kind==='visit'&&row.place===mark.place));
-    const tab=ctx.ui.passportTab??='station';
-    pills(parent,'印章分類',[['station','站點章 '+collected.size],['place','景點章 '+placesEarned.size],['badge','徽章 '+badges.length]],tab,
-        value=>{ctx.ui.passportTab=value;ctx.redraw();}).classList.add('is-lime','passport-tabs');
+    const tab=['station','place','badge'].includes(ctx.ui.passportTab)?ctx.ui.passportTab:'station';
+    pills(parent,'印章分類',[['station','站點章'],['place','景點章'],['badge','徽章']],tab,
+        value=>{ctx.ui.passportTab=value;ctx.redraw();}).classList.add('is-segment','passport-tabs');
     const body=node('section',null,parent,'passport-tab');
     if(tab==='station'){
+        node('h3','站點印章（'+collected.size+'/'+stations.length+'）',body);
         const grid=node('div',null,body,'node-stamps');
         for (const station of stations) {
             const got=collected.has(station.id);
-            const btn=action(grid,'',()=>{ctx.ui.stamp=station.id;ctx.redraw();},'node-stamp'+(got?'':' is-locked'));
+            const btn=action(grid,'',()=>{ctx.ui.stamp=ctx.ui.stamp===station.id?null:station.id;ctx.redraw();},'node-stamp'+(got?'':' is-locked'));
             btn.setAttribute('aria-label',station.name+'印章：'+(got?'已解鎖':'未解鎖'));
             btn.setAttribute('aria-pressed',String(ctx.ui.stamp===station.id));
-            const image=got&&artByStation[station.id] ? picture(btn,(ctx.webRoot??'')+'assets/'+artByStation[station.id]+'.png') : (()=>{const mark=node('strong',null,btn);mark.innerHTML=got?icon('check'):glyph('pin');return mark;})();
+            const image=got&&artByStation[station.id] ? picture(btn,(ctx.webRoot??'')+'assets/'+artByStation[station.id]+'.png') : (()=>{const mark=node('strong',null,btn);mark.innerHTML=got?icon('check'):glyph('lock');return mark;})();
             image.className='node-stamp-art';
-            node('span',station.name,btn);
+            node('span',station.name.replace(/車站$/,''),btn);
         }
         const selected=stationById(ctx.ui.stamp);
         if(selected){
             const found=ctx.data.visits.find(r=>r.station===selected.id&&r.origin==='device');
             const tile=card(body,selected.name+'印章',found?'首次取得 · '+found.date:'尚未解鎖 · 在站點附近以裝置定位打卡','pink');
+            if(!found)action(tile,'前往站點打卡',()=>{ctx.ui.checkStation=selected.id;ctx.go('local-checkin');});
             if(selected.id==='yingge')action(tile,'閱讀陶藝地方故事',()=>ctx.go('local-culture'),'node-text');
         }
-        node('h3','紀念章',body);
-        const list=node('div',null,body,'passport-marks');
-        loadPlaceData().then(catalog=>{
-            if(!list.isConnected)return;
-            const corridor=corridorMark(ctx.data,catalog.rail.filter(row=>stationById(row.id)));
-            mark(list,'路廊探索紀念章',corridor?corridor.date+' · '+corridor.count+' 站有定位證據':'臺北、鶯歌、中壢都以裝置定位打卡後取得',!!corridor);
-        }).catch(()=>node('p','紀念章資料暫時無法載入。',list,'node-note'));
-        for(const item of marks){
-            const row=mark(list,item.title,item.date+' · 活動時段有場館附近定位紀錄',true);
-            if(/^https:\/\//.test(item.source??'')){const link=node('a','活動來源',row,'node-text');link.href=item.source;link.target='_blank';link.rel='noopener noreferrer';}
-        }
     } else if(tab==='place'){
+        node('h3','景點印章（'+placesEarned.size+'）',body);
         const grid=node('div',null,body,'node-stamps');
-        if(!placesEarned.size){
-            node('p','還沒有景點章。在景點附近用裝置定位打卡，就會出現在這裡；手動補記不會產生印章。',body,'node-note');
-        }
+        if(!placesEarned.size)node('p','還沒有景點章。在景點附近用裝置定位打卡就會出現；手動補記不會產生印章。',body,'node-note');
         loadPlaceData().then(catalog=>{
             if(!grid.isConnected)return;
             for(const [id,visit] of placesEarned){
@@ -84,21 +67,51 @@ export function passportPanel(parent,ctx) {
             }
         }).catch(()=>node('p','景點資料暫時無法載入。',body,'node-note'));
     } else {
+        node('h3','任務徽章（'+new Set(badges.map(b=>b.reward)).size+'/'+taskRules.length+'）',body);
         const list=node('div',null,body,'passport-marks');
-        const earned=new Set(badges.map(b=>b.reward));
         for(const rule of taskRules){
             const got=badges.filter(b=>b.reward===rule.reward);
-            mark(list,rule.reward,got.length?(rule.period==='monthly'?'已取得 '+got.length+' 次 · 最近 '+got.at(-1).earnedMonth:'已取得 · 一次限定'):'未取得 · '+rule.label+(rule.period==='monthly'?'（每月）':''),earned.has(rule.reward));
+            mark(list,rule.reward,got.length?(rule.period==='monthly'?'已取得 '+got.length+' 次 · 最近 '+got.at(-1).earnedMonth:'已取得 · 一次限定'):'未取得 · '+rule.label+(rule.period==='monthly'?'（每月）':''),got.length>0);
         }
         ctx.badgeCollection?.(body,'passport');
     }
-    const total=collected.size+placesEarned.size+badges.length+marks.length;
-    const bar=node('div',null,parent,'passport-total');
-    bar.innerHTML=glyph('star',true);
-    node('span',total?'已取得 '+total+' 枚印章與徽章':'還沒有印章，先到站點打卡吧',bar);
-    const actions=node('div',null,parent,'node-bar node-wrap');
-    const go=action(actions,'',()=>ctx.go('local-checkin'),'node-primary is-dark');go.innerHTML=glyph('pin')+'<span>站點打卡</span>';
-    action(actions,'探索紀錄',()=>ctx.go('local-history'),'node-text');
+    // Memorial medals: only device-verified evidence; a locked card explains how to earn the next one.
+    if(tab!=='badge'){
+        node('h3','紀念章',body);
+        const list=node('div',null,body,'memorial-list');
+        const total=node('div',null,parent,'memorial-total');
+        const count=n=>{total.innerHTML=glyph('check')+'<span>'+(n?'已取得 '+n+' 枚紀念章':'還沒有紀念章')+'</span>';};
+        count(marks.length);
+        Promise.all([loadPlaceData(),loadScenes().then(artworkResolver)]).then(([catalog,resolve])=>{
+            if(!list.isConnected)return;
+            let earned=0;
+            const corridor=corridorMark(ctx.data,catalog.rail.filter(row=>stationById(row.id)));
+            if(corridor){earned++;memorial(list,{art:{src:'assets/corridor-railway.png',kind:'illustration'},title:'路廊探索紀念章',date:corridor.date,text:corridor.count+' 站都有裝置定位打卡紀錄。'});}
+            for(const [id,visit] of placesEarned){
+                const place=catalog.places.find(row=>row.id===id&&row.station===visit.station);
+                if(!place)continue;
+                earned++;
+                memorial(list,{art:resolve(place),title:place.name,date:visit.date,text:place.summary});
+            }
+            for(const item of marks){earned++;memorial(list,{art:null,title:item.title,date:item.date,text:'活動時段有場館附近定位紀錄。',source:item.source});}
+            const locked=node('article',null,list,'memorial is-locked');
+            node('span',null,locked,'memorial-art').innerHTML=glyph('lock');
+            const copy=node('div',null,locked,'memorial-copy');
+            node('strong','待解鎖',copy);
+            node('p',corridor?'在景點附近用裝置定位打卡，即可取得景點紀念章。':'臺北、鶯歌、中壢都以裝置定位打卡後，可取得路廊探索紀念章。',copy);
+            count(earned);
+        }).catch(()=>node('p','紀念章資料暫時無法載入。',list,'node-note'));
+    }
+}
+function memorial(parent,{art,title,date,text,source}){
+    const row=node('article',null,parent,'memorial');
+    PlaceThumbnail(row,art,{cls:'memorial-art'});
+    const copy=node('div',null,row,'memorial-copy');
+    node('strong',title,copy);
+    node('small',date+' 取得',copy);
+    if(text)node('p',text,copy);
+    if(/^https:\/\//.test(source??'')){const link=node('a','活動來源',copy,'node-text');link.href=source;link.target='_blank';link.rel='noopener noreferrer';}
+    return row;
 }
 function mark(parent,title,sub,got){
     const row=node('article',null,parent,'passport-mark'+(got?'':' is-locked'));
@@ -251,34 +264,31 @@ function plot(parent,records) {
 const historyKinds={all:['全部',()=>true],station:['車站',row=>row.kind==='visit'&&!row.place],place:['景點',row=>!!row.place],task:['任務',row=>row.kind!=='visit']};
 export function history(parent,ctx) {
     plot(parent,ctx.data.visits);
+    node('h3','紀錄篩選',parent,'history-head');
     // Filters apply as soon as they change; no separate 查詢 button.
     const kind=historyKinds[ctx.ui.historyKind]?ctx.ui.historyKind:'all';
-    pills(parent,'紀錄類型',Object.entries(historyKinds).map(([id,[label]])=>[id,label]),kind,
-        value=>{ctx.ui.historyKind=value;ctx.ui.historyId=null;ctx.redraw();}).classList.add('is-lime','history-kinds');
+    const kinds=pills(parent,'紀錄類型',Object.entries(historyKinds).map(([id,[label]])=>[id,label]),kind,
+        value=>{ctx.ui.historyKind=value;ctx.ui.historyId=null;ctx.redraw();});
+    kinds.classList.add('is-lime','history-kinds');
+    kinds.firstElementChild?.insertAdjacentHTML('afterbegin',glyph('cal'));
     const filters=node('div',null,parent,'history-filters');
-    const station=field(filters,'站點','station',{options:[['','全部站點'],...stationOptions],value:ctx.ui.historyStation});
-    const date=field(filters,'日期（選填）','date',{type:'date',value:ctx.ui.historyDate});
-    const apply=()=>{ctx.ui.historyId=null;ctx.ui.historyDate=date.value;ctx.ui.historyStation=station.value;ctx.redraw();};
-    station.addEventListener('change',apply);date.addEventListener('change',apply);
+    const date=field(filters,'日期','date',{type:'date',value:ctx.ui.historyDate});
+    date.addEventListener('change',()=>{ctx.ui.historyId=null;ctx.ui.historyDate=date.value;ctx.redraw();});
+    const station=stationById(ctx.ui.historyStation);
+    if(station||ctx.ui.historyId)action(parent,'顯示全部紀錄'+(station?'（目前只看'+station.name+'）':''),()=>{ctx.ui.historyId=null;ctx.ui.historyStation='';ctx.redraw();},'node-text');
     const rows=ctx.data.visits.filter(v=>(!ctx.ui.historyId||v.id===ctx.ui.historyId)&&(!ctx.ui.historyDate||v.date===ctx.ui.historyDate)&&(!ctx.ui.historyStation||v.station===ctx.ui.historyStation)&&historyKinds[kind][1](v));
-    if(ctx.ui.historyId)action(parent,'顯示全部紀錄',()=>{ctx.ui.historyId=null;ctx.redraw();},'node-text');
     if(!rows.length){
         statePanel(parent,{type:'empty_history',actions:[{label:'去站點打卡',run:()=>ctx.go('local-checkin')},{label:'看探索建議',run:()=>ctx.go('explore')}]});
         return;
     }
-    const clock=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false});
     const timeline=node('ol',null,parent,'node-history');
     for(const row of [...rows].sort((a,b)=>b.at.localeCompare(a.at))) {
         const entry=node('li',null,timeline,'history-row'+(row.origin==='manual'?' is-manual':''));
-        const when=node('div',null,entry,'history-when');
-        node('strong',row.date.slice(5).replace('-','/'),when);
-        const at=Date.parse(row.at);
-        node('small',Number.isFinite(at)?clock.format(at):'時間未記錄',when);
-        const text=node('div',null,entry,'history-text');
         const place=row.place?placeById(row.place)?.name:null;
+        node('span',null,entry,'history-icon').innerHTML=glyph(place?'pin':row.kind==='visit'?'train':'flag');
+        const text=node('div',null,entry,'history-text');
         node('strong',place??stationById(row.station)?.name??'未知站點',text);
-        node('small',(place?stationById(row.station)?.name+' · ':'')+(labels[row.kind]??row.kind),text);
-        node('span',row.origin==='manual'?'手動記錄':row.origin==='demo'?'練習':'裝置定位',entry,'history-tag');
+        node('small',row.date+' · '+(labels[row.kind]??row.kind)+' · '+(row.origin==='manual'?'手動記錄（非打卡）':row.origin==='demo'?'練習':'裝置定位'),text);
     }
 }
 export function tasks(parent,ctx) {
@@ -286,23 +296,22 @@ export function tasks(parent,ctx) {
     const period=localDay().slice(0,7);
     const rules=taskProgress(ctx.data.visits,period);
     const done=rules.filter(rule=>rule.complete);
-    // Summary first, like a quest app: how far this month is, then the list.
+    const badges=earnedBadges(ctx.data.visits);
+    // Mockup 4-5: progress card, then 進行中 and 已完成 groups shown together.
     const summary=node('section',null,parent,'quest-summary');
-    const count=node('div',null,summary,'quest-count');
-    node('strong',String(done.length),count);node('span','／'+rules.length+' 完成',count);
+    node('h3',null,summary,'quest-title').innerHTML=glyph('flag')+'<span>任務進度</span>';
+    node('p','已完成：'+done.length+' / '+rules.length,summary,'quest-count');
     const bar=node('progress',null,summary,'quest-bar');bar.max=rules.length;bar.value=done.length;bar.setAttribute('aria-label','任務完成進度');
     node('p','每月任務在每月 1 日重算，一次限定的任務完成後保留。',summary,'node-note');
     if(ctx.data.profile.goal)node('p','我的目標：'+ctx.data.profile.goal,summary,'quest-goal');
-    const ui=ctx.ui.questTab??='open';
     const open=rules.filter(rule=>!rule.complete);
-    pills(parent,'任務狀態',[['open','進行中 '+open.length],['done','已完成 '+done.length]],ui,id=>{ctx.ui.questTab=id;ctx.redraw();});
+    node('h3','進行中（'+open.length+'）',parent,'quest-heading');
     const list=node('ul',null,parent,'quest-list');
-    const shown=ui==='done'?done:open;
-    if(!shown.length)node('li',ui==='done'?'還沒有完成的任務，先從一次打卡開始。':'這個月的任務都完成了。',list,'quest-empty');
-    for(const rule of shown){
-        const item=node('li',null,list,'quest-item'+(rule.complete?' is-done':!rule.unlocked?' is-locked':''));
+    if(!open.length)node('li','目前沒有進行中的任務',list,'quest-empty');
+    for(const rule of open){
+        const item=node('li',null,list,'quest-item'+(!rule.unlocked?' is-locked':''));
         const mark=node('span',null,item,'quest-mark');
-        mark.innerHTML=icon(rule.complete?'check':!rule.unlocked?'passport':'star');
+        mark.innerHTML=icon(!rule.unlocked?'passport':'star');
         const body=node('div',null,item,'quest-body');
         node('strong',rule.label,body);
         node('span',(rule.period==='monthly'?'每月重算':'一次限定')+'・'+rule.reward,body,'quest-sub');
@@ -311,6 +320,17 @@ export function tasks(parent,ctx) {
             progress.value=rule.progress;progress.max=rule.target;progress.setAttribute('aria-label',rule.label+' '+rule.progress+'/'+rule.target);
         }else node('span','先收集 '+rule.requires+' 枚印章才會開放',body,'quest-sub');
         node('span',rule.unlocked?rule.progress+'/'+rule.target:'未開放',item,'quest-num');
+    }
+    node('h3','已完成（'+done.length+'）',parent,'quest-heading');
+    const finished=node('ul',null,parent,'quest-list is-done-list');
+    if(!done.length)node('li','還沒有完成的任務，先從一次打卡開始。',finished,'quest-empty');
+    for(const rule of done){
+        const item=node('li',null,finished,'quest-item is-done');
+        node('span',null,item,'quest-mark').innerHTML=icon('check');
+        const body=node('div',null,item,'quest-body');
+        node('strong',rule.label,body);
+        const earned=badges.filter(b=>b.id===rule.id).at(-1);
+        node('span',rule.period==='monthly'?'完成於 '+(earned?.earnedMonth??period)+'・'+rule.reward:'一次限定・已取得'+rule.reward,body,'quest-sub');
     }
     const now=Date.now(),windowInfo=calendarWindow(ctx.data,now);
     const handoff=!ctx.ui.demoWorkspace&&navigator.onLine?window.nodePlanningContext:null;
@@ -374,35 +394,44 @@ export function tasks(parent,ctx) {
             const body=node('div',null,item,'quest-body');node('strong',rule.reward,body);node('span',rule.label,body,'quest-sub');
         }
     }
+    const next=linkRow(parent,'下一步','持續探索更多站點與景點，解鎖新的任務。',()=>{ctx.ui.placeStation='yingge';ctx.go('core-local-places');},'quest-next');
+    next.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('flag')+'</span>');
 }
+
 export function journal(parent,ctx) {
-    action(parent,'拍照或編輯照片',()=>ctx.go('core-camera'),'node-text');
     const old=ctx.data.entries.find(e=>e.id===ctx.ui.editEntry);
     const journeys=ctx.data.journeys.filter(row=>row.status==='completed'&&row.visitIds.length);
     const verified=verifiedVisits(ctx.data);
     let journalPlaces=places;
     const comparison=ctx.ui.historyPair;
     const included=(ctx.data.profile.bookPages??[]).map(id=>ctx.data.entries.find(row=>row.id===id)).filter(Boolean);
-    // Bookshelf: the private picture book first, then one volume per month of journal entries.
-    node('h3','我的書架',parent,'shelf-title');
-    const shelf=node('div',null,parent,'journal-shelf');
-    shelf.setAttribute('role','group');shelf.setAttribute('aria-label','我的書架');
-    const months=[...new Set(ctx.data.entries.map(e=>e.date.slice(0,7)))].sort().reverse();
-    const pick=ctx.ui.shelf??'book';
-    let openCompose;
-    const book=(key,title,sub,tone)=>{
-        const spine=action(shelf,'',()=>{ctx.ui.shelf=pick===key?'none':key;ctx.redraw();},'shelf-book is-'+tone);
-        spine.setAttribute('aria-pressed',String(pick===key));
-        node('strong',title,spine);node('small',sub,spine);
-    };
-    book('book','私人繪本',included.length+' 頁','pink');
-    months.forEach((month,i)=>book('m:'+month,month.replace('-',' 年 ')+' 月',ctx.data.entries.filter(e=>e.date.startsWith(month)).length+' 篇日誌',['lime','lavender','yellow'][i%3]));
-    const blank=action(shelf,'',()=>openCompose?.(),'shelf-book is-blank');
-    node('strong','＋',blank);node('small','寫一篇',blank);
-    blank.setAttribute('aria-label','寫一篇日誌');
-    node('div',null,parent,'shelf-plank').setAttribute('aria-hidden','true');
-    const shelfMonth=pick.startsWith('m:')?pick.slice(2):'';
-    if(pick==='book'&&!included.length)card(parent,'繪本還是空的','按書架上的「寫一篇」寫下第一頁，預設會放進繪本。','cream');
+    // Mockup 4-7: the picture book standing on a shelf, then one primary action and two tools.
+    const hero=node('section',null,parent,'journal-hero');
+    const book=action(hero,'',()=>{ctx.ui.shelf=ctx.ui.shelf==='book'?'none':'book';ctx.redraw();},'journal-book');
+    book.setAttribute('aria-label','我的旅遊繪本，'+included.length+' 頁');
+    book.setAttribute('aria-pressed',String(ctx.ui.shelf==='book'));
+    node('span','我的旅遊繪本',book,'journal-book-title');
+    const cover=node('img',null,book,'journal-book-art');cover.src='assets/corridor-railway.png';cover.alt='';
+    node('span',null,hero,'journal-shelf-board').setAttribute('aria-hidden','true');
+    const status=node('div',null,parent,'journal-status');
+    if(!ctx.data.entries.length){
+        node('h3','尚無任何日誌或繪本',status);
+        node('p','開始記錄你的旅程第一篇。',status);
+    }else{
+        node('h3','繪本 '+included.length+' 頁・日誌 '+ctx.data.entries.length+' 篇',status);
+        node('p','點書本可以翻閱收進繪本的頁面。',status);
+    }
+    let openCompose,openFilter;
+    const write=action(parent,'',()=>openCompose?.(),'node-primary is-dark journal-write');
+    write.innerHTML=glyph('pencil')+'<span>寫一篇日誌</span>';
+    const tools=node('div',null,parent,'journal-tools');
+    for(const [icon,title,text,run,tone] of [['photo','照片日誌','以照片記錄旅程片段',()=>ctx.go('core-camera'),'is-lime'],['filter','篩選紀錄','依地點、時間或主題查看',()=>openFilter?.(),'is-lavender']]){
+        const tile=action(tools,'',run,'journal-tool '+tone);
+        tile.innerHTML=glyph(icon)+'<strong></strong><small></small>';
+        tile.querySelector('strong').textContent=title;tile.querySelector('small').textContent=text;
+    }
+    const pick=ctx.ui.shelf??'none';
+    if(pick==='book'&&!included.length)card(parent,'繪本還是空的','寫日誌時勾選「同時加入繪本」，那一頁就會收進來。','cream');
     if(pick==='book'&&included.length){
         const preview=card(parent,'繪本預覽',included.length+' 頁','cream');
         const index=Math.min(ctx.ui.bookIndex??0,included.length-1),entry=included[index];
@@ -424,8 +453,8 @@ export function journal(parent,ctx) {
         }
     }
     const compose=sheetRow(parent,old?'編輯這篇日誌':'寫一篇日誌',{className:'journal-compose',subtitle:old?old.date:'放一張照片、寫幾句，選個站就好',key:'journal-compose'});
-    openCompose=()=>openSheet(compose);
-    if(old||comparison)openSheet(compose);
+    openCompose=()=>openSheet(compose);compose.row.hidden=true;
+    if(old||comparison||ctx.ui.journalCompose){ctx.ui.journalCompose=false;openSheet(compose);}
     const {form,finish}=formFor(compose,old?'更新日誌':'儲存日誌',async values=>{
         const photo=await photoData(values.get('photo'));
         const value={id:old?.id??newId(),date:values.get('date'),station:values.get('station'),place:values.get('place'),
@@ -487,6 +516,7 @@ export function journal(parent,ctx) {
     finish();
     const filterActive=Object.values(ctx.ui.journalFilter??{}).some(Boolean);
     const filterBox=sheetRow(parent,'篩選日誌',{className:'node-filter-box',subtitle:filterActive?'已套用篩選':'依日期、站點、類別或旅伴查詢'});
+    filterBox.row.hidden=true;openFilter=()=>openSheet(filterBox);
     const {form:filters,finish:apply}=formFor(filterBox,'套用篩選',values=>{
         ctx.ui.journalFilter=Object.fromEntries(values);ctx.redraw();
     });
@@ -497,8 +527,9 @@ export function journal(parent,ctx) {
     field(filters,'查詢旅伴','role',{options:[['','全部'],...Object.entries(roleNames)],value:filter.role});
     field(filters,'查詢主題','theme',{max:40,value:filter.theme});
     apply();
-    const records=ctx.data.entries.filter(e=>(!shelfMonth||e.date.startsWith(shelfMonth))&&Object.keys(filter).every(key=>!filter[key]||e[key]===filter[key]));
-    if(shelfMonth)node('h3',shelfMonth.replace('-',' 年 ')+' 月的日誌',parent,'shelf-title');
+    const records=ctx.data.entries.filter(e=>Object.keys(filter).every(key=>!filter[key]||e[key]===filter[key]));
+    if(records.length)node('h3',filterActive?'符合篩選的日誌':'我的日誌',parent,'shelf-title');
+    if(filterActive)action(parent,'清除篩選',()=>{ctx.ui.journalFilter={};ctx.redraw();},'node-text');
     if(!records.length&&ctx.data.entries.length)card(parent,'還沒有符合的日誌','換個篩選條件看看。');
     for(const entry of [...records].sort((a,b)=>b.date.localeCompare(a.date))){
         const tile=card(parent,`${entry.date} · ${stationById(entry.station).name}`,entry.type+(entry.place?' · '+(placeById(entry.place)?.name??entry.place):''),'purple');
@@ -521,7 +552,7 @@ export function journal(parent,ctx) {
         action(tile,'編輯日誌',()=>{ctx.ui.editEntry=entry.id;ctx.redraw();});
         action(tile,'刪除日誌',()=>ctx.remove(d=>{d.entries=d.entries.filter(e=>e.id!==entry.id);d.profile.bookPages=d.profile.bookPages?.filter(id=>id!==entry.id);},'日誌已刪除，也已從繪本移除'),'node-text');
     }
-    action(parent,'地方留言牆',()=>{ctx.ui.memoryPlace=null;ctx.go('local-memory');},'node-text');
+    action(parent,'前往地方留言牆',()=>{ctx.ui.memoryPlace=null;ctx.go('local-memory');},'node-text journal-memory-link');
 }
 
 export function memoryWall(parent,ctx){
@@ -531,10 +562,15 @@ export function memoryWall(parent,ctx){
         return;
     }
     const placeId=ctx.ui.memoryPlace;
-    node('p','地方心得來自你有標記景點的日誌。投稿草稿只存在這台裝置待審，不會自動公開。',parent,'node-note memory-intro');
+    // Topics come from fields the user actually filled in; nothing is inferred from free text.
+    const topics={all:['全部話題',()=>true],story:['地方故事',e=>e.historySources?.length||e.type==='街區'],trip:['行程討論',e=>!!e.journeyId],
+        env:['環境觀察',e=>!!e.memory?.conditions],culture:['文化活動',e=>e.type==='展覽']};
+    const topic=topics[ctx.ui.memoryTopic]?ctx.ui.memoryTopic:'all';
+    pills(parent,'話題',Object.entries(topics).map(([id,[label]])=>[id,label]),topic,id=>{ctx.ui.memoryTopic=id;ctx.redraw();}).classList.add('memory-topics');
     if(placeId)action(parent,'顯示全部地方',()=>{ctx.ui.memoryPlace=null;ctx.redraw();},'node-text');
     const wall=node('div',null,parent,'memory-wall');
-    for(const entry of ctx.data.entries.filter(row=>row.place&&(!placeId||row.place===placeId))){
+    const shown=ctx.data.entries.filter(row=>row.place&&(!placeId||row.place===placeId)&&topics[topic][1](row));
+    for(const entry of shown){
         const panel=card(wall,placeById(entry.place)?.name??stationById(entry.station)?.name,entry.date+' · '+(placeById(entry.place)?stationById(entry.station)?.name:''),'cream');
         panel.classList.add('memory-note');
         node('span',entry.memory?.status==='pending'?'待審草稿':'私人日誌',panel,'memory-tag'+(entry.memory?' is-draft':''));
@@ -575,7 +611,18 @@ export function memoryWall(parent,ctx){
             const row=draft.entries.find(item=>item.id===entry.id);if(row)delete row.memory;
         },'已撤回，私人日誌仍可編輯'),'node-text');
     }
-    if(!ctx.data.entries.some(row=>row.place&&(!placeId||row.place===placeId)))EmptyState(wall,{icon:'pencil',title:'還沒有地方心得',
-        text:'寫日誌時選一個景點，就會出現在這裡。',actions:[['寫一篇日誌',()=>ctx.go('local-journal')],['去站點打卡',()=>ctx.go('local-checkin')]]});
-    else action(parent,'回到日誌與繪本',()=>ctx.go('local-journal'),'node-text');
+    if(!shown.length){
+        const empty=node('section',null,wall,'memory-empty');
+        empty.insertAdjacentHTML('beforeend','<svg class="memory-bubbles" viewBox="0 0 160 120" aria-hidden="true"><path d="M70 30h70a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12h-8l4 14-18-14H70a12 12 0 0 1-12-12V42a12 12 0 0 1 12-12z" fill="#dcd2f7"/><path d="M14 14h86a14 14 0 0 1 14 14v38a14 14 0 0 1-14 14H44L24 96l4-16H14A14 14 0 0 1 0 66V28a14 14 0 0 1 14-14z" fill="#a993ea"/><circle cx="32" cy="47" r="7" fill="#fffaf4"/><circle cx="57" cy="47" r="7" fill="#fffaf4"/><circle cx="82" cy="47" r="7" fill="#fffaf4"/></svg>');
+        node('h3',topic==='all'?'目前還沒有地方心得':'這個話題還沒有內容',empty);
+        node('p','寫私人日誌時選一個景點，就會出現在這裡。',empty);
+    }
+    const kinds=node('div',null,parent,'memory-kinds');
+    for(const [icon,title,text] of [['lock','私人日誌','僅自己可見，用於個人記錄與整理'],['shield','公開留言（需審核）','先存成本機草稿；審核上線前不會公開']]){
+        const box=node('article',null,kinds,'memory-kind');
+        node('h3',null,box).innerHTML=glyph(icon)+'<span>'+title+'</span>';
+        node('p',text,box);
+    }
+    const start=action(parent,'',()=>{ctx.ui.journalCompose=true;ctx.go('local-journal');},'node-primary is-dark memory-start');
+    start.innerHTML=glyph('pencil')+'<span>開始私人日誌</span>';
 }

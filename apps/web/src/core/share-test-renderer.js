@@ -29,29 +29,41 @@ export async function renderTestShare(canvas,kind,themeLabel,desc,count,objects,
         today:['#ffe9b9','#ffad82'],month:['#e2ecb9','#9be26e'],task:['#fde0ef','#ffe551'],
         map:['#d9e4ff','#8ec4ff'],city:['#dcf5ab','#377af7'],journal:['#ffcfeb','#ffd94a']};
     const [paper,figure] = palette[kind];
-    ctx.fillStyle=paper;ctx.fillRect(0,0,1080,h);
-    ctx.fillStyle='#fffaf4';ctx.strokeStyle=navy;ctx.lineWidth=6;roundRect(ctx,70,70,940,h-140,56);ctx.fill();ctx.stroke();
+    // Full-bleed sky like mockup 4-8; the theme colour tints the lower half.
+    const sky=ctx.createLinearGradient(0,0,0,h);
+    sky.addColorStop(0,'#bfe3ff');sky.addColorStop(.55,'#eef8ff');sky.addColorStop(1,paper);
+    ctx.fillStyle=sky;ctx.fillRect(0,0,1080,h);
+    if(story&&!(kind==='journal'&&privatePhoto)){
+        try{
+            const art=await loadImage('assets/corridor-railway.png');
+            const top=1180,band=h-210-top,scale=Math.max(940/art.naturalWidth,band/art.naturalHeight);
+            ctx.save();roundRect(ctx,70,top,940,band,48);ctx.clip();
+            ctx.drawImage(art,540-art.naturalWidth*scale/2,top+band/2-art.naturalHeight*scale/2,art.naturalWidth*scale,art.naturalHeight*scale);
+            ctx.restore();
+        }catch{}
+    }
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=14;roundRect(ctx,40,40,1000,h-80,64);ctx.stroke();
     ctx.fillStyle=navy;ctx.textAlign='left';ctx.font='900 40px system-ui';ctx.fillText('節點 NODE',140,170);
     ctx.font='bold 32px system-ui';
     const pill=ctx.measureText(themeLabel).width+56;
     ctx.fillStyle=figure;roundRect(ctx,140,212,pill,68,34);ctx.fill();
     ctx.fillStyle=navy;ctx.fillText(themeLabel,168,258);
-    ctx.font='800 72px system-ui';
-    const title=fitShareTitle(desc[0],value=>ctx.measureText(value).width,790);
-    title.forEach((line,index)=>ctx.fillText(line,140,370+index*84));
+    ctx.font='900 '+(story?96:80)+'px system-ui';
+    const title=fitShareTitle(desc[0],value=>ctx.measureText(value).width,800);
+    title.forEach((line,index)=>ctx.fillText(line,140,(story?390:375)+index*(story?108:90)));
     ctx.font='bold 42px system-ui';
     const [subtitle]=fitShareTitle(desc[1],value=>ctx.measureText(value).width,790,1);
-    ctx.fillText(subtitle,140,title.length===2?515:464);
-    const y=story?1140:655;
+    ctx.fillText(subtitle,140,(story?(title.length===2?560:470):(title.length===2?530:470)));
+    const y=story?860:655;
     if(kind==='journal'&&privatePhoto){
         const photo=new Image();photo.src=privatePhoto;await photo.decode();
-        const photoTop=story?630:title.length===2?550:520;
+        const photoTop=story?640:title.length===2?550:520;
         const scale=Math.min(760/photo.naturalWidth,(story?820:920-photoTop)/photo.naturalHeight);
         const width=photo.naturalWidth*scale,height=photo.naturalHeight*scale;
         ctx.drawImage(photo,(1080-width)/2,photoTop,width,height);
     } else if((kind==='station'||kind==='stamp')&&stationId){
         const got=count.has(stationId);
-        const cy=story?960:y+60, r=story?300:150;
+        const cy=story?840:y+60, r=story?260:150;
         ctx.fillStyle=got?figure:'#efe9fb';ctx.beginPath();ctx.arc(540,cy,r,0,Math.PI*2);ctx.fill();
         if(got&&stampArt[stationId]){
             try{const art=await loadImage('assets/'+stampArt[stationId]+'.png');const size=r*1.4;ctx.drawImage(art,540-size/2,cy-size/2*(art.naturalHeight/art.naturalWidth),size,size*(art.naturalHeight/art.naturalWidth));}catch{}

@@ -59,7 +59,7 @@ const sections = {
     'local-commute':['常用通勤','',commute],
     'local-calendar-import':['匯入行事曆','',calendarImport],
     'local-calendar':['我的行事曆','',calendar],
-    'local-passport':['印章收藏','護照裡每個印章的取得紀錄',passportPanel],
+    'local-passport':['印章與紀念章','',passportPanel],
     'local-checkin':['站點打卡','',checkin],
     'local-history':['探索紀錄','',history],
     'local-tasks':['探索任務','',tasks],
@@ -295,9 +295,15 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         const [lead,art]={
             'core-journeys':['','plan-settings-art'],
             'core-lens':['設定可出發的時間窗，檢查交通與探索選項。','corridor-railway'],
-            'core-lens-active':['追蹤行程狀態，提醒重要時間與緩衝。','plan-route-art']
+            'core-lens-active':['追蹤行程狀態，提醒重要時間與緩衝。','plan-route-art'],
+            'local-memory':['記下在地觀察、心得與想法。',''],
+            'local-journal':['用文字或照片，記錄旅程的發現與故事。',''],
+            'core-city':['蒐集建築與場景，打造屬於你的旅遊小城市。',''],
+            'core-stats':['回顧這段期間的探索與紀錄。','']
         }[page]??[subtitle,''];
-        pageTop(parent,ctx,title,{fallback:sectionOwner(page),lead,art});
+        // Mockups 4-6 to 4-10 show a large in-page title with a lead line under the brand header.
+        const bigHead=['local-memory','local-journal','core-city','core-stats'].includes(page);
+        pageTop(parent,ctx,title,{fallback:sectionOwner(page),lead,art,inline:bigHead?false:undefined});
         const design={'core-welcome':'setup','local-settings':'setup','local-commute':'setup','core-lens':'journey','core-lens-route':'journey',
             'core-lens-active':'journey','core-journeys':'journey','core-group':'explore','local-calendar':'calendar',
             'local-calendar-import':'calendar','core-city':'city','local-companion':'city'}[page];
@@ -474,14 +480,14 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             group('資料與隱私',[['local-backup','folder','備份與還原這台裝置的資料'],['local-privacy','shield','隱私說明與使用條款']]);
         } else if(page==='passport'){
             routeRecords(parent.querySelector('.records'),ctx);
-            node('h2','探索留下了什麼？',section,'explore-mag-head');
-            const tiles=node('div',null,section,'explore-tools passport-tools');
-            for(const [icon,label,route] of [['book','日誌繪本','local-journal'],['external','分享紀念','local-share'],['grid','小城市','core-city'],['flag','探索任務','local-tasks']]){
-                const tile=action(tiles,'',()=>go(route),'explore-tool');tile.innerHTML='<span>'+glyph(icon)+'</span>'+label;
+            const tiles=node('div',null,section,'passport-tools');
+            for(const [icon,label,route] of [['book','日誌','local-journal'],['share','分享','local-share'],['city','小城市','core-city'],['flag','任務','local-tasks']]){
+                const tile=action(tiles,'',()=>go(route),'passport-tool');tile.innerHTML=glyph(icon)+'<span>'+label+'</span>';
             }
             const more=node('div',null,section,'passport-links');
-            for(const key of ['local-history','local-passport','local-checkin','local-story','local-memory','core-stats'])
-                linkRow(more,sections[key][0],sections[key][1]||{'local-history':'依時間回看每次打卡與手動紀錄','local-checkin':'在站點附近以裝置定位取得印章','local-story':'用自己的照片與紀錄做分享卡','core-stats':'依月份或年度回顧自己的探索紀錄'}[key]||'',()=>go(key));
+            node('h3','更多紀錄',more);
+            for(const [key,sub] of [['local-history','依時間回看每次打卡與手動紀錄'],['local-checkin','在站點附近以裝置定位取得印章'],['core-stats','依月份回顧自己的探索紀錄'],['local-memory','地方心得與投稿草稿'],['local-story','用自己的紀錄做限時動態']])
+                linkRow(more,sections[key][0],sub,()=>go(key));
         } else {
             exploreMagazine(section,ctx);
 

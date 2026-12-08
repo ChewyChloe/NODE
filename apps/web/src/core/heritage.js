@@ -3,7 +3,8 @@ import {cityEvidence,placeCityObject,verifiedVisits} from './growth.js';
 import {loadPlaceData} from './local-places.js';
 import {drawCompanion} from '../local/personal.js';
 import {stations,newId,localDay,roleNames} from '../local/domain.js';
-import {node,action,card,capsuleField,sheetRow} from '../local/ui.js';
+import {node,action,card,sheetRow} from '../local/ui.js';
+import {glyph} from './place-ui.js';
 
 export const museumSource='https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951';
 export const heritage={
@@ -50,28 +51,89 @@ export function miniCity(parent,ctx){
             'assets/corridor-railway.png','assets/scenes/assets/culture/pottery_workshop_v1.png',
             'assets/scenes/assets/nature/urban_park_v2.png'
         ][i]]);
-        const select=capsuleField(content,'小城場景',scenes.map(([name],index)=>[String(index),name]),ctx.ui.cityScene??'0');
-        const controls=node('div',null,content,'city-mode');
         const building=ctx.ui.cityBuild??false;
-        for(const [value,title] of [[false,'欣賞'],[true,'建造']]){
-            const button=action(controls,title,()=>{ctx.ui.cityBuild=value;ctx.redraw();},'node-text');
+        // Mockup 4-9: centred 編輯/檢視 switch above the canvas.
+        const controls=node('div',null,content,'city-mode');
+        controls.setAttribute('role','group');controls.setAttribute('aria-label','小城市模式');
+        for(const [value,title] of [[true,'編輯'],[false,'檢視']]){
+            const button=action(controls,title,()=>{ctx.ui.cityBuild=value;ctx.redraw();},'city-mode-option');
             button.setAttribute('aria-pressed',String(building===value));
         }
         const expand=ctx.data.profile.cityExpanded??[];
         const protoBody=node('div',null,content,'city-stage');
+        // Scene thumbnails replace the old pill field; `select.value` keeps the scene index.
+        const select={value:ctx.ui.cityScene??'0'};
+        const carousel=node('div',null,content,'city-scenes');
+        carousel.setAttribute('role','group');carousel.setAttribute('aria-label','小城場景');
+        const sceneButtons=[];
+        const pick=index=>{
+            select.value=String((index+scenes.length)%scenes.length);
+            ctx.ui.cityScene=select.value;ctx.ui.isoView=null;
+            sceneButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(String(i)===select.value)));
+            draw();
+        };
+        const prev=action(carousel,'',()=>pick(Number(select.value)-1),'city-scene-arrow');
+        prev.setAttribute('aria-label','上一個場景');prev.textContent='‹';
+        const track=node('div',null,carousel,'city-scene-track');
+        scenes.forEach(([title,art],index)=>{
+            const button=action(track,'',()=>pick(index),'city-scene-thumb');
+            const image=node('img',null,button);image.src=art;image.alt='';image.loading='lazy';
+            node('span',title,button,'visually-hidden');
+            button.setAttribute('aria-pressed',String(String(index)===select.value));
+            sceneButtons.push(button);
+        });
+        const next=action(carousel,'',()=>pick(Number(select.value)+1),'city-scene-arrow');
+        next.setAttribute('aria-label','下一個場景');next.textContent='›';
         const status=node('p',null,content,'node-note');status.setAttribute('aria-live','polite');
+        const panelTabs=node('div',null,content,'city-panel-tabs');
+        panelTabs.setAttribute('role','group');panelTabs.setAttribute('aria-label','建築面板');
+        const panel=ctx.ui.cityPanel??'tools';
+        for(const [id,title] of [['tools','建築工具'],['list','建築清單']]){
+            const button=action(panelTabs,title,()=>{ctx.ui.cityPanel=id;ctx.redraw();},'city-panel-option');
+            button.setAttribute('aria-pressed',String(panel===id));
+        }
+        const toolTiles=node('div',null,content,'city-tools');
+        const shelf=node('div',null,content,'city-shelf');
+        toolTiles.hidden=panel!=='tools';shelf.hidden=panel!=='list';
         const keyboard=sheetRow(content,'以格位編輯',{className:'city-keyboard',key:'city-keyboard'});
         const cells=node('div',null,keyboard,'growth-cells');
         cells.setAttribute('aria-label','城市配置');
-        if(!building)keyboard.row.hidden=true;
+        keyboard.row.hidden=true;
         const drawer=node('dialog',null,content,'corridor-sheet city-library-sheet');
         drawer.setAttribute('aria-label','城市素材庫');
         const drawerHeader=node('div',null,drawer,'corridor-sheet-head');
         node('h3','城市素材庫',drawerHeader);
         action(drawerHeader,'關閉',()=>drawer.close(),'node-text');
-        const openLibrary=action(controls,'素材庫',()=>drawer.showModal());
-        drawer.addEventListener('close',()=>openLibrary.focus({preventScroll:true}));
+        let opener=null;
+        const openLibrary=()=>{opener=document.activeElement;drawer.showModal();};
+        drawer.addEventListener('close',()=>opener?.focus?.({preventScroll:true}));
+        const placedHere=()=>{
+            const id=ctx.ui.cityObject;
+            return id!==undefined&&ctx.data.profile.cityLayout?.[select.value]?.[id]!==undefined?id:null;
+        };
+        for(const [icon,label,run] of [
+            ['move','移動',()=>{
+                if(!building){ctx.ui.cityBuild=true;ctx.redraw();return;}
+                keyboard.row.click();
+                status.textContent='在格位上選擇要放置或查看的位置。';
+            }],
+            ['rotate','復原',()=>{
+                const record=history.undo.at(-1);
+                if(!record||record.scene!==select.value){status.textContent='這個場景目前沒有可復原的配置。';return;}
+                apply(record.id,record.from,'undo');
+            }],
+            ['trash','移除',()=>{
+                const id=placedHere();
+                if(id===null){status.textContent='請先在建築清單選擇一件已放在這個場景的物件。';return;}
+                apply(id,null);
+            }],
+            ['check','完成',()=>{ctx.ui.cityBuild=false;ctx.redraw();}]
+        ]){
+            const tile=action(toolTiles,'',run,'city-tool');
+            tile.innerHTML=glyph(icon)+'<span>'+label+'</span>';
+        }
         const list=node('div',null,drawer,'growth-objects');
+        action(shelf,'開啟素材庫',openLibrary,'city-shelf-open');
         const catalogSlot=node('div',null,drawer,'city-catalog');
         const browseAll=action(catalogSlot,'瀏覽全部 81 件素材',async()=>{
             browseAll.remove();
@@ -148,7 +210,6 @@ export function miniCity(parent,ctx){
                 button.setAttribute('aria-label',item?item.title:'空位 '+(slot+1));
             }
         }
-        select.addEventListener('change',()=>{ctx.ui.cityScene=select.value;ctx.ui.isoView=null;draw();});
         draw();
         node('p','探索收藏 '+available.length+'／'+items.length,drawerHeader,'node-note');
         function details(item){
@@ -180,7 +241,18 @@ export function miniCity(parent,ctx){
             dialog.addEventListener('close',()=>dialog.remove(),{once:true});
             dialog.showModal();
         }
+        const shelfGrid=node('div',null,shelf,'city-shelf-grid');
         for(const item of items){
+            const thumb=action(shelfGrid,'',()=>{
+                if(!item.unlocked){details(item);return;}
+                ctx.ui.cityObject=item.id;
+                for(const button of shelfGrid.querySelectorAll('[aria-pressed]'))button.setAttribute('aria-pressed',String(button===thumb));
+                status.textContent='已選擇 '+item.title+'，'+(building?'請用「移動」選擇格位。':'切換到編輯即可放置。');
+            },'city-shelf-item'+(item.unlocked?'':' is-locked'));
+            if(item.art&&item.unlocked){const image=node('img',null,thumb);image.src=item.art;image.alt='';image.loading='lazy';}
+            else thumb.innerHTML=glyph('lock');
+            node('span',item.unlocked?item.title:item.title+'（未解鎖）',thumb,'visually-hidden');
+            if(item.unlocked)thumb.setAttribute('aria-pressed',String(ctx.ui.cityObject===item.id));
             const tile=node('article',null,list);
             if(item.art&&item.unlocked){
                 const image=node('img',null,tile);image.src=item.art;image.alt='';image.loading='lazy';

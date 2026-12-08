@@ -25,7 +25,7 @@ const ICONS={
     adjust:'M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',
     trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'
 };
-const svg=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+export const svg=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
 function iconButton(parent,name,label,fn,cls='studio-icon'){
     const button=action(parent,'',fn,cls);
     button.innerHTML=svg(name)+'<span>'+label+'</span>';

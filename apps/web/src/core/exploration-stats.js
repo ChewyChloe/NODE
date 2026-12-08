@@ -1,6 +1,7 @@
 import {loadPlaceData} from '../repository.js';
 import {earnedBadges,localDay,stations} from '../local/domain.js';
-import {node,field} from '../local/ui.js';
+import {node} from '../local/ui.js';
+import {glyph,linkRow} from './place-ui.js';
 
 export function explorationStats(data,period,catalog={}){
     const shown=row=>typeof row.date==='string'&&row.date.startsWith(period);
@@ -32,52 +33,56 @@ export function explorationStats(data,period,catalog={}){
     };
 }
 export function statsPage(parent,ctx){
-    const controls=node('div',null,parent,'node-form');
     const today=localDay();
-    const period=field(controls,'回顧範圍','range',{options:[['month','每月'],['year','年度']],value:'month'});
-    const month=field(controls,'月份','month',{type:'month',value:today.slice(0,7)});
-    const year=field(controls,'年度','year',{type:'number',value:today.slice(0,4)});
+    // One period picker like the mockup: months that have records, the current month, and whole years.
+    const months=[...new Set([today.slice(0,7),...ctx.data.visits.map(row=>row.date?.slice(0,7)).filter(Boolean)])].sort().reverse();
+    const years=[...new Set(months.map(month=>month.slice(0,4)))];
+    const pickerWrap=node('label',null,parent,'stats-picker');
+    pickerWrap.innerHTML=glyph('cal');
+    node('span','回顧期間',pickerWrap,'visually-hidden');
+    const picker=node('select',null,pickerWrap);
+    for(const month of months)picker.append(new Option(month.slice(0,4)+'年'+Number(month.slice(5))+'月',month));
+    for(const year of years)picker.append(new Option(year+' 全年',year));
+    picker.value=months.includes(ctx.ui.statsPeriod)||years.includes(ctx.ui.statsPeriod)?ctx.ui.statsPeriod:months[0];
     const content=node('div',null,parent);
     let catalog;
     function draw(){
         content.replaceChildren();
-        const prefix=period.value==='year'?year.value:month.value;
-        if(!/^\d{4}(?:-\d\d)?$/.test(prefix))return;
+        const prefix=picker.value;
+        ctx.ui.statsPeriod=prefix;
         const stats=explorationStats(ctx.data,prefix,catalog);
-        const head=node('div',null,content,'stats-head');
-        node('h3',(period.value==='year'?prefix+' 年':prefix.replace('-',' 年 ')+' 月')+'探索回顧',head);
-        node('span','僅本機個人紀錄',head,'stats-tag');
         const tiles=node('div',null,content,'stats-tiles');
-        for(const [label,value] of [['定位造訪站點',stats.stations],['景點定位證據',stats.places],['完成任務',stats.tasks],['連結打卡的旅程',stats.journeys]]){
-            const tile=node('article',null,tiles,'stats-tile');
-            node('strong',String(value),tile);node('span',label,tile);
+        for(const [icon,label,value,tone] of [['pin','探索站點',stats.stations,'pink'],['flag','地方探索',stats.places,'lavender'],['check','完成任務',stats.tasks,'lime'],['photo','日誌照片',stats.photoEntries,'lavender']]){
+            const tile=node('article',null,tiles,'stats-tile is-'+tone);
+            node('span',null,tile,'stats-icon').innerHTML=glyph(icon);
+            node('strong',String(value),tile);node('span',label,tile,'stats-label');
         }
-        const details=node('dl',null,content,'stats-details');
+        const kinds=node('section',null,content,'stats-kinds');
+        node('h3','探索分類',kinds);
+        const local=stats.eventsByKind.visit??0;
+        const tasks=Object.entries(stats.eventsByKind).filter(([key])=>key!=='visit').reduce((sum,[,count])=>sum+count,0);
+        const parts=[['地方探索',local,'lime'],['任務挑戰',tasks,'lavender'],['旅程紀錄',stats.journeys,'pink']];
+        const sum=parts.reduce((total,[,count])=>total+count,0);
+        const bar=node('div',null,kinds,'stats-stack');
+        bar.setAttribute('role','img');
+        bar.setAttribute('aria-label',sum?parts.map(([label,count])=>label+' '+count+' 筆').join('、'):'這段期間沒有探索紀錄');
+        if(sum)for(const [,count,tone] of parts)if(count)node('i',null,bar,'is-'+tone).style.flexGrow=String(count);
+        const legend=node('ul',null,kinds,'stats-legend');
+        for(const [label,count,tone] of parts){const item=node('li',null,legend,'is-'+tone);node('span',label,item);node('b',' '+count,item);}
+        if(!sum)node('p','這段期間還沒有探索紀錄，可以先到站點打卡。',kinds,'node-note');
+        const more=node('details',null,content,'stats-more');
+        node('summary','更多明細',more);
+        const details=node('dl',null,more,'stats-details');
         for(const [label,value] of [
-            ['探索行政區',stats.districts.join('、')||'無可核對紀錄'],['散步路線紀錄',stats.routes+' 筆'],['展覽紀錄（自行記錄）',stats.culture+' 筆'],
-            ['公益參與（自述）',stats.community+' 筆'],['含照片日誌',stats.photoEntries+' 篇'],['探索時長','待確認']
+            ['探索行政區',stats.districts.join('、')||'無可核對紀錄'],['連結打卡的旅程',stats.journeys+' 趟'],['散步路線紀錄',stats.routes+' 筆'],['展覽紀錄（自行記錄）',stats.culture+' 筆'],
+            ['公益參與（自述）',stats.community+' 筆'],['探索時長','待確認'],
+            ['只經過的自述站點',stats.passOnly.map(id=>stations.find(s=>s.id===id)?.name??id).join('、')||'沒有']
         ]){node('dt',label,details);node('dd',value,details);}
-        const types=node('section',null,content,'stats-kinds');
-        node('h3','探索類型分布',types);
-        const entries=Object.entries(stats.eventsByKind);
-        if(!entries.length)node('p','這段期間尚無探索紀錄。可以先到站點打卡，或在日誌補記。',types,'node-note');
-        const most=Math.max(1,...entries.map(([,count])=>count));
-        const labels={visit:'定位造訪',exhibition:'展覽',walk:'散步',district:'街區',goal:'個人目標'};
-        for(const [key,count] of entries){
-            const row=node('div',null,types,'stats-bar');
-            node('span',labels[key]??key,row);
-            const track=node('span',null,row,'stats-track');
-            node('i',null,track).style.width=Math.round(count/most*100)+'%';
-            node('b',count+' 筆',row);
-        }
-        node('p','只經過的自述站點：'+(stats.passOnly.map(id=>stations.find(s=>s.id===id)?.name??id).join('、')||'沒有符合紀錄'),content,'node-note');
+        node('p','僅本機個人紀錄，手動補記不計入探索站點。',more,'node-note');
+        const share=linkRow(content,'分享紀念卡','把探索紀錄製作成紀念卡',()=>{ctx.ui.shareTheme='month';ctx.go('local-share');},'stats-share');
+        share.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('photo')+'</span>');
     }
-    function sync(){
-        month.closest('.node-field')?.toggleAttribute('hidden',period.value==='year');
-        year.closest('.node-field')?.toggleAttribute('hidden',period.value!=='year');
-    }
-    for(const input of [period,month,year])input.addEventListener('input',()=>{sync();draw();});
-    sync();
+    picker.addEventListener('change',draw);
     draw();
     loadPlaceData().then(data=>{catalog=data;if(content.isConnected)draw();}).catch(()=>{});
 }
