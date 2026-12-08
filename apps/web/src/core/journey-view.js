@@ -81,7 +81,8 @@ export function journeys(parent,ctx){
         await ctx.change(data=>data.journeys.push(row),'行程草稿已保存');
     });
     stationInput(field(form,'出發地','origin',{required:true,value:calendar?.origin??ctx.data.profile.origin}));
-    stationInput(field(form,'目的地','destination',{required:true,value:calendar?.destination??ctx.data.profile.destination}));
+    stationInput(field(form,'目的地','destination',{required:true,value:calendar?.destination??ctx.ui.journeyDestination??ctx.data.profile.destination}));
+    ctx.ui.journeyDestination=null;
     field(form,'出發時間（臺灣）','depart',{type:'datetime-local',required:true,value:calendar?.depart??localDay()+'T10:00'});
     field(form,'抵達期限（臺灣）','deadline',{type:'datetime-local',required:true,value:calendar?.arrive??localDay()+'T13:00'});
     const extra=moreFields(form,'更多（轉乘緩衝、想停留的地方）');

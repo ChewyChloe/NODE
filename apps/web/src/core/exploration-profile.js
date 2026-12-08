@@ -3,6 +3,7 @@ import {verifiedVisits} from './growth.js';
 import {badgeProgress,badgeRules} from './badge-rules.js';
 import {node,action,field,formFor,card,sheetRow} from '../local/ui.js';
 import {localDay,newId,stations} from '../local/domain.js';
+import {StatusTiles,glyph,linkRow,pills} from './place-ui.js';
 
 export const explorationLevels={pass:'曾經過',alight:'曾下車',explore:'實際探索',deep:'深度探索',culture:'文化收藏',community:'自願公益參與'};
 export function explorationProfile(data){
@@ -17,32 +18,48 @@ export function explorationProfile(data){
 }
 export function explorationAtlas(parent,ctx){
     const rows=explorationProfile(ctx.data);
-    const atlas=card(parent,'探索地圖','路廊站序與個人紀錄。實際位置與路線請查看地理地圖。','cream');
-    atlas.classList.add('growth-atlas');
-    action(atlas,'切換到地理地圖',()=>ctx.go('map'));
+    const tags=node('div',null,parent,'atlas-tags');
+    const tag=node('span',null,tags,'atlas-tag');tag.innerHTML=glyph('map');tag.append('探索紀錄・非導航');
+    action(tags,'查看地理地圖',()=>ctx.go('map'),'atlas-map-link');
+    // Station order along the corridor with the user's own records. A check means a device check-in, nothing more.
+    const atlas=node('section',null,parent,'atlas-line');
+    atlas.setAttribute('aria-label','路廊站序與個人紀錄');
     loadPlaceData().then(catalog=>{
         if(!atlas.isConnected)return;
         const list=node('ol',null,atlas);
         const visits=verifiedVisits(ctx.data);
         for(const station of catalog.rail){
-            const item=node('li',null,list);
+            const explored=rows.some(row=>row.station===station.id&&row.level==='explore');
             const atStation=visits.some(row=>row.station===station.id);
             const passed=rows.some(row=>row.station===station.id&&row.level==='pass');
-            action(item,station.name+' · '+(atStation?'有打卡':passed?'曾經過':'待探索'),()=>{
-                ctx.ui.placeStation=station.id;
-                ctx.go('core-local-places');
-            },'node-text');
-            const places=catalog.places.filter(place=>place.station===station.id&&visits.some(row=>row.place===place.id));
-            if(places.length)node('p',places.map(place=>place.name).join('、'),item,'node-note');
+            const state=explored?'explored':atStation?'visited':passed?'passed':'todo';
+            const item=node('li',null,list,'atlas-stop is-'+state);
+            const mark=node('span',null,item,'atlas-mark');if(atStation||explored)mark.innerHTML=glyph('check');
+            const name=station.name.replace(/車站$/,'');
+            const button=action(item,'',()=>{ctx.ui.placeStation=station.id;ctx.go('core-local-places');},'atlas-name');
+            node('strong',name,button);
+            if(state!=='todo')node('small',{explored:'實際探索',visited:'有打卡',passed:'曾經過'}[state],button);
+            button.setAttribute('aria-label',name+'・'+{explored:'實際探索',visited:'有打卡',passed:'曾經過',todo:'待探索'}[state]);
         }
+        const art=node('img',null,atlas,'atlas-art');art.src='assets/corridor-railway.png';art.alt='';
     }).catch(()=>node('p','目前無法載入路廊清單。',atlas,'node-note'));
-    for(const [key,label] of Object.entries(explorationLevels)){
-        const selected=rows.filter(r=>r.level===key);
-        const panel=card(parent,label,selected.length+' 筆','purple');
-        for(const item of selected.slice(0,8))node('p',item.date+'・'+(stations.find(s=>s.id===item.station)?.name??'')+'・'+item.evidence,panel);
-        for(const item of selected.filter(row=>ctx.data.explorationNotes.some(n=>n.id===row.id))){
-            action(panel,'刪除 '+item.date+' 手動註記',()=>ctx.remove(d=>{d.explorationNotes=d.explorationNotes.filter(r=>r.id!==item.id);},'註記已刪除'),'node-text');
-        }
+    const count=level=>rows.filter(row=>row.level===level).length;
+    StatusTiles(parent,[
+        {icon:'train',label:'曾下車',value:String(count('alight')),tone:'lilac'},
+        {icon:'flag',label:'實際探索',value:String(count('explore'))}
+    ]).classList.add('atlas-stats');
+    const levels=Object.entries(explorationLevels).filter(([key])=>['explore','alight'].includes(key)||count(key));
+    const tab=levels.some(([key])=>key===ctx.ui.atlasTab)?ctx.ui.atlasTab:'explore';
+    pills(parent,'紀錄類型',levels.map(([key,label])=>[key,label+'（'+count(key)+'）']),tab,value=>{ctx.ui.atlasTab=value;ctx.redraw();});
+    const records=node('section',null,parent,'atlas-records');
+    const selected=rows.filter(row=>row.level===tab);
+    if(!selected.length)node('p',tab==='explore'?'在景點附近完成定位打卡後，會出現在這裡。':'這類紀錄目前是 0 筆。',records,'node-note');
+    for(const item of selected.slice(0,12)){
+        const station=stations.find(s=>s.id===item.station);
+        const manual=ctx.data.explorationNotes.some(n=>n.id===item.id);
+        const row=linkRow(records,item.date,(station?.name??'')+'・'+item.evidence,()=>{ctx.ui.placeStation=item.station;ctx.go('core-local-places');},'atlas-record');
+        if(manual)action(records,'刪除這筆手動註記',()=>ctx.remove(d=>{d.explorationNotes=d.explorationNotes.filter(r=>r.id!==item.id);},'註記已刪除'),'notice-chip is-danger');
+        row.dataset.level=tab;
     }
     const {form,finish}=formFor(sheetRow(parent,'補記一筆探索',{subtitle:'自述紀錄，不算徽章'}),'保存個人註記',values=>{
         ctx.change(d=>d.explorationNotes.push({id:newId(),date:values.get('date'),station:values.get('station'),
@@ -57,7 +74,7 @@ export function explorationAtlas(parent,ctx){
         if(progress.status==='HIDDEN')continue;
         node('p',id+'・'+progress.rule.label+'・'+progress.count+'/'+progress.target,badges);
     }
-    action(parent,'查看我的護照',()=>ctx.go('passport'),'node-text');
+    const passport=action(parent,'',()=>ctx.go('passport'),'node-primary is-dark');passport.innerHTML=glyph('book')+'<span>查看護照</span>';
 }
 
 

@@ -10,7 +10,7 @@ export {loadPlaceData,validatePlaceData};
 import {placeMap} from './place-map.js';
 import {nodeApi} from './api.js';
 import {node,action,field,card,capsuleField,distanceField,sheetHandle,sheetRow} from '../local/ui.js';
-import {PlaceCard,PlaceDetailSheet,glyph,iconButton,loadScenes,artworkResolver} from './place-ui.js';
+import {PlaceCard,PlaceDetailSheet,Sheet,glyph,iconButton,loadScenes,artworkResolver} from './place-ui.js';
 import {categoryPills,sourceName,sourceNotice} from './place-facts.js';
 
 function link(host,label,url){
@@ -405,13 +405,41 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             summary.replaceChildren(document.createTextNode(selected.name+'・'+(type.value||'不限類型')));
             summary.insertAdjacentHTML('afterbegin',icon('filter'));
             preview.replaceChildren();
-            const artName=selected.id==='yingge'?'station-pottery':'corridor-railway';
-            art(preview,artName,'map-preview-art');
-            const copy=node('div',null,preview);
+            preview.setAttribute('aria-label','站點：'+selected.name);
+            node('span',null,preview,'map-drawer-grip').setAttribute('aria-hidden','true');
+            const top=node('div',null,preview,'map-drawer-top');
+            art(top,selected.id==='yingge'?'station-pottery':'corridor-railway','map-preview-art');
+            const copy=node('div',null,top,'map-drawer-copy');
             node('h3',selected.name,copy);
-            node('p',selected.id==='yingge'?'陶瓷小鎮・地方故事':selected.district+'・站點情報',copy);
-            node('p','步行與交通請核對',copy,'node-note');
-            action(preview,'探索附近 ›',openMapDetails,'map-explore-cta');
+            node('p',(selected.kind==='rail'?'臺鐵｜沿線車站':'公車｜沿線站牌')+'・'+selected.district,copy,'map-drawer-meta');
+            node('p','步行時間與班次請以現場資訊核對',copy,'node-note');
+            const pinned=ctx.data.stationBookmarks.includes(selected.id);
+            const mark=action(top,'',()=>{remember();ctx.undoable(d=>{
+                d.stationBookmarks=pinned?d.stationBookmarks.filter(id=>id!==selected.id):[...d.stationBookmarks,selected.id];
+            },pinned?'已取消收藏站點':'已收藏站點');},'map-drawer-save'+(pinned?' is-on':''));
+            mark.innerHTML=glyph('bookmark');
+            mark.setAttribute('aria-label',pinned?'取消收藏 '+selected.name:'收藏 '+selected.name);
+            mark.setAttribute('aria-pressed',String(pinned));
+            const buttons=node('div',null,preview,'map-drawer-actions');
+            const near=action(buttons,'',openMapDetails,'map-drawer-btn is-lime');
+            near.innerHTML=glyph('search')+'<span>查看週邊</span>';
+            const plan=action(buttons,'',()=>{remember();ctx.ui.journeyDestination=selected.name;ctx.ui.journeyId=null;ctx.ui.journeyTab='draft';ctx.go('core-journeys');},'map-drawer-btn is-lavender');
+            plan.innerHTML=glyph('plus')+'<span>加入行程</span>';
+            const more=action(buttons,'',()=>{remember();infoSheet.open();},'map-drawer-btn is-line');
+            more.innerHTML=glyph('info')+'<span>更多資訊</span>';
+            const infoSheet=Sheet(preview,ctx,{key:'station-'+selected.id,title:selected.name});
+            const facts=node('dl',null,infoSheet.body,'map-station-facts');
+            const fact=(term,value)=>{node('dt',term,facts);node('dd',value,facts);};
+            fact('類型',selected.kind==='rail'?'臺鐵沿線車站':'公車站牌');
+            fact('行政區',selected.district??'未核對');
+            if(selected.kind==='rail')fact('路廊站序','第 '+selected.order+' 站');
+            fact('出口',selected.exits?.join('、')??'未核對');
+            fact('附近地方',atStation.length?atStation.length+' 處（含待核對資料）':'尚無資料');
+            node('p','即時班次與步行時間待確認，請以營運單位公告為準。',infoSheet.body,'node-note');
+            if(/^https:\/\//.test(selected.source??'')){
+                const src=node('a','站點資料來源',infoSheet.body,'node-text map-station-source');
+                src.href=selected.source;src.target='_blank';src.rel='noopener noreferrer';
+            }
         }
         if(savedCount){
             savedTitle.textContent=bookmarks.length?'地方已收藏':'地方收藏';

@@ -803,3 +803,109 @@
 .guard-buddy .node-buddy img { width:140px;height:140px;object-fit:contain; }
 #app .guard-buddy .node-companion,#app .guard-buddy .node-buddy { width:auto;height:auto;position:static; }
 #app .guard-buddy .node-buddy img { width:150px !important;height:150px !important;max-width:none; }
+
+/* ── 探索 (3-1 mockup). ── */
+.explore-mag { padding:0 2px 16px; }
+.explore-mag-head { margin:18px 0 10px;font-size:1.2rem;font-weight:900; }
+.explore-mag svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none; }
+.explore-interests { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
+.explore-interest { display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 8px;border:1px solid #ebe2ee;border-radius:999px;background:#fffaf4;color:var(--ink);font-weight:900;font-size:.86rem;cursor:pointer;white-space:nowrap; }
+.explore-interest svg { width:20px;height:20px;color:#5b46b5; }
+.explore-picks-where { display:flex;align-items:center;gap:4px;margin:-4px 0 8px;color:var(--text-muted);font-weight:800;font-size:.88rem; }
+.explore-picks-where svg { width:18px;height:18px;color:var(--pink); }
+.explore-picks-list { display:grid;gap:10px; }
+.explore-pick { display:grid;grid-template-columns:104px minmax(0,1fr) 22px;align-items:center;gap:12px;padding:8px;border:1px solid #efe6ef;border-radius:22px;background:#fffaf4;color:var(--ink);text-align:left;cursor:pointer; }
+.explore-pick .place-thumb { width:104px;height:80px;border-radius:16px; }
+.explore-pick-text { display:grid;gap:3px;min-width:0; }
+.explore-pick-text strong { font-size:1.02rem;font-weight:900; }
+.explore-pick-text small { color:var(--text-muted);font-weight:800; }
+.explore-picks-all { margin-top:8px;min-height:44px;padding:0 16px;border:1px solid #e2d9e6;border-radius:999px;background:#fffaf4;font-weight:900;color:var(--ink);cursor:pointer; }
+.explore-tools { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px; }
+.explore-tool { display:grid;justify-items:center;gap:6px;min-height:82px;padding:10px 2px;border:1px solid #efe6ef;border-radius:20px;background:#fffaf4;color:var(--ink);font-weight:900;font-size:.78rem;cursor:pointer;line-height:1.2; }
+.explore-tool > span { display:grid;place-items:center;width:38px;height:38px;border-radius:14px;background:#efe9fb; }
+#app[data-page=explore] .poster-copy > p { margin:2px 0 6px;font-weight:800;font-size:.9rem;max-width:12em; }
+
+/* ── 個人探索版圖 (map section mockup). ── */
+.atlas-tags { display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0 8px; }
+.atlas-tag { display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;background:#e2d7fa;font-weight:900;font-size:.86rem; }
+.atlas-tag svg,.atlas-mark svg { width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round; }
+.atlas-map-link { min-height:40px;padding:0 14px;border:1px solid #e2d9e6;border-radius:999px;background:#fffaf4;font-weight:800;color:var(--ink);cursor:pointer; }
+.atlas-line { position:relative;padding:6px 4px 10px;min-height:120px; }
+.atlas-line ol { list-style:none;margin:0;padding:0;display:grid;gap:6px;position:relative;z-index:1;max-width:66%; }
+.atlas-stop { display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;position:relative; }
+.atlas-stop:not(:last-child)::before { content:'';position:absolute;left:16px;top:30px;height:calc(100% - 18px);width:3px;background:#d8cdf2; }
+.atlas-stop.is-visited:not(:last-child)::before,.atlas-stop.is-explored:not(:last-child)::before { background:var(--pink); }
+.atlas-mark { display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid #cfc3ee;background:#fffaf4;color:#fff;z-index:1; }
+.atlas-stop.is-visited .atlas-mark { background:var(--pink);border-color:var(--pink); }
+.atlas-stop.is-explored .atlas-mark { background:var(--pink);border-color:#fff;box-shadow:0 0 0 3px var(--pink); }
+.atlas-name { display:inline-flex;align-items:baseline;gap:6px;justify-self:start;min-height:44px;padding:6px 14px;border:0;border-radius:16px;background:#f1ecfa;color:var(--ink);cursor:pointer;text-align:left;flex-wrap:wrap; }
+.atlas-name strong { font-size:1.02rem;font-weight:900; }
+.atlas-name small { font-weight:800;color:var(--text-muted); }
+.atlas-stop.is-explored .atlas-name { background:var(--lime); }
+.atlas-stop.is-explored .atlas-name small { color:var(--ink); }
+.atlas-art { position:absolute;right:0;bottom:6px;width:34%;max-width:150px;pointer-events:none; }
+.atlas-stats .status-tile { background:#e2d7fa; }
+.atlas-stats .status-tile + .status-tile { background:var(--lime); }
+.atlas-records { display:grid;gap:8px;margin:8px 0; }
+.atlas-record { background:#fffaf4;border:1px solid #efe6ef;border-radius:18px; }
+
+/* ── 地方故事 (3-4 mockup). ── */
+.story-article { display:grid;gap:10px;margin:6px 0; }
+.story-tag { justify-self:start;padding:4px 12px;border-radius:999px;background:#ffe9a8;font-weight:900;font-size:.85rem; }
+.story-head { display:flex;align-items:flex-start;justify-content:space-between;gap:10px; }
+.story-head h3 { margin:0;font-size:clamp(1.45rem,6.6vw,1.8rem);font-weight:900;line-height:1.25; }
+.story-head .place-bookmark { flex:none; }
+.story-head svg,.story-source svg,.story-next svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none; }
+.story-head svg.is-filled path { fill:currentColor; }
+.story-lead { margin:0;font-weight:800;line-height:1.6; }
+.story-art { margin:0;border-radius:26px;background:#fbd3e8;display:grid;place-items:center;padding:12px;height:190px; }
+.story-art img { max-height:100%;max-width:100%;object-fit:contain; }
+.story-body { margin:0;line-height:1.75;font-size:1rem; }
+.story-source { display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:10px 14px;border:1px solid #e6dcea;border-radius:18px;background:#fffaf4;color:var(--ink); }
+.story-source > span { display:grid; }
+.story-source small { font-weight:900; }
+.story-source strong { font-weight:800;font-size:.9rem; }
+.story-next { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px; }
+.story-next button { display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border:0;border-radius:999px;font-weight:900;font-size:1rem;cursor:pointer; }
+.story-next-lime { background:var(--lime);color:var(--ink); }
+.story-next-dark { background:var(--ink);color:#fff; }
+#app .story-art { padding:0;overflow:hidden;background:#ff72b6; }
+#app .story-art img { display:block;width:100% !important;height:100% !important;max-width:none;object-fit:cover;object-position:right center; }
+#app[data-page=local-culture] .page-head .page-title-row { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0); }
+
+/* Batch 3: map station drawer and larger markers */
+#app .node-map-viewport .node-geo-marker{min-width:40px;min-height:40px;font-size:15px;box-shadow:0 2px 0 rgba(33,25,71,.18)}
+#app .node-map-viewport .node-geo-marker[data-selected="true"]{min-width:46px;min-height:46px;z-index:5}
+#app .map-preview{display:block;margin:-14px 0 0;padding:8px 14px 14px;background:#fffaf2;border:2px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -4px 0 rgba(33,25,71,.06);position:relative;z-index:2}
+#app .map-drawer-grip{display:block;width:44px;height:5px;margin:0 auto 10px;border-radius:3px;background:#cfc8dc}
+#app .map-drawer-top{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:12px;align-items:center}
+#app .map-preview .map-preview-art{width:64px;height:64px;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#f8dce7}
+#app .map-drawer-copy h3{margin:0 0 2px;font-size:20px;line-height:1.25}
+#app .map-drawer-copy p{margin:0;line-height:1.4}
+#app .map-drawer-meta{font-size:14px;color:#4b4370}
+#app .map-drawer-copy .node-note{font-size:12px;margin-top:2px}
+#app .map-drawer-save{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+#app .map-drawer-save svg{width:20px;height:20px}
+#app .map-drawer-save.is-on{background:#f9c6de}
+
+#app .map-drawer-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#app .map-drawer-btn{min-height:48px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border-radius:24px;border:2px solid var(--ink);color:var(--ink);font-weight:800;font-size:clamp(13px,3.7vw,15px);white-space:nowrap}
+#app .map-drawer-btn svg{width:17px;height:17px;flex:none}
+#app .map-drawer-btn.is-lime{background:#c8f773}
+#app .map-drawer-btn.is-lavender{background:#dccdf5}
+#app .map-drawer-btn.is-line{background:#fff}
+@media (max-width:340px){#app .map-drawer-btn svg{display:none}#app .map-drawer-top{grid-template-columns:52px minmax(0,1fr) 44px}#app .map-preview .map-preview-art{width:52px;height:52px}}
+#app .map-station-facts{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:4px 0 12px}
+#app .map-station-facts dt{color:#4b4370;font-weight:700}
+#app .map-station-facts dd{margin:0}
+#app .map-drawer-btn svg,#app .map-drawer-save svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#app .map-drawer-save.is-on svg{fill:currentColor}
+#app .map .node-map-viewport{z-index:0}
+#app .map-labels{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#app .map-labels::-webkit-scrollbar{display:none}
+#app .map-labels>*{flex:none;margin:0}
+@media (max-width:1023px){
+#app .map .node-map-viewport{height:clamp(280px,calc(100dvh - 470px),560px)}
+#app .map-preview{margin-top:-18px}
+}
+@media (max-width:1023px) and (min-height:700px){#app .map-preview{position:sticky;bottom:calc(63px + env(safe-area-inset-bottom,0px))}}

@@ -7,7 +7,7 @@ import {loadPlaceData} from '../core/local-places.js';
 import {activityFilters,announcementDrafts} from '../core/activity-radar.js';
 import {heritage,heritageCard} from '../core/heritage.js';
 import {node,action,field,formFor,card,photoData,capsuleField,sheetRow,showMore} from './ui.js';
-import {pageTop,Sheet,glyph,linkRow,pills,PlaceThumbnail} from '../core/place-ui.js';
+import {pageTop,Sheet,glyph,linkRow,pills,PlaceThumbnail,BookmarkButton} from '../core/place-ui.js';
 import {newId,localDay} from './domain.js';
 
 const operator='https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951';
@@ -15,14 +15,25 @@ function link(parent,label,url) {
     const a=node('a',label,parent,'node-text');a.href=url;
 }
 export function culture(parent,ctx) {
-    const story=card(parent,'鶯歌 · 陶器的街區','從鶯歌車站步行到新北市立鶯歌陶瓷博物館，閱讀館方策展與參觀資訊。','pink');
-    const art=node('img',null,story,'node-story-art');
-    art.alt='陶器插畫';art.src='assets/station-pottery.png';
-    node('p','館方公告一般平日 09:30–17:00，假日 09:30–18:00。首週一及公告例外請以館方為準。',story);
-    link(story,'官方參觀與開放時間',operator);
-    heritageCard(parent,heritage.ceramics,ctx);
-    action(parent,'開啟車窗導覽',()=>{ctx.ui.guide={index:1,sim:false,reverse:false};ctx.go('core-window');},'node-text');
-    action(parent,'打開城市時光機',()=>ctx.go('local-time'));
+    // 3-4 mockup: a reading page. Only text from the museum's own notice and our checked summary; no invented history.
+    const entry=heritage.ceramics;
+    const article=node('article',null,parent,'story-article');
+    node('span','地方故事',article,'story-tag');
+    const head=node('div',null,article,'story-head');
+    node('h3','鶯歌・陶器的街區',head);
+    BookmarkButton(head,ctx,{id:entry.place,name:entry.building});
+    node('p','從鶯歌車站步行到新北市立鶯歌陶瓷博物館，閱讀館方策展與參觀資訊。',article,'story-lead');
+    const art=node('figure',null,article,'story-art');
+    const img=node('img',null,art);img.src='assets/pottery-poster-480.webp';img.srcset='assets/pottery-poster-480.webp 1x, assets/pottery-poster-720.webp 2x';img.alt='';
+    node('p',entry.story,article,'story-body');
+    node('p','館方公告一般平日 09:30–17:00，假日 09:30–18:00。首週一及公告例外請以館方為準。',article,'story-body');
+    const source=node('a',null,article,'story-source');
+    source.href=operator;source.target='_blank';source.rel='noopener noreferrer';
+    source.innerHTML='<span><small>資料來源</small><strong>'+entry.building+'（官方參觀資訊）</strong></span>'+glyph('external');
+    node('p',entry.rights,article,'node-note');
+    const next=node('div',null,parent,'story-next');
+    const time=action(next,'',()=>ctx.go('local-time'),'story-next-lime');time.innerHTML=glyph('clock')+'<span>時光機</span>';
+    const ride=action(next,'',()=>{ctx.ui.guide={index:1,sim:false,reverse:false};ctx.go('core-window');},'story-next-dark');ride.innerHTML=glyph('window')+'<span>車窗導覽</span>';
 }
 function comparison(panel,photos){
         const scene=node('div',null,panel,'node-compare');

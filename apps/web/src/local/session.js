@@ -32,7 +32,7 @@ import {favorites} from './favorites-view.js';
 import {share} from './share.js';
 import {culture,timeMachine,community,communityDetail,activities} from './sources.js';
 import {node,action,card} from './ui.js';
-import {pageTop} from '../core/place-ui.js';
+import {pageTop,glyph,PlaceThumbnail,artworkResolver,loadScenes} from '../core/place-ui.js';
 
 const sections = {
     'core-demo':['示意工作區','競賽展示・與正式紀錄隔離',demoWorkspace],
@@ -90,6 +90,49 @@ function companionPage(parent,ctx) {
     const memories=card(parent,'旅程回憶',visits.length?'一起打卡 '+visits.length+' 次':'完成景點打卡後，這裡會留下你們的探索紀錄。','cream');
     action(memories,'查看小城市與配件',()=>ctx.go('core-city'),'node-text');
     action(parent,'換一位旅伴',()=>ctx.go('local-settings'));
+}
+/** 探索 (3-1 mockup): interests, nearby picks from the checked place data, and every explore tool. */
+function exploreMagazine(section,ctx){
+    section.classList.add('explore-mag');
+    node('h2','依興趣探索',section,'explore-mag-head');
+    const interests=node('div',null,section,'explore-interests');
+    const byType=(type,data)=>data.places.find(row=>row.type===type);
+    const openType=type=>loadPlaceData().then(data=>{
+        const match=byType(type,data);
+        ctx.ui.placeFilters={...(ctx.ui.placeFilters??{}),kind:match?type:''};
+        if(match)ctx.ui.placeStation=match.station;
+        ctx.go('core-local-places');
+    }).catch(()=>ctx.go('core-local-places'));
+    for(const [icon,label,run] of [['vase','陶藝工藝',()=>{ctx.ui.placeFilters={...(ctx.ui.placeFilters??{}),kind:''};ctx.ui.placeStation='yingge';ctx.go('core-local-places');}],['book','地方故事',()=>ctx.go('local-culture')],
+        ['event','文化活動',()=>ctx.go('local-activities')],['food','美食飲食',()=>openType('特色餐飲')],
+        ['walk','步行探索',()=>ctx.go('core-recommend')],['camera','拍照取景',()=>ctx.go('core-camera')]]){
+        const chip=action(interests,'',run,'explore-interest');chip.innerHTML=glyph(icon)+'<span>'+label+'</span>';
+    }
+    const picks=node('section',null,section,'explore-picks');
+    node('h2','附近精選去處',picks,'explore-mag-head');
+    const where=node('p',null,picks,'explore-picks-where');where.innerHTML=glyph('pin');where.append('鶯歌周邊・精選探索地點');
+    const list=node('div',null,picks,'explore-picks-list');
+    Promise.all([loadPlaceData(),loadScenes()]).then(([data,manifest])=>{
+        if(!list.isConnected)return;
+        const art=artworkResolver(manifest);
+        const rows=data.places.filter(row=>row.station==='yingge').slice(0,3);
+        if(!rows.length)node('p','目前沒有可顯示的地點。',list,'node-note');
+        for(const row of rows){
+            const item=action(list,'',()=>{ctx.ui.placeStation=row.station;ctx.ui.focusPlace=row.id;ctx.go('core-local-places');},'explore-pick');
+            PlaceThumbnail(item,art(row));
+            const text=node('span',null,item,'explore-pick-text');
+            node('strong',row.name,text);
+            node('small',[row.type,row.district].filter(Boolean).join('・'),text);
+            item.insertAdjacentHTML('beforeend',glyph('chevron'));
+        }
+        action(picks,'看全部附近地點',()=>{ctx.ui.placeStation='yingge';ctx.go('core-local-places');},'explore-picks-all');
+    }).catch(()=>node('p','地點資料暫時無法載入，可稍後再試。',list,'node-note'));
+    node('h2','其他探索工具',section,'explore-mag-head');
+    const tools=node('div',null,section,'explore-tools');
+    for(const [icon,label,route] of [['map','地圖','map'],['clock','時間透鏡','core-lens'],['camera','探索相機','core-camera'],['flag','探索任務','local-tasks'],
+        ['star','個人化探索','core-recommend'],['window','車窗導覽','core-window'],['users','和朋友一起','core-group'],['heart','順路公益','local-community']]){
+        const tile=action(tools,'',()=>ctx.go(route),'explore-tool');tile.innerHTML='<span>'+glyph(icon)+'</span>'+label;
+    }
 }
 function navigationCards(parent,routeList,go) {
     const menu=node('div',null,parent,'node-menu');
@@ -417,18 +460,8 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             node('h2','探索留下了什麼？',section);
             navigationCards(section,['local-history','local-checkin','local-story','local-share','local-passport','local-memory','local-journal','core-city','core-stats','local-tasks'],go);
         } else {
-            const todayTasks=taskProgress(data.visits,localDay().slice(0,7));
-            const ribbon=parent.querySelector('.task-band');
-            if(ribbon){
-                const done=todayTasks.filter(t=>t.complete).length;
-                ribbon.querySelector('p').textContent='本機任務・有空再完成';
-                const progress=ribbon.querySelector('progress');
-                progress.max=todayTasks.length;progress.value=done;
-                ribbon.querySelector('strong').textContent=done+'/'+todayTasks.length;
-            }
-            node('h2','沿途還有這些',section);
-            // 順路公益 is always a full card, so it never looks like a leftover item.
-            navigationCards(section,['core-recommend','local-activities','core-window','local-culture','core-group','core-camera','local-community'],go);
+            exploreMagazine(section,ctx);
+
         }
     }
     return {
