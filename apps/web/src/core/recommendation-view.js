@@ -6,6 +6,7 @@ import {currentTrafficHandoff} from '../planning/handoff.js';
 import {lensResult,range} from './lens.js';
 import {localDay,taskProgress} from '../local/domain.js';
 import {node,action,field,formFor,card} from '../local/ui.js';
+import {aiPanel,aiRequest,runAi} from './ai.js';
 
 export function rankForProfile(result,data,options={}){
     const learning=data.profile.recommendation?.learning===true;
@@ -89,6 +90,7 @@ export function recommendationPage(parent,ctx){
                 });
                 action(tile,'在地圖查看',()=>{ctx.ui.placeStation=item.station;ctx.go('map');},'node-text');
             }
+            if(!ui.demo)explainWithAi(tile,item.title,item.reasons,false);
             action(tile,'暫時略過',()=>{ui.skip=[...ui.skip,item.id];refresh();},'node-text');
             if(profile.recommendation?.learning===true&&!ui.demo)action(tile,'不感興趣',()=>ctx.change(d=>{
                 if(!d.recommendationFeedback.includes(item.id))d.recommendationFeedback.push(item.id);
@@ -98,7 +100,11 @@ export function recommendationPage(parent,ctx){
         if(outcome.excluded.length){
             const list=node('details',null,output);
             node('summary','未推薦的原因',list);
-            for(const item of outcome.excluded)node('p',item.title+'：'+item.reasons.join('、'),list);
+            for(const item of outcome.excluded){
+                const row=node('div',null,list,'node-excluded');
+                node('p',item.title+'：'+item.reasons.join('、'),row);
+                if(!ui.demo)explainWithAi(row,item.title,item.reasons,true);
+            }
         }
     }
     refresh();
@@ -129,3 +135,14 @@ export function recommendationPage(parent,ctx){
     action(section,'公益偏好設定',()=>ctx.go('local-settings'),'node-text');
 }
 const display=value=>({rail:'台鐵',bus:'公車',walk:'步行'}[value]??value);
+
+/** A plain-language explanation written by AI from the rule engine's reasons only. */
+function explainWithAi(parent,title,reasons,excluded){
+    aiPanel(parent,excluded?'AI 說明為什麼沒推薦':'AI 說明推薦原因',tools=>{
+        const status=node('p',null,parent,'node-note');status.setAttribute('role','status');
+        const ask=action(tools,excluded?'為什麼沒推薦？':'用白話說明',()=>runAi(ask,status,async()=>{
+            const {text}=await aiRequest('/api/ai/explain',{title,facts:reasons,excluded});
+            status.textContent='AI：'+text+'（只根據上方列出的原因改寫）';
+        }),'node-text');
+    });
+}

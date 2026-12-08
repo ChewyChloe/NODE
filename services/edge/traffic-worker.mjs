@@ -1,12 +1,12 @@
 // NODE Worker: static Web App plus read-only traffic evidence computed at the edge.
 import {TRAFFIC_PATHS, trafficResponse} from './traffic/handler.mjs';
 import {jsonTransport, Memo, publicSources, tdxFromEnv} from './traffic/providers.mjs';
+import {AI_PATHS, aiResponse} from './ai/handler.mjs';
 
 const noStore = {'Cache-Control': 'no-store'};
 // Services that only exist on the full planning server answer "not configured" here.
 const OFFLINE_SERVICES = {
-    '/api/account/session': {available: false, user: null},
-    '/api/companion/status': {available: false}
+    '/api/account/session': {available: false, user: null}
 };
 
 let shared = null;
@@ -42,6 +42,10 @@ export default {
                 console.error('traffic evidence failed', error?.name);
                 return json({error: 'traffic-unavailable'}, 502);
             }
+        }
+        if (AI_PATHS.has(url.pathname)) {
+            const [status, body] = await aiResponse(request, env, url);
+            return json(body, status);
         }
         if (Object.hasOwn(OFFLINE_SERVICES, url.pathname)) {
             if (request.method !== 'GET') return json({error: 'not configured'}, 503);

@@ -61,7 +61,7 @@ export function companionConversation(parent,ctx){
             return response.ok?(await response.json()).intent:null;
         }
     };
-    if(navigator.onLine&&!ctx.ui.demoWorkspace&&document.body.hasAttribute('data-planning')){
+    if(navigator.onLine&&!ctx.ui.demoWorkspace){
         nodeApi('/api/companion/status',{cache:'no-store',signal:AbortSignal.timeout(3000)})
             .then(response=>response.ok?response.json():null)
             .then(status=>{

@@ -4,6 +4,7 @@ import {withStateTimeout} from './state-panel.js';
 import {addReviewedEvents,calendarWindow,parseICS,reviewImport,suggestScheduleText,timetableDrafts} from './calendar-import.js';
 import {node,action,field,formFor,card,photoData} from '../local/ui.js';
 import {localDay} from '../local/domain.js';
+import {aiPanel,aiRequest,runAi} from './ai.js';
 
 const weekday=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',weekday:'short'});
 const datetime=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short'});
@@ -130,6 +131,18 @@ export function calendarImport(parent,ctx){
                 if(result?.text){text.value=result.text;state.imageText=result.text;}
             }catch{if(current===revision)notice.textContent='本地辨識未完成，請手動填寫。';}
         },'node-text');
+        aiPanel(parent,'AI 活動海報解析',tools=>{
+            const read=action(tools,'AI 讀取海報',()=>runAi(read,notice,async()=>{
+                const result=await aiRequest('/api/ai/poster',{image:state.image,today:localDay()});
+                if(!photo.isConnected)return;
+                const registration={none:'免報名',required:'須報名','on-site-ticket':'現場購票',full:'已額滿',unknown:'未標示'}[result.registration];
+                state.rows.push({title:result.title??'',date:result.startDate??'',time:result.startTime??'',endTime:result.endTime??'',
+                    endDate:result.endDate&&result.endDate!==result.startDate?result.endDate:'',location:result.venue??'',repeat:'none',until:'',selected:false});
+                state.warnings=[...state.warnings,'AI 草稿（尚未勾選匯入）：費用「'+(result.fee??'未標示')+'」・報名「'+registration+'」'+
+                    (result.unreadable.length?'・看不清楚：'+result.unreadable.join('、'):'')+'。AI 可能看錯，請逐欄對照海報。'];
+                ctx.redraw();
+            }));
+        });
     }
     for(const warning of state.warnings)node('p',warning,parent,'node-note');
     const manualRow=action(parent,'新增人工核對列',()=>{

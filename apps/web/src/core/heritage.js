@@ -5,6 +5,7 @@ import {journeyReminders} from '../planning/guardian.js';
 import {chooseGuideLength,guideText,guideTiers} from './guide-content.js';
 import {loadPlaceData} from './local-places.js';
 import {attachWindowScene} from './window-scene.js';
+import {aiPanel,aiRequest,runAi} from './ai.js';
 import {drawCompanion} from '../local/personal.js';
 import {appendArtwork} from './artwork.js';
 import {stations,newId,localDay,roleNames} from '../local/domain.js';
@@ -110,6 +111,7 @@ export function windowGuide(parent,ctx){
         const print=field(panel,'導覽版本','length',{options:Object.entries(guideTiers).map(([seconds,label])=>[seconds,label+'（'+(seconds==='180'?'文字深讀':seconds+' 秒級')+'）']),value:String(remembered?.length??30)});
         const available=field(panel,'手動設定尚可閱讀時間','available',{options:[['','不限制'],['15','15 秒'],['30','30 秒'],['60','60 秒'],['90','90 秒']],value:''});
         const prose=node('p',null,panel);
+        let currentLength=null;
         const voiceStatus=node('p',null,panel,'node-note');voiceStatus.setAttribute('role','status');
         const play=action(panel,'朗讀故事',()=>{
             if(urgent||ctx.mood.state==='traffic'){voiceStatus.textContent='目前有交通提醒，請先閱讀提醒。';return;}
@@ -130,11 +132,26 @@ export function windowGuide(parent,ctx){
             const rideSeconds=observedNext===station&&!state.manual?Math.max(0,context.ride.seconds-Math.floor((Date.now()-context.asOf)/1000)):Infinity;
             const ceiling=Math.min(manualSeconds,rideSeconds);
             const length=chooseGuideLength(Number.isFinite(ceiling)?ceiling:null,Number(print.value));
+            currentLength=length;
             prose.textContent=guideText(station,knowledge&&!featured?{...place,summary:knowledge.summary}:place,length);
             play.disabled=!length||length===180;
             voiceStatus.textContent=length?'':'時間不足，請先留意行程。';
         }
         print.addEventListener('change',update);available.addEventListener('change',update);update();
+        aiPanel(panel,'AI 車窗導覽',tools=>{
+            const write=action(tools,'AI 改寫成口語導覽',()=>runAi(write,voiceStatus,async()=>{
+                if(urgent||ctx.mood.state==='traffic')throw new Error('目前有交通提醒，請先閱讀提醒。');
+                if(!currentLength)throw new Error('時間不足，請先留意行程。');
+                const subject=knowledge&&!featured?{...place,summary:knowledge.summary}:place;
+                // The length comes from the ride time above; AI only rewrites the sourced text.
+                const {text}=await aiRequest('/api/ai/window-story',{seconds:currentLength,station:station.name,place:place.name,
+                    source:guideText(station,subject,180)});
+                if(!prose.isConnected)return;
+                stopTalking();
+                prose.textContent=text;
+                voiceStatus.textContent='AI 依上方地方資料改寫，內容以原始來源為準。';
+            }),'node-text');
+        });
         action(panel,'暫停朗讀',()=>{if(talking){window.speechSynthesis.pause();voiceStatus.textContent='已暫停';}},'node-text');
         action(panel,'中止朗讀',()=>{stopTalking();voiceStatus.textContent='已中止，可繼續閱讀文字';},'node-text');
         action(panel,'記住此導覽版本',()=>ctx.change(d=>{

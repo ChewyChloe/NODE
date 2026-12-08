@@ -253,3 +253,12 @@
   .node-day-name,.node-day-count { display:inline; }
   .node-day-count { justify-self:end;font-size:.85rem; }
 }
+/* AI drafts: always marked as drafts, never styled like verified facts. */
+.node-ai { display:grid;gap:.4rem;margin-block:.6rem;padding:.7rem .8rem;border:2px dashed #b59be6;border-radius:16px;background:#faf6ff; }
+.node-ai[hidden] { display:none; }
+.node-ai-title { margin:0;font-weight:900; }
+.node-ai-tools { display:flex;flex-wrap:wrap;gap:.4rem; }
+.node-ai-tools button:disabled { opacity:.55;cursor:not-allowed; }
+.node-ai-result:not(:empty) { display:grid;gap:.3rem;padding:.7rem;border-radius:14px;background:#fff8f1;border:1px solid #e1d1e9; }
+.node-ai-heading { margin:0;font-weight:900; }
+.node-ai-result blockquote { margin:0;padding:.3rem .6rem;border-inline-start:4px solid #b59be6;background:#f4ecff;border-radius:6px; }

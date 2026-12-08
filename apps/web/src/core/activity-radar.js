@@ -7,6 +7,7 @@ import {loadActivities,loadPlaceData} from '../repository.js';
 import {node,field,action,formFor,card,photoData,capsuleField} from '../local/ui.js';
 import {localDay,newId} from '../local/domain.js';
 import {addReviewedEvents} from './calendar-import.js';
+import {aiPanel,aiRequest,runAi} from './ai.js';
 
 export function filterActivities(items,filter,today,nowTime){
     const date=filter.date||today;
@@ -219,6 +220,35 @@ export function announcementDrafts(parent,ctx){
         }catch(error){feedback.textContent=error.message;}
         finally{ocr.disabled=false;}
     },'node-text');
+    const noticeKinds={'temporary-closure':'臨時公休','special-hours':'特殊營業時間','early-close':'提早打烊','sold-out':'售罄',
+        'private-event':'包場','fully-booked':'額滿','reservation-required':'須預約','moved':'搬遷','permanently-closed':'歇業',
+        'reopening':'重新開幕','cancelled':'取消','postponed':'延期','resumed':'恢復營業或照常舉行','none':'未找到臨時異動'};
+    aiPanel(form,'AI 公告判讀',tools=>{
+        const result=node('div',null,tools.parentElement,'node-ai-result');result.setAttribute('aria-live','polite');
+        const read=action(tools,'AI 判讀公告',()=>runAi(read,feedback,async()=>{
+            const file=image.files?.[0];
+            if(!copy.value.trim()&&!file)throw new Error('請先貼上公告原文或選擇公告照片。');
+            const picture=file?await photoData(file):null;
+            const published=form.elements.date.value||null;
+            const answer=await aiRequest('/api/ai/notice',{text:copy.value.trim(),image:picture,published});
+            if(!result.isConnected)return;
+            result.replaceChildren();
+            node('p','AI 判讀（草稿）：'+noticeKinds[answer.kind],result,'node-ai-heading');
+            const dates=[answer.appliesFrom,answer.appliesThrough].filter(Boolean);
+            node('p','適用日期：'+(dates.length?[...new Set(dates)].join(' ～ '):'公告未寫明'),result,'node-note');
+            if(answer.branch)node('p','分店：'+answer.branch,result,'node-note');
+            if(answer.hoursText)node('p','時間異動（原文）：'+answer.hoursText,result,'node-note');
+            for(const quote of answer.quotes)node('blockquote',quote,result);
+            node('p',{quoted:'依據：上方引文都能在原文中找到。',unsupported:'AI 給的依據找不到對應原文，請不要採用這個判讀。','image-only':'依據：只來自照片，無法逐字比對，請對照照片。'}[answer.evidence]+
+                '查詢時間 '+new Date(answer.checkedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+'。',result,'node-note');
+            if(answer.kind==='none')node('p','沒有找到異動，只代表這份公告沒寫，不代表保證營業。',result,'node-note');
+            if(answer.evidence!=='unsupported'){
+                if(answer.appliesFrom&&!form.elements.appliesFrom.value)form.elements.appliesFrom.value=answer.appliesFrom;
+                if(answer.appliesThrough&&!form.elements.appliesThrough.value)form.elements.appliesThrough.value=answer.appliesThrough;
+            }
+            feedback.textContent='AI 判讀已完成。日期只會填入空白欄位；儲存後仍需「確認已核對原文」才會影響推薦。';
+        }));
+    });
     field(form,'來源網址（選填）','source',{type:'url'});
     node('p','隱私：僅存目前裝置。草稿在正式投稿前須經審查。',form,'node-note');
     finish();

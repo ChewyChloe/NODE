@@ -17,6 +17,7 @@
 | Apple EventKit | https://developer.apple.com/documentation/eventkit | Documented（原生framework） | 原生 Apple framework 候選；網頁直接存取不可假設，需驗證原生/匯入替代 |
 | Microsoft Graph | https://learn.microsoft.com/en-us/graph/api/resources/calendar | Documented（resource） | 已讀calendar resource/calendarView；實際tenant scope、OAuth與費用仍待核對 |
 | Google Places UI Kit | https://developers.google.com/maps/documentation/javascript/places-ui-kit/overview | Documented（呈現/授權邊界） | 已讀元件overview及特殊non-Google map條款；沒有驗證原始人潮數值可取 |
+| Anthropic Claude API | https://platform.claude.com/docs | Integrated（未實測金鑰） | Worker `services/edge/ai/handler.mjs`：旅伴分類、公告判讀、海報解析、推薦白話說明、車窗導覽改寫。按 token 計費；未設定 `ANTHROPIC_API_KEY` 時全部隱藏。模型預設 `claude-opus-5-5`，可用 `NODE_LLM_MODEL` 改（如 `claude-haiku-5-5`）。每個 isolate 每分鐘上限 `NODE_AI_MINUTE_LIMIT`（預設 20）。使用者每次工作階段須同意。 |
 | Threads API | https://developers.facebook.com/docs/threads/ | Permission Required | scope、帳號類型、app review及可查資料邊界需確認，不能任意抓取公開貼文 |
 | Instagram API | https://developers.facebook.com/docs/instagram-platform/ | Documented（overview；所需scope待確認） | scope、帳號類型、app review及可查資料邊界需確認，不能任意抓取公開貼文 |
 | Facebook Graph API | https://developers.facebook.com/docs/graph-api/ | Documented（overview；所需scope待確認） | scope、帳號類型、app review及可查資料邊界需確認，不能任意抓取公開貼文 |
