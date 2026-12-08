@@ -23,18 +23,11 @@ const show = (title, message) => {
  dialog.showModal();
 };
 
-const designPreview=new URLSearchParams(location.search).get('design-board')==='1';
 let storage;
-if(designPreview){
-    const draftStorage=new Map();
-    storage={getItem:key=>draftStorage.get(key)??null,setItem:(key,value)=>draftStorage.set(key,value),
-        removeItem:key=>draftStorage.delete(key)};
-    document.body.removeAttribute('data-planning');
-    document.body.removeAttribute('data-local-ocr');
-}else try { storage = window.localStorage; } catch { storage = null; }
+try { storage = window.localStorage; } catch { storage = null; }
 const screens = {home,explore,passport,user:profile};
 
-const local = mountLocal(storage,go,()=>{render();},updateCompanions,designPreview?null:undefined);
+const local = mountLocal(storage,go,()=>{render();},updateCompanions);
 function updateCompanions(animate=false){
  for(const host of app.querySelectorAll('[data-companion]'))
     paintCompanion(host,local.data.profile.role,local.mood,{animate});
@@ -75,7 +68,7 @@ function render() {
     planning.render(host,page);
     if(['plan-active','plan-replan'].includes(page))drawCompanion(host,local.data,local.mood,local.greet);
  }
- else { planning.enhance(host,page); local.enhance(host,page,designPreview?null:planning.recommendHome,designPreview); }
+ else { planning.enhance(host,page); local.enhance(host,page,planning.recommendHome); }
  updateCompanions();
  for(const button of app.querySelectorAll('[data-action=profile]')){
     button.append(profileAvatar(local.data.profile,button.classList.contains('profile-avatar-large')));
@@ -139,4 +132,4 @@ app.addEventListener('click',event=>{
 });
 
 local.initialize.then(render);
-if(!designPreview)registerPwa();
+registerPwa();

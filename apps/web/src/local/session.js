@@ -312,7 +312,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         if(page==='core-lens-active')build(parent,ctx,host=>drawCompanion(host,data,ctx.mood,()=>ctx.react('tap')));
         else build(parent,ctx);
     }
-    function enhance(parent,page,recommendHome,designPreview=false) {
+    function enhance(parent,page,recommendHome) {
         if(page==='home'){
             const today=localDay();
             const weekday=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',weekday:'short'}).format(new Date()).replace('週','');
@@ -375,10 +375,6 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 action(panel,'今天略過',skip,'node-text');
                 return panel;
             };
-            if(designPreview)recommendationCard('鶯歌陶瓷博物館',[
-                '版面示意・可停 30 分鐘・最晚 11:15 離開',
-                '預估 12:20 抵達・班表推估示意'
-            ],()=>go('plan'),()=>{automaticPanel.remove();automaticPanel=null;});
             refreshPrompt();
             if(upcoming&&recommendHome&&!ui.demoWorkspace&&data.profile.notices&&!data.profile.companionPrompt?.paused&&
                 !data.profile.reminders?.muted&&data.profile.companionPrompt?.dismissedDay!==today){

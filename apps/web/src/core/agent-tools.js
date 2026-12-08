@@ -111,10 +111,6 @@ function matches(schema,value){
         Object.hasOwn(value,key)&&matches(schema.properties[key],value[key]));
 }
 
-export const agentToolSchema=Object.fromEntries(Object.entries(tools).map(([name,{run,...schema}])=>[name,
-    {...schema,validity:schema.source.includes('快照')?'使用來源有效期限':'執行當下讀取',
-        errors:['INVALID_INPUT','DENIED','NOT_FOUND','FAILED','CONFIRMATION_REQUIRED'] }]));
-
 export function runAgentTool(name,args,ctx){
     const error=code=>({ok:false,error:code});
     if(!Object.hasOwn(tools,name))return error('NOT_FOUND');

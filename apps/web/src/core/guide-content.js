@@ -3,7 +3,6 @@ export function chooseGuideLength(available,preferred=90){
     const ceiling=Number.isFinite(available)?Math.min(available,preferred):preferred;
     return tiers.filter(length=>length<=ceiling).at(-1)??null;
 }
-export const guideTiers={30:'短導覽',60:'一般導覽',90:'完整導覽',180:'深度閱讀'};
 export function guideText(station,place,seconds){
     if(!seconds||!place?.summary)return '';
     const story=[place.summary];

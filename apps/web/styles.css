@@ -72,7 +72,7 @@ header .profile {margin-left:1.9cqw}
     background:#ffa8d5}
 .yellow {
     background:#ffe252}
-.dark,.pink-cta {
+.dark {
     border-radius:100px;
     background:var(--ink);
     color:#fff;
@@ -165,47 +165,19 @@ header .profile {margin-left:1.9cqw}
     color:#57475e;
     margin:1cqw 0 1.5cqw;
     line-height:1.35}
-.poster .pretitle {
-    color:var(--ink);
-    font-size:5cqw;
-    line-height:1;
-    margin:.65cqw 0}
+
 .poster .dark {
     font-size:4.3cqw}
 .twocol {
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:2cqw}
-.home-cards>button {
-    overflow:hidden;
-    position:relative;
-    isolation:isolate;
-    height:30.4cqw;
-    border-radius:var(--card-radius);
-    text-align:left;
-    padding:3cqw 3.5cqw;
-    display:flex;
-    flex-direction:column;
-    background:#fbefdf}
-.home-cards>button+button {
-    background:#e7defb}
-.home-cards b {
-    font-size:4.4cqw}
-.home-cards strong {
-    display:block;
-    font-size:8cqw;
-    line-height:1;
-    margin:3cqw 0 1.7cqw}
-.home-cards p {
-    color:#626176;
-    font-weight:900}
-.home-cards .art {
-    position:absolute;
-    right:-10%;
-    bottom:-2%;
-    width:64%;
-    height:auto;
-    z-index:-1}
+
+
+
+
+
+
 .bubble {
     position:absolute;
     display:grid;
@@ -267,34 +239,12 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     font-size:11px;
     color:#605c70;
     padding:8px 4px 10px}
-.searchline {
-    display:flex;
-    gap:2cqw;
-    margin:1.65cqw .6cqw 3cqw}
-.searchline label {
-    background:#e2d7fa;
-    border-radius:100px;
-    display:flex;
-    align-items:center;
-    gap:2.5cqw;
-    padding:0 4.4cqw;
-    flex:1;
-    min-width:0;
-    font-size:4.8cqw}
-.searchline input {
-    width:100%;
-    min-width:0;
-    border:0;
-    background:transparent;
-    font-weight:900;
-    font-size:4.45cqw}
-.searchline input::placeholder {
-    color:var(--ink);
-    opacity:1}
-.searchline .round {
-    height:11.6cqw;
-    width:11.6cqw}
-.results button,.saved-item {
+
+
+
+
+
+.results button {
     border-radius:1rem;
     background:#fff;
     padding:.6rem;
@@ -327,16 +277,8 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     height:1.35em}
 .category {
     margin:0 0 2cqw}
-.map-board {
-    position:relative;
-    overflow:hidden;
-    height:59cqw;
-    border-radius:5.5cqw;
-    margin:2.8cqw 0 2.1cqw}
-.map-lines {
-    width:100%;
-    height:100%;
-    display:block}
+
+
 .station,.marker {
     position:absolute;
     left:var(--x);
@@ -383,23 +325,9 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     font-size:5.7cqw}
 .marker .icon {
     transform:rotate(45deg)}
-.map-friend {
-    position:absolute;
-    right:-7cqw;
-    bottom:-2cqw;
-    width:42cqw}
-.map-detail {
-    border-radius:5.5cqw;
-    padding:2.8cqw 2cqw 2.4cqw;
-    background:#fdf7f4;
-    box-shadow:0 2px 9px #21133a0c}
-.map-info {
-    position:relative;
-    display:grid;
-    grid-template-columns:31% 1fr;
-    gap:2.5cqw;
-    align-items:start;
-    margin-bottom:2.5cqw}
+
+
+
 .thumbnail {
     height:26.6cqw;
     border-radius:var(--card-radius);
@@ -408,45 +336,29 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
 .thumbnail .art {
     width:111%;
     margin-left:-5.5%}
-.map-info h2 {
-    font-size:9cqw;
-    line-height:1.1}
-.map-info p {
-    font-weight:900;
-    color:#626176;
-    font-size:3.6cqw;
-    margin:.8cqw 0 2.3cqw}
-.mini-pills {
-    display:flex;
-    flex-wrap:wrap;
-    gap:.8cqw}
-.mini-pills .pill {
-    padding:1.15cqw 1.2cqw;
-    font-size:2.62cqw}
+
+
+
+
 .bookmark {
     position:absolute;
     right:.4cqw;
     top:0;
     background:#ebe2fa;
     box-shadow:none}
-.pink-cta {
-    background:#f83f98;
-    width:100%;
-    font-size:5.7cqw;
-    padding:.55em}
+
 .section-head {
     display:flex;
     align-items:center;
     justify-content:space-between;
     margin:0 1.4cqw 1.3cqw}
-.section-head h2,.subhead,.passport-band h2 {
+.section-head h2, .passport-band h2 {
     font-size:4.7cqw;
     line-height:1.2}
 .section-head .dark {
     font-size:3.25cqw;
     padding:.45em 1.05em}
-.subhead {
-    margin:1.8cqw 1.4cqw 1.1cqw}
+
 .route-card {
     border-radius:3.7cqw;
     overflow:hidden;
@@ -459,24 +371,9 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     font-size:3.85cqw;
     margin:1.3cqw 0 .1cqw 3.1cqw;
     line-height:1.15}
-.card-art {
-    position:relative;
-    isolation:isolate;
-    height:18.5cqw;
-    width:100%;
-    overflow:hidden}
-.card-art>.art:first-child {
-    position:absolute;
-    width:100%;
-    height:auto;
-    bottom:0;
-    left:0}
-.card-art>.art:nth-child(2) {
-    position:absolute;
-    right:-1%;
-    bottom:-3%;
-    width:45%;
-    height:auto}
+
+
+
 .card-meta {
     padding:1.4cqw 1.3cqw;
     display:flex;
@@ -491,44 +388,12 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     font-weight:900}
 .card-meta .icon {
     margin-right:.2em}
-.task-band {
-    width:100%;
-    height:20.2cqw;
-    text-align:left;
-    position:relative;
-    isolation:isolate;
-    overflow:hidden;
-    border-radius:3.5cqw;
-    background:#d9caf6;
-    margin-top:1.8cqw;
-    padding:2.2cqw 3.8cqw}
-.task-band .art {
-    position:absolute;
-    right:-3%;
-    bottom:-10%;
-    width:45%;
-    height:auto;
-    z-index:-1}
-.task-band b {
-    font-size:4.6cqw}
-.task-band p {
-    font-size:3.05cqw;
-    color:#605771;
-    font-weight:900}
-.task-progress {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:1cqw;
-    padding:.45cqw .9cqw;
-    border-radius:20px;
-    background:#fff7eb;
-    width:58%;
-    margin-top:1.25cqw;
-    line-height:1}
-.task-progress progress {
-    width:85%;
-    height:3.1cqw}
+
+
+
+
+
+
 .passport-intro {
     font-size:3.15cqw;
     font-weight:900;
@@ -580,20 +445,8 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
 .stickers .art {
     width:100%;
     height:9.5cqw}
-.rings {
-    position:absolute;
-    top:26%;
-    left:5%;
-    display:grid;
-    gap:4.4cqw;
-    transform:rotate(-4deg)}
-.rings i {
-    width:7cqw;
-    height:6cqw;
-    border:1.45cqw solid #ffdb00;
-    border-right-color:transparent;
-    border-radius:50%;
-    transform:rotate(25deg)}
+
+
 .stats {
     background:#fcf6f4;
     border-radius:5cqw;
@@ -744,7 +597,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     margin:0 auto 2cqw}
 .profile-page p {
     margin:2cqw 0}
-.profile-page .dark,.profile-page .saved-item {
+.profile-page .dark {
     margin:2cqw}
 dialog {
     width:min(90vw,385px);
@@ -801,35 +654,18 @@ nav {
     width:64.5%;
     right:-.6%;
     bottom:0}
-.poster h2,header h1,.map-info h2 {
+.poster h2, header h1 {
      text-shadow:.028em 0 currentColor,-.028em 0 currentColor}
-.home-cards {
-    gap:2.15cqw}
-.home-cards .art {
-    width:70%;
-    right:-10%}
-.home-cards>button {
-    height:30.3cqw}
-.home-cards>button:nth-child(2) .art {
-    width:64%;
-    right:-13%;
-    bottom:-5%}
-.searchline {
-    margin-bottom:3.25cqw}
-.map-board {
-    margin-top:3.15cqw;
-    height:59.3cqw}
-.map-info {
-    grid-template-columns:31% minmax(0,1fr)}
-.map-detail .mini-pills {
-    flex-wrap:nowrap;
-    gap:.8cqw}
-.map-detail .mini-pills .pill {
-    font-size:2.55cqw;
-    padding:1.1cqw .85cqw}
-.map-detail .pink-cta {
-    height:10.7cqw;
-    padding:.29em .5em}
+
+
+
+
+
+
+
+
+
+
 #app[data-page="explore"] .screen {
     padding-inline:1.85cqw}
 .explore .poster {
@@ -852,12 +688,8 @@ nav {
     white-space:normal;
     font-size:2.16cqw;
     line-height:1.2}
-.route-card .card-art>.art:first-child {
-    height:100%;
-    width:100%;
-    object-fit:cover}
-.explore .subhead+.twocol .card-art {
-    height:14.5cqw}
+
+
 .passport-intro {
     margin-top:.45cqw;
     margin-bottom:1.35cqw}
@@ -886,15 +718,10 @@ nav {
     height:39.15cqw}
 .conditions {
     margin-bottom:2.85cqw}
-.map-board {
-    margin-top:3.55cqw}
-.map-info {
-    margin-bottom:2.8cqw}
-.explore .section-head+.twocol .card-art {
-    height:19.65cqw}
-.explore .subhead {
-    line-height:1.05;
-    margin-top:1.55cqw}
+
+
+
+
 .passport-top {
     margin-bottom:.28cqw}
 .passport-band.records {
@@ -916,7 +743,7 @@ nav {
 .poster.wide .art {
     width:61%;
     right:0}
-.poster .pretitle,.poster h2,.poster b {
+.poster h2, .poster b {
     position:relative}
 .thumbnail .art {
     width:100%;
@@ -930,10 +757,9 @@ nav {
     object-fit:contain}
 .greeting .art {
     z-index:-1}
-.greeting h2,.poster h2,header h1,.map-info h2 {
+.greeting h2, .poster h2, header h1 {
     text-shadow:none}
-.route-card .card-art .art {
-    object-fit:cover}
+
 .stats button+button {
     margin-top:0}
 .record-line:before {
@@ -955,25 +781,12 @@ nav a {
     .conditions .pill {
     white-space:normal;
     line-height:1.22}
-.mini-pills {
-    flex-wrap:wrap!important}
-}
-.fixture-label {
-    font-size:2.45cqw;
-    color:#59546b;
-    margin-inline:auto}
-.transport-note {
-    background:var(--purple);
-    padding:.55rem .7rem;
-    border-radius:12px}
 
-.task-band .art {
-    right: 0;
-    bottom: 0;
-    width: 42%;
-    height: 100%;
-    object-fit: cover;
 }
+
+
+
+
 
 .badge, .stamp.locked {
     display: grid;
@@ -996,17 +809,14 @@ nav .icon, .round .icon, .bubble .icon, .stat-icon .icon {
     justify-self: center;
     align-self: center;
 }
-.mini-pills {
-    min-width: 0;
-    flex-wrap: wrap;
-}
-.map-detail .mini-pills { flex-wrap: wrap; }
+
+
 
 .poster-copy {display:grid;justify-items:start;gap:.6cqw;text-align:start;position:relative}
 .explore .poster {height:auto;min-height:39cqw;padding-block:2.5cqw}
 .explore .poster-copy {max-width:48%;z-index:1}
 .explore .poster-copy :is(b,p,h2) {margin:0;line-height:1.14;letter-spacing:normal}
-.explore .poster-copy .pretitle {font-size:4.8cqw}
+
 .explore .poster-copy h2 {font-size:7.5cqw;white-space:nowrap}
 .explore .poster-copy .dark {margin-top:.8cqw}
 

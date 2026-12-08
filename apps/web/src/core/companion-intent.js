@@ -33,12 +33,6 @@ export const localCompanionProvider={
     }
 };
 
-export function companionReply(text,context,provider=localCompanionProvider){
-    let intent;
-    try{intent=provider.interpret(text);}catch{intent=localCompanionProvider.interpret(text);}
-    return replyFromIntent(intent,context);
-}
-
 const kinds=new Set(['explore','journal','replan','direct','safety','events','place-status','bookstore','meeting','community','heritage','history-book']);
 const allowedInterests=new Set(['書店','美術館']);
 const flags=['indoor','novel','free','running','explicitDeadline'];

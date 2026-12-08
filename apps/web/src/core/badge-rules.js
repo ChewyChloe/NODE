@@ -21,12 +21,6 @@ export const badgeRules=Object.freeze({
         label:'在試驗指定期間造訪臺北車站'}
 });
 
-// Inventory-only entries never reach the claim path until thresholds are reviewed.
-export function badgeInventory(assets){
-    return assets.map(asset=>({id:asset.id,name:asset.name,config:badgeRules[asset.id]??null,
-        status:Object.hasOwn(badgeRules,asset.id)?'TRIAL_RULE':'PENDING_APPROVAL'}));
-}
-
 function evidenceFor(data){
     return {
         visits:data.visits.filter(row=>['device','manual'].includes(row.origin)),

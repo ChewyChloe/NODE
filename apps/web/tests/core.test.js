@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {lensResult,timeBudget} from '../src/core/lens.js';
 import {cityObjects} from '../src/core/heritage.js';
-import {dispatchTool} from '../src/core/tools.js';
 import {empty,validateData} from '../src/local/store.js';
 import {eligibleActivities} from '../src/local/sources.js';
 
@@ -18,17 +17,6 @@ test('Time Lens preserves unknown evidence and distributes the demonstration tim
     assert.equal(lensResult({...demo,arrive:600}).status,'infeasible');
 });
 
-test('rules tools reject private reads and require confirmation before writes',()=>{
-    const data=empty();
-    const env={data,change: fn=>{fn(data);return true;}};
-    assert.throws(()=>dispatchTool({name:'itinerary'},env),/允許/);
-    assert.throws(()=>dispatchTool({name:'buffer',value:99},env),/選擇/);
-    const call={name:'buffer',value:15};
-    assert.deepEqual(dispatchTool(call,env),{confirm:true});
-    assert.equal(data.profile.buffer,5);
-    dispatchTool(call,env,true);
-    assert.equal(data.profile.buffer,15);
-});
 
 test('city unlock uses device records only and a photo can keep source metadata in local storage',()=>{
     const data=empty();

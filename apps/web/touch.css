@@ -2,18 +2,11 @@
    Loaded last so earlier compact sizes do not shrink them again. */
 
 #app :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select) { min-height:44px; }
-#app :is(button,a).node-text,
-#app .node-action,
-#app .corridor-page .node-back,
-#app .map-summary,
-#app .map-labels .corridor-saved,
-#app .activity-chip,
-#app .node-calendar button,
-#app .dark { min-height:44px; }
-#app .activity-chip { min-width:44px; }
-#app .activity-filter-button { min-width:44px; }
-#app .activity-bookmark { width:44px;right:-8px; }
-#app .activity-feature-copy { padding-right:36px; }
+#app :is(button,a).node-text, #app .node-action, #app .corridor-page .node-back, #app .map-summary, #app .map-labels .corridor-saved, #app .node-calendar button, #app .dark { min-height:44px; }
+
+
+
+
 #app .node-buddy { min-width:44px; }
 #app a.node-text { align-content:center; }
 /* Short lines: no lone character on the last line. */
