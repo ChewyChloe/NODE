@@ -1,3 +1,4 @@
+import {pageTop,pills} from './place-ui.js';
 // Window guide as a player: board, skip stations, pause, go quiet, alight.
 // Stations change by tap or, with permission for this ride, by the phone's position.
 // Train times are never estimated here; arrival reminders come from position or verified rides.
@@ -59,6 +60,8 @@ function initialState(ctx){
 }
 
 export function windowPlayer(parent,ctx){
+    pageTop(parent,ctx,'車窗導覽');
+    node('p','一站一站聽地方故事。',parent,'page-lead');
     const state=initialState(ctx);
     const root=node('section',null,parent,'ride-player');
     const loading=node('p','正在讀取沿線站點…',root,'node-note');
@@ -232,22 +235,18 @@ function mount(root,ctx,state,data){
 
     function setup(){
         node('h3','準備上車',root,'ride-heading');
-        const pair=node('div',null,root,'ride-pair');
+        const trip=node('section',null,root,'ride-panel');
+        const pair=node('div',null,trip,'ride-pair');
         chooser(pair,'上車站','rideFrom',state.from,value=>{state.from=value;draw();});
         iconButton(pair,'swap','起訖對調',()=>{[state.from,state.to]=[state.to,state.from];draw();},'ride-swap',{hidden:true});
         chooser(pair,'下車站','rideTo',state.to,value=>{state.to=value;draw();});
         const count=rideRoute(rail,state.from,state.to).length;
-        node('p',count?'共 '+count+' 站・'+nameOf(state.from)+' → '+nameOf(state.to):'上車站和下車站不能相同。',root,count?'node-note':'node-error');
-        lengthPicker(root);
-        const how=node('fieldset',null,root,'ride-mode');
-        node('legend','怎麼切換到下一站',how);
-        for(const [value,label,hint] of [[false,'我自己按「下一站」',''],[true,'依手機定位自動切換','只在這次乘車期間讀取定位，下車後停止；不會存下位置。']]){
-            const option=node('label',null,how,'node-field ride-radio');
-            const input=node('input',null,option);input.type='radio';input.name='rideMode';input.checked=state.gps===value;
-            input.addEventListener('change',()=>{state.gps=value;});
-            node('span',label,option);
-            if(hint)node('small',hint,option,'node-field-hint');
-        }
+        node('p',count?'共 '+count+' 站・'+nameOf(state.from)+' → '+nameOf(state.to):'上車站和下車站不能相同。',trip,count?'node-note':'node-error');
+        lengthPicker(node('section',null,root,'ride-panel'));
+        const how=node('section',null,root,'ride-panel');
+        node('span','怎麼切換到下一站',how,'ride-label');
+        pills(how,'怎麼切換到下一站',[['manual','我自己按下一站'],['gps','依手機定位自動切換']],state.gps?'gps':'manual',id=>{state.gps=id==='gps';draw();});
+        if(state.gps)node('p','只在這次乘車期間讀取定位，下車後停止；不會存下位置。',how,'node-note');
         voicePicker(root);
         if(state.note)node('p',state.note,root,'node-error');
         const start=action(root,'上車',board,'ride-board');start.disabled=!count;

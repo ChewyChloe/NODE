@@ -10,6 +10,7 @@ import {loadPlaceData} from '../repository.js';
 import {statePanel} from '../core/state-panel.js';
 import {stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,earnedBadges,collection,newVisit,checkPosition,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
+import {pageTop,pills,glyph,linkRow} from '../core/place-ui.js';
 
 const stationOptions=stations.map(s=>[s.id,s.name]);
 const placeOptions=[['','未指定'],...places.map(s=>[s.id,s.name])];
@@ -79,27 +80,54 @@ export function passportPanel(parent,ctx) {
     action(actions,'探索紀錄',()=>ctx.go('local-history'),'node-text');
 }
 export function checkin(parent,ctx) {
-    const controls=node('div',null,parent,'node-form');
+    // Station picture and name, as in the approved check-in mockup. Brand art for 鶯歌; other stations use the railway scene, tagged.
+    const hero=node('section',null,parent,'checkin-hero');
+    const picture=node('span',null,hero,'checkin-art');
+    const name=node('h3',null,hero,'checkin-name');
+    const controls=node('div',null,parent,'node-form checkin-controls');
     const choose=field(controls,'選擇站點','station',{options:stationOptions,value:ctx.ui.checkStation??'yingge'});
+    const drawStation=()=>{
+        const station=stationById(choose.value);
+        name.innerHTML=glyph('pin');name.append(station?.name??'站點');
+        picture.replaceChildren();
+        const img=node('img',null,picture);img.alt='';
+        if(choose.value==='yingge')img.src='assets/yingge-station.png';
+        else{img.src='assets/scenes/assets/railway/station_exterior_v2.png';node('small','情境插畫',picture,'place-art-tag');}
+    };
+    drawStation();
     const linked=ctx.data.journeys.find(row=>row.id===ctx.ui.checkinJourney);
     if(linked){
         action(controls,'改為獨立打卡',()=>{ctx.ui.checkinJourney=null;ctx.redraw();},'node-text');
     }
-    const spot=field(controls,'打卡地點','check-place',{options:[['','車站']],value:''});
+    const mode=ctx.ui.checkMode??='station';
+    const segments=node('div',null,controls,'checkin-segments');segments.setAttribute('role','group');segments.setAttribute('aria-label','打卡類型');
+    for(const [id,label] of [['station','站點（車站）'],['place','景點（景區）']]){
+        const button=action(segments,label,()=>{ctx.ui.checkMode=id;if(id==='station')spot.value='';ctx.redraw();});
+        button.setAttribute('aria-pressed',String(mode===id));
+    }
+    const spot=field(controls,'打卡景點','check-place',{options:[['','車站']],value:''});
+    spot.closest('.node-field').hidden=mode==='station';
     let placesForCheckin=[];
     const spotsMatch=id=>placesForCheckin.some(row=>row.station===choose.value&&row.id===id);
     function updateSpots(){
-        spot.replaceChildren(new Option('車站',''),...placesForCheckin.filter(row=>row.station===choose.value).map(row=>new Option(row.name,row.id)));
+        const here=placesForCheckin.filter(row=>row.station===choose.value);
+        if(mode==='place'&&!here.length){spot.replaceChildren(new Option('這站還沒有可打卡的景點',''));spot.disabled=true;return;}
+        spot.disabled=false;
+        spot.replaceChildren(...(mode==='place'?[]:[new Option('車站','')]),...placesForCheckin.filter(row=>row.station===choose.value).map(row=>new Option(row.name,row.id)));
     }
     loadPlaceData().then(catalog=>{
         placesForCheckin=catalog.places.filter(row=>row.trust==='verified-static');
         updateSpots();
         if(spotsMatch(linked?.placeId))spot.value=linked.placeId;
     }).catch(()=>{});
-    choose.addEventListener('change',()=>{ctx.ui.checkStation=choose.value;updateSpots();});
+    choose.addEventListener('change',()=>{ctx.ui.checkStation=choose.value;updateSpots();drawStation();});
     const geoAllowed=Boolean(ctx.data.profile.geo);
-    if(!geoAllowed)statePanel(controls,{type:'location_permission',title:'打卡需要一次定位',
-        description:'先選好站點，再按「允許定位並打卡」。定位只用來確認你在站點 180 公尺內，只存在這台裝置，可隨時在個人設定關閉。'});
+    const geo=node('section',null,controls,'checkin-geo');
+    const geoHead=node('div',null,geo,'checkin-geo-head');
+    const geoTitle=node('strong',null,geoHead);geoTitle.innerHTML=glyph('pin');geoTitle.append('定位狀態');
+    node('span',geoAllowed?'已允許':'待定位',geoHead,'checkin-tag'+(geoAllowed?' is-on':''));
+    node('p',geoAllowed?'按下打卡時會讀取一次位置，需在站點 180 公尺內（景點 70 公尺），並計入裝置回報的誤差。'
+        :'需開啟定位權限，並在站點 180 公尺內才能完成打卡。定位只存在這台裝置，可隨時在個人設定關閉。',geo);
     const saved=ctx.ui.checkMessage;
     const msg=node('p',saved?.text??(geoAllowed?'定位需在站點 180 公尺內，並計入裝置回報的誤差。':null),controls,saved?.error?'node-error':'node-note');
     msg.setAttribute('role','status');
@@ -108,6 +136,7 @@ export function checkin(parent,ctx) {
         ctx.ui.checkMessage={text,error};
     }
     const verify=action(controls,geoAllowed?'定位並打卡':'允許定位並打卡',()=>{
+        if(ctx.ui.checkMode==='place'&&!spot.value){report('請先選擇要打卡的景點。');return;}
         if(!ctx.current().profile.geo){
             // The tap itself is the consent: store it, then continue straight into the location request.
             ctx.ui.checkMessage=null;ctx.ui.autoVerify=true;
@@ -148,14 +177,17 @@ export function checkin(parent,ctx) {
             report(error.code===1?'定位權限遭拒，請在瀏覽器設定允許。':error.code===3?'定位逾時，請再試一次。':'目前無法取得定位。');
         },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
     });
+    verify.className='node-primary is-dark checkin-verify';verify.insertAdjacentHTML('afterbegin',glyph('pin'));
     if(ctx.ui.autoVerify&&geoAllowed){ctx.ui.autoVerify=false;queueMicrotask(()=>verify.click());}
-    const demo=card(parent,'模擬打卡練習','演練資料獨立保存。','purple');
-    action(demo,'執行模擬打卡',()=>{
+    const demo=node('section',null,parent,'checkin-practice');
+    node('h3','練習模式（不計入紀錄）',demo);
+    const practice=linkRow(demo,'進入練習模式','可模擬打卡流程，熟悉操作方式。',()=>{
         ctx.ui.checkMessage=null;
-        ctx.change(d=>d.demoVisits.push(newVisit(choose.value,'demo')),'模擬打卡已保存');
-    });
-    node('p','演練紀錄 '+ctx.data.demoVisits.length+' 筆 · 正式紀錄 '+ctx.data.visits.filter(v=>v.origin==='device').length+' 筆',demo);
-    action(parent,'查看護照',()=>ctx.go('passport'),'node-text');
+        ctx.change(d=>d.demoVisits.push(newVisit(choose.value,'demo')),'模擬打卡已保存，不計入護照');
+    },'checkin-practice-row');
+    practice.insertAdjacentHTML('afterbegin','<span class="checkin-practice-icon">'+glyph('play')+'</span>');
+    node('p','演練紀錄 '+ctx.data.demoVisits.length+' 筆・正式紀錄 '+ctx.data.visits.filter(v=>v.origin==='device').length+' 筆',demo,'node-note');
+    linkRow(parent,'查看護照','已取得的站點章與紀念章',()=>ctx.go('passport'),'checkin-passport');
     if(ctx.data.entries.some(row=>row.id===ctx.ui.checkMemory)){
         action(parent,'查看旅行回憶',()=>ctx.go('local-journal'));
         action(parent,'分享這段回憶',()=>{ctx.ui.shareTheme='journal';ctx.ui.shareEntry=ctx.ui.checkMemory;ctx.go('local-share');},'node-text');
@@ -204,19 +236,42 @@ export function history(parent,ctx) {
     }
 }
 export function tasks(parent,ctx) {
+    pageTop(parent,ctx,'探索任務',{fallback:'passport'});
     const period=localDay().slice(0,7);
     const rules=taskProgress(ctx.data.visits,period);
-    if(ctx.data.profile.goal)card(parent,'你的探索目標',ctx.data.profile.goal,'pink');
-    for(const rule of rules){
-        const item=card(parent,rule.label,`${rule.period==='monthly'?'每月重算':'一次限定'} · ${rule.reward}`,rule.complete?'lime':'purple');
-        const progress=node('progress',null,item);
-        progress.value=rule.progress;progress.max=rule.target;progress.setAttribute('aria-label',rule.label);
-        node('p',rule.unlocked?(rule.complete?'已完成 · ':'')+rule.progress+'/'+rule.target:'待解鎖 · 先收集 '+rule.requires+' 枚印章',item);
+    const done=rules.filter(rule=>rule.complete);
+    // Summary first, like a quest app: how far this month is, then the list.
+    const summary=node('section',null,parent,'quest-summary');
+    const count=node('div',null,summary,'quest-count');
+    node('strong',String(done.length),count);node('span','／'+rules.length+' 完成',count);
+    const bar=node('progress',null,summary,'quest-bar');bar.max=rules.length;bar.value=done.length;bar.setAttribute('aria-label','任務完成進度');
+    node('p','每月任務在每月 1 日重算，一次限定的任務完成後保留。',summary,'node-note');
+    if(ctx.data.profile.goal)node('p','我的目標：'+ctx.data.profile.goal,summary,'quest-goal');
+    const ui=ctx.ui.questTab??='open';
+    const open=rules.filter(rule=>!rule.complete);
+    pills(parent,'任務狀態',[['open','進行中 '+open.length],['done','已完成 '+done.length]],ui,id=>{ctx.ui.questTab=id;ctx.redraw();});
+    const list=node('ul',null,parent,'quest-list');
+    const shown=ui==='done'?done:open;
+    if(!shown.length)node('li',ui==='done'?'還沒有完成的任務，先從一次打卡開始。':'這個月的任務都完成了。',list,'quest-empty');
+    for(const rule of shown){
+        const item=node('li',null,list,'quest-item'+(rule.complete?' is-done':!rule.unlocked?' is-locked':''));
+        const mark=node('span',null,item,'quest-mark');
+        mark.innerHTML=icon(rule.complete?'check':!rule.unlocked?'passport':'star');
+        const body=node('div',null,item,'quest-body');
+        node('strong',rule.label,body);
+        node('span',(rule.period==='monthly'?'每月重算':'一次限定')+'・'+rule.reward,body,'quest-sub');
+        if(rule.unlocked){
+            const progress=node('progress',null,body,'quest-bar');
+            progress.value=rule.progress;progress.max=rule.target;progress.setAttribute('aria-label',rule.label+' '+rule.progress+'/'+rule.target);
+        }else node('span','先收集 '+rule.requires+' 枚印章才會開放',body,'quest-sub');
+        node('span',rule.unlocked?rule.progress+'/'+rule.target:'未開放',item,'quest-num');
     }
     const now=Date.now(),windowInfo=calendarWindow(ctx.data,now);
     const handoff=!ctx.ui.demoWorkspace&&navigator.onLine?window.nodePlanningContext:null;
     if(windowInfo?.freeMinutes>0){
-        const gap=card(parent,'下一個行程前的空檔',windowInfo.freeMinutes+' 分鐘 · 保留既定行程期限','cream');
+        const gap=node('section',null,parent,'quest-gap');
+        node('strong','下一個行程前有 '+windowInfo.freeMinutes+' 分鐘空檔',gap);
+        node('p','順路任務會保留既定行程的期限。',gap,'node-note');
         const trip=handoff?.request;
         const destination=windowInfo.next.location?.trim();
         const station=stations.find(row=>row.id===trip?.destination);
@@ -228,20 +283,23 @@ export function tasks(parent,ctx) {
             const result=planTrip({...trip,now,departAt,arriveBy,bufferSeconds:Math.max(trip.bufferSeconds,ctx.data.profile.buffer*60),
                 preference:ctx.data.profile.interests[0]},handoff.evidence);
             for(const choice of result.recommendations.slice(0,3))
-                node('p','順路任務 · 探索 '+choice.title+' · 可停 '+Math.floor(choice.visitSeconds/60)+' 分鐘',gap);
-            if(result.recommendations.length)action(gap,'查看行程與班次',()=>ctx.go('core-lens'));
+                node('p','順路任務・探索 '+choice.title+'・可停 '+Math.floor(choice.visitSeconds/60)+' 分鐘',gap);
+            if(result.recommendations.length)action(gap,'查看行程與班次',()=>ctx.go('core-lens'),'node-text lime');
             else node('p','目前沒有可核對的順路任務。',gap,'node-note');
         }else action(gap,'先核對交通',()=>ctx.go('plan'),'node-text');
     }
-    const growth=node('section',null,parent);
+    const growth=node('section',null,parent,'quest-themes');
     loadPlaceData().then(catalog=>{
         if(!growth.isConnected)return;
-        node('h3','探索主題',growth);
-        const list=node('ul',null,growth,'growth-task-list');
+        node('h3','探索主題',growth,'quest-heading');
+        const themes=node('ul',null,growth,'quest-list');
         for(const mission of growthTasks(ctx.data,catalog,localDay())){
-            const item=node('li',null,list);
-            node('strong',mission.title,item);
-            node('span',mission.period+' · '+(mission.complete?'完成':'待探索'),item);
+            const item=node('li',null,themes,'quest-item is-theme'+(mission.complete?' is-done':''));
+            const mark=node('span',null,item,'quest-mark');mark.innerHTML=icon(mission.complete?'check':'explore');
+            const body=node('div',null,item,'quest-body');
+            node('strong',mission.title,body);
+            node('span',mission.period,body,'quest-sub');
+            node('span',mission.complete?'完成':'待探索',item,'quest-tag');
         }
     }).catch(()=>{});
     ctx.badgeCollection?.(parent,'tasks');
@@ -256,14 +314,18 @@ export function tasks(parent,ctx) {
     field(form,'探索站點','station',{options:stationOptions,value:'yingge'});
     field(form,'對應景點或路線','place',{options:placeOptions,value:''});
     finish();
-    const months=[...new Set(ctx.data.visits.map(v=>v.date.slice(0,7)))].reverse();
+    const months=[...new Set(ctx.data.visits.map(v=>v.date.slice(0,7)))].sort().reverse();
     if(months.length) {
-        const month=field(parent,'任務歷史','month',{options:opts(months),value:ctx.ui.taskMonth??months[0]});
-        ctx.ui.taskMonth??=months[0];
-        month.addEventListener('change',()=>{ctx.ui.taskMonth=month.value;ctx.redraw();});
-        if(ctx.ui.taskMonth) {
-            const completed=taskProgress(ctx.data.visits.filter(r=>r.date.slice(0,7)<=ctx.ui.taskMonth),ctx.ui.taskMonth).filter(r=>r.complete);
-            card(parent,ctx.ui.taskMonth+' · 完成紀錄',completed.map(t=>t.reward).join('、')||'本月尚無已完成任務。');
+        const chosen=months.includes(ctx.ui.taskMonth)?ctx.ui.taskMonth:months[0];
+        const history=sheetRow(parent,'任務歷史',{subtitle:months.length+' 個月的完成紀錄',key:'task-history'});
+        pills(history,'月份',months.map(month=>[month,month]),chosen,month=>{ctx.ui.taskMonth=month;ctx.redraw();});
+        const completed=taskProgress(ctx.data.visits.filter(r=>r.date.slice(0,7)<=chosen),chosen).filter(t=>t.complete);
+        const rows=node('ul',null,history,'quest-list');
+        if(!completed.length)node('li','這個月沒有完成的任務。',rows,'quest-empty');
+        for(const rule of completed){
+            const item=node('li',null,rows,'quest-item is-done');
+            const mark=node('span',null,item,'quest-mark');mark.innerHTML=icon('check');
+            const body=node('div',null,item,'quest-body');node('strong',rule.reward,body);node('span',rule.label,body,'quest-sub');
         }
     }
 }

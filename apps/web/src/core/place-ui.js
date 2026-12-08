@@ -12,7 +12,11 @@ const PATHS={
     back:'M15 5l-7 7 7 7',plus:'M12 5v14M5 12h14',sliders:'M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6',
     grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',list:'M4 6h16M4 12h16M4 18h16',
     bookmark:'M6 3h12v18l-6-4-6 4z',more:'M12 5h.01M12 12h.01M12 19h.01',folder:'M3 6h6l2 2h10v11H3z',
-    check:'M5 12l5 5 9-10',close:'M6 6l12 12M18 6 6 18',chevron:'m9 5 7 7-7 7',pin:'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'
+    check:'M5 12l5 5 9-10',minus:'M5 12h14',train:'M7 3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 10h16M8 14h.01M16 14h.01M8 21l2-4M16 21l-2-4',
+    clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',flag:'M5 21V4M5 4h11l-2 4 2 4H5',
+    pencil:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',refresh:'M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',walk:'M13 4a1.5 1.5 0 1 0 0 .01M10 21l2-6 3 3v3M9 11l3-3 3 3 3 1M12 8l-1 5',
+    camera:'M4 7h4l2-3h4l2 3h4v12H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-4-5.5',
+    play:'M7 4l13 8-13 8z',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.01',locate:'M12 2v3M12 19v3M2 12h3M19 12h3M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',close:'M6 6l12 12M18 6 6 18',chevron:'m9 5 7 7-7 7',pin:'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'
 };
 export const glyph=(name,filled=false)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${filled?' class="is-filled"':''}><path d="${PATHS[name]}"/></svg>`;
 export function iconButton(parent,name,label,fn,cls){
@@ -202,4 +206,119 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
     };
     if(ctx.ui.placeSheet===point.id)queueMicrotask(()=>{if(dialog.isConnected&&!dialog.open){dialog.showModal();raiseSnackbar();}});
     return {dialog,open,body};
+}
+
+/** Page top bar shared by the rebuilt pages: back, title and an optional round button on the right. */
+/**
+ * Secondary page head, as in the approved mockups: the brand header stays, then a small 返回,
+ * a large title with an optional action, a one-line lead and an optional illustration.
+ * Passport pages (fallback 'passport') put 返回 and the title into the brand header row instead.
+ */
+export function pageTop(parent,ctx,title,{fallback='explore',action:right,lead,art}={}){
+    const goBack=()=>{if(window.history.state?.nodeFrom)window.history.back();else ctx.go(fallback);};
+    const brand=parent.closest('#app')?.querySelector(':scope > header');
+    const inline=fallback==='passport'&&brand;
+    const top=node('header',null,parent,'place-top page-head'+(inline?' is-inline':'')+(art?' has-art':''));
+    if(inline){
+        brand.classList.add('has-page-title');
+        const back=action(null,'',goBack,'page-back is-pill');back.innerHTML=glyph('back')+'<span>返回</span>';
+        brand.prepend(back);
+        const h1=brand.querySelector('h1');if(h1)h1.textContent=title;
+        node('h2',title,top,'visually-hidden');
+    }else{
+        const back=action(top,'',goBack,'page-back');back.innerHTML=glyph('back')+'<span>返回</span>';
+    }
+    const row=node('div',null,top,'page-title-row');
+    if(!inline)node('h2',title,row);
+    let button=null;
+    if(right)button=iconButton(row,right.icon,right.label,right.run,'place-round');
+    if(lead)node('p',lead,top,'page-lead');
+    if(art){const img=node('img',null,top,'page-art');img.src='assets/'+art+'.png';img.alt='';}
+    return {top,button};
+}
+
+/**
+ * Generic bottom sheet. It reopens after a redraw while ctx.ui.pageSheet holds its key,
+ * so a save inside the sheet does not throw the user back to the page.
+ */
+export function Sheet(parent,ctx,{key,title,done='關閉'}){
+    const dialog=node('dialog',null,parent,'corridor-sheet place-sheet');
+    dialog.id='sheet-'+String(key).replace(/[^a-z0-9_-]/gi,'');
+    sheetHandle(dialog);
+    const head=node('div',null,dialog,'corridor-sheet-head place-sheet-head is-plain');
+    const heading=node('h3',title,head);heading.id=dialog.id+'-title';
+    dialog.setAttribute('aria-labelledby',heading.id);
+    action(head,done,()=>dialog.close(),'node-text').autofocus=true;
+    const body=node('div',null,dialog,'place-sheet-body');
+    dialog.addEventListener('close',()=>{if(ctx.ui.pageSheet===key)ctx.ui.pageSheet=null;});
+    dialog.addEventListener('click',event=>{
+        const box=dialog.getBoundingClientRect();
+        if(event.target===dialog&&event.clientY<box.top)dialog.close();
+    });
+    const open=()=>{ctx.ui.pageSheet=key;if(!dialog.open){dialog.showModal();dialog.scrollTop=0;}raiseSnackbar();};
+    if(ctx.ui.pageSheet===key)queueMicrotask(()=>{if(dialog.isConnected&&!dialog.open){dialog.showModal();raiseSnackbar();}});
+    return {dialog,head,body,open,heading};
+}
+
+/** A tappable row that opens something: title, optional subtitle and a chevron. */
+export function linkRow(parent,title,sub,run,cls=''){
+    const button=action(parent,'',run,('node-row place-row '+cls).trim());
+    const text=node('span',null,button,'node-row-text');
+    node('span',title,text,'node-row-title');
+    if(sub)node('span',sub,text,'node-row-sub');
+    button.insertAdjacentHTML('beforeend',glyph('chevron'));
+    return button;
+}
+
+/** Horizontal pills; `items` are [value,label]. */
+export function pills(parent,label,items,value,onPick){
+    const row=node('div',null,parent,'place-pills');
+    row.setAttribute('role','group');row.setAttribute('aria-label',label);
+    for(const [id,text] of items){
+        const pill=action(row,text,()=>onPick(id),'place-pill');
+        pill.setAttribute('aria-pressed',String(value===id));
+    }
+    queueMicrotask(()=>row.querySelector('[aria-pressed=true]')?.scrollIntoView?.({block:'nearest',inline:'nearest'}));
+    return row;
+}
+
+/** Empty state with a real next step: an icon, what is missing, why, and one or more actions. */
+export function EmptyState(parent,{icon='pin',title,text,actions=[]}){
+    const box=node('section',null,parent,'node-empty');
+    const mark=node('span',null,box,'node-empty-icon');mark.innerHTML=glyph(icon);
+    node('h3',title,box);
+    if(text)node('p',text,box);
+    for(const [index,[label,run]] of actions.entries())action(box,label,run,index?'node-empty-secondary':'node-empty-primary');
+    return box;
+}
+
+/**
+ * Vertical route timeline. Each step: {time, title, sub, kind}. A missing time shows 待確認, never a guess.
+ */
+export function RouteTimeline(parent,steps,{label='路線時間軸'}={}){
+    const list=node('ol',null,parent,'route-line');list.setAttribute('aria-label',label);
+    for(const step of steps){
+        const item=node('li',null,list,'route-step is-'+(step.kind??'stop'));
+        node('span',step.time??'待確認',item,'route-time'+(step.time?'':' is-pending'));
+        node('span',null,item,'route-dot');
+        const body=node('span',null,item,'route-body');
+        node('strong',step.title,body);
+        if(step.sub)node('small',step.sub,body);
+    }
+    return list;
+}
+
+/** Two or more small status tiles: icon, label, value. A value of null reads 待確認. */
+export function StatusTiles(parent,tiles){
+    const row=node('div',null,parent,'status-tiles');
+    for(const tile of tiles){
+        const box=node('div',null,row,'status-tile'+(tile.value?'':' is-pending')+(tile.tone?' is-'+tile.tone:''));
+        const mark=node('span',null,box,'status-tile-icon');mark.innerHTML=glyph(tile.icon);
+        const text=node('span',null,box);
+        node('small',tile.label,text);
+        const value=node('strong',tile.value??'待確認',text);
+        if(tile.live)value.setAttribute('aria-live','polite');
+        tile.ref?.(value,box);
+    }
+    return row;
 }

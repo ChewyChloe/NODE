@@ -32,6 +32,7 @@ import {favorites} from './favorites-view.js';
 import {share} from './share.js';
 import {culture,timeMachine,community,communityDetail,activities} from './sources.js';
 import {node,action,card} from './ui.js';
+import {pageTop} from '../core/place-ui.js';
 
 const sections = {
     'core-demo':['示意工作區','競賽展示・與正式紀錄隔離',demoWorkspace],
@@ -46,7 +47,7 @@ const sections = {
     'core-recommend':['個人化探索','',recommendationPage],
     'core-lens':['時間透鏡','',lens],
     'core-lens-route':['探索路線','',lensRoute],
-    'core-lens-active':['行程守護','示意旅程',lensActive],
+    'core-lens-active':['行程守護','',lensActive],
     'core-window':['車窗導覽','一站一站聽地方故事',windowPlayer],
     'core-camera':['探索相機','',camera],
     'core-city':['我的小城市','',miniCity],
@@ -237,51 +238,52 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         persistDemo(storage,ui);
         const [title,subtitle,build]=sections[page];
         parent.classList.add('node-local');
-        if(page==='local-story'||page==='local-favorites'){alert(parent);build(parent,ctx);return;}
+        // These pages draw their own top bar (back, title, one action), like the approved mockups.
+        if(['local-story','local-favorites','local-activities','local-time','local-tasks','core-window','core-recommend','local-announcement'].includes(page)){
+            parent.classList.add('page-own-top');alert(parent);build(parent,ctx);return;}
         if(page==='core-local-places'){parent.classList.add('corridor-page');alert(parent);build(parent,ctx);return;}
-        if(page==='core-companion'||page==='local-activities'){
+        if(page==='core-companion'){
             alert(parent);
             if(subtitle)node('p',subtitle,parent,'activity-intro');
             build(parent,ctx);return;
         }
-        if(page==='core-local-places')parent.classList.add('corridor-page');
-        action(parent,'‹ 返回',()=>{if(window.history.state?.nodeFrom)window.history.back();else go(sectionOwner(page));},'node-action node-back');
-        const heading=node('div',null,parent,'node-section-head');
-        node('h2',title,heading);
-        if(subtitle)node('p',subtitle,heading);
-        const newDesign={
-            'core-welcome':['setup','corridor-campus'],'local-settings':['setup',null],'local-commute':['setup','corridor-railway'],
-            'core-lens':['journey','corridor-railway'],'core-lens-route':['journey',null],'core-lens-active':['journey','plan-route-art'],
-            'core-journeys':['journey','plan-route-art'],'local-tasks':['explore','mission-friend'],'core-group':['explore','town'],
-            'local-time':['explore','corridor-taipei'],'local-favorites':['calendar',null],'local-calendar':['calendar',null],
-            'local-calendar-import':['calendar',null],'core-city':['city',null],'local-companion':['city',null]
-        };
-        const [design,hero]=newDesign[page]??[];
+        // Secondary pages share one compact bar: back, title, nothing repeated from the brand header.
+        parent.classList.add('page-own-top','page-compact');
+        const [lead,art]={
+            'core-journeys':['','plan-settings-art'],
+            'core-lens':['設定可出發的時間窗，檢查交通與探索選項。','corridor-railway'],
+            'core-lens-active':['追蹤行程狀態，提醒重要時間與緩衝。','plan-route-art']
+        }[page]??[subtitle,''];
+        pageTop(parent,ctx,title,{fallback:sectionOwner(page),lead,art});
+        const design={'core-welcome':'setup','local-settings':'setup','local-commute':'setup','core-lens':'journey','core-lens-route':'journey',
+            'core-lens-active':'journey','core-journeys':'journey','core-group':'explore','local-calendar':'calendar',
+            'local-calendar-import':'calendar','core-city':'city','local-companion':'city'}[page];
         if(design)parent.dataset.design=design;
-        const marks={'local-passport':'passport-book','local-checkin':'buddy','local-culture':'station-pottery',
-            'core-local-places':'characters/green_explorer/exploring','local-share':'plan-route-art','local-journal':'plan-route-art'};
-        const mark = hero??marks[page];
-        if(mark){
-            heading.classList.add('has-art');
-            const art=node('img',null,heading);
-            art.src='assets/'+mark+'.png';art.alt='';
-        }
         alert(parent);
-        build(parent,ctx);
-        if(page==='core-lens-active')drawCompanion(parent,data,ctx.mood,()=>ctx.react('tap'));
+        if(page==='core-lens-active')build(parent,ctx,host=>drawCompanion(host,data,ctx.mood,()=>ctx.react('tap')));
+        else build(parent,ctx);
     }
     function enhance(parent,page,recommendHome,designPreview=false) {
         if(page==='home'){
             const today=localDay();
-            parent.querySelector('.greeting p').textContent=today+'（臺灣）';
+            const weekday=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',weekday:'short'}).format(new Date()).replace('週','');
+            parent.querySelector('.greeting p').textContent=today+'（週'+weekday+'）';
             const upcoming=calendarWindow(data);
+            const tripButton=parent.querySelector('[data-home=trip]');
+            tripButton.addEventListener('click',()=>{
+                if(upcoming){ui.calendarPlan=calendarPlanFor(upcoming,data.profile);go('plan');return;}
+                go(!data.profile.welcomeSeen&&!data.events.length&&!data.profile.origin?'core-welcome':'plan');
+            });
+            const quickRoutes={places:'core-local-places',camera:'core-camera',group:'core-group',favorites:'local-favorites'};
+            for(const button of parent.querySelectorAll('.home-quick [data-home]'))button.addEventListener('click',()=>go(quickRoutes[button.dataset.home]));
             if(upcoming){
                 const {next,freeMinutes}=upcoming;
-                const row=parent.querySelector('.home-cards button');
-                row.querySelector('[data-design-object=next-calendar-event]').textContent=next.time;
-                const summary=row.querySelector('p');
-                summary.textContent=next.title;
-                const meta=node('span',null,row,'p3-schedule-meta');
+                const row=parent.querySelector('.home-next');
+                row.querySelector('[data-design-object=next-calendar-event]').textContent=next.time+'　'+next.title;
+                tripButton.querySelector('span').textContent='規劃這趟';
+                const summary=row.querySelector('.home-next-sub');
+                summary.textContent='';
+                const meta=node('span',null,summary,'p3-schedule-meta');
                 node('span',[next.occurrence===today?'今天':next.occurrence,next.location].filter(Boolean).join('・'),meta);
                 node('span','提前 '+(next.early??data.profile.early??0)+' 分鐘',meta);
                 node('span',freeMinutes===null?'空檔待確認':'空檔 '+freeMinutes+' 分鐘（未扣交通）',meta);
@@ -363,7 +365,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                     (row.type+' '+row.name+' '+row.summary).includes(value)));
                 const candidate=(real?catalog.places.find(row=>row.id===real.id):null)??matches??catalog.places.find(row=>row.id==='ceramics');
                 if(!candidate)return;
-                spotlight.querySelector('b').textContent=real?.id===candidate.id?(handoff.result.source==='scheduled'?'班表推估':'可行探索'):matches?'符合興趣的地方':'沿線地方';
+                spotlight.querySelector('b').textContent=real?.id===candidate.id?(handoff.result.source==='scheduled'?'班表推估':'可行探索'):matches?'符合興趣的地方':'沿線地方精選';
                 spotlight.querySelector('h2').textContent=candidate.id==='ceramics'?'鶯歌':candidate.name;
                 spotlight.querySelector('p').textContent=real?.id===candidate.id
                     ?'可停留 '+Math.floor(real.visitSeconds/60)+' 分鐘':'可瀏覽與收藏・交通可行性待確認';
@@ -374,19 +376,14 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             }).catch(()=>{});
             const month=today.slice(0,7);
             const visited=collection(data.visits.filter(record=>record.date.startsWith(month))).size;
-            const progress=parent.querySelector('.home-cards button:last-child');
-            progress.querySelector('[data-design-object=monthly-station-number]').textContent=String(visited);
-            const meter=progress.querySelector('progress');
-            meter.max=stations.length;meter.value=visited;
-            const monthTasks=taskProgress(data.visits,month).filter(task=>task.period==='monthly');
-            node('p','月度任務 '+monthTasks.filter(task=>task.complete).length+'／'+monthTasks.length,progress);
-            const actions=node('div',null,parent,'node-local p3-actions');
-            if(!data.profile.welcomeSeen&&!data.events.length&&!data.profile.origin)action(actions,'開始使用節點',()=>go('core-welcome'),'node-action');
-            action(actions,'行程設定',()=>go('plan'),'node-text');
-            action(actions,'時間透鏡',()=>go('core-lens'),'node-text');
-            action(actions,'我的行程',()=>go('core-journeys'),'node-text');
-            action(actions,'和旅伴聊聊',()=>go('core-companion'),'node-text');
-            action(actions,'個人化探索',()=>go('core-recommend'),'node-text');
+            parent.querySelector('[data-design-object=monthly-station-number]').textContent=String(visited);
+            const chips=parent.querySelector('.home-month-stations');
+            const monthIds=[...collection(data.visits.filter(record=>record.date.startsWith(month)))];
+            if(!monthIds.length)node('span','這個月還沒有定位打卡',chips,'home-month-empty');
+            for(const id of monthIds.slice(0,4)){
+                const station=stations.find(row=>row.id===id);
+                action(chips,(station?.name??id).replace(/車站$/,''),()=>{ui.placeStation=id;go('map');},'home-month-chip');
+            }
             return;
         }
         if(page==='map'){

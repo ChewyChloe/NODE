@@ -3,6 +3,10 @@ import {currentTrafficHandoff} from '../planning/handoff.js';
 import {guardianPanel} from './guardian-view.js';
 import {localDay,newId,stations,places} from '../local/domain.js';
 import {action,card,field,formFor,node,sheetRow,moreFields,stationInput} from '../local/ui.js';
+import {pills,linkRow,RouteTimeline,glyph} from './place-ui.js';
+
+const TABS={draft:['draft'],active:['candidate','confirmed','waiting','commuting','exploring','paused','replanning','warning'],done:['completed','cancelled','stopped']};
+const tabOf=status=>Object.keys(TABS).find(key=>TABS[key].includes(status))??'active';
 import {availableJourneyStates,eventFingerprint,journeyLabels,moveJourney,newJourney,reconfirmJourney,refreshJourney,validJourney} from '../planning/journey.js';
 
 const format=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short'});
@@ -20,12 +24,18 @@ export function journeys(parent,ctx){
     const calendar=ctx.ui.calendarPlan;
     const lens=ctx.ui.lensHandoff?.original===window.nodePlanningContext?ctx.ui.lensHandoff:null;
     const plan=lens?.plan??window.nodePlanningContext;
-    if(selected){detail(parent,ctx,selected);return;}
-    const latest=[...ctx.data.journeys].reverse();
-    for(const row of latest){
-        const panel=card(parent,row.origin+' → '+row.destination,journeyLabels[row.status]+' · '+format.format(row.deadline),'purple');
-        action(panel,'查看行程',()=>{ctx.ui.journeyId=row.id;ctx.redraw();},'node-text');
+    if(selected){
+        // Back from a journey returns to the list, not to the previous page.
+        const back=parent.querySelector('.place-top button');
+        if(back){const fresh=back.cloneNode(true);back.replaceWith(fresh);fresh.addEventListener('click',()=>{ctx.ui.journeyId=null;ctx.redraw();});}
+        detail(parent,ctx,selected);return;
     }
+    const latest=[...ctx.data.journeys].reverse();
+    const count=key=>latest.filter(row=>tabOf(row.status)===key).length;
+    const tab=ctx.ui.journeyTab??='draft';
+    const tabs=pills(parent,'行程狀態',[['draft','草稿（'+count('draft')+'）'],['active','規劃中（'+count('active')+'）'],['done','已完成（'+count('done')+'）']],tab,
+        value=>{ctx.ui.journeyTab=value;ctx.redraw();});
+    tabs.classList.add('is-lime');
     const eligible=currentTrafficHandoff(plan,ctx.data.events,Date.now(),navigator.onLine);
     const options=eligible?(lens?[lens.candidate]:[plan.result.baseline,plan.result.fallback,...plan.result.recommendations].filter(Boolean)):[];
     for(const candidate of options){
@@ -56,7 +66,10 @@ export function journeys(parent,ctx){
             ctx.ui.journeyId=saved.id;ctx.ui.lensHandoff=null;
         },'已保存交通候選'));
     }
-    const {form,finish}=formFor(parent,'儲存行程草稿',async values=>{
+    const shown=latest.filter(row=>tabOf(row.status)===tab);
+    const section=node('section',null,parent,'journey-form');
+    node('h3','新增行程',section);
+    const {form,finish}=formFor(section,'儲存行程',async values=>{
         const event=eventFor(ctx.data,calendar?.eventId);
         const row=newJourney({
             id:newId(),origin:values.get('origin').trim(),destination:values.get('destination').trim(),
@@ -75,6 +88,14 @@ export function journeys(parent,ctx){
     field(extra,'轉乘多留時間','buffer',{options:[0,5,10,15,20].map(n=>[n,n+' 分鐘']),value:ctx.data.profile.buffer});
     field(extra,'想停留的地方','place',{options:[['','尚未選擇'],...places.map(item=>[item.id,item.name])]});
     finish();
+    form.classList.add('journey-steps');
+    const list=node('section',null,parent,'journey-list');
+    node('h3',{draft:'我的行程草稿',active:'規劃中的行程',done:'已完成的行程'}[tab],list);
+    if(!shown.length)node('p',{draft:'還沒有草稿。填好上方四個欄位就能保存第一個行程。',active:'沒有規劃中的行程。在時間透鏡保存交通候選後會出現在這裡。',done:'完成或取消的行程會留在這裡。'}[tab],list,'node-note');
+    for(const row of shown){
+        const item=linkRow(list,row.origin+' → '+row.destination+(row.status==='draft'?'（草稿）':''),journeyLabels[row.status]+'・期限 '+format.format(row.deadline),()=>{ctx.ui.journeyId=row.id;ctx.redraw();},'journey-row');
+        item.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('pin')+'</span>');
+    }
 }
 function detail(parent,ctx,row){
     const current=refreshJourney(row,eventFor(ctx.data,row.eventId),Date.now(),navigator.onLine);
@@ -85,8 +106,9 @@ function detail(parent,ctx,row){
     if(current.stationId)node('p','探索站點 '+(stations.find(item=>item.id===current.stationId)?.name??current.stationId),panel,'node-note');
     if(current.leaveBy&&['live','scheduled'].includes(current.source))node('p','最晚離開 '+format.format(current.leaveBy),panel);
     if(current.legs.length){
-        const steps=node('ol',null,panel,'core-steps');
-        for(const leg of current.legs)node('li',format.format(leg.depart)+' · '+(leg.fromLabel??leg.from)+' → '+(leg.toLabel??leg.to),steps);
+        const time=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+        RouteTimeline(panel,current.legs.map(leg=>({time:Number.isFinite(leg.depart)?time.format(leg.depart):null,kind:leg.mode,
+            title:(leg.fromLabel??leg.from)+' → '+(leg.toLabel??leg.to)})));
     }
     if(current.visitIds.length)node('p','已連結 '+current.visitIds.length+' 筆定位打卡',panel,'node-note');
     if(current.reason&&current.reason!==journeyLabels[current.status])node('p',current.reason,panel,'node-note');

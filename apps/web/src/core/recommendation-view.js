@@ -8,7 +8,7 @@ import {localDay,taskProgress} from '../local/domain.js';
 import {node,action,field,formFor,card,sheetRow,capsuleField} from '../local/ui.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
 
-import {PlaceThumbnail,BookmarkButton,loadScenes,artworkResolver} from './place-ui.js';
+import {PlaceThumbnail,BookmarkButton,loadScenes,artworkResolver,pageTop} from './place-ui.js';
 export function rankForProfile(result,data,options={}){
     const learning=data.profile.recommendation?.learning===true;
     const blocks=options.demo?[]:(result?.recommendations??[]).filter(row=>
@@ -38,7 +38,9 @@ export function recommendationPage(parent,ctx){
     const profile=ctx.data.profile;
     const saved=profile.recommendation??{};
     const ui=ctx.ui.recommendation??={novelty:saved.novelty??50,demo:false,skip:[],recent:[],random:null};
-    const tools=node('div',null,parent,'core-segments');
+    pageTop(parent,ctx,'個人化探索');
+    node('p','依你的偏好，從核對過的可行方案裡挑地方。',parent,'page-lead');
+    const tools=node('div',null,parent,'core-segments rec-tools');
     action(tools,ui.demo?'返回交通資料模式':'使用示意路線範圍',()=>{
         ui.demo=!ui.demo;ui.skip=[];ui.recent=[];ui.random=null;ctx.redraw();
     });
@@ -79,9 +81,9 @@ export function recommendationPage(parent,ctx){
         });
         output.replaceChildren();
         ui.last=outcome.ranked[0]?.id??null;
-        if(!outcome.ranked.length)card(output,'暫無可行探索',outcome.reason,'purple');
+        if(!outcome.ranked.length)card(output,'暫無可行探索',outcome.reason,'cream');
         for(const item of outcome.ranked){
-            const tile=card(output,item.title,item.reasons.join('・'),'lime');
+            const tile=card(output,item.title,item.reasons.join('・'),'cream rec-card');
             const place=catalog?.places.find(row=>row.id===item.id);
             if(place&&!ui.demo){
                 // Same picture and bookmark as 附近探索, so a save here shows up in 我的收藏 at once.
