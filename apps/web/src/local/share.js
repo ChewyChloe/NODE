@@ -33,6 +33,7 @@ export async function drawShare(canvas,kind,format,data,stationId,privatePhoto,e
 
 function png(canvas) {return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('無法輸出圖片')),'image/png'));}
 export function share(parent,ctx) {
+    action(parent,'製作 IG 限動：我的探索風格',()=>ctx.go('local-story'));
     const fields=node('div',null,parent,'node-form');
     const type=field(fields,'圖片主題','shareKind',{options:shareKinds,value:ctx.ui.shareTheme??'station'});
     const format=field(fields,'圖片尺寸','shareFormat',{options:[['story','限時動態 1080 × 1920'],['square','正方形 1080 × 1080']],value:'story'});

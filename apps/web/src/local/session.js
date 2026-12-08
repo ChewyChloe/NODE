@@ -18,6 +18,7 @@ import {calendarImport,calendarPlanFor} from '../core/calendar-view.js';
 import {avatarSettings} from './avatar.js';
 import {lens,lensRoute,lensActive} from '../core/lens.js';
 import {windowGuide,miniCity} from '../core/heritage.js';
+import {storyEditor} from '../share/story-editor.js';
 import {camera} from '../core/camera.js';
 import {companionConversation} from '../core/companion-conversation.js';
 import {empty} from './store.js';
@@ -64,6 +65,7 @@ const sections = {
     'local-memory':['地方留言牆','地方心得與投稿草稿',memoryWall],
     'local-journal':['城市日誌','',journal],
     'local-share':['分享紀念卡','',share],
+    'local-story':['IG 限動分享','依你的紀錄自動產生，可加照片貼紙',storyEditor],
     'local-announcement':['地方公告草稿','自行核對原文與來源',announcementDrafts],
     'local-activities':['沿線活動','今天的路上，有什麼新鮮事？',activities],
     'local-culture':['地方故事','',culture],
@@ -345,7 +347,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         } else if(page==='passport'){
             routeRecords(parent.querySelector('.records'),ctx);
             node('h2','探索留下了什麼？',section);
-            navigationCards(section,['local-history','local-checkin','local-share','local-passport','local-memory','local-journal','core-city','core-stats','local-tasks'],go);
+            navigationCards(section,['local-history','local-checkin','local-story','local-share','local-passport','local-memory','local-journal','core-city','core-stats','local-tasks'],go);
         } else {
             const todayTasks=taskProgress(data.visits,localDay().slice(0,7));
             const ribbon=parent.querySelector('.task-band');
@@ -399,6 +401,6 @@ export function sectionOwner(page){
     if(['core-local-places','core-atlas'].includes(page))return 'map';
     if(['core-demo','core-journeys','core-welcome','core-lens','core-lens-route','core-lens-active','core-companion'].includes(page))return 'home';
     if(['core-recommend','local-activities','local-culture','local-time','core-window','core-group','core-camera','local-community','local-community-detail','local-announcement'].includes(page))return 'explore';
-    if(['local-history','local-checkin','local-tasks','local-share','local-passport','local-memory','local-journal','core-city','core-stats'].includes(page))return 'passport';
+    if(['local-history','local-checkin','local-tasks','local-story','local-share','local-passport','local-memory','local-journal','core-city','core-stats'].includes(page))return 'passport';
     return 'user';
 }

@@ -1,0 +1,23 @@
+{
+  "id": "node-explorer-cyan-v2",
+  "name": "順路探險家｜限時動態",
+  "canvas": {"width": 1080, "height": 1920},
+  "background": "assets/share/explorer/background.webp",
+  "font": "\"Noto Sans TC\",\"PingFang TC\",\"Noto Sans CJK TC\",\"Microsoft JhengHei\",sans-serif",
+  "stickerSlots": [[225,880],[855,905],[870,585],[205,610],[540,1060]],
+  "stickerNote": "新貼紙依序放在這些位置，避開旅伴的臉（約 x 400–700、y 470–800）。",
+  "textLayers": [
+    {"id":"brand","source":"fixed","text":"節點 NODE","x":70,"y":65,"align":"left","fontSize":56,"weight":800,"color":"#FFF4D6","maxWidth":480},
+    {"id":"heading","source":"fixed","text":"我的探索風格","x":283,"y":187,"align":"center","fontSize":48,"weight":800,"color":"#07354A","maxWidth":380},
+    {"id":"title","source":"style.title","x":550,"y":346,"align":"center","fontSize":132,"weight":900,"color":"#FFF4D6","maxWidth":875,"skewX":-0.12},
+    {"id":"tag1","source":"style.tags.0","x":230,"y":1215,"align":"center","fontSize":39,"weight":800,"color":"#07354A","maxWidth":255},
+    {"id":"tag2","source":"style.tags.1","x":546,"y":1215,"align":"center","fontSize":39,"weight":800,"color":"#07354A","maxWidth":255},
+    {"id":"tag3","source":"style.tags.2","x":860,"y":1215,"align":"center","fontSize":39,"weight":800,"color":"#07354A","maxWidth":255},
+    {"id":"caption","source":"style.description","x":610,"y":1421,"align":"center","fontSize":66,"weight":800,"color":"#07354A","maxWidth":800,"maxLines":2,"lineHeight":1.2,"skewX":-0.06},
+    {"id":"stations","kind":"metric","source":"summary.stations","x":193,"y":1660,"label":"探索","unit":"站","maxWidth":266,"fontSize":43,"numberSize":81,"color":"#07354A","numberColor":"#FF8600"},
+    {"id":"minutes","kind":"metric","source":"summary.stayMinutes","x":548,"y":1660,"label":"停留","unit":"分鐘","maxWidth":295,"fontSize":43,"numberSize":81,"color":"#07354A","numberColor":"#FF8600"},
+    {"id":"favorites","kind":"metric","source":"summary.savedPlaces","x":886,"y":1660,"label":"收藏","unit":"處","maxWidth":255,"fontSize":43,"numberSize":81,"color":"#07354A","numberColor":"#FF8600"},
+    {"id":"footer","source":"summary.periodLabel","x":540,"y":1855,"align":"center","fontSize":30,"weight":800,"color":"#07354A","maxWidth":400}
+  ],
+  "credits": "底圖由專案負責人提供（NODE-blue-explorer-layered.zip，2026-12-08）。文字與數字皆於匯出時由本機資料繪製。"
+}
