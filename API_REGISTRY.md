@@ -18,6 +18,8 @@
 | Microsoft Graph | https://learn.microsoft.com/en-us/graph/api/resources/calendar | Documented（resource） | 已讀calendar resource/calendarView；實際tenant scope、OAuth與費用仍待核對 |
 | Google Places UI Kit | https://developers.google.com/maps/documentation/javascript/places-ui-kit/overview | Documented（呈現/授權邊界） | 已讀元件overview及特殊non-Google map條款；沒有驗證原始人潮數值可取 |
 | Anthropic Claude API | https://platform.claude.com/docs | Integrated（未實測金鑰） | Worker `services/edge/ai/handler.mjs`：旅伴分類、公告判讀、海報解析、推薦白話說明、車窗導覽改寫。按 token 計費；未設定 `ANTHROPIC_API_KEY` 時全部隱藏。模型預設 `claude-opus-5-5`，可用 `NODE_LLM_MODEL` 改（如 `claude-haiku-5-5`）。每個 isolate 每分鐘上限 `NODE_AI_MINUTE_LIMIT`（預設 20）。使用者每次工作階段須同意。 |
+| TDX 票價（臺鐵 ODFare v3、高鐵 ODFare v2、桃園市區公車 RouteFare v2） | https://tdx.transportdata.tw | Integrated（未以正式金鑰實測） | Worker `services/edge/traffic/fares.mjs` 與 Python `services/planning/fares.py`。只取官方成人單程票價：臺鐵取各車種最高、高鐵取標準車廂、公車取路線最高段次；免費公車為 0。快取 24 小時；查不到或格式不符即為未知，不會估算。 |
+| Google Places API (New) Text Search | https://developers.google.com/maps/documentation/places/web-service | Integrated（未啟用、未實測） | Worker `services/edge/places/price.mjs`：只查 App 內 6 家餐廳的價位（$–$$$$）與每人價格區間。付費服務，未設定 `GOOGLE_PLACES_KEY` 時不呼叫；位置差距超過 150 公尺視為查無。畫面標示「資料來自 Google 地圖」並連到 Google 地圖；結果只在記憶體保留 10 分鐘。 |
 | Threads API | https://developers.facebook.com/docs/threads/ | Permission Required | scope、帳號類型、app review及可查資料邊界需確認，不能任意抓取公開貼文 |
 | Instagram API | https://developers.facebook.com/docs/instagram-platform/ | Documented（overview；所需scope待確認） | scope、帳號類型、app review及可查資料邊界需確認，不能任意抓取公開貼文 |
 | Facebook Graph API | https://developers.facebook.com/docs/graph-api/ | Documented（overview；所需scope待確認） | scope、帳號類型、app review及可查資料邊界需確認，不能任意抓取公開貼文 |

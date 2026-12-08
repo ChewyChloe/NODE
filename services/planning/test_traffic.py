@@ -258,3 +258,36 @@ class GuardianEvidenceTests(unittest.TestCase):
         self.assertNotIn('PRIVATE_AUTH_TEST',repr(result))
         self.assertNotEqual(result['samples'][0]['vehicleRef'],
                             bus_receipt([row],{('TAO1','TAO2',0)},now)['samples'][0]['vehicleRef'])
+
+
+class FareTests(unittest.TestCase):
+    """Same case as services/edge/traffic/test/fares.test.mjs."""
+    def test_fares_attach_to_legs_and_failures_stay_unknown(self):
+        import json
+        from pathlib import Path
+        from fares import apply_fares, bus_fare, thsr_fare
+        def fares(rows):
+            return [{'TicketType':t,'FareClass':c,'Price':p,'CabinClass':cab} for t,c,p,cab in rows]
+        here=Path(__file__).parent/'data'
+        corridor={**json.loads((here/'corridors.json').read_text(encoding='utf-8'))['taipei-ncu'],'railTransfer':'zhongli'}
+        transfer=json.loads((here/'taoyuan-transfer.json').read_text(encoding='utf-8'))
+        edge=lambda a,b:{'mode':'rail','provider':'TDX TRA v3','from':a,'to':b}
+        plan={'coverage':{'origin':'taipei','destination':'ncu'},'edges':[edge('taipei','yingge'),edge('yingge','zhongli'),
+              edge('taipei','zhongli'),edge('banqiao','shulin'),{'mode':'bus','providerId':'133'},{'mode':'walk','meters':300}]}
+        asked=[]
+        class Client:
+            def get(self,path,ttl):
+                asked.append(path)
+                if '/1070/to/1100' in path:
+                    raise ProviderFailure('provider')
+                if 'RouteFare' in path:
+                    return [{'RouteID':'133','IsFreeBus':0,'SectionFares':[{'Fares':fares([(1,1,18,None)])}]}],5
+                a,b=path.split('ODFare/')[1].split('?')[0].split('/to/')
+                return {'ODFares':[{'OriginStation':{'StationID':a},'DestinationStation':{'StationID':b},'Fares':fares([(1,1,50,None)])}]},5
+        priced,report=apply_fares(Client(),plan,corridor,transfer)
+        self.assertEqual(len(asked),4)
+        self.assertEqual([row.get('fare','absent') for row in priced['edges']],[50,None,50,None,18,'absent'])
+        self.assertEqual(report['status'],'partial')
+        self.assertIsNone(thsr_fare([{'OriginStationID':'1','DestinationStationID':'2','Fares':fares([(1,1,160,1)])},
+                                     {'OriginStationID':'1','DestinationStationID':'2','Fares':fares([(1,1,170,1)])}],'1','2'))
+        self.assertEqual(bus_fare([{'RouteID':'133','IsFreeBus':1}],'133')['price'],0)

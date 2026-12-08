@@ -8,6 +8,7 @@ import {statePanel} from './state-panel.js';
 import {eligibleActivities,loadActivities,loadPlaceData,validatePlaceData} from '../repository.js';
 export {loadPlaceData,validatePlaceData};
 import {placeMap} from './place-map.js';
+import {nodeApi} from './api.js';
 import {node,action,field,card,capsuleField,distanceField,sheetHandle,sheetRow} from '../local/ui.js';
 
 function link(host,label,url){
@@ -42,6 +43,23 @@ function art(host,src,cls){
     image.alt='';
 }
 
+/** Price level and per-person range as Google Maps shows it; nothing is shown as Google's unless Google sent it. */
+function restaurantPrice(facts,id){
+    const fact=node('div',null,facts,'corridor-fact corridor-fact-price');
+    decorate(node('dt','價位',fact),'bag');
+    const value=node('dd',null,fact);
+    node('span','讀取中',value);
+    nodeApi('/api/places/price?id='+encodeURIComponent(id),{signal:AbortSignal.timeout(6000)})
+        .then(response=>response.ok?response.json():null).catch(()=>null).then(body=>{
+            if(!value.isConnected)return;
+            value.replaceChildren();
+            if(!body?.available||!body.found||(body.level===null&&!body.range)){node('span','未確認',value);return;}
+            if(body.level!==null)node('span',body.level===0?'免費':'$'.repeat(body.level),value,'price-level');
+            if(body.range)node('span','每人 NT$'+body.range.from+(body.range.to?'–'+body.range.to:'+'),value);
+            const credit=node('a','資料來自 Google 地圖',value,'node-text');
+            credit.href=body.maps??'https://maps.google.com/';credit.target='_blank';credit.rel='noopener noreferrer';
+        });
+}
 function placeFact(list,name,label,lines,cls=''){
     const fact=node('div',null,list,'corridor-fact '+cls);
     decorate(node('dt',label,fact),name);
@@ -361,7 +379,10 @@ function renderPlaces(parent,ctx,data){
             const crowd=crowdInformation(point.crowdEvidence);
             const hours=(point.hours??'待確認').split(/[；，](?=假日 |每月|辦事處|假日與)/u);
             placeFact(facts,'clock','開放時間',hours,'corridor-fact-hours');
-            placeFact(facts,'bag','費用',[point.price===0?'免費':'未知','當日狀態待確認']);
+            if(point.id.startsWith('tour-restaurant_'))restaurantPrice(facts,point.id);
+            else placeFact(facts,'bag','門票',point.admission
+                ?[point.admission.label,...(point.admission.note?[point.admission.note]:[]),'官網核對 '+point.admission.checked]
+                :[point.price===0?'免費':'未確認']);
             placeFact(facts,'walk','步行路線',point.walking
                 ? [point.walking.meters+' 公尺','約 '+Math.ceil(point.walking.seconds/60)+' 分']
                 : ['尚未驗證']);

@@ -7,6 +7,7 @@ import busProfiles from '../../planning/data/bus-travel-profiles.json' with {typ
 import {bikeConnection} from './bike.mjs';
 import {WALK_MAX_AGE, addObservedBusConnections, scheduledConnection} from './bus-planning.mjs';
 import {applyRailLive} from './guardian.mjs';
+import {applyFares} from './fares.mjs';
 import {boardingArrivals, railEvidence} from './traffic.mjs';
 import {addDays, isServiceDay, taipeiParts} from './time.mjs';
 
@@ -47,7 +48,9 @@ function scheduledVisits(evidence, day, venues, nodes, walks) {
         evidence.places.push({id: place, station, title: nodes[place].name,
             open: at(hours.opens), close: at(weekday >= 5 ? hours.weekendClose : hours.weekdayClose),
             openState: 'scheduled', minimumSeconds: 1800, desiredSeconds: 1800, outdoor: false,
-            tags: ['文化'], setting: '室內', walkMeters: legs.reduce((sum, row) => sum + row.meters, 0), source: venue.source});
+            tags: ['文化'], setting: '室內', walkMeters: legs.reduce((sum, row) => sum + row.meters, 0), source: venue.source,
+            price: Number.isInteger(venue.admission?.price) ? venue.admission.price : null,
+            admission: venue.admission ? {label: venue.admission.label, note: venue.admission.note ?? null, source: venue.admission.source, checked: venue.admission.checked} : null});
         evidence.edges.push(...legs.map(row => Object.fromEntries(
             ['from', 'to', 'mode', 'seconds', 'meters', 'source', 'retrievedAt'].map(key => [key, row[key]]))));
     }
@@ -112,6 +115,8 @@ export async function trafficResponse(url, deps, data = DATA) {
     const walks = [];
     for (const [a, b] of corridor.walkPairs) walks.push(await walk(nodes[a], nodes[b]));
     scheduledVisits(usable, day, corridor.venues, nodes, walks);
+    let fares = {status: 'not-requested'};
+    if (usable) [usable, fares] = await applyFares(tdx, usable, corridor, transfer);
     const guardianWanted = param(query, 'guardian', '') === '1' && day === today;
     let guardian = {status: 'not-requested'};
     if (usable && guardianWanted && nodes[origin].traId) {
@@ -128,7 +133,7 @@ export async function trafficResponse(url, deps, data = DATA) {
     }
     return [200, {
         transit: {status: timetable.reason ?? timetable.status, readyForPlanning: false, readyForScheduledPlanning: Boolean(usable),
-            feeds: {timetable, busSchedule, guardian, liveBus, bike}, health: tdx.health()},
+            feeds: {timetable, busSchedule, guardian, liveBus, bike, fares}, health: tdx.health()},
         busTransfer: transfer,
         railSection: !timetable.acceptedTrains ? null : {coverage: scheduled.coverage, trains: timetable.acceptedTrains},
         walks,

@@ -133,7 +133,19 @@
         "status": "unknown",
         "source": "https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951",
         "verified": "2026-11-30",
-        "planningHours": {"opens":"09:30","weekdayClose":"17:00","weekendClose":"18:00","checked":"2026-12-02"}
+        "planningHours": {
+          "opens": "09:30",
+          "weekdayClose": "17:00",
+          "weekendClose": "18:00",
+          "checked": "2026-12-02"
+        },
+        "admission": {
+          "price": 80,
+          "label": "門票 80 元",
+          "note": "新北市民、65 歲以上與未滿 12 歲等身分可免費",
+          "source": "https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196423054308732923",
+          "checked": "2026-12-08"
+        }
       }
     ],
     "tdxCity": "Taoyuan"

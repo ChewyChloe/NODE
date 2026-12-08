@@ -45,7 +45,12 @@ test('novelty affects ordering after the feasibility gate; skip is temporary',()
     assert.equal(rankExploration(result,{...demo,session:{novelty:100}}).ranked[0].id,'demo-walk');
     assert.equal(rankExploration(result,{...demo,session:{skip:['ceramics']}}).ranked[0].id,'demo-walk');
     assert.equal(rankExploration(result,{...demo,recent:['ceramics'],random:()=>0}).ranked.length,1);
-    assert.equal(rankExploration(result,{...demo,preferences:{budget:0}}).ranked.length,0);
+    const unknown=rankExploration(result,{...demo,preferences:{budget:0}}).ranked;
+    assert.equal(unknown.length,2,'unknown cost is kept, not treated as within budget');
+    assert.ok(unknown.every(row=>row.reasons.some(text=>text.includes('未確認'))));
+    const priced={...result,recommendations:result.recommendations.map(row=>({...row,price:30,metrics:{...row.metrics,fare:40}}))};
+    assert.equal(rankExploration(priced,{...demo,preferences:{budget:50}}).ranked.length,0,'known cost over budget is excluded');
+    assert.equal(rankExploration(priced,{...demo,preferences:{budget:100}}).ranked[0].reasons.at(-1),'約 70 元・車資 40 元＋門票 30 元');
     const now=Date.now();
     assert.equal(rankExploration({...result,source:'live',asOf:now-1000,validUntil:now}, {now}).ranked.length,0);
 });

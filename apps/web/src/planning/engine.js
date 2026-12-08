@@ -85,8 +85,9 @@ function routeMetrics(legs) {
 }
 
 function withinLimits(metrics,request) {
-    return (!finite(request.maxWalkMeters)||metrics.walkMeters!==null&&metrics.walkMeters<=request.maxWalkMeters) &&
-        (!finite(request.maxFare)||metrics.fare!==null&&metrics.fare<=request.maxFare);
+    // Only a known total over the limit rules a route out; unknown totals stay and are shown as unconfirmed.
+    return (!finite(request.maxWalkMeters)||metrics.walkMeters===null||metrics.walkMeters<=request.maxWalkMeters) &&
+        (!finite(request.maxFare)||metrics.fare===null||metrics.fare<=request.maxFare);
 }
 
 export function planTrip(request, evidence) {

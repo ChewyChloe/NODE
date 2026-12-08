@@ -15,6 +15,7 @@ from bike_evidence import bike_connection
 from bus_planning import WALK_MAX_AGE, add_observed_bus_connections, scheduled_connection
 from providers import TDX_CLIENT, walk, weather
 from guardian_evidence import apply_rail_live
+from fares import apply_fares
 from traffic import boarding_arrivals, rail_evidence
 from local_ocr import MAX_BYTES, recognize
 
@@ -63,7 +64,10 @@ def scheduled_visits(evidence, day, venues, nodes, walks):
         evidence['places'].append({'id':place,'station':station,'title':nodes[place]['name'],
             'open':at(hours['opens']),'close':at(hours['weekendClose'] if local_day.weekday()>=5 else hours['weekdayClose']),
             'openState':'scheduled','minimumSeconds':1800,'desiredSeconds':1800,'outdoor':False,
-            'tags':['文化'],'setting':'室內','walkMeters':sum(row['meters'] for row in legs),'source':venue['source']})
+            'tags':['文化'],'setting':'室內','walkMeters':sum(row['meters'] for row in legs),'source':venue['source'],
+            'price':venue['admission']['price'] if isinstance((venue.get('admission') or {}).get('price'),int) else None,
+            'admission':{'label':venue['admission']['label'],'note':venue['admission'].get('note'),'source':venue['admission']['source'],
+                         'checked':venue['admission']['checked']} if venue.get('admission') else None})
         evidence['edges'].extend({key:row[key] for key in ('from','to','mode','seconds','meters','source','retrievedAt')} for row in legs)
 
 
@@ -221,6 +225,9 @@ class Handler(SimpleHTTPRequestHandler):
                                                          int(datetime.now().timestamp()*1000))
             walks=[walk(nodes[a],nodes[b]) for a,b in corridor['walkPairs']]
             scheduled_visits(usable,day,corridor['venues'],nodes,walks)
+            fares={'status':'not-requested'}
+            if usable:
+                usable,fares=apply_fares(TDX_CLIENT,usable,corridor,transfer)
             guardian={'status':'not-requested'}
             if usable and day==today.isoformat() and query.get('guardian',[''])[0]=='1' and nodes[origin].get('traId'):
                 usable,guardian=apply_rail_live(TDX_CLIENT,usable,nodes[origin]['traId'],origin,
@@ -233,7 +240,7 @@ class Handler(SimpleHTTPRequestHandler):
             if usable and day==today.isoformat() and query.get('bike',[''])[0]=='1' and destination=='ncu' and corridor_id in BIKE_ROUTES:
                 usable,bike=bike_connection(TDX_CLIENT,usable,BIKE_ROUTES[corridor_id],conditions,int(datetime.now().timestamp()*1000))
             evidence = {
-                'transit':{'status':timetable.get('reason',timetable['status']),'readyForPlanning':False,'readyForScheduledPlanning':bool(usable),'feeds':{'timetable':timetable,'busSchedule':bus_schedule,'guardian':guardian,'liveBus':live_bus,'bike':bike},
+                'transit':{'status':timetable.get('reason',timetable['status']),'readyForPlanning':False,'readyForScheduledPlanning':bool(usable),'feeds':{'timetable':timetable,'busSchedule':bus_schedule,'guardian':guardian,'liveBus':live_bus,'bike':bike,'fares':fares},
                            'health':TDX_CLIENT.health()},
                 'busTransfer':transfer,
                 'railSection':None if not timetable.get('acceptedTrains') else {'coverage':scheduled['coverage'],'trains':timetable['acceptedTrains']},

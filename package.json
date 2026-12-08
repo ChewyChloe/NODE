@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:worker": "node --test services/edge/traffic/test/*.test.mjs services/edge/ai/test/*.test.mjs"
+    "test:worker": "node --test services/edge/traffic/test/*.test.mjs services/edge/ai/test/*.test.mjs services/edge/places/test/*.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0"

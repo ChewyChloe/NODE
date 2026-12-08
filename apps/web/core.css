@@ -527,3 +527,7 @@ html:not([data-native-app]) #app > header {margin-block-start:env(safe-area-inse
 .ride-stop .icon { width:18px;height:18px;flex:none;color:#4b3d79; }
 .ride-dot { width:10px;height:10px;margin:4px;border-radius:50%;border:2px solid #b3a7cf;flex:none; }
 .ride-stop[aria-current=true] .ride-dot { background:#282652;border-color:#282652; }
+.corridor-fact-price { grid-column:1 / -1; }
+.corridor-fact-price dd { display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem; }
+.corridor-fact-price .price-level { font-weight:900; }
+.corridor-fact-price a.node-text { min-height:44px;padding:0 .2rem;background:none;font-size:.8rem; }

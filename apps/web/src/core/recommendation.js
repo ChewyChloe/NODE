@@ -28,8 +28,9 @@ export function rankExploration(result,{now=Date.now(),demo=false,preferences={}
         if(candidate.safety==='blocked'||!canConsiderHours||candidate.risk==='elevated')reason.push('營業或交通安全條件未通過');
         if(candidate.charity&&!preferences.community)reason.push('未開啟公益推薦');
         const {cost,walk}=tripTotals(candidate);
-        if(Number.isFinite(cap))reason.push(...(cost===null?['車資或門票未知']:cost>cap?['超出預算']:[]));
-        if(Number.isFinite(walkCap))reason.push(...(walk===null?['步行距離未知']:walk>walkCap?['步行超出偏好']:[]));
+        // A known total over the limit excludes; an unknown one stays, marked and ranked lower.
+        if(Number.isFinite(cap)&&cost!==null&&cost>cap)reason.push('超出預算');
+        if(Number.isFinite(walkCap)&&walk!==null&&walk>walkCap)reason.push('步行超出偏好');
         const modePreference=session.transport??preferences.transport;
         if(modePreference&&modePreference!=='不限'&&!candidate.legs?.some(row=>row.mode===modePreference))reason.push('不符合指定交通方式');
         if(session.skip?.includes(id))reason.push('這次已略過');
@@ -50,6 +51,8 @@ export function rankExploration(result,{now=Date.now(),demo=false,preferences={}
         if(preferences.food&&preferences.food===candidate.food)score+=2;
         if(preferences.crowd&&preferences.crowd===candidate.crowd)score+=2;
         if(recent.includes(id))score-=12;
+        if(Number.isFinite(cap)&&cost===null)score-=3;
+        if(Number.isFinite(walkCap)&&walk===null)score-=3;
         const reasons=[result.source==='scheduled'?'依班表通過抵達期限檢查，出發前須重查':'已通過抵達期限檢查'];
         if(learned)reasons.push('符合已同意使用的本機收藏與造訪偏好');
         if(saved)reasons.push('已收藏');
@@ -57,6 +60,9 @@ export function rankExploration(result,{now=Date.now(),demo=false,preferences={}
         if(matches.length)reasons.push('符合興趣：'+matches.join('、'));
         if(task)reasons.push('對應尚未完成的任務');
         if(!candidate.crowd)reasons.push('人潮未知');
+        reasons.push(costLabel(candidate));
+        if(walk!==null)reasons.push('步行約 '+walk+' 公尺');
+        else if(Number.isFinite(walkCap))reasons.push('步行距離未確認');
         ranked.push({...candidate,score,reasons,category:tags[0]??'未知'});
     }
     const fresh=ranked.filter(item=>!recent.includes(item.id));
@@ -76,6 +82,13 @@ export function rankExploration(result,{now=Date.now(),demo=false,preferences={}
  * Whole-trip cost and walking from the planned route: every fare on the way there and back plus the
  * place's admission, and every routed walking leg. Any missing piece makes the total unknown (null).
  */
+export function costLabel(candidate){
+    const fare=candidate.metrics?.fare,admission=candidate.price;
+    const parts=[Number.isFinite(fare)?'車資 '+fare+' 元':'車資未確認',
+        Number.isFinite(admission)?(admission?'門票 '+admission+' 元':'免門票'):'門票未確認'];
+    const {cost}=tripTotals(candidate);
+    return (cost===null?'':'約 '+cost+' 元・')+parts.join('＋');
+}
 export function tripTotals(candidate){
     const fare=candidate.metrics?.fare,admission=candidate.price;
     const walk=candidate.metrics?.walkMeters;

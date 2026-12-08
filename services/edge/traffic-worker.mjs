@@ -2,6 +2,7 @@
 import {TRAFFIC_PATHS, trafficResponse} from './traffic/handler.mjs';
 import {jsonTransport, Memo, publicSources, tdxFromEnv} from './traffic/providers.mjs';
 import {AI_PATHS, aiResponse} from './ai/handler.mjs';
+import {PRICE_PATH, priceResponse} from './places/price.mjs';
 
 const noStore = {'Cache-Control': 'no-store'};
 // Services that only exist on the full planning server answer "not configured" here.
@@ -42,6 +43,10 @@ export default {
                 console.error('traffic evidence failed', error?.name);
                 return json({error: 'traffic-unavailable'}, 502);
             }
+        }
+        if (url.pathname === PRICE_PATH) {
+            const [status, body] = await priceResponse(request, env, url);
+            return json(body, status);
         }
         if (AI_PATHS.has(url.pathname)) {
             const [status, body] = await aiResponse(request, env, url);
