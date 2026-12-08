@@ -455,3 +455,8 @@ html:not([data-native-app]) #app > header {margin-block-start:env(safe-area-inse
 .city-stage .iso-prototype>.iso-view-controls {justify-content:flex-end;align-items:center;padding:.25rem .45rem;gap:.35rem}
 .iso-view-controls .iso-icon-control {min-width:44px;min-height:44px;font-size:1.12rem;padding:0 .4rem}
 .iso-prototype > p:empty {display:none}
+
+.map-status-box {position:absolute;left:8px;bottom:30px;max-width:76%;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.map-status-box .map-status,.map-status-box .map-location-status {position:static;max-width:none;margin:0}
+.map-status-box .map-reload {min-height:44px;background:#fffbf4;border-radius:12px;padding:0 .8rem;margin:0}
+.node-map-viewport .node-geo-marker[data-kind="rail"] {z-index:3}

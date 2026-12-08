@@ -77,7 +77,7 @@ function replyFromIntent(intent,context){
             rows[0]?.summary??'可在時光機瀏覽已核對的地方故事與史料來源。',source:rows[0]?.source,route:'local-time'};
     }
     if(['events','place-status','bookstore'].includes(intent.kind))return localReply(intent,context);
-    if(intent.kind==='journal')return {message:'可以從城市日誌整理今天的探索。',route:'local-journal'};
+    if(intent.kind==='journal')return {message:'可以從日誌整理今天的探索。',route:'local-journal'};
     if(['replan','safety'].includes(intent.kind)){
         return {message:'先在行程守護核對所在站點和後續班次，才能判斷是否來得及。',route:'core-journeys'};
     }

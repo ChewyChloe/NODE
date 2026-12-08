@@ -98,7 +98,7 @@ export function timeMachine(parent,ctx) {
         node('p','權利說明：'+entry.rights,tile,'node-note');
         if(entry.checkedOn)node('p',[entry.collector,entry.checkedOn,'本機登錄者核對'].join(' · '),tile,'node-note');
         if(entry.link)link(tile,'開啟原始來源',entry.link);
-        action(tile,'刪除來源',()=>ctx.change(d=>{d.sources=d.sources.filter(r=>r.id!==entry.id);},'來源已刪除'),'node-text');
+        action(tile,'刪除來源',()=>ctx.remove(d=>{d.sources=d.sources.filter(r=>r.id!==entry.id);},'來源已刪除'),'node-text');
     }
     const {form,finish}=formFor(parent,'登錄歷史來源',async v=>{
         const photo=await photoData(v.get('photo'));

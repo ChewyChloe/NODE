@@ -30,3 +30,7 @@
     --radius-pill: 999px;
     --tap-min: 44px;
 }
+
+/* Line breaking: no lone character on a last line, balanced short titles. */
+p, li, dd, dt, label, small, figcaption, blockquote, td, th { text-wrap:pretty; }
+h1, h2, h3, h4, h5, button, summary, .pill, strong, b { text-wrap:balance; }

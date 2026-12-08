@@ -38,7 +38,7 @@ const sections = {
     'core-stats':['探索回顧','',statsPage],
     'core-local-places':['地方路廊與地方探索','',localPlaces],
     'core-install':['安裝與離線','',appInstall],
-    'core-group':['共遊規則','',groupPlan],
+    'core-group':['和朋友一起探索','',groupPlan],
     'core-atlas':['個人探索版圖','',explorationAtlas],
     'core-reminders':['行程提醒中心','',reminderCenter],
     'core-recommend':['個人化探索','',recommendationPage],
@@ -48,7 +48,7 @@ const sections = {
     'core-window':['車窗探索','',windowGuide],
     'core-camera':['探索相機','',camera],
     'core-city':['我的小城市','',miniCity],
-    'core-companion':['旅行小旅伴','',companionConversation],
+    'core-companion':['和旅伴聊聊','',companionConversation],
     'local-avatar':['更換大頭貼','',avatarSettings],
     'local-privacy':['隱私與使用條款','',privacyView],
     'local-account':['登入','',accountView],
@@ -56,21 +56,21 @@ const sections = {
     'local-commute':['常用通勤','',commute],
     'local-calendar-import':['匯入行事曆','',calendarImport],
     'local-calendar':['我的行事曆','',calendar],
-    'local-passport':['我的城市護照','',passportPanel],
+    'local-passport':['印章與紀念章','護照裡每個印章的取得紀錄',passportPanel],
     'local-checkin':['站點打卡','',checkin],
-    'local-history':['探索地圖與紀錄','',history],
+    'local-history':['探索紀錄','',history],
     'local-tasks':['探索任務','',tasks],
-    'local-companion':['我的陪伴角色','',companionPage],
-    'local-favorites':['探索收藏','',favorites],
+    'local-companion':['我的旅伴','',companionPage],
+    'local-favorites':['我的收藏','',favorites],
     'local-memory':['地方留言牆','地方心得與投稿草稿',memoryWall],
-    'local-journal':['城市日誌','',journal],
+    'local-journal':['日誌與繪本','寫下日誌，選幾頁收進你的私人繪本',journal],
     'local-share':['分享紀念卡','',share],
     'local-story':['IG 限動分享','依你的紀錄自動產生，可加照片貼紙',storyEditor],
     'local-announcement':['地方公告草稿','自行核對原文與來源',announcementDrafts],
     'local-activities':['沿線活動','今天的路上，有什麼新鮮事？',activities],
     'local-culture':['地方故事','',culture],
     'local-time':['城市時光機','',timeMachine],
-    'local-community':['順路公益','',community],
+    'local-community':['順路公益','捐血與志工活動的官方資訊',community],
     'local-community-detail':['公益活動詳情','',communityDetail],
     'local-backup':['本機資料管理','',backups]
 };
@@ -86,7 +86,7 @@ function companionPage(parent,ctx) {
     const visits=ctx.data.visits.filter(row=>row.role===role&&row.origin==='device'&&row.kind==='visit');
     const memories=card(parent,'旅程回憶',visits.length?'一起打卡 '+visits.length+' 次':'完成景點打卡後，這裡會留下你們的探索紀錄。','cream');
     action(memories,'查看小城市與配件',()=>ctx.go('core-city'),'node-text');
-    action(parent,'換一位陪伴角色',()=>ctx.go('local-settings'));
+    action(parent,'換一位旅伴',()=>ctx.go('local-settings'));
 }
 function navigationCards(parent,routeList,go) {
     const menu=node('div',null,parent,'node-menu');
@@ -114,13 +114,32 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         ready=true;
     });
     let notice=null,noticeRoute='',mood='idle',timer;
+    // Every new message gets a sequence number so a redraw does not replay an old toast.
+    let messageSeq=0,shownSeq=0,undoSnapshot=null;
     const ctx={
         ui,repo,go,redraw,current:()=>data,storage,
         get data(){return data;},
         get mood(){return {state:mood,copy:moods[mood]};},
-        showError(message){error=message;redraw();},
+        showError(message){error=message;messageSeq++;undoSnapshot=null;redraw();},
         set(next,message){
-            clearTimeout(timer);data=next;needsRecovery=false;error=null;notice=message;noticeRoute=location.hash;mood='idle';redraw();
+            clearTimeout(timer);data=next;needsRecovery=false;error=null;notice=message;noticeRoute=location.hash;messageSeq++;undoSnapshot=null;mood='idle';redraw();
+        },
+        /** A change that removes something. The toast offers 復原 for a few seconds. */
+        remove(change,message){
+            const before=structuredClone(data);
+            return ctx.change(change,message).then(done=>{
+                if(done){undoSnapshot=before;showToast(true);}
+                return done;
+            });
+        },
+        undo(){
+            const before=undoSnapshot;
+            undoSnapshot=null;
+            if(!before)return Promise.resolve(false);
+            return ctx.change(draft=>{
+                for(const key of Object.keys(draft))delete draft[key];
+                Object.assign(draft,structuredClone(before));
+            },'已復原');
         },
         change(change,message,event){
             if(ui.demoWorkspace){ctx.showError('示意工作區中暫停正式儲存。請先離開展示。');return Promise.resolve(false);}
@@ -129,8 +148,9 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 if(needsRecovery){redraw();return false;}
                 const draft=structuredClone(data);
                 try {change(draft);refreshJourneys(draft);data=await repo.save(draft);}
-                catch(e){notice=null;error=e.message;redraw();return false;}
-                error=null;notice=message;noticeRoute=route;
+                catch(e){notice=null;error=e.message;messageSeq++;undoSnapshot=null;redraw();return false;}
+                error=null;notice=message;noticeRoute=route;undoSnapshot=null;
+                if(message)messageSeq++;
                 if(event)ctx.react(event,false);
                 redraw();
                 if(event&&mood===event)refreshCompanion(true);
@@ -159,10 +179,40 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         if(ready&&!needsRecovery&&refreshJourneys(structuredClone(data)))ctx.change(d=>refreshJourneys(d),'已撤回離線交通預估');
     });
     window.addEventListener('node:companion',event=>ctx.react(event.detail));
+    let toastTimer;
+    function toastHost(){
+        let host=document.querySelector('#node-toast');
+        if(!host){
+            host=document.createElement('div');
+            host.id='node-toast';
+            host.className='node-toast';
+            host.setAttribute('role','status');
+            host.setAttribute('aria-live','polite');
+            document.body.append(host);
+        }
+        return host;
+    }
+    /** Messages float above the bottom navigation, so they are seen wherever the page is scrolled. */
+    function showToast(force=false){
+        if(!force&&shownSeq===messageSeq)return;
+        shownSeq=messageSeq;
+        const host=toastHost();
+        clearTimeout(toastTimer);
+        const text=error??notice;
+        host.replaceChildren();
+        host.hidden=!text;
+        if(!text)return;
+        host.dataset.kind=error?'error':'notice';
+        host.setAttribute('role',error?'alert':'status');
+        node('span',text,host);
+        if(undoSnapshot&&!error)action(host,'復原',()=>{host.hidden=true;ctx.undo();},'node-toast-action');
+        action(host,'關閉',()=>{host.hidden=true;},'node-toast-close').setAttribute('aria-label','關閉訊息');
+        if(!error)toastTimer=setTimeout(()=>{host.hidden=true;undoSnapshot=null;},undoSnapshot?7000:4000);
+    }
     function alert(parent) {
+        if(error)node('p',error,parent,'node-error').setAttribute('role','alert');
         if(!error&&(!notice||noticeRoute!==location.hash))return;
-        const text=node('p',error??notice,parent,error?'node-error':'node-notice');
-        text.setAttribute('role',error?'alert':'status');
+        showToast();
     }
     function render(parent,page) {
         persistDemo(storage,ui);
@@ -180,8 +230,8 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         if(subtitle)node('p',subtitle,heading);
         const newDesign={
             'core-welcome':['setup','corridor-campus'],'local-settings':['setup',null],'local-commute':['setup','corridor-railway'],
-            'core-lens':['journey','plan-hills-settings'],'core-lens-route':['journey',null],'core-lens-active':['journey','plan-hills-route'],
-            'core-journeys':['journey','plan-hills-route'],'local-tasks':['explore','mission-friend'],'core-group':['explore','town'],
+            'core-lens':['journey','corridor-railway'],'core-lens-route':['journey',null],'core-lens-active':['journey','plan-route-art'],
+            'core-journeys':['journey','plan-route-art'],'local-tasks':['explore','mission-friend'],'core-group':['explore','town'],
             'local-time':['explore','corridor-taipei'],'local-favorites':['calendar',null],'local-calendar':['calendar',null],
             'local-calendar-import':['calendar',null],'core-city':['city',null],'local-companion':['city',null]
         };
@@ -311,10 +361,10 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             node('p','月度任務 '+monthTasks.filter(task=>task.complete).length+'／'+monthTasks.length,progress);
             const actions=node('div',null,parent,'node-local p3-actions');
             if(!data.profile.welcomeSeen&&!data.events.length&&!data.profile.origin)action(actions,'開始使用節點',()=>go('core-welcome'),'node-action');
-            action(actions,'設定行程',()=>go('plan'),'node-text');
+            action(actions,'行程設定',()=>go('plan'),'node-text');
             action(actions,'時間透鏡',()=>go('core-lens'),'node-text');
-            action(actions,'行程守護',()=>go('core-journeys'),'node-text');
-            action(actions,'旅行小旅伴',()=>go('core-companion'),'node-text');
+            action(actions,'我的行程',()=>go('core-journeys'),'node-text');
+            action(actions,'和旅伴聊聊',()=>go('core-companion'),'node-text');
             action(actions,'個人化探索',()=>go('core-recommend'),'node-text');
             return;
         }
@@ -359,10 +409,8 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 ribbon.querySelector('strong').textContent=done+'/'+todayTasks.length;
             }
             node('h2','沿途還有這些',section);
-            const routes=['core-recommend','local-activities','core-window','local-culture','core-group','core-camera'];
-            if(data.profile.community)routes.push('local-community');
-            navigationCards(section,routes,go);
-            if(!data.profile.community) action(section,'順路公益設定',()=>go('local-community'),'node-text');
+            // 順路公益 is always a full card, so it never looks like a leftover item.
+            navigationCards(section,['core-recommend','local-activities','core-window','local-culture','core-group','core-camera','local-community'],go);
         }
     }
     return {

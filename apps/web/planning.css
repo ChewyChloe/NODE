@@ -574,3 +574,14 @@
 .plan-replan .plan-result-heading {background:#f9e1e9;border-radius:18px;padding:.6rem .75rem}
 
 .plan-settings-content > :is(.plan-state,button) {margin-inline:clamp(12px,4cqw,20px)}
+
+/* Demo results must never read as confirmed trips. */
+.plan-demo-warning { background:#ffe7a8;color:var(--ink,#171935);border-radius:12px;padding:.55rem .75rem;font-weight:700; }
+.plan-result-card[data-demo] { position:relative;outline:3px dashed #f4a300;outline-offset:-3px; }
+.plan-demo-tag { margin:0;padding:.35rem .75rem;background:#f4a300;color:#171935;font-weight:800;font-size:.85rem;border-radius:12px 12px 0 0; }
+.plan-result-card[data-demo] .plan-result-time,
+.plan-result-card[data-demo] .design-itinerary-summary dd { font-style:italic;opacity:.72; }
+.plan-result-card[data-demo] .design-itinerary-summary dd::before,
+.plan-result-card[data-demo] .plan-result-time::before { content:'示意 '; font-size:.75em; }
+.plan-official-links { display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.4rem 0 1rem; }
+.plan-official-links a { min-height:44px;display:inline-flex;align-items:center;font-weight:800;color:#3b2a86; }

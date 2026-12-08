@@ -75,7 +75,7 @@ export function passportPanel(parent,ctx) {
     ctx.badgeCollection?.(parent,'passport');
     const actions=node('div',null,parent,'node-bar node-wrap');
     action(actions,'站點打卡',()=>ctx.go('local-checkin'));
-    action(actions,'探索地圖與紀錄',()=>ctx.go('local-history'),'node-text');
+    action(actions,'探索紀錄',()=>ctx.go('local-history'),'node-text');
 }
 export function checkin(parent,ctx) {
     const controls=node('div',null,parent,'node-form');
@@ -97,13 +97,23 @@ export function checkin(parent,ctx) {
         if(spotsMatch(linked?.placeId))spot.value=linked.placeId;
     }).catch(()=>{});
     choose.addEventListener('change',()=>{ctx.ui.checkStation=choose.value;updateSpots();});
-    if(!ctx.data.profile.geo)statePanel(controls,{type:'location_permission',actions:[
-        {label:'前往定位設定',run:()=>ctx.go('local-settings')},{label:'手動選擇站點',run:()=>choose.focus()}]});
-    const msg=node('p',ctx.ui.checkMessage??'定位需在站點 180 公尺內，並計入裝置回報的誤差。',controls,'node-note');
+    const geoAllowed=Boolean(ctx.data.profile.geo);
+    if(!geoAllowed)statePanel(controls,{type:'location_permission',title:'打卡需要一次定位',
+        description:'先選好站點，再按「允許定位並打卡」。定位只用來確認你在站點 180 公尺內，只存在這台裝置，可隨時在個人設定關閉。'});
+    const saved=ctx.ui.checkMessage;
+    const msg=node('p',saved?.text??(geoAllowed?'定位需在站點 180 公尺內，並計入裝置回報的誤差。':null),controls,saved?.error?'node-error':'node-note');
     msg.setAttribute('role','status');
-    function report(text){msg.textContent=text;ctx.ui.checkMessage=text;}
-    const verify=action(controls,'定位並打卡',()=>{
-        if(!ctx.data.profile.geo){report('請先在我的設定允許主動定位。');return;}
+    function report(text,error=true){
+        msg.textContent=text;msg.className=error?'node-error':'node-note';
+        ctx.ui.checkMessage={text,error};
+    }
+    const verify=action(controls,geoAllowed?'定位並打卡':'允許定位並打卡',()=>{
+        if(!ctx.current().profile.geo){
+            // The tap itself is the consent: store it, then continue straight into the location request.
+            ctx.ui.checkMessage=null;ctx.ui.autoVerify=true;
+            ctx.change(data=>{data.profile.geo=true;},'已允許打卡時定位');
+            return;
+        }
         if(!window.nodeNative?.location&&!navigator.geolocation){report('此裝置或頁面無法提供定位。');return;}
         const id=choose.value;
         const point=placesForCheckin.find(row=>row.id===spot.value&&row.station===id);
@@ -111,7 +121,7 @@ export function checkin(parent,ctx) {
             report('請選擇原行程景點，或改為獨立打卡。');return;
         }
         verify.disabled=true;
-        report('正在取得位置…');
+        report('正在取得位置…',false);
         readDevicePosition(position=>{
             verify.disabled=false;
             if(!msg.isConnected || !ctx.current().profile.geo)return;
@@ -122,7 +132,7 @@ export function checkin(parent,ctx) {
             const entry={...newVisit(id),place:point?.id??'',role:ctx.current().profile.role};
             const duplicate=v=>v.station===id&&v.place===entry.place&&v.date===entry.date&&v.origin==='device';
             if(ctx.current().visits.some(duplicate)){report('今天已在此地點打卡。');return;}
-            ctx.ui.checkMessage='定位打卡成功，已更新正式護照。';
+            ctx.ui.checkMessage={text:'定位打卡成功，已更新正式護照。',error:false};
             const journeyId=ctx.ui.checkinJourney;
             ctx.change(data=>{
                 if(data.visits.some(duplicate))throw new Error('今天已在此地點打卡');
@@ -138,12 +148,14 @@ export function checkin(parent,ctx) {
             report(error.code===1?'定位權限遭拒，請在瀏覽器設定允許。':error.code===3?'定位逾時，請再試一次。':'目前無法取得定位。');
         },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
     });
+    if(ctx.ui.autoVerify&&geoAllowed){ctx.ui.autoVerify=false;queueMicrotask(()=>verify.click());}
     const demo=card(parent,'模擬打卡練習','演練資料獨立保存。','purple');
     action(demo,'執行模擬打卡',()=>{
+        ctx.ui.checkMessage=null;
         ctx.change(d=>d.demoVisits.push(newVisit(choose.value,'demo')),'模擬打卡已保存');
     });
     node('p','演練紀錄 '+ctx.data.demoVisits.length+' 筆 · 正式紀錄 '+ctx.data.visits.filter(v=>v.origin==='device').length+' 筆',demo);
-    action(parent,'查看護照',()=>ctx.go('local-passport'),'node-text');
+    action(parent,'查看護照',()=>ctx.go('passport'),'node-text');
     if(ctx.data.entries.some(row=>row.id===ctx.ui.checkMemory)){
         action(parent,'查看旅行回憶',()=>ctx.go('local-journal'));
         action(parent,'分享這段回憶',()=>{ctx.ui.shareTheme='journal';ctx.ui.shareEntry=ctx.ui.checkMemory;ctx.go('local-share');},'node-text');
@@ -302,7 +314,7 @@ function renderFavorites(parent,ctx,catalog) {
                 target.items=includes?target.items.filter(id=>id!==saved.place):[...target.items,saved.place];
             },'清單已更新'),'node-text');
         }
-        action(tile,'刪除清單',()=>ctx.change(d=>{d.lists=d.lists.filter(x=>x.id!==list.id);},'清單已刪除'),'node-text');
+        action(tile,'刪除清單',()=>ctx.remove(d=>{d.lists=d.lists.filter(x=>x.id!==list.id);},'清單已刪除'),'node-text');
     }
 }
 export function journal(parent,ctx) {
@@ -314,8 +326,8 @@ export function journal(parent,ctx) {
     node('h3','我的繪本',parent);
     const comparison=ctx.ui.historyPair;
     if(comparison)node('p','將已核對的今昔來源加入新頁。',parent,'node-note');
-    action(parent,'地方留言牆',()=>{ctx.ui.memoryPlace=null;ctx.go('local-memory');},'node-text');
     const included=(ctx.data.profile.bookPages??[]).map(id=>ctx.data.entries.find(row=>row.id===id)).filter(Boolean);
+    if(!included.length)card(parent,'繪本還是空的','繪本由日誌頁組成。在下方寫第一篇日誌，保留「同時加入繪本」的勾選，就會出現在這裡。','cream');
     if(included.length){
         const preview=card(parent,'繪本預覽',included.length+' 頁','cream');
         const index=Math.min(ctx.ui.bookIndex??0,included.length-1),entry=included[index];
@@ -357,11 +369,14 @@ export function journal(parent,ctx) {
         if(historySources)value.historySources=historySources;
         if(!value.text&&!value.photo&&!historySources)throw new Error('請輸入心得或加入照片');
         if(value.place && journalPlaces.find(row=>row.id===value.place)?.station!==value.station)throw new Error('景點與站點不一致');
+        const intoBook=values.has('addToBook')||Boolean(comparison&&historySources);
+        ctx.ui.focusEntry=value.id;
         ctx.change(d=>{
             d.entries=d.entries.filter(x=>x.id!==value.id).concat(value);
-            if(comparison&&historySources)d.profile.bookPages=[...new Set([...(d.profile.bookPages??[]),value.id])];
+            const pages=(d.profile.bookPages??[]).filter(id=>id!==value.id||intoBook);
+            d.profile.bookPages=intoBook&&!pages.includes(value.id)?[...pages,value.id]:pages;
             ctx.ui.editEntry=null;ctx.ui.historyPair=null;
-        },'日誌已儲存');
+        },intoBook?'日誌已儲存，也加入繪本':'日誌已儲存');
 
     });
     field(form,'探索日期','date',{type:'date',value:old?.date??localDay(),required:true});
@@ -381,8 +396,13 @@ export function journal(parent,ctx) {
     field(form,'心得','text',{type:'textarea',value:old?.text??'',max:3000});
     field(form,'旅程照片','photo',{type:'file'});
     if(old?.photo)field(form,'移除既有照片','deletePhoto',{type:'checkbox',value:false});
+    field(form,'同時加入繪本','addToBook',{type:'checkbox',value:old?(ctx.data.profile.bookPages??[]).includes(old.id):true});
     finish();
-    const {form:filters,finish:apply}=formFor(parent,'查詢日誌',values=>{
+    const filterBox=node('details',null,parent,'node-filter-box');
+    const filterActive=Object.values(ctx.ui.journalFilter??{}).some(Boolean);
+    filterBox.open=filterActive;
+    node('summary',filterActive?'篩選日誌（已套用）':'篩選日誌',filterBox);
+    const {form:filters,finish:apply}=formFor(filterBox,'套用篩選',values=>{
         ctx.ui.journalFilter=Object.fromEntries(values);ctx.redraw();
     });
     const filter=ctx.ui.journalFilter??{};
@@ -396,6 +416,10 @@ export function journal(parent,ctx) {
     if(!records.length)card(parent,'還沒有符合的日誌','把旅途中的小發現留在這裡');
     for(const entry of [...records].sort((a,b)=>b.date.localeCompare(a.date))){
         const tile=card(parent,`${entry.date} · ${stationById(entry.station).name}`,entry.type+(entry.place?' · '+(placeById(entry.place)?.name??entry.place):''),'purple');
+        if(ctx.ui.focusEntry===entry.id){
+            ctx.ui.focusEntry=null;tile.tabIndex=-1;
+            requestAnimationFrame(()=>{tile.scrollIntoView({block:'center'});tile.focus({preventScroll:true});});
+        }
         if(entry.photo){const photo=picture(tile,entry.photo,'旅程日誌照片');photo.className='node-journal-photo';photo.loading='lazy';}
         if(entry.role||entry.mood||entry.theme)node('p',[roleNames[entry.role],entry.mood,entry.theme].filter(Boolean).join(' · '),tile,'node-note');
         if(entry.journeyId)action(tile,'查看來源旅程',()=>{ctx.ui.journeyId=entry.journeyId;ctx.go('core-journeys');},'node-text');
@@ -409,8 +433,9 @@ export function journal(parent,ctx) {
         },'已更新繪本'),'node-text');
         if(entry.place)action(tile,'查看此地留言牆',()=>{ctx.ui.memoryPlace=entry.place;ctx.go('local-memory');},'node-text');
         action(tile,'編輯日誌',()=>{ctx.ui.editEntry=entry.id;ctx.redraw();});
-        action(tile,'刪除日誌',()=>ctx.change(d=>{d.entries=d.entries.filter(e=>e.id!==entry.id);d.profile.bookPages=d.profile.bookPages?.filter(id=>id!==entry.id);},'日誌已刪除'),'node-text');
+        action(tile,'刪除日誌',()=>ctx.remove(d=>{d.entries=d.entries.filter(e=>e.id!==entry.id);d.profile.bookPages=d.profile.bookPages?.filter(id=>id!==entry.id);},'日誌已刪除，也已從繪本移除'),'node-text');
     }
+    action(parent,'地方留言牆',()=>{ctx.ui.memoryPlace=null;ctx.go('local-memory');},'node-text');
 }
 
 export function memoryWall(parent,ctx){

@@ -224,3 +224,21 @@
 .story-thumb img { max-width:100%;max-height:100%;object-fit:contain; }
 .story-upload { position:relative;display:inline-flex;align-items:center;justify-content:center;margin:.5rem 0; }
 .story-upload input { position:absolute;inset:0;opacity:0;cursor:pointer; }
+
+/* Toast: stays in view above the bottom navigation, whatever the scroll position. */
+.node-toast { position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60;
+    display:flex;align-items:center;gap:.5rem;max-width:min(92vw,460px);padding:.6rem .6rem .6rem 1rem;border-radius:16px;
+    background:#171935;color:#fffaf4;box-shadow:0 8px 24px rgba(23,25,53,.28);font-weight:700; }
+.node-toast[hidden] { display:none; }
+.node-toast[data-kind=error] { background:#b3124f; }
+.node-toast span { flex:1; }
+.node-toast button { min-height:44px;min-width:44px;border:0;border-radius:12px;font:inherit;cursor:pointer; }
+.node-toast-action { background:#d9f26b;color:#171935;padding:0 .9rem; }
+.node-toast-close { background:transparent;color:inherit;font-size:0; }
+.node-toast-close::before { content:'×';font-size:1.4rem; }
+@media (prefers-reduced-motion:no-preference){ .node-toast:not([hidden]) { animation:node-toast-in .2s ease-out; } }
+@keyframes node-toast-in { from { opacity:0;translate:0 12px; } }
+.node-field-hint { display:block;font-weight:500;font-size:.82rem;color:#4b4e6a;margin-top:.2rem; }
+.node-filter-box { border:2px solid #d9d4ec;border-radius:16px;padding:.4rem .8rem;margin-block:.6rem; }
+.node-filter-box summary { min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer; }
+.story-export-note:empty { display:none; }

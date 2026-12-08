@@ -18,9 +18,10 @@ export function planHeading(parent, title, {art = 'settings', back} = {}) {
     const arrow = document.createElement('span');
     arrow.setAttribute('aria-hidden','true');
     arrow.textContent = '‹';
-    settings.append(arrow, document.createTextNode('行程設定'));
+    // One back control everywhere: it names the action, not the current page.
+    settings.append(arrow, document.createTextNode('返回'));
     settings.addEventListener('click', back);
-    if (art === 'settings') settings.setAttribute('aria-label','行程設定，返回首頁');
+    settings.setAttribute('aria-label', art === 'settings' ? '返回今天' : '返回行程設定');
     hero.append(settings);
     const heading = document.createElement('h2');
     heading.textContent = title;

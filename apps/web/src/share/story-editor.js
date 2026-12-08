@@ -25,6 +25,7 @@ const nextId=()=>'sticker-'+(++counter);
 
 export function storyEditor(parent,ctx){
     const state=ctx.ui.story??={stickers:[],images:new Map(),selected:null,period:'month',styleId:'',showText:true};
+    parent.classList.add('story-page');
     const intro=node('p','文字和數字由你的本機紀錄自動產生；可以加入照片和素材貼紙，拖曳、旋轉、縮放後輸出 1080 × 1920 圖片。',parent,'node-note');
     intro.id='story-intro';
     const controls=node('div',null,parent,'node-form story-controls');
@@ -88,6 +89,9 @@ export function storyEditor(parent,ctx){
         section('城市素材（'+rows.length+' 件）',rows.map(row=>[row.name,row.src]));
     }).catch(()=>{cityTitle.textContent='城市素材暫時無法載入。';});
 
+    // Export feedback sits right above the buttons it explains.
+    const exportNote=node('p',null,parent,'node-error story-export-note');exportNote.setAttribute('role','status');
+    const toCheckin=action(parent,'去站點打卡',()=>ctx.go('local-checkin'),'node-text');
     const save=action(parent,'儲存 PNG',()=>exportImage('save'));
     const native=action(parent,'透過裝置分享',()=>exportImage('share'),'node-text');
 
@@ -97,7 +101,15 @@ export function storyEditor(parent,ctx){
         const context=target.getContext('2d');
         context.clearRect(0,0,1080,1920);
         if(background)context.drawImage(background,0,0,1080,1920);
-        if(template&&state.showText)drawTextLayers(context,template,values());
+        const current=values();
+        if(template&&state.showText)drawTextLayers(context,template,current);
+        if(preview&&!current.ready){
+            context.save();
+            context.fillStyle='rgba(7,53,74,.82)';context.fillRect(0,1700,1080,140);
+            context.fillStyle='#FFF8E8';context.font='800 52px "Noto Sans TC",sans-serif';context.textAlign='center';context.textBaseline='middle';
+            context.fillText('完成第一站打卡後解鎖輸出',540,1770);
+            context.restore();
+        }
         for(const s of state.stickers){
             const image=state.images.get(s.id);
             if(!image)continue;
@@ -119,6 +131,9 @@ export function storyEditor(parent,ctx){
         const {style,summary,ready}=values();
         reason.textContent=style.reason+(ready&&summary.stayMinutes===null?'。停留分鐘只計入你在繪本確認的時間，目前沒有紀錄。':'。');
         save.disabled=native.disabled=!ready;
+        toCheckin.hidden=ready;
+        if(!ready)exportNote.textContent='還不能輸出：完成第一站定位打卡後，才能儲存或分享限動。';
+        else if(exportNote.dataset.kind!=='export')exportNote.textContent='';
         const photos=state.stickers.filter(s=>s.photo).length;
         canvas.setAttribute('aria-label','限動預覽：'+style.title+'，'+summary.stations+' 站、'+(summary.stayMinutes??'未記錄')+' 分鐘、'+summary.savedPlaces+' 處收藏，'+state.stickers.length+' 張貼紙');
         consentWrap.hidden=!photos;
@@ -149,10 +164,14 @@ export function storyEditor(parent,ctx){
         const slots=template?.stickerSlots??[[540,760]];
         const [x,y]=slots[state.stickers.length%slots.length];
         state.images.set(id,image);
-        state.stickers.push(createSticker({id,label,width,height,x,y,scale:fitScale(width,height,photo?360:240),
+        state.stickers.push(createSticker({id,label,width,height,x,y,scale:fitScale(width,height,photo?400:280),
             rotation:photo?-0.05:0,kind:photo?'photo':'asset',photo}));
         state.selected=id;
         describe();schedule();
+        // Bring the canvas back into view so the new sticker is seen right away.
+        const box=canvas.getBoundingClientRect();
+        if(box.bottom<80||box.top>innerHeight-80)
+            stage.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     }
     async function addAsset(src,label){
         try{place(await loadImage(src),label,false);status.textContent='已加入「'+label+'」。';}
@@ -236,12 +255,14 @@ export function storyEditor(parent,ctx){
     });
     period.addEventListener('change',()=>{state.period=period.value;describe();schedule();});
     style.addEventListener('change',()=>{state.styleId=style.value;describe();schedule();});
-    consent.addEventListener('change',()=>{status.textContent='';});
+    consent.addEventListener('change',()=>{if(exportNote.dataset.kind==='export')say('',false);});
 
+    function say(text,error=true){exportNote.textContent=text;exportNote.className=(error?'node-error':'node-note')+' story-export-note';}
     async function exportImage(mode){
-        if(!values().ready){status.textContent='完成第一站打卡後才能產生限動。';return;}
+        if(!values().ready){say('完成第一站打卡後才能產生限動。');return;}
+        exportNote.dataset.kind='export';
         if(state.stickers.some(s=>s.photo)&&!consent.checked){
-            status.textContent='圖片含有照片，請先勾選同意公開分享。';
+            say('圖片含有照片，請先勾選上方「我確認圖片中的照片可以公開分享」。');
             consent.focus();
             return;
         }
@@ -249,20 +270,20 @@ export function storyEditor(parent,ctx){
         output.width=1080;output.height=1920;
         render(output,{preview:false});
         let blob;
-        try{blob=await png(output);}catch{status.textContent='圖片輸出失敗。';return;}
+        try{blob=await png(output);}catch{say('圖片輸出失敗。');return;}
         const name='node-story-'+values().style.id+'.png';
         try{
             if(mode==='save'){
                 if(window.nodeNative)await window.nodeNative.shareFile(blob,name,'儲存節點限動');
                 else download(blob,name);
-                status.textContent='PNG 已產生，可在 Instagram 限動選取這張圖片。';
+                say('PNG 已產生，可在 Instagram 限動選取這張圖片。',false);
                 return;
             }
             if(window.nodeNative){await window.nodeNative.shareFile(blob,name,'節點探索路徑');return;}
             const file=new File([blob],name,{type:'image/png'});
-            if(!navigator.canShare?.({files:[file]})){status.textContent='此裝置不支援檔案分享，請使用儲存 PNG。';return;}
+            if(!navigator.canShare?.({files:[file]})){say('此裝置不支援檔案分享，請使用儲存 PNG。');return;}
             await navigator.share({files:[file],title:'我的探索路徑'});
-        }catch(error){status.textContent=error?.name==='AbortError'?'已取消分享。':'分享未完成，可使用儲存 PNG。';}
+        }catch(error){say(error?.name==='AbortError'?'已取消分享。':'分享未完成，可使用儲存 PNG。');}
     }
 
     describe();

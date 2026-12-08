@@ -3,6 +3,7 @@ import {reviewImport} from '../core/calendar-import.js';
 import {addCalendarOpportunity,earlyOptions} from '../core/calendar-view.js';
 import {roleNames,interests,localDay,moveMonth,monthDays,eventsInMonth,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,download} from './ui.js';
+import {paintCompanion} from './companion-view.js';
 
 const days = ['日','一','二','三','四','五','六'];
 export function drawCompanion(parent, data, mood, onTap, label='和旅伴互動') {
@@ -22,6 +23,9 @@ export function drawCompanion(parent, data, mood, onTap, label='和旅伴互動'
     const speech=node('span',null,hero,'node-speech');
     speech.dataset.companionCopy='';
     speech.setAttribute('aria-live','polite');
+    // Paint now: some pages build this after the app-wide companion refresh has already run.
+    if(mood?.state)paintCompanion(hero,data.profile.role,mood);
+    if(label!=='和旅伴互動')button.setAttribute('aria-label',label);
     return hero;
 }
 export function personalSettings(parent,ctx) {
@@ -43,7 +47,7 @@ export function personalSettings(parent,ctx) {
     field(form,'暱稱','name',{value:p.name,max:30});
     field(form,'更換頭像','avatar',{type:'file'});
     if(p.avatar)field(form,'移除本機頭像','removeAvatar',{type:'checkbox'});
-    field(form,'陪伴角色','role',{options:Object.entries(roleNames),value:p.role});
+    field(form,'旅伴','role',{options:Object.entries(roleNames),value:p.role});
     const group=node('fieldset',null,form,'node-checks');
     node('legend','探索興趣',group);
     for (const interest of interests) {
@@ -54,7 +58,7 @@ export function personalSettings(parent,ctx) {
     field(form,'常用目的地','destination',{value:p.destination});
     field(form,'個人探索目標','goal',{value:p.goal??'',max:90});
     field(form,'提前抵達偏好','early',{options:earlyOptions(),value:String(p.early??0)});
-    field(form,'安全緩衝分鐘','buffer',{value:String(p.buffer),options:opts(['0','5','10','15','20'])});
+    field(form,'轉乘多留時間（分鐘）','buffer',{value:String(p.buffer),options:opts(['0','5','10','15','20'])});
     field(form,'應用程式內通知','notices',{type:'checkbox',value:p.notices});
     field(form,'允許主動按鈕取得定位','geo',{type:'checkbox',value:p.geo});
     field(form,'顯示順路公益入口','community',{type:'checkbox',value:p.community});
@@ -74,7 +78,7 @@ export function commute(parent,ctx) {
     const weekdays=node('fieldset',null,form,'node-checks');
     node('legend','通勤星期',weekdays);
     days.forEach((day,index)=>{
-        const box=field(weekdays,day,'day',{type:'checkbox',value:row?.days.includes(index)??false});
+        const box=field(weekdays,day,'day',{type:'checkbox',value:row?row.days.includes(index):index>=1&&index<=5});
         box.value=String(index);
     });
     finish();
@@ -82,7 +86,7 @@ export function commute(parent,ctx) {
     for(const item of ctx.data.routes){
         const panel=card(parent,item.origin+' → '+item.destination,'每週 '+item.days.map(d=>days[d]).join('、')+' · '+item.time,'purple');
         action(panel,'編輯',()=>{ctx.ui.editRoute=item.id;ctx.redraw();});
-        action(panel,'刪除',()=>ctx.change(d=>{d.routes=d.routes.filter(x=>x.id!==item.id);},'路線已刪除'),'node-text');
+        action(panel,'刪除',()=>ctx.remove(d=>{d.routes=d.routes.filter(x=>x.id!==item.id);},'路線已刪除'),'node-text');
     }
 }
 export function calendar(parent,ctx) {
@@ -131,7 +135,7 @@ export function calendar(parent,ctx) {
     for(const e of visible.slice(0,60)){
         const panel=card(parent,e.title,e.occurrence+' · '+(e.allDay?'全天':e.time)+(e.endDate?' · 跨日至 '+e.endDate:'')+(e.repeat==='none'?'':' · 重複行程'),'purple');
         action(panel,'編輯',()=>{ctx.ui.editEvent=e.id;ctx.redraw();document.querySelector('.local-calendar [name=title]')?.focus();});
-        action(panel,'刪除整組',()=>ctx.change(d=>{d.events=d.events.filter(x=>x.id!==e.id);},'行程已刪除'),'node-text');
+        action(panel,'刪除整組',()=>ctx.remove(d=>{d.events=d.events.filter(x=>x.id!==e.id);},'行程已刪除'),'node-text');
     }
     parent.append(form);
     if(visible.length>60)node('p','顯示前 60 筆，點日期可查看當天。',parent);

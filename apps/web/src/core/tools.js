@@ -8,7 +8,7 @@ export const toolSchema={
     plan:{label:'查看可探索時間'},
     search:{label:'搜尋站點或景點',arg:'keyword'},
     compare:{label:'比較探索方案'},
-    buffer:{label:'修改安全緩衝',write:true,arg:'minutes'},
+    buffer:{label:'修改轉乘多留時間',write:true,arg:'minutes'},
     favorite:{label:'收藏景點',write:true,arg:'place'},
     goal:{label:'設定個人探索任務',write:true,arg:'goal'},
     passport:{label:'查看護照與探索進度',private:true}
@@ -27,7 +27,7 @@ export function dispatchTool(call,env,confirmed=false){
     const {name,value,write}=validateTool(call.name,call.value,env.allowPrivate);
     if(write&&!confirmed)return {confirm:true};
     if(name==='itinerary')return {rows:eventsInMonth(data.events,localDay().slice(0,7)).map(e=>e.occurrence+' '+e.time+'　'+e.title)};
-    if(name==='preferences')return {rows:[...data.profile.interests,'安全緩衝 '+data.profile.buffer+' 分']};
+    if(name==='preferences')return {rows:[...data.profile.interests,'轉乘多留 '+data.profile.buffer+' 分']};
     if(name==='passport')return {rows:[collection(data.visits).size+' 個已打卡站點',data.visits.length+' 筆探索紀錄']};
     if(name==='search')return {rows:[...stations,...places].filter(item=>item.name.includes(value.trim())).map(item=>item.name)};
     if(name==='plan'||name==='compare'){
@@ -54,7 +54,7 @@ export function companionTools(parent,ctx){
     function controls(){
         args.replaceChildren();output.replaceChildren();input=null;
         const key=toolSchema[picker.value].arg;
-        if(key==='minutes')input=field(args,'新的安全緩衝','minutes',{options:[0,5,10,15,20].map(n=>[n,n+' 分']),value:ctx.data.profile.buffer});
+        if(key==='minutes')input=field(args,'新的轉乘多留時間','minutes',{options:[0,5,10,15,20].map(n=>[n,n+' 分']),value:ctx.data.profile.buffer});
         else if(key==='place')input=field(args,'要收藏的景點','place',{options:places.map(p=>[p.id,p.name]),value:places[0].id});
         else if(key)input=field(args,key==='goal'?'個人探索目標':'關鍵字',key,{max:90});
     }

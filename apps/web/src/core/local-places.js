@@ -125,7 +125,7 @@ function renderPlaces(parent,ctx,data){
         search.placeholder='搜尋站點、景點或活動';
         search.type='search';
         const category=capsuleField(panel,'搜尋分類',
-            [['','全部'],['stop','站點'],['place','景點'],['story','地方故事'],['activity','活動'],['favorite','我的收藏'],['visit','探索紀錄'],['journal','城市日誌']]);
+            [['','全部'],['stop','站點'],['place','景點'],['story','地方故事'],['activity','活動'],['favorite','我的收藏'],['visit','探索紀錄'],['journal','日誌']]);
         const results=node('div',null,toolbar,'corridor-search-results');
         results.setAttribute('aria-live','polite');
         const recent=ctx.ui.recentSearches??=[];

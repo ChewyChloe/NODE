@@ -76,7 +76,10 @@ export function camera(parent,ctx){
         stop();ctx.go('local-calendar-import');
     },'node-text');
     const slider=range(parent,'置中裁切',100,{min:100,max:300},n=>n+'%',value=>{zoom=value/100;refresh();});
-    action(parent,'旋轉 90 度',()=>{turns=(turns+1)%4;refresh();},'node-text');
+    action(parent,'旋轉 90 度',()=>{
+        if(!image){status.textContent='先拍攝或上傳照片，才能旋轉。';return;}
+        turns=(turns+1)%4;refresh();status.textContent='已旋轉 '+turns*90+' 度。';
+    },'node-text');
     action(parent,'移除照片',()=>{stop();image=null;metadata=null;photo.removeAttribute('src');photo.hidden=true;upload.value='';status.textContent='已移除尚未儲存的照片。';},'node-text');
     const {form,finish}=formFor(parent,'存入照片日誌',async values=>{
         if(!image)throw new Error('請先拍照或上傳照片');

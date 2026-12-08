@@ -239,6 +239,11 @@ export function placeMap(parent,{points,walks,boundary,onSelect,extraLayers=[],t
     if(float){
         map.querySelector('.map-attribution').append(baseAttribution,fallbackLabel,attribution,bar);
         status.classList.add('map-status');locationStatus.classList.add('map-location-status');
+        // Keep messages and the retry button stacked in one box so nothing overlaps the attribution.
+        const box=node('div',null,null,'map-status-box');
+        status.before(box);
+        box.append(locationStatus,status,reload);
+        reload.classList.add('map-reload');
     }
     return {setPoints(next){points=next;if(board.clientWidth)drawMarks();},
         focus(point){selectedPoint=point.id;center=project(point,zoom);if(board.clientWidth)paint();}};

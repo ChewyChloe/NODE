@@ -27,7 +27,8 @@ export function sheetHandle(sheet){
     handle.addEventListener('pointercancel',()=>{start=null;});
     return handle;
 }
-export function field(form,label,name,{type='text',value='',options,required=false,max=200}={}) {
+let hintCount=0;
+export function field(form,label,name,{type='text',value='',options,required=false,max=200,hint}={}) {
     const wrap=node('label',label,form,'node-field');
     const input=node(options?'select':type==='textarea'?'textarea':'input',null,wrap);
     if(options) for(const [id,text] of options) {
@@ -47,6 +48,11 @@ export function field(form,label,name,{type='text',value='',options,required=fal
     input.name=name;
     input.setAttribute('aria-label',label);
     input.required=required;
+    if(hint){
+        const note=node('small',hint,wrap,'node-field-hint');
+        note.id='node-hint-'+(++hintCount);
+        input.setAttribute('aria-describedby',note.id);
+    }
     return input;
 }
 export const opts = items => items.map(item=>[item,item]);

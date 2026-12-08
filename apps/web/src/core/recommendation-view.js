@@ -37,7 +37,7 @@ export function recommendationPage(parent,ctx){
     const saved=profile.recommendation??{};
     const ui=ctx.ui.recommendation??={novelty:saved.novelty??50,demo:false,skip:[],recent:[],random:null};
     const tools=node('div',null,parent,'core-segments');
-    action(tools,ui.demo?'返回交通資料模式':'使用示意路廊',()=>{
+    action(tools,ui.demo?'返回交通資料模式':'使用示意路線範圍',()=>{
         ui.demo=!ui.demo;ui.skip=[];ui.recent=[];ui.random=null;ctx.redraw();
     });
     action(tools,'回到時間透鏡',()=>ctx.go('core-lens'),'node-text');

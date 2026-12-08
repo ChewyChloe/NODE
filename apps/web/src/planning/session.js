@@ -81,11 +81,18 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         return node;
     }
     const current = () => corridors[id];
-    const label = node => current()?.nodes.find(n=>n.id===node)?.name ?? node;
+    // Names for the demo scenario when no corridor is loaded. Never show a raw node id.
+    const demoNames={taipei:'臺北車站',yingge:'鶯歌車站',zhongli:'中壢車站',ncu:'國立中央大學',ceramics:'鶯歌陶瓷博物館'};
+    const label = node => current()?.nodes.find(n=>n.id===node)?.name ?? demoNames[node] ?? '站名待確認';
     function form(host) {
         if (!current()) {
             if(!document.body.hasAttribute('data-planning')){
-                status(host,'此版本可使用示意行程');
+                const note=status(host,'即時交通來源目前未連線（不是網路問題）。以下只提供示意行程，不能用來實際搭車。');
+                note.classList.add('plan-demo-warning');
+                const links=el('p',null,host);links.className='plan-official-links';
+                for(const [text,href] of [['臺鐵官方網站','https://www.railway.gov.tw/'],['高鐵官方網站','https://www.thsrc.com.tw/']]){
+                    const a=el('a',text,links);a.href=href;a.target='_blank';a.rel='noopener';
+                }
                 return;
             }
             const notice=status(host,'正在載入行程設定…');
@@ -128,7 +135,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         const today = daily.format(new Date());
         field('出發時間（臺灣時間）','depart',null,calendarPlan?.depart ?? trip?.depart ?? `${today}T10:00`);
         field('最晚抵達（臺灣時間）','arrive',null,calendarPlan?.arrive ?? trip?.arrive ?? `${today}T13:00`);
-        field('安全緩衝','buffer',[['0','0 分鐘'],['5','5 分鐘'],['10','10 分鐘'],['15','15 分鐘'],['20','20 分鐘']],trip?.buffer ?? String(preferred.buffer ?? 5));
+        field('轉乘多留時間','buffer',[['0','0 分鐘'],['5','5 分鐘'],['10','10 分鐘'],['15','15 分鐘'],['20','20 分鐘']],trip?.buffer ?? String(preferred.buffer ?? 5));
         const railName=id==='thsr-ncu'?'高鐵':'臺鐵';
         field('交通方式','mode',[['rail,bus',railName+'、公車與步行'],['rail',railName+'與步行'],['bus','公車與步行'],['rail,bus,bike',railName+'、公車或 YouBike'],['bus,bike','公車或 YouBike']],trip?.mode ?? 'rail,bus');
         field('步行上限（公尺，選填）','maxWalk',null,trip?.maxWalk??'','number');
@@ -332,7 +339,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             return;
         }
         const fixture = result.source==='fixture';
-        if (fixture) status(host,'示意驗證・以下為測試時刻');
+        if (fixture) status(host,'示意行程：以下時刻是測試資料，不是真實班次，不能用來搭車。').classList.add('plan-demo-warning');
         if(result.source==='scheduled'){
             const note=el('div',null,host);
             note.className='plan-result-note';
@@ -366,6 +373,10 @@ export function mountPlanning(onChange, preferences = () => ({})) {
     function resultCard(host, option, fixture, direct=false, heading){
         const card=el('article',null,host);
         card.className='plan-result-card';
+        if(fixture){
+            card.dataset.demo='true';
+            el('p','示意・非真實班次',card).className='plan-demo-tag';
+        }
         const hero=el('div',null,card);
         hero.className='plan-result-cover';
         hero.dataset.cover=option.id==='ceramics'?'ceramics':'rail';
@@ -520,6 +531,10 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         }
         if(page==='plan-results'||page==='plan-replan'){
             host.classList.add('plan-results-layout');
+            const back=button(host,'返回',()=>go('plan'));
+            back.classList.add('plan-back');
+            back.setAttribute('aria-label','返回行程設定');
+            back.insertAdjacentHTML('afterbegin','<span aria-hidden="true">‹</span>');
             const links=el('div',null,host);
             links.className='plan-result-links';
             for(const [copy,glyph,route] of [['行程設定','cal','plan'],['在時間透鏡比較','clock','core-lens'],
@@ -623,7 +638,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             const nodes=current()?.nodes??[];
             if(trip)mapsLink(host,'用 Google 地圖查看交通路線',nodes.find(node=>node.id===trip.destination),
                 'transit',nodes.find(node=>node.id===trip.origin));
-            if(result?.source==='scheduled')status(host,(result.estimatedTransfer?'官方鐵路與公車班表・站間車程推估・另留 5 分鐘接駁緩衝':(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・計畫時刻，非即時 ETA'));
+            if(result?.source==='scheduled')status(host,(result.estimatedTransfer?'官方鐵路與公車班表・站間車程推估・另留 5 分鐘接駁緩衝':(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・表定時間，不是即時到站時間'));
             if (result?.source==='fixture') {
                 const notice = el('aside',null,host);
                 notice.className = 'plan-route-note';

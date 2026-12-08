@@ -303,12 +303,14 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
         ['縮小',()=>{state.zoom=Math.max(.6,state.zoom-.2);},'−'],
         ['回到中央',()=>{Object.assign(state,{x:0,y:0,zoom:initialZoom});}],
         ['切換日／夜',()=>{state.night=!state.night;},()=>state.night?'☾':'☀︎'],
+        // Developer tools stay out of the product unless the page is opened with ?debug=1.
+        ...(new URLSearchParams(location.search).has('debug')?[
         ['Ground Anchor 與佔地格線',()=>{state.debug=!state.debug;}],
         ['播放／暫停測試動態',()=>{
             state.playing=!state.playing;
             if(state.playing&&!motion.matches){started=0;animation=requestAnimationFrame(animate);}
             else if(animation){cancelAnimationFrame(animation);animation=0;}
-        }]
+        }]]:[])
     ]){
         const label=()=>typeof glyph==='function'?glyph():glyph??title;
         const control=action(controls,label(),()=>{
@@ -318,6 +320,8 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
                 control.setAttribute('aria-pressed',String(state.night));
             }
             draw();
+            if(title==='放大'||title==='縮小'||title==='回到中央')status.textContent='縮放 '+Math.round(state.zoom*100)+'%';
+            else if(title==='切換日／夜')status.textContent=state.night?'已切換為夜晚':'已切換為白天';
         },glyph?'node-text iso-icon-control':'node-text');
         if(glyph){
             control.setAttribute('aria-label',title);

@@ -33,7 +33,7 @@
 #app[data-page="core-companion"] > header h1 {font-size:clamp(20px,6.2cqw,29px);white-space:nowrap;letter-spacing:0}
 #app[data-page="core-companion"] > header .logo {width:23px}
 #app[data-page="core-companion"] > header .round {height:36px;width:36px;font-size:19px}
-.companion-back {font-size:31px;line-height:1;min-height:44px;min-width:24px}
+.companion-back {font-size:inherit;line-height:1;min-height:44px;min-width:44px;white-space:nowrap}
 #app[data-page="core-companion"] > nav {
     position:fixed;z-index:6;
     bottom:0;inset-inline:0;

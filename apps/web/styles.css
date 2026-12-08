@@ -1021,3 +1021,23 @@ nav .icon, .round .icon, .bubble .icon, .stat-icon .icon {
 .poster.wide {background:#ff8cc6}
 
 .home .poster-copy > p, .poster.wide .poster-copy > p {color:var(--ink)}
+
+/* The passport collects three real stations; keep the stamp row even. */
+.stamps .four { grid-template-columns:repeat(3,1fr); }
+
+/* The greeting text overlaps the companion; let taps reach the companion button. */
+.greeting h2, .greeting p { pointer-events:none; }
+.greeting .art { z-index:2; }
+button.pill { border:0;font:inherit;color:inherit;cursor:pointer;min-height:44px; }
+
+/* Three collectable stations: the line runs from the first stop to the last,
+   and the pink part shows real progress instead of a fixed decoration. */
+.record-line { grid-template-columns:repeat(3,1fr);width:75%; }
+.record-line:before { left:16.7%;right:16.7%; }
+.record-line:after { left:16.7%;width:calc(66.6% * var(--progress,0)); }
+.greeting { pointer-events:none; }
+.greeting .art, .greeting .art button { pointer-events:auto; }
+/* Touch targets: at least 44 × 44 px. */
+header .round { min-width:44px;min-height:44px; }
+.poster .dark { min-height:44px; }
+.record-line button { min-height:44px; }

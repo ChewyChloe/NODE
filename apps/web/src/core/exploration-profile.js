@@ -41,7 +41,7 @@ export function explorationAtlas(parent,ctx){
         const panel=card(parent,label,selected.length+' 筆','purple');
         for(const item of selected.slice(0,8))node('p',item.date+'・'+(stations.find(s=>s.id===item.station)?.name??'')+'・'+item.evidence,panel);
         for(const item of selected.filter(row=>ctx.data.explorationNotes.some(n=>n.id===row.id))){
-            action(panel,'刪除 '+item.date+' 手動註記',()=>ctx.change(d=>{d.explorationNotes=d.explorationNotes.filter(r=>r.id!==item.id);},'註記已刪除'),'node-text');
+            action(panel,'刪除 '+item.date+' 手動註記',()=>ctx.remove(d=>{d.explorationNotes=d.explorationNotes.filter(r=>r.id!==item.id);},'註記已刪除'),'node-text');
         }
     }
     const {form,finish}=formFor(parent,'保存個人註記',values=>{
@@ -59,7 +59,7 @@ export function explorationAtlas(parent,ctx){
         if(progress.status==='HIDDEN')continue;
         node('p',id+'・'+progress.rule.label+'・'+progress.count+'/'+progress.target,badges);
     }
-    action(parent,'查看既有城市護照',()=>ctx.go('local-passport'),'node-text');
+    action(parent,'查看我的護照',()=>ctx.go('passport'),'node-text');
 }
 
 

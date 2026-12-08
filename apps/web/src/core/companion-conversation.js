@@ -223,7 +223,11 @@ export function companionConversation(parent,ctx){
             if(thread.isConnected){paint();thread.lastElementChild?.scrollIntoView({block:'nearest'});}
         }
     }
-    form.addEventListener('submit',event=>{event.preventDefault();submit(input.value);});
+    form.addEventListener('submit',event=>{
+        event.preventDefault();
+        if(!input.value.trim()){input.placeholder='先輸入一句話，例如：想找個地方散步';input.focus();return;}
+        submit(input.value);
+    });
     for(const [symbol,title,text] of [['walk','找個地方散步','想找個地方散步'],['cal','看看今天行程','看看今天行程'],
         ['pin','推薦沿線景點','推薦沿線景點']]){
         const button=action(shortcuts,title,()=>submit(text),'conversation-shortcut');

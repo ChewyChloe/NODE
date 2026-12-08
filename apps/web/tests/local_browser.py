@@ -46,18 +46,18 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as 
             field('暱稱').fill('測試旅人')
             field('更換頭像').set_input_files(ROOT/'apps/web/assets/plan-rain-buddy.png')
             field('個人探索目標').fill('留下一次陶藝散步紀錄')
-            field('陪伴角色').select_option('yellow_star_companion')
+            field('旅伴').select_option('yellow_star_companion')
             field('陶藝').check()
             field('常用出發地').fill('臺北車站')
             field('常用目的地').fill('中央大學')
-            field('安全緩衝分鐘').select_option('10')
+            field('轉乘多留時間（分鐘）').select_option('10')
             field('允許主動按鈕取得定位').check()
             tap('儲存設定')
             status('設定已儲存')
             page.reload()
             expect(field('暱稱')).to_have_value('測試旅人')
             expect(page.get_by_alt_text('本機頭像')).to_be_visible()
-            expect(field('安全緩衝分鐘')).to_have_value('10')
+            expect(field('轉乘多留時間（分鐘）')).to_have_value('10')
             snap('01-settings')
 
             visit('local-commute','常用通勤')
@@ -91,7 +91,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as 
             tap('刪除整組')
             expect(page.get_by_text('這段期間沒有行程')).to_be_visible()
 
-            visit('local-companion','我的陪伴角色')
+            visit('local-companion','我的旅伴')
             def mood_event(value):
                 page.evaluate("(value) => window.dispatchEvent(new CustomEvent('node:companion',{detail:value}))",value)
             expect(page.locator('.node-companion')).to_have_attribute('data-role','yellow_star_companion')
@@ -155,11 +155,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as 
             expect(page.get_by_text('演練紀錄 1 筆 · 正式紀錄 1 筆')).to_be_visible()
             snap('07-checkin-complete')
 
-            visit('local-passport','我的城市護照')
+            visit('local-passport','印章與紀念章')
             tap('鶯歌車站印章：已解鎖')
             expect(page.get_by_text('首次取得',exact=False)).to_be_visible()
             snap('08-passport')
-            visit('local-history','探索地圖與紀錄')
+            visit('local-history','探索紀錄')
             expect(page.get_by_label('個人探索地圖，依站點經緯度示意')).to_be_visible()
             expect(page.get_by_text('定位打卡 · 裝置定位',exact=False)).to_be_visible()
             snap('09-history')
@@ -173,13 +173,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as 
             tap('查詢任務歷史')
             snap('10-tasks')
 
-            visit('local-favorites','探索收藏')
+            visit('local-favorites','我的收藏')
             tap('想去');field('清單名稱').fill('想慢慢走的地方')
             tap('新增收藏清單')
             expect(page.get_by_role('heading',name='想慢慢走的地方')).to_be_visible()
             snap('11-favorites')
 
-            visit('local-journal','城市日誌')
+            visit('local-journal','日誌與繪本')
             field('心得').fill('這是瀏覽器驗收用的陶藝日誌。')
             field('景點').select_option('ceramics')
             field('景點類別').select_option('展覽')
@@ -189,8 +189,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as 
             tap('編輯日誌')
             field('心得').fill('這是修改後的瀏覽器驗收日誌。')
             tap('更新日誌')
+            page.get_by_text('篩選日誌').click()
             field('查詢類別').select_option('展覽')
-            tap('查詢日誌')
+            tap('套用篩選')
             expect(page.get_by_text('這是修改後的瀏覽器驗收日誌。')).to_be_visible()
             snap('12-journal')
             tap('刪除日誌')
@@ -276,8 +277,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as 
 
             for width in (320,390,430,1280):
                 page.set_viewport_size({'width':width,'height':844})
-                for path,title in [('local-settings','個人設定'),('local-calendar','我的行事曆'),('local-journal','城市日誌'),
-                    ('local-share','分享紀念卡'),('local-passport','我的城市護照'),('local-tasks','探索任務'),('local-history','探索地圖與紀錄')]:
+                for path,title in [('local-settings','個人設定'),('local-calendar','我的行事曆'),('local-journal','日誌與繪本'),
+                    ('local-share','分享紀念卡'),('local-passport','印章與紀念章'),('local-tasks','探索任務'),('local-history','探索紀錄')]:
                     visit(path,title)
                     assert page.evaluate('document.documentElement.scrollWidth===innerWidth && app.scrollWidth===app.clientWidth'),(width,path)
             assert not errors,errors

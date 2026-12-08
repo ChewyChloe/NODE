@@ -71,7 +71,7 @@ export function journeys(parent,ctx){
     field(form,'目的地','destination',{required:true,value:calendar?.destination??ctx.data.profile.destination});
     field(form,'出發時間（臺灣）','depart',{type:'datetime-local',required:true,value:calendar?.depart??localDay()+'T10:00'});
     field(form,'抵達期限（臺灣）','deadline',{type:'datetime-local',required:true,value:calendar?.arrive??localDay()+'T13:00'});
-    field(form,'安全緩衝','buffer',{options:[0,5,10,15,20].map(n=>[n,n+' 分鐘']),value:ctx.data.profile.buffer});
+    field(form,'轉乘多留時間','buffer',{options:[0,5,10,15,20].map(n=>[n,n+' 分鐘']),value:ctx.data.profile.buffer});
     field(form,'想停留的地方','place',{options:[['','尚未選擇'],...places.map(item=>[item.id,item.name])]});
     finish();
 }
@@ -79,8 +79,8 @@ function detail(parent,ctx,row){
     const current=refreshJourney(row,eventFor(ctx.data,row.eventId),Date.now(),navigator.onLine);
     const panel=card(parent,row.origin+' → '+row.destination,journeyLabels[current.status],current.status==='warning'?'pink':'lime');
     node('p','出發 '+format.format(row.depart)+'・抵達期限 '+format.format(row.deadline),panel);
-    node('p','安全緩衝 '+row.buffer+' 分鐘',panel,'node-note');
-    node('p',current.source==='scheduled'?'班表查核有效至 '+format.format(current.validUntil)+'，出發前請重新核對':current.source==='live'?'交通證據有效至 '+format.format(current.validUntil):'人工行程・交通與 ETA 待確認',panel,'node-note');
+    node('p','轉乘多留 '+row.buffer+' 分鐘',panel,'node-note');
+    node('p',current.source==='scheduled'?'班表查核有效至 '+format.format(current.validUntil)+'，出發前請重新核對':current.source==='live'?'交通證據有效至 '+format.format(current.validUntil):'人工行程・交通與預計抵達時間待確認',panel,'node-note');
     if(current.stationId)node('p','探索站點 '+(stations.find(item=>item.id===current.stationId)?.name??current.stationId),panel,'node-note');
     if(current.leaveBy&&['live','scheduled'].includes(current.source))node('p','最晚離開 '+format.format(current.leaveBy),panel);
     if(current.legs.length){
@@ -108,7 +108,7 @@ function detail(parent,ctx,row){
         },'草稿時間已更新'));
         field(form,'出發時間（臺灣）','depart',{type:'datetime-local',value:asInput(row.depart),required:true});
         field(form,'抵達期限（臺灣）','deadline',{type:'datetime-local',value:asInput(row.deadline),required:true});
-        field(form,'安全緩衝','buffer',{options:[0,5,10,15,20].map(n=>[n,n+' 分鐘']),value:row.buffer});
+        field(form,'轉乘多留時間','buffer',{options:[0,5,10,15,20].map(n=>[n,n+' 分鐘']),value:row.buffer});
         finish();
     }
     guardianPanel(parent,{...ctx,stations},current,eventFor(ctx.data,row.eventId));

@@ -243,6 +243,6 @@ export function announcementDrafts(parent,ctx){
             draft.confirmed=true;
             draft.reviewedAt=new Date().toISOString();
         },'已記錄人工核對'));
-        action(tile,'刪除草稿',()=>ctx.change(d=>{d.announcementDrafts=d.announcementDrafts.filter(x=>x.id!==item.id);},'草稿已刪除'),'node-text');
+        action(tile,'刪除草稿',()=>ctx.remove(d=>{d.announcementDrafts=d.announcementDrafts.filter(x=>x.id!==item.id);},'草稿已刪除'),'node-text');
     }
 }

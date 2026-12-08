@@ -153,6 +153,6 @@ export function groupPlan(parent,ctx){
     save();
     for(const item of ctx.data.groupRecords){
         node('p',item.date+'・'+item.title+'・'+item.people+' 人',logged);
-        action(logged,'刪除共同紀錄 '+item.title,()=>ctx.change(d=>{d.groupRecords=d.groupRecords.filter(row=>row.id!==item.id);},'共同紀錄已刪除'),'node-text');
+        action(logged,'刪除共同紀錄 '+item.title,()=>ctx.remove(d=>{d.groupRecords=d.groupRecords.filter(row=>row.id!==item.id);},'共同紀錄已刪除'),'node-text');
     }
 }

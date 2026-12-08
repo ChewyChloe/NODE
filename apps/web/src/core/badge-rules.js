@@ -4,19 +4,19 @@ import {collection,earnedBadges} from '../local/domain.js';
 export const badgeRules=Object.freeze({
     A05:{kind:'task',task:'exhibition',target:1,label:'完成一次既有展覽任務'},
     A08:{kind:'place',place:'ceramics',target:1,label:'在陶博館留下有效定位造訪'},
-    A09:{kind:'photo',target:1,label:'建立一筆含照片的城市日誌'},
+    A09:{kind:'photo',target:1,label:'建立一筆含照片的日誌'},
     A11:{kind:'route',route:'yingge-walk',target:1,label:'記錄一次鶯歌散步路線'},
     A12:{kind:'unique',target:3,hidden:true,label:'探索三個不同站點'},
     B02:{kind:'unique',target:2,label:'探索兩個不同站點'},
     B03:{kind:'all',label:'完成陶博館造訪和照片日誌',conditions:[
         {kind:'place',place:'ceramics',target:1},{kind:'photo',place:'ceramics',target:1}
     ]},
-    B08:{kind:'photo',target:3,label:'建立三筆含照片的城市日誌'},
+    B08:{kind:'photo',target:3,label:'建立三筆含照片的日誌'},
     B09:{kind:'visits',target:5,label:'累積五筆不同日期或站點的有效造訪'},
     B11:{kind:'task',target:2,label:'完成兩種既有探索任務'},
     C02:{kind:'first',target:1,label:'記錄首次有效探索'},
     C04:{kind:'place',place:'ceramics',target:1,label:'在陶博館留下有效定位造訪'},
-    C07:{kind:'photo',target:2,label:'建立兩筆含照片的城市日誌'},
+    C07:{kind:'photo',target:2,label:'建立兩筆含照片的日誌'},
     C12:{kind:'visits',station:'taipei',target:1,period:{start:'2026-11-01',end:'2027-01-31'},
         label:'在試驗指定期間造訪臺北車站'}
 });

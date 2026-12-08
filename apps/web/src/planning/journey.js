@@ -77,7 +77,7 @@ export function refreshJourney(row,event,now=Date.now(),online=true){
         return transition({...row,legs:[],source:'manual',validUntil:null,review:true},'stopped',now,online?'交通證據已過期，原預估已撤回':'網路已中斷，原預估已撤回');
     }
     if(['commuting','exploring','paused'].includes(row.status)&&now>=Math.min(row.leaveBy??row.deadline,row.deadline-row.buffer*60000)-300000){
-        return transition(row,'warning',now,'接近最晚離開或安全緩衝時間');
+        return transition(row,'warning',now,'接近最晚離開或轉乘多留時間');
     }
     return row;
 }

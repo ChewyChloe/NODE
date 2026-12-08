@@ -77,18 +77,18 @@ export function lens(parent,ctx){
     }
     const tab=node('div',null,parent,'core-segments');
     if(ctx.ui.demoWorkspace)action(tab,'示意工作區',()=>ctx.go('core-demo'),'node-text');
-    for(const [demo,label] of (ctx.ui.demoWorkspace?[]:[[false,'交通規劃'],[true,'示意路廊']])){
+    for(const [demo,label] of (ctx.ui.demoWorkspace?[]:[[false,'交通規劃'],[true,'示意路線範圍']])){
         const button=action(tab,label,()=>{state.demo=demo;state.input=null;state.now=null;state.active=null;state.disruption=null;state.resumeStation=null;ctx.redraw();});
         button.setAttribute('aria-pressed',String(demo===state.demo));
     }
-    node('p',state.demo?'虛構班表 · 臺北 → 鶯歌 → 中壢 → 中央大學':handoff?'使用最近一次行程設定，交通資料缺漏或過期時保留未知。':'先設定路廊與日期。未取得交通證據時不顯示 ETA。',parent,'node-note');
+    node('p',state.demo?'虛構班表 · 臺北 → 鶯歌 → 中壢 → 中央大學':handoff?'使用最近一次行程設定，交通資料缺漏或過期時保留未知。':'先選路線範圍和日期。還沒取得可核對的交通資料時，不會顯示預計抵達時間。',parent,'node-note');
     if(state.minimumStaySeconds)node('p','所選景點至少停留 '+state.minimumStaySeconds/60+' 分鐘，須通過原行程期限。',parent,'node-note');
     if(state.demo){
         const schedule=card(parent,'示意行事曆・'+(state.eventTitle??'中央大學行程'),(state.routeTitle??'臺北車站 → 中央大學')+'・'+clock(midnight+state.arrive*minute)+' 前抵達','purple');
         node('p','示意空檔 '+clock(midnight+state.depart*minute)+'–'+clock(midnight+state.arrive*minute)+'。下方時間透鏡會扣除交通與緩衝。',schedule,'node-note');
     }
     if(!state.demo)action(parent,'開啟行程設定',()=>ctx.go('plan'),'node-text');
-    const windowCard=card(parent,'時間窗',null,'lime');
+    const windowCard=card(parent,'可用時段',null,'lime');
     windowCard.classList.add('lens-window');
     const windowValue=node('strong',null,windowCard);
     windowValue.setAttribute('aria-live','polite');
@@ -96,7 +96,7 @@ export function lens(parent,ctx){
     const display=n=>(n>=1440?'翌日 ':'')+clock(midnight+n*minute);
     range(controls,'出發時間',state.depart,{min:0,max:1439},display,n=>{state.depart=n;update();});
     range(controls,'抵達期限',state.arrive,{min:0,max:2879},display,n=>{state.arrive=n;update();});
-    range(controls,'安全緩衝',state.buffer,{min:0,max:60},n=>n+' 分',n=>{state.buffer=n;update();});
+    range(controls,'轉乘多留時間',state.buffer,{min:0,max:60},n=>n+' 分',n=>{state.buffer=n;update();});
     const resultHost=node('section',null,parent,'core-results');
     function update(){
         const result=lensResult(state,handoff);
@@ -106,7 +106,7 @@ export function lens(parent,ctx){
             const status=card(resultHost,'可探索時間'+(result.status==='unknown'?'待確認':'不足'),result.reason,'purple');status.setAttribute('role','status');
             return;
         }
-        if(result.source==='scheduled')node('p',(result.estimatedTransfer?'官方鐵路與公車班表・站間車程推估・另留 5 分鐘接駁緩衝':(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・計畫時刻，非即時 ETA'),resultHost,'node-note');
+        if(result.source==='scheduled')node('p',(result.estimatedTransfer?'官方鐵路與公車班表・站間車程推估・另留 5 分鐘接駁緩衝':(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・表定時間，不是即時到站時間'),resultHost,'node-note');
         const selected=result.recommendations.find(item=>item.id===state.selected)??result.recommendations[0];
         if(selected?.openState==='scheduled')node('p','依例行開放時間試算，請再核對公休與接駁。',resultHost,'node-note');
         const status=node('p',selected?'最多可停留 '+Math.floor(Math.max(...result.recommendations.map(p=>p.capacitySeconds))/60)+' 分鐘':result.reason,resultHost,'core-summary');status.setAttribute('role','status');
@@ -158,7 +158,7 @@ export function lensRoute(parent,ctx){
     const state=ctx.ui.lens;
     const result=state?lensResult(state,window.nodePlanningContext):{recommendations:[],reason:'請先從時間透鏡選擇探索方案。'};
     const option=result.recommendations.find(item=>item.id===state?.selected)??result.recommendations[0];
-    action(parent,'‹ 時間透鏡',()=>ctx.go('core-lens'),'node-text');
+    action(parent,'‹ 返回',()=>ctx.go('core-lens'),'node-action node-back').setAttribute('aria-label','返回時間透鏡');
     if(!option){card(parent,'目前沒有可用探索方案',result.reason,'purple');return;}
     node('p',state.demo?'示意班表・不代表實際交通':'最近一次行程規劃的有效證據',parent,'node-note');
     const route=card(parent,option.title,'最晚離開 '+clock(option.leaveBy),'pink');

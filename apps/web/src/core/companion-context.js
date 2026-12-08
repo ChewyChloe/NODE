@@ -68,7 +68,7 @@ export function companionSuggestion(context,{paused=false,dismissed=false,histor
         action:'查看活動',route:'local-activities'};
     if(context.canWriteJournal)return {kind:'journal',title:'把今天的探索記下來',
         body:'今天有已完成且連結到打卡的行程，可以留下一筆本機日誌。',
-        action:'開啟城市日誌',route:'local-journal'};
+        action:'開啟日誌',route:'local-journal'};
     return null;
 }
 

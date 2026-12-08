@@ -41,17 +41,34 @@ function updateCompanions(animate=false){
 }
 const planning = mountPlanning(() => { render(); }, () => ({...local.data.profile,calendarPlan:local.calendarPlan,clearCalendarPlan:local.clearCalendarPlan,events:local.data.events,announcementDrafts:local.data.announcementDrafts}));
 
+let renderedPage=null;
+/** Remember the focused control so a redraw of the same page does not throw keyboard users to the top. */
+function focusKey(){
+    const el=document.activeElement;
+    if(!el||el===document.body||!app.contains(el))return null;
+    if(el.name)return {name:el.name,tag:el.tagName};
+    if(el.tagName==='BUTTON')return {text:el.textContent.trim(),tag:'BUTTON'};
+    return null;
+}
+function restoreFocus(key){
+    if(!key)return;
+    const match=key.name?app.querySelector(`${key.tag}[name="${CSS.escape(key.name)}"]`)
+        :[...app.querySelectorAll('button')].find(el=>el.textContent.trim()===key.text);
+    match?.focus({preventScroll:true});
+}
+const routeNames={home:'今天',map:'地圖',explore:'探索',passport:'我的護照',user:'我的'};
 function render() {
     if(!local.ready)return;
+    const keep=mode()===renderedPage?focusKey():null;
     if(!calendarPlanCurrent(window.nodePlanningContext?.trip?.calendarPlan,local.data.events))window.nodePlanningContext=null;
     const page = mode();
     app.dataset.page = page;
     const offline = navigator.onLine ? '' : '<div data-offline></div>';
     app.innerHTML = `${header(page)}${offline}<div class="screen ${page}">${screens[page]?.({passportState:local.passportState()}) ?? ''}</div>${navigation(localRoutes.includes(page)?sectionOwner(page):planningRoutes.includes(page)?'home':page)}<p class="specimen" role="status">${'即時交通待確認'}</p>`;
  const offlineSlot=app.querySelector('[data-offline]');
- if(offlineSlot)statePanel(offlineSlot,{type:'offline',mode:'banner',
-    actions:[{label:'重新連線',run:()=>location.reload()}],
-    details:[['即時交通最後更新','無可用資料'],['天氣最後更新','無可用資料']]});
+ if(offlineSlot)statePanel(offlineSlot,{type:'offline',mode:'banner',title:'目前離線',
+    description:'本機紀錄仍可使用；交通與天氣待確認。',
+    actions:[{label:'重新檢查',run:()=>{if(navigator.onLine)render();else show('仍然離線','裝置還沒有連上網路。連線後會自動更新。');}}]});
  const host = app.querySelector('.screen');
  if(localRoutes.includes(page)) local.render(host,page);
  else if(planningRoutes.includes(page)) {
@@ -70,6 +87,17 @@ function render() {
   if (el) el.setAttribute('aria-label',label);
  }
  app.querySelectorAll('[data-badge]').forEach((el,i)=>el.setAttribute('aria-label',local.openBadge(i).title));
+ // Page name for the tab, history and screen readers.
+ const heading=app.querySelector('.screen .node-section-head h2, .screen .plan-hero h2, .screen .plan-result-heading h2');
+ const name=routeNames[page]??heading?.textContent.trim()??'';
+ document.title=name?name+'・節點':'節點';
+ if(page===renderedPage)restoreFocus(keep);
+ else if(renderedPage!==null){
+    // On a new page, move focus to its title so the change is announced.
+    const target=heading??app.querySelector('header h1');
+    if(target){target.tabIndex=-1;target.focus({preventScroll:true});}
+ }
+ renderedPage=page;
 }
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)app.querySelectorAll('[data-companion-image][data-motion]').forEach(image=>image.removeAttribute('data-motion'));
@@ -102,6 +130,7 @@ app.addEventListener('click',event=>{
   case 'profile': go('local-avatar');break;
   case 'passport': go('passport');break;
   case 'notifications':show('通知',local.notifications());break;
+  case 'conditions':show('為什麼顯示「待確認」？','即時交通與天氣的來源目前沒有提供可核對的資料，可能是服務尚未連線，不是你的操作問題。節點不會把沒核對過的班次或天氣當成真的。搭車前請查臺鐵、高鐵或公車的官方資訊；也可以到「行程設定」用示意行程練習。');break;
   case 'schedule':go('local-calendar');break;
   case 'stat-pin': go('local-passport');break;
   case 'stat-task': case 'stat-star': go('local-tasks');break;

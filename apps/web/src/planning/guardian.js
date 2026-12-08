@@ -6,7 +6,7 @@ const transit=leg=>['rail','bus','bike'].includes(leg.mode);
 const key=leg=>[leg.mode,leg.id,leg.from,leg.to,leg.depart,leg.arrive].join(':');
 const active=new Set(['waiting','commuting','exploring','paused','warning','replanning']);
 const titles={offline:'目前離線',unknown:'即時交通待確認',replan:'需要重新規劃',late:'存在遲到風險',
-    leave:'準備離開',buffer:'接近安全緩衝',ready:'目前時間充足',completed:'行程已完成',cancelled:'行程已取消'};
+    leave:'準備離開',buffer:'接近轉乘多留時間',ready:'目前時間充足',completed:'行程已完成',cancelled:'行程已取消'};
 
 export function compareJourney(original, proposed) {
     const summarize=legs=>{
