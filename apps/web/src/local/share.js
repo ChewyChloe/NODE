@@ -1,7 +1,7 @@
 import {renderTestShare} from '../core/share-test-renderer.js';
 import {loadPlaceData} from '../repository.js';
 import {cityObjects} from '../core/heritage.js';
-import {collection,stations,stationById,localDay,taskProgress} from './domain.js';
+import {collection,stations,stationById,placeById,localDay,taskProgress} from './domain.js';
 import {node,action,field,download,sheetRow} from './ui.js';
 import {linkRow} from '../core/place-ui.js';
 import {svg as uiIcon} from '../share/story-editor.js';
@@ -19,18 +19,53 @@ function shareContent(kind,data,stationId,entry,objects) {
         station:[station.name,count.has(station.id)?'在這一站留下了足跡':'把下一站留給自己'],
         stamp:[station.name,count.has(station.id)?'已收集站點印章':'這枚印章等你來'],
         today:['今天的探索',data.visits.filter(v=>v.date===day).length+' 筆探索紀錄'],
-        month:[month.slice(0,4)+' 年 '+Number(month.slice(5))+' 月',data.visits.filter(v=>v.date.startsWith(month)).length+' 筆探索紀錄'],
+        month:[Number(month.slice(5))+' 月的探索',month.slice(0,4)+' 年・'+data.visits.filter(v=>v.date.startsWith(month)).length+' 筆探索紀錄'],
         task:['慢慢走也算前進',taskProgress(data.visits,month).filter(x=>x.complete).length+' 個已完成任務'],
         map:['沿線足跡',count.size+' 個已打卡站點'],city:['地方收藏',objects.filter(o=>o.unlocked).length+' 件已收藏'],journal:entry?.journeyId?[stationById(entry.station)?.name??'旅行回憶','留下一筆探索紀錄']:['散步相片','一張照片的旅程']
     }[kind];
-    return {desc,count};
+    return {desc,count,frames:shareFrames(kind,data,stationId,entry,count,day,month)};
+}
+// Retro-style recap: one Polaroid per real record (newest first, at most three).
+// A frame only names a place and date that exist in the user's own data.
+const placeScene={ceramics:'culture/pottery_workshop_v1','yingge-walk':'culture/historic_street_v1'};
+const stationScene={yingge:'culture/pottery_workshop_v1',taipei:'railway/urban_rail_v2',zhongli:'railway/station_exterior_v2'};
+const shortDate=date=>date?Number(date.slice(5,7))+'/'+Number(date.slice(8,10)):'';
+function visitFrame(row){
+    const name=placeById(row.place)?.name??stationById(row.station)?.name??'探索紀錄';
+    return {scene:placeScene[row.place]??stationScene[row.station],caption:name,note:shortDate(row.date)+(row.origin==='device'?'':'・自行記錄')};
+}
+function shareFrames(kind,data,stationId,entry,count,day,month){
+    const live=data.visits.filter(v=>v.origin!=='demo').sort((a,b)=>(b.at??b.date).localeCompare(a.at??a.date));
+    const recent=rows=>{
+        const seen=new Set();
+        return rows.filter(row=>{const key=row.place||row.station;if(seen.has(key))return false;seen.add(key);return true;}).slice(0,3).map(visitFrame);
+    };
+    if(kind==='station'||kind==='stamp'){
+        const last=live.find(v=>v.station===stationId&&v.origin==='device'&&v.kind==='visit');
+        return [{scene:stationScene[stationId],caption:stationById(stationId)?.name,note:last?shortDate(last.date)+' 打卡':'尚未打卡',stamp:stationId,got:count.has(stationId)}];
+    }
+    if(kind==='today'||kind==='month'){
+        const rows=recent(live.filter(v=>kind==='today'?v.date===day:v.date.startsWith(month)));
+        return rows.length?rows:[{scene:'railway/train_window_v1',caption:kind==='today'?'今天還沒有紀錄':'這個月還沒有紀錄',note:''}];
+    }
+    if(kind==='map')return [...stations].reverse().map(row=>({scene:stationScene[row.id],caption:row.name,note:count.has(row.id)?'已打卡':'未打卡',dim:!count.has(row.id)}));
+    if(kind==='task'){
+        const done=taskProgress(data.visits,month).filter(x=>x.complete).slice(0,3);
+        return done.length?done.map(task=>({scene:'culture/historic_street_v1',caption:task.reward,note:task.label})):[{scene:'culture/historic_street_v1',caption:'本月還沒有完成任務',note:''}];
+    }
+    if(kind==='city')return [{scene:'nature/urban_park_v2',caption:'我的小城市',note:''}];
+    if(kind==='journal'){
+        const where=entry?stationById(entry.station)?.name:'';
+        return [{scene:'nature/riverside_v1',photo:true,caption:where||'照片日誌',note:shortDate(entry?.date)}];
+    }
+    return [];
 }
 export async function drawShare(canvas,kind,format,data,stationId,privatePhoto,entry) {
     canvas.width=1080;canvas.height=format==='story'?1920:1080;
     const catalog=kind==='city'?await loadPlaceData().catch(()=>null):null;
     const objects=kind==='city'?cityObjects(data,catalog):[];
-    const {desc,count}=shareContent(kind,data,stationId,entry,objects);
-    await renderTestShare(canvas,kind,shareKinds.find(([id])=>id===kind)[1],desc,count,objects,privatePhoto,{stationId,day:localDay(),role:data.profile?.role});
+    const {desc,count,frames}=shareContent(kind,data,stationId,entry,objects);
+    await renderTestShare(canvas,kind,shareKinds.find(([id])=>id===kind)[1],desc,count,objects,privatePhoto,{stationId,day:localDay(),role:data.profile?.role,frames});
 }
 
 function png(canvas) {return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('無法輸出圖片')),'image/png'));}

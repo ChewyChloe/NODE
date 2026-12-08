@@ -19,87 +19,125 @@ export function fitShareTitle(title,measure,width,limit=2){
 
 const stampArt={yingge:'stamp-0',zhongli:'stamp-1',taipei:'stamp-2'};
 const sceneDir='assets/scenes/assets/';
-const stationScene={yingge:'culture/pottery_workshop_v1',taipei:'railway/urban_rail_v2',zhongli:'railway/station_exterior_v2'};
-const kindScene={today:'railway/train_window_v1',month:'nature/urban_park_v2',task:'culture/historic_street_v1',
-    map:'railway/urban_rail_v2',city:'nature/urban_park_v2',journal:'nature/riverside_v1'};
+const FONT='"Round","Noto Sans TC",system-ui,sans-serif';
+const INK='#22202e', MUTED='#8a8273', PAPER='#f6f1e7';
 function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 async function loadImage(src){const image=new Image();image.src=src;await image.decode();return image;}
-const tryImage=src=>loadImage(src).catch(()=>null);
+const tryImage=src=>src?loadImage(src).catch(()=>null):Promise.resolve(null);
 function cover(ctx,image,x,y,w,h){
     const scale=Math.max(w/image.naturalWidth,h/image.naturalHeight);
     const iw=image.naturalWidth*scale,ih=image.naturalHeight*scale;
     ctx.imageSmoothingQuality='high';
     ctx.drawImage(image,x+(w-iw)/2,y+(h-ih)/2,iw,ih);
 }
+// Fine paper grain from a fixed seed, so the same records always export the same image.
+function grain(ctx,w,h){
+    let seed=7;const rand=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    for(let i=0;i<w*h/900;i++){
+        ctx.fillStyle=rand()>.5?'rgba(120,100,70,.05)':'rgba(255,255,255,.35)';
+        ctx.fillRect(rand()*w,rand()*h,1.6,1.6);
+    }
+}
+function spaced(ctx,text,x,y,spacing,align='left'){
+    const chars=[...text];
+    const width=chars.reduce((sum,c)=>sum+ctx.measureText(c).width,0)+spacing*(chars.length-1);
+    let cx=align==='center'?x-width/2:x;
+    ctx.textAlign='left';
+    for(const c of chars){ctx.fillText(c,cx,y);cx+=ctx.measureText(c).width+spacing;}
+}
+// Polaroid: white card, square photo, caption strip with place and date.
+function polaroid(ctx,{image,caption,note,dim},cx,cy,w,angle){
+    const pad=w*0.045, photo=w-pad*2, h=photo+pad+w*0.2;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);
+    ctx.shadowColor='rgba(60,45,20,.22)';ctx.shadowBlur=w*0.06;ctx.shadowOffsetY=w*0.025;
+    ctx.fillStyle='#fffdf8';ctx.fillRect(-w/2,-h/2,w,h);
+    ctx.shadowColor='transparent';
+    const px=-w/2+pad, py=-h/2+pad;
+    ctx.fillStyle='#e9e3d6';ctx.fillRect(px,py,photo,photo);
+    if(image){
+        ctx.save();ctx.beginPath();ctx.rect(px,py,photo,photo);ctx.clip();
+        if(dim)ctx.filter='grayscale(1) opacity(.55)';
+        cover(ctx,image,px,py,photo,photo);
+        ctx.filter='none';
+        ctx.fillStyle='rgba(255,226,180,.10)';ctx.fillRect(px,py,photo,photo);
+        ctx.restore();
+    }
+    const strip=py+photo, stripH=h/2-strip;
+    ctx.fillStyle=INK;ctx.textBaseline='middle';
+    const big=Math.round(w*0.06);
+    ctx.font='800 '+big+'px '+FONT;
+    const [line]=fitShareTitle(caption??'',v=>ctx.measureText(v).width,photo*(note?0.62:1),1);
+    ctx.textAlign='left';ctx.fillText(line,px,strip+stripH/2);
+    if(note){
+        ctx.fillStyle=MUTED;ctx.font='700 '+Math.round(w*0.042)+'px '+FONT;
+        ctx.textAlign='right';ctx.fillText(note,px+photo,strip+stripH/2);
+    }
+    ctx.restore();
+    return {w,h};
+}
 // Memorial card drawn only from the user's own records; no sample numbers or placeholder copy.
-// Layout follows mockup 4-8: sky background, large title, one big scene and the travel companion.
-export async function renderTestShare(canvas,kind,themeLabel,desc,count,objects,privatePhoto,{stationId,day,role}={}) {
+// Retro-style recap: warm paper, generous space, tilted Polaroids of real visits.
+export async function renderTestShare(canvas,kind,themeLabel,desc,count,objects,privatePhoto,{stationId,day,role,frames=[]}={}) {
     const ctx=canvas.getContext('2d');
     const h=canvas.height, story=h>1080;
-    const navy='#171935';
-    const accent={station:'#c8f773',stamp:'#ff9fcf',today:'#ffd27a',month:'#c8f773',task:'#ffe551',map:'#a9cbff',city:'#c8f773',journal:'#ffd94a'}[kind]??'#c8f773';
-    const sky=ctx.createLinearGradient(0,0,0,h);
-    sky.addColorStop(0,'#a9dcff');sky.addColorStop(.6,'#e4f4ff');sky.addColorStop(1,'#f4fbe6');
-    ctx.fillStyle=sky;ctx.fillRect(0,0,1080,h);
-    const left=90;
-    ctx.fillStyle=navy;ctx.textAlign='left';ctx.textBaseline='alphabetic';
-    ctx.font='900 38px system-ui';ctx.fillText('節點 NODE',left,story?140:110);
-    ctx.font='bold 30px system-ui';
-    const pillW=ctx.measureText(themeLabel).width+52, pillY=story?176:140;
-    ctx.fillStyle=accent;roundRect(ctx,left,pillY,pillW,60,30);ctx.fill();
-    ctx.fillStyle=navy;ctx.fillText(themeLabel,left+26,pillY+41);
-    const titleSize=story?112:84;
-    ctx.font='900 '+titleSize+'px system-ui';
-    const title=fitShareTitle(desc[0],value=>ctx.measureText(value).width,900);
-    let y=pillY+60+(story?140:100);
-    title.forEach(line=>{ctx.fillText(line,left,y);y+=titleSize*1.12;});
-    ctx.font='bold '+(story?46:38)+'px system-ui';
-    const [subtitle]=fitShareTitle(desc[1],value=>ctx.measureText(value).width,900,1);
-    ctx.fillText(subtitle,left,y+(story?4:0));
-    // Scene frame.
-    const top=y+(story?70:46), bottom=h-(story?190:130);
-    const frameX=60,frameW=960,frameH=bottom-top,radius=story?64:48;
-    const photo=kind==='journal'&&privatePhoto?await tryImage(privatePhoto):null;
-    const sceneId=(kind==='station'||kind==='stamp')?stationScene[stationId]:kindScene[kind];
-    const scene=photo??(sceneId?await tryImage(sceneDir+sceneId+'.png'):null);
-    ctx.save();roundRect(ctx,frameX,top,frameW,frameH,radius);ctx.clip();
-    ctx.fillStyle='#ffffff';ctx.fillRect(frameX,top,frameW,frameH);
-    if(scene)cover(ctx,scene,frameX,top,frameW,frameH);
-    ctx.restore();
-    ctx.strokeStyle='#ffffff';ctx.lineWidth=12;roundRect(ctx,frameX,top,frameW,frameH,radius);ctx.stroke();
-    // Station stamp as a sticker in the upper right of the scene.
-    if((kind==='station'||kind==='stamp')&&stationId){
-        const got=count.has(stationId), sw=story?300:220, sh=sw*0.72, sx=frameX+frameW-sw-30, sy=top+30;
-        ctx.save();ctx.translate(sx+sw/2,sy+sh/2);ctx.rotate(.06);
-        ctx.fillStyle='#ffffff';roundRect(ctx,-sw/2-14,-sh/2-14,sw+28,sh+28,26);ctx.fill();
-        const art=got&&stampArt[stationId]?await tryImage('assets/'+stampArt[stationId]+'.png'):null;
-        if(art)ctx.drawImage(art,-sw/2,-sh/2,sw,sh);
-        else{
-            ctx.setLineDash([16,12]);ctx.strokeStyle=navy;ctx.lineWidth=5;roundRect(ctx,-sw/2,-sh/2,sw,sh,18);ctx.stroke();ctx.setLineDash([]);
-            ctx.fillStyle=navy;ctx.font='900 '+(story?44:34)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
-            ctx.fillText('待打卡',0,0);
+    try{await document.fonts?.load('800 40px "Round"');}catch{}
+    ctx.fillStyle=PAPER;ctx.fillRect(0,0,1080,h);
+    grain(ctx,1080,h);
+    const left=96;
+    ctx.textBaseline='alphabetic';
+    ctx.fillStyle=MUTED;ctx.font='800 '+(story?28:24)+'px '+FONT;
+    spaced(ctx,'NODE 節點・'+themeLabel,left,story?170:120,story?5:4);
+    ctx.fillStyle=INK;
+    const titleSize=story?108:78;
+    ctx.font='900 '+titleSize+'px '+FONT;
+    const showBuddy=!(kind==='journal'&&privatePhoto);
+    const title=fitShareTitle(desc[0],v=>ctx.measureText(v).width,showBuddy?(story?640:700):888);
+    let y=(story?300:212);
+    title.forEach(line=>{ctx.textAlign='left';ctx.fillText(line,left,y);y+=titleSize*1.1;});
+    ctx.fillStyle='#5f594d';ctx.font='700 '+(story?40:32)+'px '+FONT;
+    ctx.fillText(desc[1],left,y+(story?0:-8));
+    // Collage area.
+    const top=y+(story?60:30), bottom=h-(story?200:110);
+    const images=await Promise.all(frames.map(f=>f.photo&&privatePhoto?tryImage(privatePhoto):tryImage(f.scene?sceneDir+f.scene+'.png':null)));
+    const items=frames.map((f,i)=>({...f,image:images[i]}));
+    const midY=(top+bottom)/2, area=bottom-top;
+    const n=items.length;
+    // Later Polaroids sit lower and are painted first, so every caption strip stays visible.
+    const layouts=story?{
+        1:[[540,midY,760,-.03]],
+        2:[[420,top+area*.31,580,-.06],[660,top+area*.70,580,.05]],
+        3:[[330,top+area*.22,480,-.07],[740,top+area*.48,480,.05],[390,top+area*.76,480,-.03]]
+    }:{
+        1:[[540,midY,460,-.03]],
+        2:[[300,midY,400,-.06],[780,midY+16,400,.05]],
+        3:[[215,midY,300,-.06],[540,midY-14,300,.04],[865,midY+8,300,-.05]]
+    };
+    let last=null;
+    for(const [i,item] of [...items.entries()].reverse()){
+        const [cx,cy,w,angle]=layouts[Math.min(n,3)][i];
+        last={cx,cy,...polaroid(ctx,item,cx,cy,w,angle),angle};
+        if(item.stamp){
+            const art=item.got&&stampArt[item.stamp]?await tryImage('assets/'+stampArt[item.stamp]+'.png'):null;
+            const sw=w*0.34, sh=sw*0.66, sx=cx+w*0.36, sy=cy-last.h*0.42;
+            ctx.save();ctx.translate(sx,sy);ctx.rotate(.14);
+            ctx.shadowColor='rgba(60,45,20,.2)';ctx.shadowBlur=18;ctx.shadowOffsetY=6;
+            ctx.fillStyle='#ffffff';roundRect(ctx,-sw/2-12,-sh/2-12,sw+24,sh+24,18);ctx.fill();
+            ctx.shadowColor='transparent';
+            if(art)ctx.drawImage(art,-sw/2,-sh/2,sw,sh);
+            else{
+                ctx.setLineDash([12,10]);ctx.strokeStyle=MUTED;ctx.lineWidth=4;roundRect(ctx,-sw/2,-sh/2,sw,sh,12);ctx.stroke();ctx.setLineDash([]);
+                ctx.fillStyle=MUTED;ctx.font='800 '+Math.round(sw*0.16)+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('待打卡',0,0);
+            }
+            ctx.restore();
         }
-        ctx.restore();ctx.textAlign='left';ctx.textBaseline='alphabetic';
     }
-    if(kind==='map'){
-        const panelH=story?190:150, py=bottom-panelH-30;
-        ctx.fillStyle='rgba(255,255,255,.94)';roundRect(ctx,frameX+30,py,frameW-60,panelH,36);ctx.fill();
-        const xs=[260,540,820], ly=py+panelH*0.38;
-        ctx.strokeStyle='#767dd4';ctx.lineWidth=14;ctx.lineCap='round';
-        ctx.beginPath();ctx.moveTo(xs[0],ly);ctx.lineTo(xs[2],ly);ctx.stroke();
-        for(const [i,station] of [...stations].reverse().entries()){
-            ctx.fillStyle=count.has(station.id)?'#f957aa':'#ffffff';ctx.strokeStyle=navy;ctx.lineWidth=5;
-            ctx.beginPath();ctx.arc(xs[i],ly,26,0,Math.PI*2);ctx.fill();ctx.stroke();
-            ctx.fillStyle=navy;ctx.font='bold 32px system-ui';ctx.textAlign='center';ctx.fillText(station.name,xs[i],ly+(story?84:70));
-        }
-        ctx.textAlign='left';
-    }
-    // Travel companion in the lower left, as in the mockup.
-    if(!photo){
+    // Companion stands beside the title, clear of every caption.
+    if(showBuddy){
         const buddy=await tryImage('assets/characters/'+(role||'green_explorer')+'/happy.png');
-        const size=story?400:300;
-        if(buddy&&kind!=='map')ctx.drawImage(buddy,frameX-10,bottom-size+30,size,size);
+        const size=story?250:170;
+        if(buddy)ctx.drawImage(buddy,1080-(story?80:70)-size,story?170:60,size,size);
     }
-    ctx.fillStyle=navy;ctx.font='bold 30px system-ui';
-    ctx.fillText((day??'').replace(/^(\d{4})-(\d\d)-(\d\d)$/,'$1 年 $2 月 $3 日')+'・個人探索紀錄',left,h-(story?100:62));
+    ctx.textBaseline='alphabetic';
+    ctx.fillStyle=MUTED;ctx.font='800 '+(story?28:22)+'px '+FONT;
+    spaced(ctx,(day??'').replaceAll('-','.'),540,h-(story?110:56),story?6:4,'center');
 }
