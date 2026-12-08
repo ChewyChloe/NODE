@@ -5,7 +5,7 @@ import {rankExploration,preferenceOptions} from './recommendation.js';
 import {currentTrafficHandoff} from '../planning/handoff.js';
 import {lensResult,range} from './lens.js';
 import {localDay,taskProgress} from '../local/domain.js';
-import {node,action,field,formFor,card,sheetRow} from '../local/ui.js';
+import {node,action,field,formFor,card,sheetRow,capsuleField} from '../local/ui.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
 
 export function rankForProfile(result,data,options={}){
@@ -48,13 +48,12 @@ export function recommendationPage(parent,ctx){
     range(controls,'探索陌生程度',ui.novelty,{min:0,max:100},label,value=>{ui.novelty=value;ui.random=null;refresh();});
     field(controls,'當次交通方式','sessionMode',{options:preferenceOptions.transport.map(value=>[value,display(value)]),value:ui.transport??'不限'})
         .addEventListener('change',event=>{ui.transport=event.target.value==='不限'?undefined:event.target.value;refresh();});
-    const currentContext=sheetRow(controls,'只調整這次探索',{subtitle:'預算與步行上限'});
-    for(const [key,label] of [['budget','本次預算上限（元）'],['walkMeters','本次步行上限（公尺）']]){
-        const input=field(currentContext,label,key,{type:'number',value:ui[key]??''});
-        input.min='0';input.max='100000';
-        input.addEventListener('input',()=>{
-            const value=input.valueAsNumber;
-            if(input.validity.valid){ui[key]=Number.isFinite(value)?value:undefined;refresh();}
+    const currentContext=sheetRow(controls,'只調整這次探索',{subtitle:tierSummary(ui)});
+    for(const key of ['budget','walkMeters']){
+        const input=tierPicker(currentContext,key,ui[key]);
+        input.addEventListener('change',()=>{
+            ui[key]=tierValue(key,input.value);
+            currentContext.setSubtitle(tierSummary(ui));refresh();
         });
     }
     action(controls,'從可行方案隨機挑選',()=>{
@@ -109,11 +108,10 @@ export function recommendationPage(parent,ctx){
     loadPlaceData().then(value=>{if(output.isConnected){catalog=value;refresh();}}).catch(()=>{});
     const section=sheetRow(parent,'長期推薦偏好',{subtitle:'類別、飲食、交通與預算'});
     const {form,finish}=formFor(section,'儲存推薦偏好',values=>{
-        const optional=name=>values.get(name)===''?null:Number(values.get(name));
+        const optional=name=>tierValue(name,values.get(name))??null;
         const next={category:values.getAll('category'),food:values.get('food'),transport:values.get('transport'),
             setting:values.get('setting'),crowd:values.get('crowd'),learning:values.has('learning'),
             budget:optional('budget'),walkMeters:optional('walkMeters'),novelty:ui.novelty};
-        if([next.budget,next.walkMeters].some(n=>n!==null&&(!Number.isInteger(n)||n<0||n>100000)))throw new Error('請輸入 0 到 100000 的整數');
         ctx.change(draft=>{draft.profile.recommendation=next;},'推薦偏好已儲存');
     });
     const categories=node('fieldset',null,form,'node-checks');
@@ -124,13 +122,33 @@ export function recommendationPage(parent,ctx){
     for(const [key,label] of Object.entries({food:'餐飲偏好',transport:'交通方式',setting:'室內或戶外',crowd:'人潮偏好'})){
         field(form,label,key,{options:preferenceOptions[key].map(value=>[value,display(value)]),value:saved[key]??preferenceOptions[key][0]});
     }
-    field(form,'最高預算（元，選填）','budget',{type:'number',value:saved.budget??''});
-    field(form,'步行距離上限（公尺，選填）','walkMeters',{type:'number',value:saved.walkMeters??''});
+    tierPicker(form,'budget',saved.budget).name='budget';
+    tierPicker(form,'walkMeters',saved.walkMeters).name='walkMeters';
     field(form,'同意使用本機收藏、造訪與任務來排序','learning',{type:'checkbox',value:saved.learning});
     finish();
     action(section,'重設學習紀錄',()=>ctx.change(d=>{d.recommendationFeedback=[];ui.recent=[];ui.skip=[];},'已清除推薦回饋'),'node-text');
     action(section,'公益偏好設定',()=>ctx.go('local-settings'),'node-text');
 }
+// Price and walking levels shown like a delivery app; each level is a fixed cap the engine filters on.
+export const tiers={
+    budget:{label:'預算',options:[['','不限',null],['1','$',150],['2','$$',400],['3','$$$',800],['4','$$$$',1500]],
+        hint:'$ 約 150 元內・$$ 400 元內・$$$ 800 元內・$$$$ 1500 元內（車資加景點費用）'},
+    walkMeters:{label:'步行',options:[['','不限',null],['1','輕鬆',500],['2','中等',1500],['3','困難',3000]],
+        hint:'輕鬆 500 公尺內・中等 1.5 公里內・困難 3 公里內'}
+};
+export const tierValue=(key,id)=>tiers[key].options.find(([value])=>value===id)?.[2]??undefined;
+/** The smallest level that still covers a saved amount, so older numeric settings keep working. */
+export function tierId(key,amount){
+    if(!Number.isFinite(amount))return '';
+    return tiers[key].options.find(([id,,cap])=>id&&cap>=amount)?.[0]??tiers[key].options.at(-1)[0];
+}
+function tierPicker(parent,key,amount){
+    const input=capsuleField(parent,tiers[key].label,tiers[key].options.map(([id,title])=>[id,title]),tierId(key,amount));
+    node('p',tiers[key].hint,parent,'node-note');
+    return input;
+}
+const tierName=(key,amount)=>tiers[key].options.find(([id])=>id===tierId(key,amount))?.[1]??'不限';
+const tierSummary=ui=>'預算 '+tierName('budget',ui.budget)+'・步行 '+tierName('walkMeters',ui.walkMeters);
 const display=value=>({rail:'台鐵',bus:'公車',walk:'步行'}[value]??value);
 
 /** A plain-language explanation written by AI from the rule engine's reasons only. */
