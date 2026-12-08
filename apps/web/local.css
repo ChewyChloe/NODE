@@ -242,3 +242,14 @@
 .node-filter-box { border:2px solid #d9d4ec;border-radius:16px;padding:.4rem .8rem;margin-block:.6rem; }
 .node-filter-box summary { min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer; }
 .story-export-note:empty { display:none; }
+/* Calendar: whole month on wider screens; one week as a list on narrow phones. */
+.node-week-bar,.node-day-name,.node-day-count { display:none; }
+@media (max-width:359px) {
+  .node-month-bar { display:none; }
+  .node-week-bar { display:flex; }
+  .node-calendar { grid-template-columns:1fr;gap:4px; }
+  .node-calendar > :is(b,span),.node-calendar button[data-other-week] { display:none; }
+  .node-calendar button { display:grid;grid-template-columns:4.5em 2.5em 1fr;align-items:center;text-align:start;min-height:44px;padding-inline:.75rem; }
+  .node-day-name,.node-day-count { display:inline; }
+  .node-day-count { justify-self:end;font-size:.85rem; }
+}

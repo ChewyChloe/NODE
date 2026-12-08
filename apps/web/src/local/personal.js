@@ -94,18 +94,39 @@ export function calendar(parent,ctx) {
     addCalendarOpportunity(parent,ctx);
     const month=ctx.ui.month??localDay().slice(0,7);
     const rows=eventsInMonth(ctx.data.events,month);
-    const toolbar=node('div',null,parent,'node-bar');
-    action(toolbar,'上月',()=>{ctx.ui.month=moveMonth(month,-1);ctx.redraw();},'node-text');
+    const toolbar=node('div',null,parent,'node-bar node-month-bar');
+    action(toolbar,'上月',()=>{ctx.ui.month=moveMonth(month,-1);ctx.ui.calendarWeek=null;ctx.redraw();},'node-text');
     node('strong',month,toolbar);
-    action(toolbar,'下月',()=>{ctx.ui.month=moveMonth(month,1);ctx.redraw();},'node-text');
+    action(toolbar,'下月',()=>{ctx.ui.month=moveMonth(month,1);ctx.ui.calendarWeek=null;ctx.redraw();},'node-text');
+    // Weeks of this month, Sunday first. Narrow phones show one week as a list; wider screens show the whole month.
+    const leading=new Date(month+'-01T12:00Z').getUTCDay();
+    const total=monthDays(month),weekCount=Math.ceil((leading+total)/7);
+    const dateOf=i=>month+'-'+String(i).padStart(2,'0');
+    const weekOf=date=>date?.startsWith(month)?Math.floor((leading+Number(date.slice(8))-1)/7):null;
+    let week=ctx.ui.calendarWeek==='last'?weekCount-1:ctx.ui.calendarWeek??weekOf(ctx.ui.calendarDate)??weekOf(localDay())??0;
+    week=Math.min(Math.max(week,0),weekCount-1);
+    const first=Math.max(1,week*7-leading+1),last=Math.min(total,(week+1)*7-leading);
+    const weekBar=node('div',null,parent,'node-bar node-week-bar');
+    action(weekBar,'上週',()=>{
+        if(week>0)ctx.ui.calendarWeek=week-1;else{ctx.ui.month=moveMonth(month,-1);ctx.ui.calendarWeek='last';}
+        ctx.redraw();
+    },'node-text');
+    node('strong',Number(month.slice(5))+'/'+first+'–'+Number(month.slice(5))+'/'+last,weekBar);
+    action(weekBar,'下週',()=>{
+        if(week<weekCount-1)ctx.ui.calendarWeek=week+1;else{ctx.ui.month=moveMonth(month,1);ctx.ui.calendarWeek=0;}
+        ctx.redraw();
+    },'node-text');
     const grid=node('div',null,parent,'node-calendar');
     days.forEach(day=>node('b',day,grid));
-    const leading=new Date(month+'-01T12:00Z').getUTCDay();
     for(let blank=0;blank<leading;blank++)node('span',null,grid);
-    for(let i=1;i<=monthDays(month);i++){
-        const date=month+'-'+String(i).padStart(2,'0');
+    for(let i=1;i<=total;i++){
+        const date=dateOf(i);
         const count=rows.filter(r=>r.occurrence===date).length;
-        const btn=action(grid,String(i),()=>{ctx.ui.calendarDate=date;ctx.redraw();},count?'has-event':'');
+        const btn=action(grid,'',()=>{ctx.ui.calendarDate=date;ctx.ui.calendarWeek=weekOf(date);ctx.redraw();},count?'has-event':'');
+        node('span','星期'+days[(leading+i-1)%7],btn,'node-day-name');
+        node('span',String(i),btn,'node-day-number');
+        node('span',count?count+' 件行程':'',btn,'node-day-count');
+        if(weekOf(date)!==week)btn.dataset.otherWeek='';
         btn.setAttribute('aria-label',date+(count?'，'+count+' 件行程':''));
         btn.setAttribute('aria-pressed',String(ctx.ui.calendarDate===date));
     }
