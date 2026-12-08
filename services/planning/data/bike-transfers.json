@@ -1,0 +1,78 @@
+{
+  "taipei-ncu": {
+    "pickup": {
+      "id": "TAO500304003",
+      "name": "YouBike2.0_中壢火車站(前站)中和路",
+      "lat": 24.95404,
+      "lon": 121.22644
+    },
+    "dropoff": {
+      "id": "TAO500304001",
+      "name": "YouBike2.0_中央大學圖書館",
+      "lat": 24.96813,
+      "lon": 121.19467
+    },
+    "first": {
+      "status": "ok",
+      "mode": "walk",
+      "from": "zhongli",
+      "to": "TAO500304003",
+      "seconds": 567,
+      "meters": 702,
+      "source": "FOSSGIS / OpenStreetMap",
+      "retrievedAt": 1796223193342
+    },
+    "last": {
+      "status": "ok",
+      "mode": "walk",
+      "from": "TAO500304001",
+      "to": "ncu",
+      "seconds": 126,
+      "meters": 157,
+      "source": "FOSSGIS / OpenStreetMap",
+      "retrievedAt": 1796223194550
+    },
+    "seconds": 1387,
+    "meters": 4217,
+    "retrievedAt": 1796223195655,
+    "source": "FOSSGIS / OpenStreetMap bicycle routing"
+  },
+  "thsr-ncu": {
+    "pickup": {
+      "id": "TAO500304085",
+      "name": "YouBike2.0_高鐵桃園站(3號出口)",
+      "lat": 25.01242,
+      "lon": 121.21522
+    },
+    "dropoff": {
+      "id": "TAO500304001",
+      "name": "YouBike2.0_中央大學圖書館",
+      "lat": 24.96813,
+      "lon": 121.19467
+    },
+    "first": {
+      "status": "ok",
+      "mode": "walk",
+      "from": "thsr-taoyuan",
+      "to": "TAO500304085",
+      "seconds": 363,
+      "meters": 453,
+      "source": "FOSSGIS / OpenStreetMap",
+      "retrievedAt": 1796223196035
+    },
+    "last": {
+      "status": "ok",
+      "mode": "walk",
+      "from": "TAO500304001",
+      "to": "ncu",
+      "seconds": 126,
+      "meters": 157,
+      "source": "FOSSGIS / OpenStreetMap",
+      "retrievedAt": 1796223194550
+    },
+    "seconds": 1831,
+    "meters": 6868,
+    "retrievedAt": 1796223197243,
+    "source": "FOSSGIS / OpenStreetMap bicycle routing"
+  }
+}

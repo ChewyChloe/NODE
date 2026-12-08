@@ -1,0 +1,485 @@
+{
+  "provider": "TDX Bus v2",
+  "source": "https://tdx.transportdata.tw/api-service/swagger",
+  "retrievedAt": 1796195603749,
+  "directionNote": "兩條樣本均為 Direction 0 環線；相同站名不同 StopUID 保持分開",
+  "routes": [
+    {
+      "routeId": "TAO133",
+      "subRouteId": "TAO133",
+      "direction": 0,
+      "name": "133",
+      "updatedAt": "2026-12-02T14:52:49+08:00",
+      "stops": [
+        {
+          "id": "TAO5642",
+          "sequence": 1,
+          "name": "中壢客運中壢總站",
+          "providerStopId": "5642"
+        },
+        {
+          "id": "TAO4157",
+          "sequence": 2,
+          "name": "第一銀行",
+          "providerStopId": "4157"
+        },
+        {
+          "id": "TAO64908",
+          "sequence": 3,
+          "name": "第一市場",
+          "providerStopId": "64908"
+        },
+        {
+          "id": "TAO4996",
+          "sequence": 4,
+          "name": "舊社",
+          "providerStopId": "4996"
+        },
+        {
+          "id": "TAO5001",
+          "sequence": 5,
+          "name": "新明國中(民族路)",
+          "providerStopId": "5001"
+        },
+        {
+          "id": "TAO5005",
+          "sequence": 6,
+          "name": "廣興",
+          "providerStopId": "5005"
+        },
+        {
+          "id": "TAO903",
+          "sequence": 7,
+          "name": "仁愛新村",
+          "providerStopId": "903"
+        },
+        {
+          "id": "TAO289",
+          "sequence": 8,
+          "name": "青果市場",
+          "providerStopId": "289"
+        },
+        {
+          "id": "TAO291",
+          "sequence": 9,
+          "name": "五權",
+          "providerStopId": "291"
+        },
+        {
+          "id": "TAO305",
+          "sequence": 10,
+          "name": "高雙里",
+          "providerStopId": "305"
+        },
+        {
+          "id": "TAO5770",
+          "sequence": 11,
+          "name": "三民五興路口",
+          "providerStopId": "5770"
+        },
+        {
+          "id": "TAO5771",
+          "sequence": 12,
+          "name": "土地公廟",
+          "providerStopId": "5771"
+        },
+        {
+          "id": "TAO5111",
+          "sequence": 13,
+          "name": "三民中正路口",
+          "providerStopId": "5111"
+        },
+        {
+          "id": "TAO269",
+          "sequence": 14,
+          "name": "中央大學正門",
+          "providerStopId": "269"
+        },
+        {
+          "id": "TAO270",
+          "sequence": 15,
+          "name": "中央大學警衛室",
+          "providerStopId": "270"
+        },
+        {
+          "id": "TAO2620",
+          "sequence": 16,
+          "name": "中大湖",
+          "providerStopId": "2620"
+        },
+        {
+          "id": "TAO272",
+          "sequence": 17,
+          "name": "中央大學依仁堂",
+          "providerStopId": "272"
+        },
+        {
+          "id": "TAO273",
+          "sequence": 18,
+          "name": "中央大學後門",
+          "providerStopId": "273"
+        },
+        {
+          "id": "TAO274",
+          "sequence": 19,
+          "name": "中央大學觀景台",
+          "providerStopId": "274"
+        },
+        {
+          "id": "TAO275",
+          "sequence": 20,
+          "name": "中央大學正門",
+          "providerStopId": "275"
+        },
+        {
+          "id": "TAO5112",
+          "sequence": 21,
+          "name": "三民中正路口",
+          "providerStopId": "5112"
+        },
+        {
+          "id": "TAO5804",
+          "sequence": 22,
+          "name": "土地公廟",
+          "providerStopId": "5804"
+        },
+        {
+          "id": "TAO5805",
+          "sequence": 23,
+          "name": "三民五興路口",
+          "providerStopId": "5805"
+        },
+        {
+          "id": "TAO353",
+          "sequence": 24,
+          "name": "高雙里",
+          "providerStopId": "353"
+        },
+        {
+          "id": "TAO355",
+          "sequence": 25,
+          "name": "祐民醫院",
+          "providerStopId": "355"
+        },
+        {
+          "id": "TAO357",
+          "sequence": 26,
+          "name": "五權",
+          "providerStopId": "357"
+        },
+        {
+          "id": "TAO359",
+          "sequence": 27,
+          "name": "青果市場",
+          "providerStopId": "359"
+        },
+        {
+          "id": "TAO905",
+          "sequence": 28,
+          "name": "仁愛新村",
+          "providerStopId": "905"
+        },
+        {
+          "id": "TAO361",
+          "sequence": 29,
+          "name": "廣興",
+          "providerStopId": "361"
+        },
+        {
+          "id": "TAO363",
+          "sequence": 30,
+          "name": "新明國中(民族路)",
+          "providerStopId": "363"
+        },
+        {
+          "id": "TAO365",
+          "sequence": 31,
+          "name": "舊社",
+          "providerStopId": "365"
+        },
+        {
+          "id": "TAO369",
+          "sequence": 32,
+          "name": "河川教育中心",
+          "providerStopId": "369"
+        },
+        {
+          "id": "TAO64880",
+          "sequence": 33,
+          "name": "第一銀行",
+          "providerStopId": "64880"
+        },
+        {
+          "id": "TAO1215",
+          "sequence": 34,
+          "name": "中壢客運中壢總站",
+          "providerStopId": "1215"
+        }
+      ]
+    },
+    {
+      "routeId": "TAO3220",
+      "subRouteId": "TAO3220",
+      "direction": 0,
+      "name": "132",
+      "updatedAt": "2026-12-02T14:52:49+08:00",
+      "stops": [
+        {
+          "id": "TAO2548",
+          "sequence": 1,
+          "name": "中壢公車站",
+          "providerStopId": "2548"
+        },
+        {
+          "id": "TAO4157",
+          "sequence": 2,
+          "name": "第一銀行",
+          "providerStopId": "4157"
+        },
+        {
+          "id": "TAO64908",
+          "sequence": 3,
+          "name": "第一市場",
+          "providerStopId": "64908"
+        },
+        {
+          "id": "TAO4996",
+          "sequence": 4,
+          "name": "舊社",
+          "providerStopId": "4996"
+        },
+        {
+          "id": "TAO5001",
+          "sequence": 5,
+          "name": "新明國中(民族路)",
+          "providerStopId": "5001"
+        },
+        {
+          "id": "TAO5005",
+          "sequence": 6,
+          "name": "廣興",
+          "providerStopId": "5005"
+        },
+        {
+          "id": "TAO903",
+          "sequence": 7,
+          "name": "仁愛新村",
+          "providerStopId": "903"
+        },
+        {
+          "id": "TAO289",
+          "sequence": 8,
+          "name": "青果市場",
+          "providerStopId": "289"
+        },
+        {
+          "id": "TAO291",
+          "sequence": 9,
+          "name": "五權",
+          "providerStopId": "291"
+        },
+        {
+          "id": "TAO305",
+          "sequence": 10,
+          "name": "高雙里",
+          "providerStopId": "305"
+        },
+        {
+          "id": "TAO5770",
+          "sequence": 11,
+          "name": "三民五興路口",
+          "providerStopId": "5770"
+        },
+        {
+          "id": "TAO5771",
+          "sequence": 12,
+          "name": "土地公廟",
+          "providerStopId": "5771"
+        },
+        {
+          "id": "TAO4615",
+          "sequence": 13,
+          "name": "三民中正路口",
+          "providerStopId": "4615"
+        },
+        {
+          "id": "TAO269",
+          "sequence": 14,
+          "name": "中央大學正門",
+          "providerStopId": "269"
+        },
+        {
+          "id": "TAO270",
+          "sequence": 15,
+          "name": "中央大學警衛室",
+          "providerStopId": "270"
+        },
+        {
+          "id": "TAO2619",
+          "sequence": 16,
+          "name": "中大湖",
+          "providerStopId": "2619"
+        },
+        {
+          "id": "TAO272",
+          "sequence": 17,
+          "name": "中央大學依仁堂",
+          "providerStopId": "272"
+        },
+        {
+          "id": "TAO273",
+          "sequence": 18,
+          "name": "中央大學後門",
+          "providerStopId": "273"
+        },
+        {
+          "id": "TAO274",
+          "sequence": 19,
+          "name": "中央大學觀景台",
+          "providerStopId": "274"
+        },
+        {
+          "id": "TAO275",
+          "sequence": 20,
+          "name": "中央大學正門",
+          "providerStopId": "275"
+        },
+        {
+          "id": "TAO4616",
+          "sequence": 21,
+          "name": "三民中正路口",
+          "providerStopId": "4616"
+        },
+        {
+          "id": "TAO5804",
+          "sequence": 22,
+          "name": "土地公廟",
+          "providerStopId": "5804"
+        },
+        {
+          "id": "TAO5805",
+          "sequence": 23,
+          "name": "三民五興路口",
+          "providerStopId": "5805"
+        },
+        {
+          "id": "TAO353",
+          "sequence": 24,
+          "name": "高雙里",
+          "providerStopId": "353"
+        },
+        {
+          "id": "TAO355",
+          "sequence": 25,
+          "name": "祐民醫院",
+          "providerStopId": "355"
+        },
+        {
+          "id": "TAO357",
+          "sequence": 26,
+          "name": "五權",
+          "providerStopId": "357"
+        },
+        {
+          "id": "TAO359",
+          "sequence": 27,
+          "name": "青果市場",
+          "providerStopId": "359"
+        },
+        {
+          "id": "TAO905",
+          "sequence": 28,
+          "name": "仁愛新村",
+          "providerStopId": "905"
+        },
+        {
+          "id": "TAO361",
+          "sequence": 29,
+          "name": "廣興",
+          "providerStopId": "361"
+        },
+        {
+          "id": "TAO363",
+          "sequence": 30,
+          "name": "新明國中(民族路)",
+          "providerStopId": "363"
+        },
+        {
+          "id": "TAO365",
+          "sequence": 31,
+          "name": "舊社",
+          "providerStopId": "365"
+        },
+        {
+          "id": "TAO369",
+          "sequence": 32,
+          "name": "河川教育中心",
+          "providerStopId": "369"
+        },
+        {
+          "id": "TAO64880",
+          "sequence": 33,
+          "name": "第一銀行",
+          "providerStopId": "64880"
+        },
+        {
+          "id": "TAO2549",
+          "sequence": 34,
+          "name": "中壢公車站",
+          "providerStopId": "2549"
+        }
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "boardingStop": "TAO2548",
+      "lat": 24.954254,
+      "lon": 121.223778,
+      "walk": {
+        "status": "ok",
+        "mode": "walk",
+        "from": "zhongli",
+        "to": "TAO2548",
+        "seconds": 829,
+        "meters": 1011,
+        "source": "FOSSGIS / OpenStreetMap",
+        "retrievedAt": 1796195540935
+      }
+    },
+    {
+      "boardingStop": "TAO5642",
+      "lat": 24.953365,
+      "lon": 121.224161,
+      "walk": {
+        "status": "ok",
+        "mode": "walk",
+        "from": "zhongli",
+        "to": "TAO5642",
+        "seconds": 790,
+        "meters": 971,
+        "source": "FOSSGIS / OpenStreetMap",
+        "retrievedAt": 1796195541772
+      }
+    }
+  ],
+  "campusStop": "TAO270",
+  "planningUse": "scheduled-with-routed-transfer-and-complete-segment-times",
+  "etaProbe": {
+    "retrievedAt": 1796195604040,
+    "rows": 4,
+    "completeVehicleWindows": 0
+  },
+  "stopPositions": [
+    {
+      "id": "TAO5642",
+      "lat": 24.953365,
+      "lon": 121.224161
+    },
+    {
+      "id": "TAO2548",
+      "lat": 24.954254,
+      "lon": 121.223778
+    }
+  ]
+}

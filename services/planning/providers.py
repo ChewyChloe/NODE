@@ -10,6 +10,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
 
+from tdx_client import ProviderFailure, TDXClient
+
 _LOCK = threading.Lock()
 _CACHE = {}
 _LAST_WALK = 0.0
@@ -103,43 +105,30 @@ def weather(node):
     return cached(('weather',node['lat'],node['lon']),600,load)
 
 
-def tdx(corridor, day):
-    """Probe authenticated feed shapes; do not promote unfused feeds to plan evidence."""
-    client, secret = os.getenv('TDX_CLIENT_ID'), os.getenv('TDX_CLIENT_SECRET')
-    if not client or not secret:
-        return {'status':'needs-credentials','readyForPlanning':False,'feeds':{}}
-    def load():
-        try:
-            body = urlencode({'grant_type':'client_credentials','client_id':client,
-                              'client_secret':secret}).encode()
-            token = get_json(TDX + '/auth/realms/TDXConnect/protocol/openid-connect/token',
-                             {'Content-Type':'application/x-www-form-urlencoded'},body)['access_token']
-            if not isinstance(token,str) or not token:
-                raise ValueError('invalid token response')
-        except (HTTPError, URLError, TimeoutError, KeyError, TypeError, ValueError) as error:
-            return {**_failure(error),'readyForPlanning':False,'feeds':{}}
-        feeds = {}
-        rail = '/api/basic/v3/Rail/TRA/'
-        bus = '/api/basic/v2/Bus/'
-        city = '/City/' + corridor['tdxCity']
-        endpoints = {
-            'stations': (rail+'Station','Stations','StationID'),
-            'railLines': (rail+'StationOfLine','StationOfLines','LineID'),
-            'timetable': (rail+'DailyTrainTimetable/TrainDate/'+day,'TrainTimetables','StopTimes'),
-            'railLive': (rail+'TrainLiveBoard','TrainLiveBoards','DelayTime'),
-            'busRoutes': (bus+'Route'+city,None,'RouteUID'),
-            'busStops': (bus+'Stop'+city,None,'StopUID'),
-            'busStopSequence': (bus+'StopOfRoute'+city,None,'Stops'),
-            'busArrival': (bus+'EstimatedTimeOfArrival'+city,None,'StopUID'),
-        }
-        for key,(path,wrapper,required) in endpoints.items():
-            try:
-                result = get_json(TDX + path + '?%24top=5&%24format=JSON',{'Authorization':'Bearer '+token})
-                items = result[wrapper] if wrapper else result
-                if not isinstance(items,list) or any(not isinstance(item,dict) or required not in item for item in items):
-                    raise ValueError('provider shape mismatch')
-                feeds[key] = {'status':'shape-verified' if items else 'empty','sampleCount':len(items)}
-            except (HTTPError, URLError, TimeoutError, KeyError, TypeError, ValueError) as error:
-                feeds[key] = _failure(error)
-        return {'status':'contract-validation-required','readyForPlanning':False,'feeds':feeds}
-    return cached(('tdx-contract',corridor['tdxCity'],day),600,load)
+TDX_CLIENT=TDXClient(get_json,budget=int(os.getenv('NODE_TDX_HOURLY_BUDGET','24')),
+                     per_minute=int(os.getenv('NODE_TDX_MINUTE_BUDGET','4')))
+
+FEEDS={
+    'stations':('/api/basic/v3/Rail/TRA/Station','Stations','StationID',86400),
+    'railLines':('/api/basic/v3/Rail/TRA/StationOfLine','StationOfLines','LineID',86400),
+    'railLive':('/api/basic/v3/Rail/TRA/TrainLiveBoard','TrainLiveBoards','DelayTime',60),
+    'busRoutes':('/api/basic/v2/Bus/Route/City/Taoyuan',None,'RouteUID',86400),
+    'busStops':('/api/basic/v2/Bus/Stop/City/Taoyuan',None,'StopUID',86400),
+    'busStopSequence':('/api/basic/v2/Bus/StopOfRoute/City/Taoyuan',None,'Stops',86400),
+    'busArrival':('/api/basic/v2/Bus/EstimatedTimeOfArrival/City/Taoyuan',None,'StopUID',60),
+}
+
+def tdx_sample(name):
+    path,wrapper,required,ttl=FEEDS[name]
+    try:
+        payload,retrieved=TDX_CLIENT.get(path+'?%24top=5&%24format=JSON',ttl)
+        items=payload[wrapper] if wrapper else payload
+        if not isinstance(items,list) or any(not isinstance(row,dict) or required not in row for row in items):
+            raise ValueError('shape mismatch')
+        return {'status':'shape-verified' if items else 'empty','http':200,'sampleCount':len(items),
+                'requiredField':required,'retrievedAt':retrieved,
+                'sourceUpdated':payload.get('SrcUpdateTime') if wrapper else None}
+    except ProviderFailure as error:
+        return error.status()
+    except (KeyError,TypeError,ValueError):
+        return {'status':'unavailable','reason':'schema','http':200}

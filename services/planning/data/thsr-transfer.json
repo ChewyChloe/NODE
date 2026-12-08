@@ -1,0 +1,393 @@
+{
+  "provider": "TDX Bus v2",
+  "source": "https://tdx.transportdata.tw/api-service/swagger",
+  "retrievedAt": 1796207779840,
+  "routes": [
+    {
+      "routeId": "TAO1730",
+      "subRouteId": "TAO1730",
+      "direction": 1,
+      "name": "173",
+      "campusStop": "TAO5935",
+      "updatedAt": "2026-12-02T14:52:49+08:00",
+      "stops": [
+        {
+          "id": "TAO9677",
+          "sequence": 1,
+          "name": "高鐵桃園站",
+          "providerStopId": "9677"
+        },
+        {
+          "id": "TAO9676",
+          "sequence": 2,
+          "name": "青埔國中",
+          "providerStopId": "9676"
+        },
+        {
+          "id": "TAO9210",
+          "sequence": 3,
+          "name": "領航北公園路口",
+          "providerStopId": "9210"
+        },
+        {
+          "id": "TAO7742",
+          "sequence": 4,
+          "name": "永裕路口",
+          "providerStopId": "7742"
+        },
+        {
+          "id": "TAO7765",
+          "sequence": 5,
+          "name": "捷運桃園體育園區站(領航北路)",
+          "providerStopId": "7765"
+        },
+        {
+          "id": "TAO8471",
+          "sequence": 6,
+          "name": "桃園國際棒球場",
+          "providerStopId": "8471"
+        },
+        {
+          "id": "TAO3584",
+          "sequence": 7,
+          "name": "聖德路口",
+          "providerStopId": "3584"
+        },
+        {
+          "id": "TAO7743",
+          "sequence": 8,
+          "name": "內厝",
+          "providerStopId": "7743"
+        },
+        {
+          "id": "TAO64143",
+          "sequence": 9,
+          "name": "水圳頭",
+          "providerStopId": "64143"
+        },
+        {
+          "id": "TAO64142",
+          "sequence": 10,
+          "name": "三宏",
+          "providerStopId": "64142"
+        },
+        {
+          "id": "TAO64140",
+          "sequence": 11,
+          "name": "崎頂",
+          "providerStopId": "64140"
+        },
+        {
+          "id": "TAO5929",
+          "sequence": 12,
+          "name": "三民里",
+          "providerStopId": "5929"
+        },
+        {
+          "id": "TAO5928",
+          "sequence": 13,
+          "name": "三座屋",
+          "providerStopId": "5928"
+        },
+        {
+          "id": "TAO64137",
+          "sequence": 14,
+          "name": "潤泰公司",
+          "providerStopId": "64137"
+        },
+        {
+          "id": "TAO5934",
+          "sequence": 15,
+          "name": "中央大學正門",
+          "providerStopId": "5934"
+        },
+        {
+          "id": "TAO5935",
+          "sequence": 16,
+          "name": "中央大學警衛室",
+          "providerStopId": "5935"
+        },
+        {
+          "id": "TAO2620",
+          "sequence": 17,
+          "name": "中大湖",
+          "providerStopId": "2620"
+        },
+        {
+          "id": "TAO5937",
+          "sequence": 18,
+          "name": "中央大學依仁堂",
+          "providerStopId": "5937"
+        },
+        {
+          "id": "TAO5938",
+          "sequence": 19,
+          "name": "中央大學後門",
+          "providerStopId": "5938"
+        },
+        {
+          "id": "TAO274",
+          "sequence": 20,
+          "name": "中央大學觀景台",
+          "providerStopId": "274"
+        }
+      ]
+    },
+    {
+      "routeId": "TAO3221",
+      "subRouteId": "TAO3221",
+      "direction": 1,
+      "name": "172",
+      "campusStop": "TAO5773",
+      "updatedAt": "2026-12-02T14:52:49+08:00",
+      "stops": [
+        {
+          "id": "TAO9677",
+          "sequence": 1,
+          "name": "高鐵桃園站",
+          "providerStopId": "9677"
+        },
+        {
+          "id": "TAO4295",
+          "sequence": 2,
+          "name": "中厝",
+          "providerStopId": "4295"
+        },
+        {
+          "id": "TAO7750",
+          "sequence": 3,
+          "name": "青埔致遠一路口",
+          "providerStopId": "7750"
+        },
+        {
+          "id": "TAO9514",
+          "sequence": 4,
+          "name": "青埔",
+          "providerStopId": "9514"
+        },
+        {
+          "id": "TAO7752",
+          "sequence": 5,
+          "name": "領航南公園路口",
+          "providerStopId": "7752"
+        },
+        {
+          "id": "TAO7753",
+          "sequence": 6,
+          "name": "領航南文德路口",
+          "providerStopId": "7753"
+        },
+        {
+          "id": "TAO8471",
+          "sequence": 7,
+          "name": "桃園國際棒球場",
+          "providerStopId": "8471"
+        },
+        {
+          "id": "TAO18364",
+          "sequence": 8,
+          "name": "聖德路口",
+          "providerStopId": "18364"
+        },
+        {
+          "id": "TAO6777",
+          "sequence": 9,
+          "name": "內厝",
+          "providerStopId": "6777"
+        },
+        {
+          "id": "TAO64143",
+          "sequence": 10,
+          "name": "水圳頭",
+          "providerStopId": "64143"
+        },
+        {
+          "id": "TAO64142",
+          "sequence": 11,
+          "name": "三宏",
+          "providerStopId": "64142"
+        },
+        {
+          "id": "TAO64140",
+          "sequence": 12,
+          "name": "崎頂",
+          "providerStopId": "64140"
+        },
+        {
+          "id": "TAO64139",
+          "sequence": 13,
+          "name": "三民里",
+          "providerStopId": "64139"
+        },
+        {
+          "id": "TAO64138",
+          "sequence": 14,
+          "name": "三座厝",
+          "providerStopId": "64138"
+        },
+        {
+          "id": "TAO64137",
+          "sequence": 15,
+          "name": "潤泰公司",
+          "providerStopId": "64137"
+        },
+        {
+          "id": "TAO269",
+          "sequence": 16,
+          "name": "中央大學正門",
+          "providerStopId": "269"
+        },
+        {
+          "id": "TAO5773",
+          "sequence": 17,
+          "name": "中央大學警衛室",
+          "providerStopId": "5773"
+        },
+        {
+          "id": "TAO2619",
+          "sequence": 18,
+          "name": "中大湖",
+          "providerStopId": "2619"
+        },
+        {
+          "id": "TAO5800",
+          "sequence": 19,
+          "name": "中央大學依仁堂",
+          "providerStopId": "5800"
+        },
+        {
+          "id": "TAO5799",
+          "sequence": 20,
+          "name": "中央大學後門",
+          "providerStopId": "5799"
+        },
+        {
+          "id": "TAO5798",
+          "sequence": 21,
+          "name": "中央大學觀景台",
+          "providerStopId": "5798"
+        }
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "boardingStop": "TAO9677",
+      "lat": 25.012749,
+      "lon": 121.213987,
+      "walk": {
+        "status": "ok",
+        "mode": "walk",
+        "from": "thsr-taoyuan",
+        "to": "TAO9677",
+        "seconds": 194,
+        "meters": 242,
+        "geometry": {
+          "coordinates": [
+            [
+              121.214731,
+              25.012863
+            ],
+            [
+              121.214706,
+              25.012883
+            ],
+            [
+              121.214627,
+              25.012949
+            ],
+            [
+              121.214521,
+              25.013037
+            ],
+            [
+              121.214592,
+              25.013103
+            ],
+            [
+              121.214673,
+              25.013179
+            ],
+            [
+              121.214768,
+              25.013276
+            ],
+            [
+              121.214696,
+              25.013336
+            ],
+            [
+              121.21466,
+              25.013366
+            ],
+            [
+              121.214746,
+              25.013447
+            ],
+            [
+              121.21444,
+              25.013692
+            ],
+            [
+              121.214415,
+              25.01369
+            ],
+            [
+              121.21429,
+              25.013568
+            ],
+            [
+              121.214151,
+              25.013432
+            ],
+            [
+              121.214063,
+              25.013341
+            ],
+            [
+              121.214036,
+              25.013303
+            ],
+            [
+              121.213966,
+              25.013231
+            ],
+            [
+              121.213942,
+              25.013204
+            ],
+            [
+              121.213878,
+              25.013077
+            ],
+            [
+              121.213749,
+              25.012954
+            ]
+          ],
+          "type": "LineString"
+        },
+        "source": "FOSSGIS / OpenStreetMap",
+        "retrievedAt": 1796220255749
+      }
+    }
+  ],
+  "planningUse": "scheduled-with-routed-transfer-and-complete-segment-times",
+  "stopPositions": [
+    {
+      "id": "TAO5773",
+      "lat": 24.968844,
+      "lon": 121.195577
+    },
+    {
+      "id": "TAO5935",
+      "lat": 24.968844,
+      "lon": 121.195577
+    },
+    {
+      "id": "TAO9677",
+      "lat": 25.012749,
+      "lon": 121.213987
+    }
+  ]
+}
