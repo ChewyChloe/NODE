@@ -44,7 +44,7 @@ export function explorationAtlas(parent,ctx){
             action(panel,'刪除 '+item.date+' 手動註記',()=>ctx.remove(d=>{d.explorationNotes=d.explorationNotes.filter(r=>r.id!==item.id);},'註記已刪除'),'node-text');
         }
     }
-    const {form,finish}=formFor(parent,'保存個人註記',values=>{
+    const {form,finish}=formFor(sheetRow(parent,'補記一筆探索',{subtitle:'自述紀錄，不算徽章'}),'保存個人註記',values=>{
         ctx.change(d=>d.explorationNotes.push({id:newId(),date:values.get('date'),station:values.get('station'),
             level:values.get('level'),evidence:'自述，不作為徽章證據'}),'探索註記已儲存');
     });

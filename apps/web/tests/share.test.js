@@ -110,3 +110,41 @@ test('cut-out math normalizes input and keeps only the subject', () => {
     assert.deepEqual(alphaBounds(pixels,4,4),{x:1,y:1,width:2,height:2});
     assert.equal(alphaBounds(new Uint8ClampedArray(16),2,2),null);
 });
+
+test('week period runs Monday to Sunday around today', async () => {
+    const {weekRange}=await import('../src/share/story-data.js');
+    assert.deepEqual(weekRange('2026-12-08'),['2026-12-07','2026-12-13']);
+    assert.deepEqual(weekRange('2026-12-13'),['2026-12-07','2026-12-13']);
+    assert.equal(periodLabel('week',today),'12/7–12/13・節點 NODE');
+    assert.equal(storySummary(workspace(),'week',today).stations,0);
+    const data=workspace();
+    data.visits.push(visit('w1','zhongli','2026-12-07'),visit('w2','taipei','2026-12-13'),visit('w3','yingge','2026-12-14'));
+    assert.equal(storySummary(data,'week',today).stations,2);
+});
+
+test('studio history undoes and redoes snapshots and clears redo on a new edit', async () => {
+    const {createHistory}=await import('../src/share/studio-state.js');
+    const history=createHistory(2);
+    history.record('a');history.record('b');history.record('c');
+    assert.equal(history.undo('d'),'c');
+    assert.equal(history.undo('c'),'b');
+    assert.equal(history.undo('b'),null,'oldest snapshot dropped at the limit');
+    assert.equal(history.redo('b'),'c');
+    history.record('x');
+    assert.equal(history.canRedo,false);
+});
+
+test('stored drafts keep only well-formed layers and drop oversized photos', async () => {
+    const {parseDraft,serializeDraft,DRAFT_LIMIT}=await import('../src/share/studio-state.js');
+    const base={x:1,y:2,scale:1,rotation:0,width:10,height:10};
+    const text={...base,id:'t',kind:'text',text:'嗨',fontSize:80,align:'center',color:'#FFFFFF'};
+    const asset={...base,id:'s',src:'assets/badge-i1.png'};
+    const draft=parseDraft(JSON.stringify({period:'week',stickers:[text,asset,{...asset,id:'bad',src:'https://x/y.png'},{...text,id:'c',color:'#123456'}]}));
+    assert.equal(draft.period,'week');
+    assert.deepEqual(draft.stickers.map(s=>s.id),['t','s']);
+    assert.equal(parseDraft('{'),null);
+    const photo={...base,id:'p',photo:true,src:'data:image/png;base64,'+'A'.repeat(DRAFT_LIMIT)};
+    const stored=parseDraft(serializeDraft({period:'month',styleId:'',showText:true,stickers:[asset,photo]}));
+    assert.deepEqual(stored.stickers.map(s=>s.id),['s']);
+    assert.equal(stored.droppedPhotos,true);
+});

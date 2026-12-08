@@ -9,7 +9,29 @@ export function periodPrefix(period,today=localDay()){
     if(period==='year')return today.slice(0,4);
     return '';
 }
+const dayOf=text=>new Date(Date.parse(text+'T00:00:00Z'));
+const isoDay=date=>date.toISOString().slice(0,10);
+/** Monday-to-Sunday week (Asia/Taipei calendar days) that contains `today`. */
+export function weekRange(today=localDay()){
+    const date=dayOf(today);
+    const offset=(date.getUTCDay()+6)%7;
+    const start=new Date(date.getTime()-offset*86400000);
+    return [isoDay(start),isoDay(new Date(start.getTime()+6*86400000))];
+}
+/** Predicate on a record's YYYY-MM-DD date for the chosen period. */
+export function periodFilter(period,today=localDay()){
+    if(period==='week'){
+        const [from,to]=weekRange(today);
+        return date=>typeof date==='string'&&date>=from&&date<=to;
+    }
+    const prefix=periodPrefix(period,today);
+    return date=>typeof date==='string'&&date.startsWith(prefix);
+}
 export function periodLabel(period,today=localDay()){
+    if(period==='week'){
+        const [from,to]=weekRange(today).map(day=>Number(day.slice(5,7))+'/'+Number(day.slice(8)));
+        return from+'–'+to+'・節點 NODE';
+    }
     if(period==='month')return Number(today.slice(0,4))+' 年 '+Number(today.slice(5,7))+' 月・節點 NODE';
     if(period==='year')return Number(today.slice(0,4))+' 年・節點 NODE';
     return '我的探索紀錄・節點 NODE';
@@ -17,8 +39,8 @@ export function periodLabel(period,today=localDay()){
 
 /** Numbers for the metric layers. */
 export function storySummary(data,period='month',today=localDay()){
-    const prefix=periodPrefix(period,today);
-    const inPeriod=row=>typeof row.date==='string'&&row.date.startsWith(prefix);
+    const within=periodFilter(period,today);
+    const inPeriod=row=>within(row.date);
     const visits=data.visits.filter(row=>verifiedVisit(row)&&inPeriod(row));
     const minutes=data.entries.filter(row=>inPeriod(row)&&Number.isInteger(row.memory?.minutes)).map(row=>row.memory.minutes);
     return {
@@ -49,8 +71,8 @@ const MINIMUM=2;
 
 /** Rule-based style: the category with the most evidence wins; ties follow list order. */
 export function explorationStyle(data,period='month',today=localDay()){
-    const prefix=periodPrefix(period,today);
-    const inPeriod=row=>typeof row.date==='string'&&row.date.startsWith(prefix);
+    const within=periodFilter(period,today);
+    const inPeriod=row=>within(row.date);
     const visits=data.visits.filter(row=>row.origin!=='demo'&&inPeriod(row));
     const linked=new Set(data.journeys.filter(row=>row.status==='completed').flatMap(row=>row.visitIds));
     const scores={

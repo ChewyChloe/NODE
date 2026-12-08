@@ -65,7 +65,46 @@ export function sheetRow(parent,title,{className='',subtitle='',key=title}={}){
     return body;
 }
 let hintCount=0;
+// Choices render as tappable pills over a hidden <select>: one tap instead of opening a menu,
+// while forms, FormData and code that adds options or sets .value keep working unchanged.
+const selectValue=globalThis.HTMLSelectElement&&Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+export function choiceField(form,label,name,options,value,hint){
+    const wrap=node('fieldset',null,form,'node-field node-choice');
+    node('legend',label,wrap);
+    const list=node('div',null,wrap,'node-choice-options');
+    const select=node('select',null,wrap,'node-choice-select');
+    select.name=name;select.tabIndex=-1;select.setAttribute('aria-hidden','true');
+    for(const [id,text] of options){const option=node('option',text,select);option.value=id;}
+    let buttons=[];
+    const sync=()=>{for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.value===select.value));};
+    const build=()=>{
+        list.replaceChildren();
+        list.classList.toggle('is-scroll',select.options.length>6);
+        buttons=[...select.options].map(option=>{
+            const button=action(list,option.textContent,()=>{
+                if(select.disabled||select.value===option.value)return;
+                select.value=option.value;
+                select.dispatchEvent(new Event('input',{bubbles:true}));
+                select.dispatchEvent(new Event('change',{bubbles:true}));
+            },'node-choice-option');
+            button.dataset.value=option.value;button.disabled=select.disabled||option.disabled;
+            return button;
+        });
+        sync();
+        // Keep the chosen pill in view inside a scrolling row without moving the page.
+        requestAnimationFrame(()=>{const on=list.querySelector('[aria-pressed=true]');
+            if(on&&list.scrollWidth>list.clientWidth)list.scrollLeft=Math.max(0,on.offsetLeft-list.offsetLeft-16);});
+    };
+    Object.defineProperty(select,'value',{configurable:true,get(){return selectValue.get.call(this);},set(next){selectValue.set.call(this,next);sync();}});
+    new MutationObserver(build).observe(select,{childList:true,attributes:true,attributeFilter:['disabled']});
+    if(value!==undefined&&value!==null&&value!=='')select.value=String(value);
+    build();
+    list.setAttribute('role','group');list.setAttribute('aria-label',label);
+    if(hint){const note=node('small',hint,wrap,'node-field-hint');note.id='node-hint-'+(++hintCount);list.setAttribute('aria-describedby',note.id);}
+    return select;
+}
 export function field(form,label,name,{type='text',value='',options,required=false,max=200,hint}={}) {
+    if(options&&typeof HTMLSelectElement!=='undefined')return choiceField(form,label,name,options,value,hint);
     const wrap=node('label',label,form,'node-field');
     const input=node(options?'select':type==='textarea'?'textarea':'input',null,wrap);
     if(options) for(const [id,text] of options) {
@@ -140,7 +179,7 @@ export function download(blob,name) {
 export function capsuleField(parent,label,options,initial=''){
     const group=node('fieldset',null,parent,'mobile-pill-field');
     node('legend',label,group);
-    const list=node('div',null,group,'mobile-pill-options');
+    const list=node('div',null,group,'mobile-pill-options'+(options.length>6?' is-scroll':''));
     const field=node('input',null,group);
     field.type='hidden';field.value=initial;
     const buttons=options.map(([id,title])=>[id,action(list,title,()=>{
@@ -172,4 +211,35 @@ export function distanceField(parent,label,limits,initial){
     input.addEventListener('change',()=>field.dispatchEvent(new Event('change',{bubbles:true})));
     update();
     return field;
+}
+
+/** Long lists show the first few items and one 看更多 button, instead of many screens of cards. */
+export function showMore(container,limit=3,selector=':scope > .node-card'){
+    const items=[...container.querySelectorAll(selector)];
+    if(items.length<=limit+1)return;
+    const rest=items.slice(limit);
+    for(const item of rest)item.hidden=true;
+    const button=action(container,'看更多（還有 '+rest.length+' 筆）',()=>{
+        for(const item of rest)item.hidden=false;
+        button.remove();rest[0].querySelector('h3,button,a')?.focus?.({preventScroll:true});
+    },'node-more');
+    rest.at(-1).after(button);
+}
+
+/** Optional fields fold away under one line; FormData still reads them while folded. */
+export function moreFields(form,label='更多細節'){
+    const box=node('details',null,form,'node-more-fields');
+    node('summary',label,box);
+    return box;
+}
+/** Opens a sheet made by sheetRow once the page has drawn, e.g. when editing an item. */
+export function openSheet(body){setTimeout(()=>{if(body.sheet.isConnected&&!body.sheet.open)body.row.click();});}
+
+// Station names as typing suggestions: tap a suggestion instead of spelling a station name.
+const STATION_NAMES=['臺北車站','板橋車站','樹林車站','山佳車站','鶯歌車站','桃園車站','內壢車站','中壢車站','高鐵桃園站','國立中央大學'];
+export function stationInput(input,names=STATION_NAMES){
+    let list=document.getElementById('node-station-names');
+    if(!list){list=node('datalist',null,document.body);list.id='node-station-names';for(const name of names)node('option',null,list).value=name;}
+    input.setAttribute('list',list.id);input.autocomplete='off';
+    return input;
 }

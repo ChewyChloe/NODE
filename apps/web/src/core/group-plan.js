@@ -1,6 +1,6 @@
 import {meetingOptions,setMeetingConsent,sharedMeeting} from './meeting.js';
 import {sampleScenario} from '../planning/scenario.js';
-import {node,action,field,formFor,card,capsuleField} from '../local/ui.js';
+import {node,action,field,formFor,card,capsuleField,sheetRow,moreFields,openSheet,stationInput} from '../local/ui.js';
 import {dayAt,localDay,newId,stations} from '../local/domain.js';
 
 export function groupIntersection(participants){
@@ -58,11 +58,14 @@ export function groupPlan(parent,ctx){
     if(!proposals.length)node('p','待全員接受邀請，並取得雙方均可往返的有效班次',heading,'node-note');
     if(active.length>=2)action(heading,'依目前交通重新規劃',()=>{state.votes={};ctx.redraw();},'node-text');
 
-    const {form,finish}=formFor(parent,edit?'更新參與者':'新增參與者',values=>{
+    const compose=sheetRow(parent,edit?'修改 '+edit.name+' 的時段':'加入一位參與者',{className:'group-compose',subtitle:'暱稱、有空的時段、從哪裡出發',key:'group-compose'});
+    if(edit)openSheet(compose);
+    const {form,finish}=formFor(compose,edit?'更新參與者':'加入參與者',values=>{
         if(values.get('start')>=values.get('end'))throw new Error('結束時間須晚於開始時間');
         const row={id:edit?.id??newId(),...Object.fromEntries(values),consent:'invited'};
         for(const key of ['detour','walk','fare'])if(row[key]!==''&&(!Number.isFinite(Number(row[key]))||Number(row[key])<0))
             throw new Error('請輸入非負的繞路、步行與預算');
+        compose.sheet.close();
         state.participants=state.participants.filter(item=>item.id!==row.id).concat(row);
         if(edit){
             for(const candidate of state.candidates)delete candidate.minutes[row.id];
@@ -76,18 +79,19 @@ export function groupPlan(parent,ctx){
     for(const [key,label] of [['start','開始時間'],['end','結束時間']]){
         field(availability,label,key,{type:'time',required:true});
     }
-    for(const [key,label] of [['origin','出發地'],['destination','目的地'],['interest','探索偏好']]){
-        field(form,label,key,{required:key!=='interest'});
-    }
-    field(form,'交通方式','mode',{options:[['rail,bus','鐵路與公車'],['rail','鐵路'],['bus','公車'],['rail,bus,bike','鐵路、公車與自行車']]});
-    field(form,'最多繞路（分鐘）','detour',{type:'number',value:'40',required:true});
+    stationInput(field(form,'出發地','origin',{required:true}));
+    stationInput(field(form,'目的地','destination',{required:true}));
+    const extra=moreFields(form,'更多（交通方式、繞路、步行、車資）');
+    field(extra,'探索偏好','interest');
+    field(extra,'交通方式','mode',{options:[['rail,bus','鐵路與公車'],['rail','鐵路'],['bus','公車'],['rail,bus,bike','鐵路、公車與自行車']]});
+    field(extra,'最多繞路（分鐘）','detour',{type:'number',value:'40',required:true});
     const walkingOptions=[['','不限步行距離'],['500','不想走太多路（500 公尺）'],
         ['1000','可以走一小段（1 公里）'],['2000','精力充沛（2 公里）']];
     if(edit?.walk&&!walkingOptions.some(([value])=>value===edit.walk)){
         walkingOptions.push([edit.walk,'原設定（'+edit.walk+' 公尺）']);
     }
-    field(form,'步行偏好','walk',{options:walkingOptions});
-    field(form,'車資上限（元，選填）','fare',{type:'number'});
+    field(extra,'步行偏好','walk',{options:walkingOptions});
+    field(extra,'車資上限（元，選填）','fare',{type:'number'});
     if(edit)for(const item of form.elements){if(item.name&&edit[item.name])item.value=edit[item.name];}
     finish();
     for(const person of state.participants){
@@ -134,14 +138,14 @@ export function groupPlan(parent,ctx){
         field(vote,'投票人','who',{options:state.participants.map(row=>[row.id,row.name]),value:state.participants[0].id});
         field(vote,'集合點候選','candidate',{options:ranked.map(row=>[row.id,row.label]),value:ranked[0].id});cast();
     }
-    const {form:task,finish:addTask}=formFor(parent,'新增共遊任務',values=>{
+    const {form:task,finish:addTask}=formFor(sheetRow(parent,'新增共遊任務',{subtitle:state.tasks.length?state.tasks.length+' 個任務草稿':''}),'新增共遊任務',values=>{
         const title=values.get('task').trim();if(!title)throw new Error('請輸入任務名稱');
         state.tasks.push({id:newId(),title,participantIds:state.participants.map(p=>p.id),status:'proposed'});ctx.redraw();
     });
     field(task,'共同探索任務','task',{required:true,max:90});addTask();
     for(const item of state.tasks)node('p',item.title+'・草稿（'+item.participantIds.length+' 人）',parent,'node-note');
     const logged=card(parent,'共同探索紀錄','僅儲存本機活動名稱、日期、人數和任務名稱；不附出發地、去向或完整時段。','cream');
-    const {form:record,finish:save}=formFor(logged,'保存共同探索紀錄',values=>{
+    const {form:record,finish:save}=formFor(sheetRow(logged,'保存一筆共同紀錄',{}),'保存共同探索紀錄',values=>{
         const title=values.get('title').trim();
         if(!title)throw new Error('請填寫活動名稱');
         ctx.change(d=>d.groupRecords.push({id:newId(),title,date:values.get('date'),people:state.participants.length,

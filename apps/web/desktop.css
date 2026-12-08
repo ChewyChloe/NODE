@@ -41,13 +41,6 @@
     /* Navigation cards: three per row. */
     .node-local .node-menu { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
 
-    /* IG story editor: canvas stays in view on the left, tools on the right. */
-    .story-page { display:grid;grid-template-columns:380px minmax(0,1fr);column-gap:32px;align-items:start; }
-    .story-page > * { grid-column:2; }
-    .story-page > :is(.node-back,.node-section-head) { grid-column:1 / -1; }
-    .story-page > .node-back { justify-self:start; }
-    .story-page > .story-stage { grid-column:1;grid-row:3 / span 40;position:sticky;top:24px;margin:0; }
-    .story-page .story-canvas { width:100%; }
 
     /* The map and activity pages pin a phone tab bar to the bottom; on desktop it is the sidebar too. */
     #app:is([data-page="map"],[data-page="local-activities"]) { background:transparent; }

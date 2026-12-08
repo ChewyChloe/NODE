@@ -88,7 +88,7 @@ function render() {
  }
  app.querySelectorAll('[data-badge]').forEach((el,i)=>el.setAttribute('aria-label',local.openBadge(i).title));
  // Page name for the tab, history and screen readers.
- const heading=app.querySelector('.screen .node-section-head h2, .screen .plan-hero h2, .screen .plan-result-heading h2');
+ const heading=app.querySelector('.screen .node-section-head h2, .screen .place-top h2, .screen .plan-hero h2, .screen .plan-result-heading h2');
  const name=routeNames[page]??heading?.textContent.trim()??'';
  document.title=name?name+'・節點':'節點';
  if(page===renderedPage)restoreFocus(keep);

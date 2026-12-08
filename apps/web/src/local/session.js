@@ -27,7 +27,8 @@ import {createWorkspaceRepository} from './database.js';
 import {collection,localDay,taskProgress,earnedBadges,stations,roleNames} from './domain.js';
 import {moods,transition} from './companion.js';
 import {personalSettings,commute,calendar,backups,drawCompanion} from './personal.js';
-import {passportPanel,checkin,history,tasks,favorites,journal,memoryWall} from './discover.js';
+import {passportPanel,checkin,history,tasks,journal,memoryWall} from './discover.js';
+import {favorites} from './favorites-view.js';
 import {share} from './share.js';
 import {culture,timeMachine,community,communityDetail,activities} from './sources.js';
 import {node,action,card} from './ui.js';
@@ -37,7 +38,7 @@ const sections = {
     'core-journeys':['我的行程','',journeys],
     'core-welcome':['開始使用節點','',welcome],
     'core-stats':['探索回顧','',statsPage],
-    'core-local-places':['地方路廊與地方探索','',localPlaces],
+    'core-local-places':['附近探索','',localPlaces],
     'core-install':['安裝與離線','',appInstall],
     'core-group':['和朋友一起探索','',groupPlan],
     'core-atlas':['個人探索版圖','',explorationAtlas],
@@ -66,7 +67,7 @@ const sections = {
     'local-memory':['地方留言牆','地方心得與投稿草稿',memoryWall],
     'local-journal':['日誌與繪本','寫下日誌，選幾頁收進你的私人繪本',journal],
     'local-share':['分享紀念卡','',share],
-    'local-story':['IG 限動分享','依你的紀錄自動產生，可加照片貼紙',storyEditor],
+    'local-story':['分享探索卡','',storyEditor],
     'local-announcement':['地方公告草稿','自行核對原文與來源',announcementDrafts],
     'local-activities':['沿線活動','今天的路上，有什麼新鮮事？',activities],
     'local-culture':['地方故事','',culture],
@@ -133,6 +134,8 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 return done;
             });
         },
+        /** Any change the snackbar can take back (save, unsave, delete). */
+        undoable(change,message){return ctx.remove(change,message);},
         undo(){
             const before=undoSnapshot;
             undoSnapshot=null;
@@ -189,11 +192,25 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             host.className='node-toast';
             host.setAttribute('role','status');
             host.setAttribute('aria-live','polite');
+            // In the top layer the snackbar also shows above an open bottom sheet.
+            if('popover' in host)host.popover='manual';
             document.body.append(host);
         }
         return host;
     }
     /** Messages float above the bottom navigation, so they are seen wherever the page is scrolled. */
+    function setToast(host,visible){
+        host.hidden=!visible;
+        // Inside an open sheet the snackbar must be part of it, or the modal makes 復原 untappable.
+        const sheet=[...document.querySelectorAll('dialog[open]')].at(-1)??document.body;
+        if(visible&&host.parentElement!==sheet){
+            if(host.popover&&host.matches(':popover-open'))host.hidePopover();
+            sheet.append(host);
+        }
+        if(!host.popover)return;
+        if(host.matches(':popover-open'))host.hidePopover();
+        if(visible)host.showPopover();
+    }
     function showToast(force=false){
         if(!force&&shownSeq===messageSeq)return;
         shownSeq=messageSeq;
@@ -201,14 +218,15 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         clearTimeout(toastTimer);
         const text=error??notice;
         host.replaceChildren();
-        host.hidden=!text;
-        if(!text)return;
+        if(!text){setToast(host,false);return;}
         host.dataset.kind=error?'error':'notice';
         host.setAttribute('role',error?'alert':'status');
         node('span',text,host);
-        if(undoSnapshot&&!error)action(host,'復原',()=>{host.hidden=true;ctx.undo();},'node-toast-action');
-        action(host,'關閉',()=>{host.hidden=true;},'node-toast-close').setAttribute('aria-label','關閉訊息');
-        if(!error)toastTimer=setTimeout(()=>{host.hidden=true;undoSnapshot=null;},undoSnapshot?7000:4000);
+        if(undoSnapshot&&!error)action(host,'復原',()=>{setToast(host,false);ctx.undo();},'node-toast-action');
+        // Notices leave on their own; only errors wait to be closed.
+        if(error)action(host,'關閉',()=>setToast(host,false),'node-toast-close').setAttribute('aria-label','關閉訊息');
+        setToast(host,true);
+        if(!error)toastTimer=setTimeout(()=>{setToast(host,false);undoSnapshot=null;},undoSnapshot?6000:3500);
     }
     function alert(parent) {
         if(error)node('p',error,parent,'node-error').setAttribute('role','alert');
@@ -219,6 +237,8 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         persistDemo(storage,ui);
         const [title,subtitle,build]=sections[page];
         parent.classList.add('node-local');
+        if(page==='local-story'||page==='local-favorites'){alert(parent);build(parent,ctx);return;}
+        if(page==='core-local-places'){parent.classList.add('corridor-page');alert(parent);build(parent,ctx);return;}
         if(page==='core-companion'||page==='local-activities'){
             alert(parent);
             if(subtitle)node('p',subtitle,parent,'activity-intro');

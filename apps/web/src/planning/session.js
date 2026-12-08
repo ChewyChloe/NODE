@@ -1,4 +1,5 @@
 import {nodeApi} from '../core/api.js';
+import {choiceField} from '../local/ui.js';
 import {calendarPlanCurrent,withinCalendarPlan} from './handoff.js';
 import {currentWeather} from '../core/context-evidence.js';
 import {advisoryFor} from '../core/place-intelligence.js';
@@ -103,6 +104,11 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         }
         const form = el('form',null,host);
         function field(title, name, options, initial, type='datetime-local') {
+            if(options){
+                const control=choiceField(form,title,name,options,initial);
+                control.closest('fieldset').dataset.field=name;
+                return control;
+            }
             const wrapper = el('label',null,form);
             wrapper.className = 'plan-field';
             wrapper.dataset.field = name;

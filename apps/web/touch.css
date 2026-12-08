@@ -18,6 +18,5 @@
 #app a.node-text { align-content:center; }
 /* Short lines: no lone character on the last line. */
 #app .node-speech { text-wrap:balance; }
-#app .story-grid > .node-note { grid-column:1 / -1; }
 #app input[type=range] { min-height:44px; }
 .mobile-pill-option { min-width:44px; }

@@ -4,7 +4,7 @@ import {eventTime,localEncounters,normalizeActivities} from './local-intelligenc
 import {calendarWindow} from './calendar-import.js';
 import {advisoryCopy,advisoryFor} from './place-intelligence.js';
 import {loadActivities,loadPlaceData} from '../repository.js';
-import {node,field,action,formFor,card,photoData,capsuleField,sheetRow} from '../local/ui.js';
+import {node,field,action,formFor,card,photoData,capsuleField,sheetRow,showMore} from '../local/ui.js';
 import {localDay,newId} from '../local/domain.js';
 import {addReviewedEvents} from './calendar-import.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
@@ -103,6 +103,7 @@ export function activityFilters(parent,ctx,items,feed){
         const priority=item=>availableOrder.includes(item.id)?availableOrder.indexOf(item.id):Infinity;
         rows.sort((a,b)=>priority(a)-priority(b));
         if(!rows.length)card(result,'目前沒有可列出的活動','資料過期、條件未核實或沒有符合篩選的項目。');
+        queueMicrotask(()=>showMore(result,3,':scope > .activity-feature'));
         for(const item of rows){
             const tile=node('article',null,result,'activity-feature');
             const visual=node('figure',null,tile,'activity-thumbnail');
@@ -117,15 +118,19 @@ export function activityFilters(parent,ctx,items,feed){
             venue.insertAdjacentHTML('afterbegin',icon('pin'));
             node('p',item.start+' — '+item.end,copy,'node-note');
             tile.append(copy);
+            // Only known facts get a row; the unknown ones are named once instead of four 未知 rows.
             const facts=node('dl',null,copy,'activity-facts');
+            const known=[],unknown=[];
             for(const [label,value] of [
-                ['時間',item.startTime&&item.endTime?item.startTime+'–'+item.endTime:'未提供'],
-                ['費用',item.price??'未知'],['預約',item.reservation??'未知'],['參與方式',item.attendance??'未知']
-            ]){
+                ['時間',item.startTime&&item.endTime?item.startTime+'–'+item.endTime:null],
+                ['費用',item.price],['預約',item.reservation],['參與方式',item.attendance]
+            ])(value&&value!=='未知'?known:unknown).push([label,value]);
+            for(const [label,value] of known){
                 const row=node('div',null,facts);
                 node('dt',label,row);
                 node('dd',value,row);
             }
+            if(unknown.length)node('p',unknown.map(([label])=>label).join('、')+'：來源未提供',copy,'node-note');
             const status=eventTime(item,Date.now()).state;
             node('p',({open:'來源時段涵蓋目前時間',upcoming:'尚未開始',unknown:'時段未確認'})[status]??'需重新核對',copy,'activity-status');
             if(item.admission)node('p','入場方式：'+({free:'免費入場',door:'現場購票',registration:'提前報名',reservation:'須預約',soldout:'額滿'})[item.admission],copy,'node-note');

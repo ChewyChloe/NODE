@@ -2,7 +2,7 @@ import {createJourneyMemory} from './journey-memory.js';
 import {currentTrafficHandoff} from '../planning/handoff.js';
 import {guardianPanel} from './guardian-view.js';
 import {localDay,newId,stations,places} from '../local/domain.js';
-import {action,card,field,formFor,node,sheetRow} from '../local/ui.js';
+import {action,card,field,formFor,node,sheetRow,moreFields,stationInput} from '../local/ui.js';
 import {availableJourneyStates,eventFingerprint,journeyLabels,moveJourney,newJourney,reconfirmJourney,refreshJourney,validJourney} from '../planning/journey.js';
 
 const format=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short'});
@@ -67,12 +67,13 @@ export function journeys(parent,ctx){
         ctx.ui.journeyId=row.id;
         await ctx.change(data=>data.journeys.push(row),'行程草稿已保存');
     });
-    field(form,'出發地','origin',{required:true,value:calendar?.origin??ctx.data.profile.origin});
-    field(form,'目的地','destination',{required:true,value:calendar?.destination??ctx.data.profile.destination});
+    stationInput(field(form,'出發地','origin',{required:true,value:calendar?.origin??ctx.data.profile.origin}));
+    stationInput(field(form,'目的地','destination',{required:true,value:calendar?.destination??ctx.data.profile.destination}));
     field(form,'出發時間（臺灣）','depart',{type:'datetime-local',required:true,value:calendar?.depart??localDay()+'T10:00'});
     field(form,'抵達期限（臺灣）','deadline',{type:'datetime-local',required:true,value:calendar?.arrive??localDay()+'T13:00'});
-    field(form,'轉乘多留時間','buffer',{options:[0,5,10,15,20].map(n=>[n,n+' 分鐘']),value:ctx.data.profile.buffer});
-    field(form,'想停留的地方','place',{options:[['','尚未選擇'],...places.map(item=>[item.id,item.name])]});
+    const extra=moreFields(form,'更多（轉乘緩衝、想停留的地方）');
+    field(extra,'轉乘多留時間','buffer',{options:[0,5,10,15,20].map(n=>[n,n+' 分鐘']),value:ctx.data.profile.buffer});
+    field(extra,'想停留的地方','place',{options:[['','尚未選擇'],...places.map(item=>[item.id,item.name])]});
     finish();
 }
 function detail(parent,ctx,row){

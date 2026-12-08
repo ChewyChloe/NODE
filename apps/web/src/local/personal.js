@@ -2,7 +2,7 @@ import {backupLimit} from './store.js';
 import {reviewImport} from '../core/calendar-import.js';
 import {addCalendarOpportunity,earlyOptions} from '../core/calendar-view.js';
 import {roleNames,interests,localDay,moveMonth,monthDays,eventsInMonth,newId} from './domain.js';
-import {node,action,field,opts,formFor,card,photoData,download} from './ui.js';
+import {node,action,field,opts,formFor,card,photoData,download,sheetRow,moreFields,openSheet,stationInput} from './ui.js';
 import {paintCompanion} from './companion-view.js';
 
 const days = ['日','一','二','三','四','五','六'];
@@ -45,8 +45,6 @@ export function personalSettings(parent,ctx) {
     node('strong',p.name||'我的節點',copy);
     node('p',roleNames[p.role],copy,'node-note');
     field(form,'暱稱','name',{value:p.name,max:30});
-    field(form,'更換頭像','avatar',{type:'file'});
-    if(p.avatar)field(form,'移除本機頭像','removeAvatar',{type:'checkbox'});
     field(form,'旅伴','role',{options:Object.entries(roleNames),value:p.role});
     const group=node('fieldset',null,form,'node-checks');
     node('legend','探索興趣',group);
@@ -54,11 +52,15 @@ export function personalSettings(parent,ctx) {
         const control=field(group,interest,'interest',{type:'checkbox',value:p.interests.includes(interest)});
         control.value=interest;
     }
-    field(form,'常用出發地','origin',{value:p.origin});
-    field(form,'常用目的地','destination',{value:p.destination});
-    field(form,'個人探索目標','goal',{value:p.goal??'',max:90});
-    field(form,'提前抵達偏好','early',{options:earlyOptions(),value:String(p.early??0)});
-    field(form,'轉乘多留時間（分鐘）','buffer',{value:String(p.buffer),options:opts(['0','5','10','15','20'])});
+    const trip=moreFields(form,'通勤與時間偏好');
+    stationInput(field(trip,'常用出發地','origin',{value:p.origin}));
+    stationInput(field(trip,'常用目的地','destination',{value:p.destination}));
+    field(trip,'提前抵達偏好','early',{options:earlyOptions(),value:String(p.early??0)});
+    field(trip,'轉乘多留時間（分鐘）','buffer',{value:String(p.buffer),options:opts(['0','5','10','15','20'])});
+    field(trip,'個人探索目標','goal',{value:p.goal??'',max:90});
+    const look=moreFields(form,'頭像照片');
+    field(look,'更換頭像','avatar',{type:'file'});
+    if(p.avatar)field(look,'移除本機頭像','removeAvatar',{type:'checkbox'});
     field(form,'應用程式內通知','notices',{type:'checkbox',value:p.notices});
     field(form,'允許主動按鈕取得定位','geo',{type:'checkbox',value:p.geo});
     field(form,'顯示順路公益入口','community',{type:'checkbox',value:p.community});
@@ -72,8 +74,8 @@ export function commute(parent,ctx) {
         const value={id:row?.id??newId(),origin:values.get('origin').trim(),destination:values.get('destination').trim(),time:values.get('time'),days:selected};
         ctx.change(d=>{d.routes=d.routes.filter(r=>r.id!==value.id).concat(value);ctx.ui.editRoute=null;},'路線已儲存');
     });
-    field(form,'出發地','origin',{value:row?.origin??ctx.data.profile.origin,required:true});
-    field(form,'目的地','destination',{value:row?.destination??ctx.data.profile.destination,required:true});
+    stationInput(field(form,'出發地','origin',{value:row?.origin??ctx.data.profile.origin,required:true}));
+    stationInput(field(form,'目的地','destination',{value:row?.destination??ctx.data.profile.destination,required:true}));
     field(form,'出發時間','time',{type:'time',value:row?.time??'08:00',required:true});
     const weekdays=node('fieldset',null,form,'node-checks');
     node('legend','通勤星期',weekdays);
@@ -131,34 +133,37 @@ export function calendar(parent,ctx) {
         btn.setAttribute('aria-pressed',String(ctx.ui.calendarDate===date));
     }
     const item=ctx.data.events.find(e=>e.id===ctx.ui.editEvent);
-    const {form,finish}=formFor(parent,item?'更新行程':'新增行程',values=>{
+    const compose=sheetRow(parent,item?'編輯行程':'新增行程',{className:'calendar-compose',subtitle:item?item.title:'名稱、日期、時間',key:'calendar-compose'});
+    if(item)openSheet(compose);
+    const {form,finish}=formFor(compose,item?'更新行程':'新增行程',values=>{
         const event={...item,id:item?.id??newId(),title:values.get('title').trim(),date:values.get('date'),
             time:values.get('time'),endTime:values.get('endTime'),location:values.get('location').trim(),early:values.get('early')===''?undefined:Number(values.get('early')),repeat:values.get('repeat'),until:values.get('until')};
         const [review]=reviewImport(ctx.data.events.filter(e=>e.id!==event.id),[event]);
         if(review.duplicate)throw new Error('這筆行程已存在');
-        if(review.conflict&&!values.has('allowConflict'))throw new Error('行程時間重疊，請確認後再儲存');
+        if(review.conflict&&!values.has('allowConflict')){form.querySelector('.node-more-fields').open=true;throw new Error('行程時間重疊，若要保留請勾選「確認可保留重疊行程」');}
+        compose.sheet.close();
         ctx.change(d=>{d.events=d.events.filter(e=>e.id!==event.id).concat(event);ctx.ui.editEvent=null;
             ctx.ui.month=event.date.slice(0,7);ctx.ui.calendarDate=null;},'行程已儲存');
     });
     field(form,'行程名稱','title',{value:item?.title,required:true});
     field(form,'日期','date',{type:'date',value:item?.date??ctx.ui.calendarDate??localDay(),required:true});
     field(form,'時間','time',{type:'time',value:item?.time??'13:00',required:true});
-    field(form,'結束時間','endTime',{type:'time',value:item?.endTime??''});
     field(form,'行程地點','location',{value:item?.location??''});
-    field(form,'提前抵達','early',{options:[['','跟隨偏好'],...earlyOptions()],value:item?.early??''});
-    field(form,'重複規則','repeat',{options:[['none','不重複'],['daily','每天'],['weekly','每週']],value:item?.repeat??'none'});
-    field(form,'重複截止日（選填）','until',{type:'date',value:item?.until??''});
-    field(form,'確認可保留重疊行程','allowConflict',{type:'checkbox'});
+    const extra=moreFields(form,'更多（結束時間、重複、提前抵達）');
+    field(extra,'結束時間','endTime',{type:'time',value:item?.endTime??''});
+    field(extra,'重複規則','repeat',{options:[['none','不重複'],['daily','每天'],['weekly','每週']],value:item?.repeat??'none'});
+    field(extra,'重複截止日（選填）','until',{type:'date',value:item?.until??''});
+    field(extra,'提前抵達','early',{options:[['','跟隨偏好'],...earlyOptions()],value:item?.early??''});
+    field(extra,'確認可保留重疊行程','allowConflict',{type:'checkbox'});
     finish();
     const visible=rows.filter(e=>!ctx.ui.calendarDate||e.occurrence===ctx.ui.calendarDate);
     if(ctx.ui.calendarDate)action(parent,'顯示整月',()=>{ctx.ui.calendarDate=null;ctx.redraw();},'node-text');
     if(!visible.length)card(parent,'這段期間沒有行程','可選日期新增，所有變更留在這台裝置。');
     for(const e of visible.slice(0,60)){
         const panel=card(parent,e.title,e.occurrence+' · '+(e.allDay?'全天':e.time)+(e.endDate?' · 跨日至 '+e.endDate:'')+(e.repeat==='none'?'':' · 重複行程'),'purple');
-        action(panel,'編輯',()=>{ctx.ui.editEvent=e.id;ctx.redraw();document.querySelector('.local-calendar [name=title]')?.focus();});
+        action(panel,'編輯',()=>{ctx.ui.editEvent=e.id;ctx.redraw();});
         action(panel,'刪除整組',()=>ctx.remove(d=>{d.events=d.events.filter(x=>x.id!==e.id);},'行程已刪除'),'node-text');
     }
-    parent.append(form);
     if(visible.length>60)node('p','顯示前 60 筆，點日期可查看當天。',parent);
 }
 export function backups(parent,ctx) {

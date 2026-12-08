@@ -3,6 +3,7 @@
   "name": "順路探險家｜限時動態",
   "canvas": {"width": 1080, "height": 1920},
   "background": "assets/share/explorer/background.webp",
+  "accent": ["#29C2F2", "#C8F773"],
   "font": "\"Noto Sans TC\",\"PingFang TC\",\"Noto Sans CJK TC\",\"Microsoft JhengHei\",sans-serif",
   "stickerSlots": [[225,880],[855,905],[870,585],[205,610],[540,1060]],
   "stickerNote": "新貼紙依序放在這些位置，避開旅伴的臉（約 x 400–700、y 470–800）。",

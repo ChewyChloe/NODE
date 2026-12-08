@@ -3,7 +3,7 @@ import {currentWeather} from './context-evidence.js';
 import {journeyDecision,journeyReminders} from '../planning/guardian.js';
 import {advisoryFor} from './place-intelligence.js';
 import {localDay} from '../local/domain.js';
-import {action,node} from '../local/ui.js';
+import {action,node,choiceField} from '../local/ui.js';
 
 const watchable=new Set(['waiting','confirmed','commuting','exploring','paused','warning','replanning']);
 const clock=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -19,12 +19,9 @@ export function guardianPanel(parent,ctx,journey,event) {
     const remaining=node('p',null,panel,'guardian-remaining');
     const actions=node('div',null,panel,'core-segments');
     const needsLocation=['commuting','exploring','paused','warning','replanning'].includes(journey.status);
-    const station=node('select',null,panel);
-    station.setAttribute('aria-label','確認目前所在站點');
-    if(needsLocation)node('option','請確認所在站點',station).value='';
-    for(const id of new Set([journey.origin,...journey.planInputs.stationIds??[]])){
-        if(id!==journey.destination)node('option',journey.legs.find(leg=>leg.from===id)?.fromLabel??ctx.stations?.find(row=>row.id===id)?.name??id,station).value=id;
-    }
+    const stationChoices=[...new Set([journey.origin,...journey.planInputs.stationIds??[]])].filter(id=>id!==journey.destination)
+        .map(id=>[id,journey.legs.find(leg=>leg.from===id)?.fromLabel??ctx.stations?.find(row=>row.id===id)?.name??id]);
+    const station=choiceField(panel,'目前所在站點','guardianStation',needsLocation?[['','未確認'],...stationChoices]:stationChoices,needsLocation?'':undefined);
     let loaded,requestedAt=0,pending,version=0,lastDecision,committing=false;
     const reminderLead=ctx.data.profile.reminders?.lead??5;
     const localPrefs=ctx.data.profile.reminders;

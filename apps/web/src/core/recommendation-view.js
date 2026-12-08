@@ -8,6 +8,7 @@ import {localDay,taskProgress} from '../local/domain.js';
 import {node,action,field,formFor,card,sheetRow,capsuleField} from '../local/ui.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
 
+import {PlaceThumbnail,BookmarkButton,loadScenes,artworkResolver} from './place-ui.js';
 export function rankForProfile(result,data,options={}){
     const learning=data.profile.recommendation?.learning===true;
     const blocks=options.demo?[]:(result?.recommendations??[]).filter(row=>
@@ -81,6 +82,14 @@ export function recommendationPage(parent,ctx){
         if(!outcome.ranked.length)card(output,'暫無可行探索',outcome.reason,'purple');
         for(const item of outcome.ranked){
             const tile=card(output,item.title,item.reasons.join('・'),'lime');
+            const place=catalog?.places.find(row=>row.id===item.id);
+            if(place&&!ui.demo){
+                // Same picture and bookmark as 附近探索, so a save here shows up in 我的收藏 at once.
+                const head=node('div',null,tile,'place-rec-head');
+                tile.prepend(head);
+                PlaceThumbnail(head,artworkFor?.(place));
+                BookmarkButton(head,ctx,place);
+            }
             if(!ui.demo){
                 action(tile,'查看時間透鏡',()=>{
                     ctx.ui.lens={...(current&&!current.demo?current:{}),demo:false,selected:item.id};
@@ -105,7 +114,10 @@ export function recommendationPage(parent,ctx){
         }
     }
     refresh();
-    loadPlaceData().then(value=>{if(output.isConnected){catalog=value;refresh();}}).catch(()=>{});
+    let artworkFor=null;
+    Promise.all([loadPlaceData(),loadScenes()]).then(([value,manifest])=>{
+        if(output.isConnected){catalog=value;artworkFor=artworkResolver(manifest);refresh();}
+    }).catch(()=>{});
     const section=sheetRow(parent,'長期推薦偏好',{});
     const {form,finish}=formFor(section,'儲存推薦偏好',values=>{
         const optional=name=>tierValue(name,values.get(name))??null;

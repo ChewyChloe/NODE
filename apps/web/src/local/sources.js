@@ -6,7 +6,7 @@ import {eligibleActivities,loadActivities} from '../repository.js';
 import {loadPlaceData} from '../core/local-places.js';
 import {activityFilters,announcementDrafts} from '../core/activity-radar.js';
 import {heritage,heritageCard} from '../core/heritage.js';
-import {node,action,field,formFor,card,photoData,capsuleField,sheetRow} from './ui.js';
+import {node,action,field,formFor,card,photoData,capsuleField,sheetRow,showMore} from './ui.js';
 import {newId,localDay} from './domain.js';
 
 const operator='https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951';
@@ -66,6 +66,7 @@ export function timeMachine(parent,ctx) {
             const tile=card(timelineSection,item.name,item.year?String(item.year):'地方產業','cream');
             node('p',item.summary,tile);link(tile,'來源與查核',item.source);
         }
+        showMore(timelineSection,3);
     }).catch(()=>{loading.textContent='目前無法載入已核對的沿線歷史。';});
     const timeline=ctx.data.sources.filter(row=>!ctx.ui.historyPlace||row.placeId===ctx.ui.historyPlace).sort((a,b)=>a.date.localeCompare(b.date));
     if(!timeline.length)card(parent,'還沒有可展示的歷史照片','有來源及使用權的照片才能加入時間軸。','purple');
@@ -100,7 +101,8 @@ export function timeMachine(parent,ctx) {
         if(entry.link)link(tile,'開啟原始來源',entry.link);
         action(tile,'刪除來源',()=>ctx.remove(d=>{d.sources=d.sources.filter(r=>r.id!==entry.id);},'來源已刪除'),'node-text');
     }
-    const {form,finish}=formFor(parent,'登錄歷史來源',async v=>{
+    const contribute=sheetRow(parent,'提供一筆史料或今照',{subtitle:'需附來源與使用權'});
+    const {form,finish}=formFor(contribute,'登錄歷史來源',async v=>{
         const photo=await photoData(v.get('photo'));
         if(v.get('kind')==='today'&&(!v.get('placeId')||!photo||v.get('date')!==localDay()))throw new Error('今日照片須選擇地方並附上今天拍攝的照片');
         if(v.get('placeId')&&!v.get('collector').trim())throw new Error('請填寫原始收藏單位或作者');

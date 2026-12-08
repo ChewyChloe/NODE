@@ -10,6 +10,8 @@ export {loadPlaceData,validatePlaceData};
 import {placeMap} from './place-map.js';
 import {nodeApi} from './api.js';
 import {node,action,field,card,capsuleField,distanceField,sheetHandle,sheetRow} from '../local/ui.js';
+import {PlaceCard,PlaceDetailSheet,glyph,iconButton,loadScenes,artworkResolver} from './place-ui.js';
+import {categoryPills,sourceName,sourceNotice} from './place-facts.js';
 
 function link(host,label,url){
     const anchor=node('a',label,host,'node-text');
@@ -23,10 +25,10 @@ export function surroundingPlaces(data,station,{kind='',walk=Infinity,free=false
 }
 export function localPlaces(parent,ctx){
     const loading=statePanel(parent,{type:'loading',title:'正在載入核對過的地方資料…'});
-    loadPlaceData().then(data=>{
+    Promise.all([loadPlaceData(),loadScenes()]).then(([data,manifest])=>{
         if(!loading.isConnected)return;
         loading.remove();
-        renderPlaces(parent,ctx,data);
+        renderPlaces(parent,ctx,data,artworkResolver(manifest));
     }).catch(()=>{
         if(loading.isConnected){loading.remove();statePanel(parent,{type:'error',title:'地方資料目前無法取得',actions:[{label:'重試',run:ctx.redraw}]});}
     });
@@ -41,30 +43,6 @@ function art(host,src,cls){
     const image=node('img',null,host,cls);
     image.src='assets/'+src+'.png';
     image.alt='';
-}
-
-/** Price level and per-person range as Google Maps shows it; nothing is shown as Google's unless Google sent it. */
-function restaurantPrice(facts,id){
-    const fact=node('div',null,facts,'corridor-fact corridor-fact-price');
-    decorate(node('dt','價位',fact),'bag');
-    const value=node('dd',null,fact);
-    node('span','讀取中',value);
-    nodeApi('/api/places/price?id='+encodeURIComponent(id),{signal:AbortSignal.timeout(6000)})
-        .then(response=>response.ok?response.json():null).catch(()=>null).then(body=>{
-            if(!value.isConnected)return;
-            value.replaceChildren();
-            if(!body?.available||!body.found||(body.level===null&&!body.range)){node('span','未確認',value);return;}
-            if(body.level!==null)node('span',body.level===0?'免費':'$'.repeat(body.level),value,'price-level');
-            if(body.range)node('span','每人 NT$'+body.range.from+(body.range.to?'–'+body.range.to:'+'),value);
-            const credit=node('a','資料來自 Google 地圖',value,'node-text');
-            credit.href=body.maps??'https://maps.google.com/';credit.target='_blank';credit.rel='noopener noreferrer';
-        });
-}
-function placeFact(list,name,label,lines,cls=''){
-    const fact=node('div',null,list,'corridor-fact '+cls);
-    decorate(node('dt',label,fact),name);
-    const value=node('dd',null,fact);
-    for(const line of lines)node('span',line,value);
 }
 
 function corridorSheet(parent,buttons,id,title,symbol,label,style){
@@ -119,7 +97,11 @@ function taoyuanDirectory(parent,controls){
     });
 }
 
-function renderPlaces(parent,ctx,data){
+let placesCtx=null;
+// A detail sheet belongs to the page it was opened on; leaving the page closes it for good.
+globalThis.addEventListener?.('hashchange',()=>{if(placesCtx)placesCtx.ui.placeSheet=null;});
+function renderPlaces(parent,ctx,data,artworkFor=()=>null){
+    placesCtx=ctx;
     const embedded=parent.classList.contains('map');
     const stops=[...data.rail,...data.bus];
     const preferences=ctx.ui.placeFilters??={};
@@ -127,16 +109,27 @@ function renderPlaces(parent,ctx,data){
     const searchRow=toolbar?node('div',null,toolbar,'map-search-row'):null;
     const transport=toolbar?node('div',null,toolbar,'map-transport'):null;
     const labels=toolbar?node('div',null,toolbar,'map-labels'):null;
-    const banner=node('section',null,labels??parent,'corridor-saved');
-    decorate(node('div',null,banner,'corridor-symbol'),'save');
-    const bannerCopy=node('div',null,banner);
-    const savedTitle=node('h3','地方收藏',bannerCopy);
-    const savedCount=node('p',null,bannerCopy);
-    if(!embedded)art(banner,'pottery-transparent','corridor-saved-art');
+    // The map keeps its saved-count chip; the list page has no banner.
+    const banner=embedded?node('section',null,labels,'corridor-saved'):null;
+    let savedTitle=null,savedCount=null;
+    if(banner){
+        decorate(node('div',null,banner,'corridor-symbol'),'save');
+        const bannerCopy=node('div',null,banner);
+        savedTitle=node('h3','地方收藏',bannerCopy);
+        savedCount=node('p',null,bannerCopy);
+    }
 
+    // 附近探索 header: back, title and the filter entry.
+    const top=embedded?null:node('header',null,parent,'place-top');
+    if(top){
+        document.title='附近探索・節點';
+        iconButton(top,'back','返回',()=>{if(window.history.state?.nodeFrom)window.history.back();else ctx.go('explore');},'place-round');
+        node('h2','附近探索',top);
+    }
     const panel=embedded?corridorSheet(parent,searchRow,'map-filters','探索篩選','filter','篩選','map-filter-button'):
-        node('section',null,parent,'corridor-filters');
-    if(!embedded)decorate(node('h3','探索篩選',panel),'filter');
+        corridorSheet(parent,top,'place-filters','篩選','filter','篩選','place-round place-filter-button');
+    const filterButton=embedded?null:top.querySelector('.place-filter-button');
+    if(filterButton){filterButton.innerHTML=glyph('sliders');filterButton.setAttribute('aria-label','篩選');}
     const filters=node('div',null,panel,'corridor-fields');
     if(embedded){
         const search=field(searchRow,'搜尋節點','place-search');
@@ -180,7 +173,7 @@ function renderPlaces(parent,ctx,data){
                 type.value='';walk.value='';free.checked=false;open.checked=false;
                 selectStop(entry.station??entry.id);
                 openMapDetails();
-                details.querySelector(entry.station?'[data-place="'+CSS.escape(entry.id)+'"]':'.corridor-station')?.scrollIntoView({block:'nearest'});
+                details.querySelector(entry.station?'.place-card[data-place="'+CSS.escape(entry.id)+'"]':'.place-station')?.scrollIntoView({block:'nearest'});
                 search.value='';results.replaceChildren();
             },'node-text');
         };
@@ -191,7 +184,11 @@ function renderPlaces(parent,ctx,data){
     }
     const choice=(label,key,options,value)=>embedded?capsuleField(filters,label,options,value):field(filters,label,key,{options,value});
     const station=choice('查看站點','station',stops.map(s=>[s.id,s.name]),ctx.ui.placeStation??'yingge');
-    const type=choice('景點類型','type',[['','不限'],...[...new Set(data.places.map(p=>p.type))].map(p=>[p,p])],preferences.kind??'');
+    // On the list page the type is chosen with the category pills; the map keeps it in its filter sheet.
+    const typeOptions=[['','不限'],...[...new Set(data.places.map(p=>p.type))].map(p=>[p,p])];
+    let type;
+    if(embedded)type=choice('景點類型','type',typeOptions,preferences.kind??'');
+    else{type=node('input',null,panel);type.type='hidden';type.name='type';type.value=preferences.kind??'';}
     const limits=[['','不限'],['500','500 公尺'],['1000','1 公里'],['2000','2 公里']];
     const walk=embedded?distanceField(filters,'步行距離上限',limits,preferences.walk??''):
         field(filters,'步行距離上限','walk',{options:limits,value:preferences.walk??''});
@@ -201,6 +198,9 @@ function renderPlaces(parent,ctx,data){
     const comfort=sheetRow(panel,'探索舒適度',{className:'corridor-comfort'});
     const indoor=field(comfort,'室內優先（只顯示室內）','indoor',{type:'checkbox',value:preferences.indoor});
     const quiet=field(comfort,'只顯示有安靜證據的地點','quiet',{type:'checkbox',value:preferences.quiet});
+    if(!embedded)action(panel,'清除篩選',()=>{
+        walk.value='';walk.sync?.();free.checked=false;open.checked=false;indoor.checked=false;quiet.checked=false;draw();
+    },'node-text place-filter-reset');
     const preview=embedded?node('section',null,parent,'map-preview'):null;
     const detailSheet=embedded?node('dialog',null,parent,'corridor-sheet map-station-sheet'):null;
     if(detailSheet){
@@ -218,28 +218,32 @@ function renderPlaces(parent,ctx,data){
             detailSheet.showModal();
         }
     }
-    const details=node('section',null,detailSheet??parent,'corridor-details');
+    const listHead=node('div',null,detailSheet??parent,'place-list-head');
+    const details=node('section',null,detailSheet??parent,'corridor-details place-list');
+    details.setAttribute('aria-live','polite');
+    const notice=node('div',null,detailSheet??parent,'place-notice');
+    const moreLinks=embedded?null:node('div',null,parent,'place-more-links');
     const summary=labels?decorate(action(labels,'',()=>panel.showModal(),'map-summary'),'filter'):null;
     if(embedded)action(panel,'套用篩選',()=>{draw();const point=stops.find(row=>row.id===station.value);if(point)map.focus(point);panel.close();},'node-action');
-    const routeSheet=embedded?corridorSheet(parent,labels,'map-corridor-route','沿線站序','train','沿線站序','map-summary'):null;
-    taoyuanDirectory(parent,labels??parent);
-    const routes=node('section',null,routeSheet??parent,'corridor-routes');
-    if(!routeSheet)decorate(node('h3','路廊路線圖',routes),'pin');
+    const routeSheet=corridorSheet(parent,labels??moreLinks,'map-corridor-route','沿線站序','train','沿線站序',embedded?'map-summary':'place-link');
+    taoyuanDirectory(parent,labels??moreLinks);
+    const routes=node('section',null,routeSheet,'corridor-routes');
     node('p','即時班次待確認',routes,'node-note');
     const track=node('div',null,routes,'corridor-track');
     let trackedStation;
     const stationButtons=data.rail.map(stop=>{
         const button=action(track,'',()=>{
             selectStop(stop.id);
-            if(routeSheet){routeSheet.close();openMapDetails();}
+            routeSheet.close();
+            if(embedded)openMapDetails();
         },'corridor-stop');
         node('span','站',button);
         node('small',stop.name,button);
         return [stop.id,button];
     });
-    const routeActions=node('div',null,routes,'corridor-route-actions');
+    const routeActions=embedded?node('div',null,routes,'corridor-route-actions'):moreLinks;
     const mapPanel=embedded?node('div',null,parent,'corridor-inline-map'):
-        corridorSheet(parent,routeActions,'corridor-map','地理地圖','map','開啟地圖','node-text lime');
+        corridorSheet(parent,routeActions,'corridor-map','地理地圖','map','開啟地圖','place-link');
     if(embedded){
         parent.insertBefore(mapPanel,preview);
         action(routeActions,'探索版圖',()=>ctx.go('core-atlas'),'node-text lime');
@@ -277,7 +281,13 @@ function renderPlaces(parent,ctx,data){
             .filter(row=>row.mapPosition).map(row=>({...row.mapPosition,kind:'community',id:row.id,name:row.title}));
         map.setPoints([...basePoints,...events,...charities]);
     }).catch(()=>{});
-    const evidence=corridorSheet(parent,routeActions,'corridor-evidence','路廊資料與交通費率','task','資料與費率','node-text');
+    const evidence=corridorSheet(parent,routeActions,'corridor-evidence','資料與查核說明','task','資料與查核',embedded?'node-text':'place-link');
+    const placeSources=node('section',null,evidence,'corridor-fare-status');
+    node('h4','地點資料',placeSources);
+    node('p','名稱、座標與營業時間來自'+[...new Set(data.places.map(point=>sourceName(point.sourceKind)))].join('、')+'，摘要為 NODE 自撰。',placeSources);
+    node('p','步行路線由 OpenStreetMap 路由核對；沒有核對的地點顯示「步行尚未驗證」。',placeSources);
+    node('p','沒有官方資料的營業時間、價位一律標示待確認或未確認，不推估開放狀態、評分或距離。',placeSources);
+    node('p','地點圖片為 AI 情境插畫，標有「情境插畫」，不是現場照片。',placeSources);
     const snapshot=node('section',null,evidence,'corridor-fare-status');
     node('h4','資料查核日期',snapshot);
     const checked=node('time',data.checkedOn,snapshot);
@@ -301,6 +311,72 @@ function renderPlaces(parent,ctx,data){
         link(evidence,'官方票價試算 ↗',source).classList.add('corridor-fare-cta');
     }
 
+    // Coming back from a place page, or after a save, returns to the same spot in the list.
+    const remember=()=>{if(!embedded)ctx.ui.placesScroll={station:station.value,y:window.scrollY};};
+    let detail=null;
+    function openDetail(point,selected){
+        detail?.dialog.remove();
+        detail=PlaceDetailSheet(parent,ctx,point,{art:artworkFor(point),before:remember,
+            warnings:placeWarnings(point),sections:body=>detailSections(body,point,selected)});
+        detail.dialog.addEventListener('close',()=>{
+            const card=details.querySelector('.place-card[data-place="'+CSS.escape(point.id)+'"] .place-card-more');
+            detail?.dialog.remove();detail=null;
+            card?.focus({preventScroll:true});
+        });
+        detail.open();
+    }
+    function placeWarnings(point){
+        const advisory=advisoryFor(ctx.data.announcementDrafts,{id:point.id,day:localDay()});
+        const list=advisory.status!=='unknown'?[advisoryCopy[advisory.status]]:[];
+        if(placeStatus(point.intelligence,{id:point.id}).blocks)list.push('地方資訊有異動或衝突，先暫停順訪。');
+        return list;
+    }
+    function detailSections(body,point,selected){
+        const advisory=advisoryFor(ctx.data.announcementDrafts,{id:point.id,day:localDay()});
+        if(point.crowdEvidence?.length){
+            const crowd=crowdInformation(point.crowdEvidence);
+            node('p','人潮：'+(crowd.message??'有來源資料可供核對'),body,'node-note');
+        }
+        const stay=node('section',null,body,'place-sheet-section');
+        node('h4','探索停留規劃',stay);
+        if(point.id==='ceramics'){
+            const duration=field(stay,'想停留多久','stay',{options:[15,30,60,90].map(n=>[String(n),n+' 分鐘']),value:preferences.stay??'30'});
+            duration.addEventListener('change',()=>{preferences.stay=duration.value;});
+            const check=decorate(action(stay,'檢查可行探索',()=>{
+                remember();
+                ctx.ui.placeSheet=null;
+                ctx.ui.lens={demo:false,depart:600,arrive:780,buffer:ctx.data.profile.buffer,
+                    minimumStaySeconds:Number(duration.value)*60,preferredPlace:point.id};
+                ctx.go('core-lens');
+            },'node-text lime'),'walk');
+            check.disabled=advisory.blocks;
+            if(advisory.blocks)node('p','此地今天有公告異動，暫停檢查。',stay,'node-note');
+        }else node('p','這個地點還沒有納入行程核對，暫時無法估算可停留的時間。',stay,'node-note');
+        const stories=(data.knowledge??[]).filter(row=>row.place===point.id);
+        const history=node('section',null,body,'place-sheet-section');
+        node('h4','歷史與故事',history);
+        if(!stories.length)node('p','還沒有收錄這裡的歷史資料。',history,'node-note');
+        for(const story of stories){
+            const row=node('div',null,history,'place-story');
+            node('strong',(story.year?story.year+'・':'')+story.name,row);
+            node('p',story.summary,row);
+        }
+        const go=(route,setup)=>()=>{remember();ctx.ui.placeSheet=null;setup?.();ctx.go(route);};
+        const rows=node('div',null,body,'place-sheet-links');
+        const row=(label,sub,run)=>{
+            const button=action(rows,'',run,'node-row');
+            button.innerHTML='<span class="node-row-text"><span class="node-row-title"></span><span class="node-row-sub"></span></span>'+glyph('chevron');
+            button.querySelector('.node-row-title').textContent=label;
+            button.querySelector('.node-row-sub').textContent=sub;
+        };
+        row('留言牆','看看大家在這裡留下的話',go('local-memory',()=>{ctx.ui.memoryPlace=point.id;}));
+        row('城市時光機','這裡從前的樣子與史料',go('local-time',()=>{ctx.ui.historyPlace=point.id;ctx.ui.knowledgeId=null;}));
+        row('車窗模式','坐車經過時聽這一站的故事',go('core-window',()=>{
+            ctx.ui.guide={index:0,sim:false,reverse:false,selectedStation:selected,selectedPlace:point.id};
+        }));
+        if(point.id==='ceramics')row('地方故事','鶯歌陶瓷的故事',go('local-culture'));
+    }
+
     function selectStop(id){
         station.value=id;
         station.sync?.();
@@ -309,12 +385,21 @@ function renderPlaces(parent,ctx,data){
     }
     function draw(){
         details.replaceChildren();
+        listHead.replaceChildren();
+        notice.replaceChildren();
         const selected=stops.find(row=>row.id===station.value);
         if(!selected)return;
         ctx.ui.placeStation=selected.id;
+        const atStation=data.places.filter(point=>point.station===selected.id);
+        if(type.value&&!atStation.some(point=>point.type===type.value)&&!embedded)type.value='';
         Object.assign(preferences,{kind:type.value,walk:walk.value,free:free.checked,open:open.checked,indoor:indoor.checked,quiet:quiet.checked});
         const matches=surroundingPlaces(data,selected.id,{kind:type.value,walk:walk.value?Number(walk.value):Infinity,free:free.checked,confirmed:open.checked,indoor:indoor.checked,quiet:quiet.checked});
         const bookmarks=ctx.data.favorites.map(item=>item.place);
+        const filtered=[walk.value,free.checked,open.checked,indoor.checked,quiet.checked].filter(Boolean).length;
+        if(filterButton){
+            filterButton.classList.toggle('is-active',filtered>0);
+            filterButton.setAttribute('aria-label',filtered?'篩選（已套用 '+filtered+' 項）':'篩選');
+        }
         if(preview){
             savedTitle.hidden=true;
             summary.replaceChildren(document.createTextNode(selected.name+'・'+(type.value||'不限類型')));
@@ -328,94 +413,77 @@ function renderPlaces(parent,ctx,data){
             node('p','步行與交通請核對',copy,'node-note');
             action(preview,'探索附近 ›',openMapDetails,'map-explore-cta');
         }
-        savedTitle.textContent=bookmarks.length?'地方已收藏':'地方收藏';
-        savedCount.textContent=embedded?'收藏 '+new Set([...bookmarks,...ctx.data.stationBookmarks]).size+' 處':bookmarks.length?'已收藏 '+bookmarks.length+' 個地方':'把下次想去的地方收藏起來';
+        if(savedCount){
+            savedTitle.textContent=bookmarks.length?'地方已收藏':'地方收藏';
+            savedCount.textContent='收藏 '+new Set([...bookmarks,...ctx.data.stationBookmarks]).size+' 處';
+        }
         for(const [id,button] of stationButtons){
             button.setAttribute('aria-pressed',String(id===selected.id));
-            if(id===selected.id&&id!==trackedStation){
+            if(id===selected.id&&id!==trackedStation&&track.isConnected){
                 trackedStation=id;
                 track.scrollLeft=button.offsetLeft-track.offsetLeft-(track.clientWidth-button.clientWidth)/2;
             }
         }
 
-        const tile=node('article',null,details,'corridor-station');
-        decorate(node('div',null,tile,'corridor-symbol'),selected.kind==='rail'?'train':'bus');
-        const copy=node('div',null,tile,'corridor-station-copy');
-        node('h3',selected.id==='yingge'?'鶯歌車站':selected.name,copy);
-        node('p',selected.district+(selected.kind==='rail'?'・路廊第 '+selected.order+' 站':''),copy);
-        node('p','出口：'+(selected.exits?.join('、')??'未核對')+'，票價：未知',copy);
+        // Area and station: the district is the page context, the station line holds exits and its own bookmark.
+        const area=action(listHead,'',()=>{panel.scrollTop=0;panel.showModal();},'place-area');
+        area.innerHTML=glyph('pin')+'<span class="place-area-name"></span><span class="place-area-station"></span>';
+        area.querySelector('.place-area-name').textContent=selected.district;
+        area.querySelector('.place-area-station').textContent=(selected.id==='yingge'?'鶯歌車站':selected.name)+' ▾';
+        area.setAttribute('aria-label','目前區域 '+selected.district+'，'+selected.name+'，切換站點');
+        const stationLine=node('div',null,listHead,'place-station');
+        node('span',(selected.kind==='rail'?'路廊第 '+selected.order+' 站・':'')+'出口：'+(selected.exits?.join('、')??'未核對'),stationLine);
         const stationSaved=ctx.data.stationBookmarks.includes(selected.id);
-        action(copy,stationSaved?'取消收藏站點':'收藏站點',()=>ctx.change(d=>{
+        const saveStation=action(stationLine,stationSaved?'已收藏站點':'收藏站點',()=>{remember();ctx.undoable(d=>{
             d.stationBookmarks=stationSaved?d.stationBookmarks.filter(id=>id!==selected.id):[...d.stationBookmarks,selected.id];
-        },'車站收藏已更新'),'node-text');
-        link(copy,'站點來源',selected.source).title='座標 '+selected.lat.toFixed(5)+'、'+selected.lon.toFixed(5);
-        if(selected.kind==='bus')link(copy,'桃園公車官方查詢',data.references.bus);
-        if(selected.id==='yingge')art(tile,'yingge-station','corridor-station-art');
+        },stationSaved?'已取消收藏站點':'已收藏站點');},'node-text');
+        saveStation.setAttribute('aria-pressed',String(stationSaved));
+        link(stationLine,'站點來源',selected.source).title='座標 '+selected.lat.toFixed(5)+'、'+selected.lon.toFixed(5);
+        if(selected.kind==='bus')link(stationLine,'桃園公車官方查詢',data.references.bus);
 
-        if(!matches.length)card(details,'目前沒有已核對的符合項目','資料不足時可以查看其他站點或取消篩選。');
-        for(const point of matches){
-            const box=node('article',null,details,'corridor-place');
-            box.dataset.place=point.id;
-            const saved=bookmarks.includes(point.id);
-            const toggle=()=>ctx.change(d=>{
-                d.favorites=saved?d.favorites.filter(item=>item.place!==point.id):[...d.favorites,{id:point.id,place:point.id,status:'wish'}];
-                if(saved)for(const list of d.lists)list.items=list.items.filter(id=>id!==point.id);
-            },saved?'地方已取消收藏':'地方已收藏');
-            const intro=node('div',null,box,'corridor-place-intro'+(point.id==='ceramics'?' has-picture':''));
-            if(point.id==='ceramics')art(intro,'station-pottery','corridor-place-art');
-            const info=node('div',null,intro,'corridor-place-info');
-            const heading=node('div',null,info,'corridor-place-heading');
-            node('h3',point.name,heading);
-            const quick=decorate(action(heading,'',toggle,'corridor-bookmark'),'save');
-            quick.setAttribute('aria-label',saved?'移除此收藏':'快速收藏此地方');
-            quick.setAttribute('aria-pressed',String(saved));
-            decorate(node('p',point.type+'・'+point.setting+'・'+point.district,info,'corridor-category'),'museum');
-            node('p',point.summary,info);
-            const advisory=advisoryFor(ctx.data.announcementDrafts,{id:point.id,day:localDay()});
-            if(advisory.status!=='unknown')node('p',advisoryCopy[advisory.status],box,'core-warning');
-            const verifiedStatus=placeStatus(point.intelligence,{id:point.id});
-            if(verifiedStatus.blocks)node('p','地方資訊有異動或衝突，先暫停順訪。',box,'core-warning');
-            const facts=node('dl',null,box,'corridor-facts');
-            const crowd=crowdInformation(point.crowdEvidence);
-            const hours=(point.hours??'待確認').split(/[；，](?=假日 |每月|辦事處|假日與)/u);
-            placeFact(facts,'clock','開放時間',hours,'corridor-fact-hours');
-            if(point.id.startsWith('tour-restaurant_'))restaurantPrice(facts,point.id);
-            else placeFact(facts,'bag','門票',point.admission
-                ?[point.admission.label,...(point.admission.note?[point.admission.note]:[]),'官網核對 '+point.admission.checked]
-                :[point.price===0?'免費':'未確認']);
-            placeFact(facts,'walk','步行路線',point.walking
-                ? [point.walking.meters+' 公尺','約 '+Math.ceil(point.walking.seconds/60)+' 分']
-                : ['尚未驗證']);
-            if(point.walking)placeFact(facts,'cal','核對日期',[point.walking.checkedOn]);
-            if(point.crowdEvidence?.length)placeFact(facts,'user','人潮',[crowd.message??'有來源資料可供核對']);
-
-            if(point.id==='ceramics'){
-                const duration=field(box,'想停留多久','stay',{options:[15,30,60,90].map(n=>[String(n),n+' 分鐘']),value:preferences.stay??'30'});
-                duration.addEventListener('change',()=>{preferences.stay=duration.value;});
-                const actions=node('div',null,box,'corridor-actions');
-                const check=decorate(action(actions,'檢查可行探索',()=>{
-                    ctx.ui.lens={demo:false,depart:600,arrive:780,buffer:ctx.data.profile.buffer,
-                        minimumStaySeconds:Number(duration.value)*60,preferredPlace:point.id};
-                    ctx.go('core-lens');
-                },'node-text lime'),'walk');
-                check.disabled=advisory.blocks;
-                decorate(action(actions,saved?'取消地方收藏':'收藏地方',toggle,'node-text'),'save');
-            }else decorate(action(box,saved?'取消地方收藏':'收藏地方',toggle,'node-text'),'save');
-            const links=node('div',null,box,'corridor-links');
-            decorate(action(links,'在車窗模式閱讀',()=>{
-                ctx.ui.guide={index:0,sim:false,reverse:false,selectedStation:selected,selectedPlace:point.id};
-                ctx.go('core-window');
-            },'node-text'),'map');
-            if(point.id==='ceramics')decorate(action(links,'閱讀地方故事',()=>ctx.go('local-culture'),'node-text'),'museum');
-            action(links,'此地的歷史',()=>{ctx.ui.historyPlace=point.id;ctx.ui.knowledgeId=null;ctx.go('local-time');},'node-text');
-            action(links,'此地的留言牆',()=>{ctx.ui.memoryPlace=point.id;ctx.go('local-memory');},'node-text');
-            const source=decorate(link(box,'地方資料來源',point.source),'task');
-            source.classList.add('corridor-source');
-            node('span','↗',source).setAttribute('aria-hidden','true');
+        // Category pills scroll sideways; choosing one filters the list straight away.
+        if(!embedded){
+            const pills=node('div',null,listHead,'place-pills');
+            pills.setAttribute('role','group');pills.setAttribute('aria-label','地點類型');
+            for(const [id,label] of categoryPills(atStation,type.value)){
+                const pill=action(pills,label,()=>{type.value=id;draw();},'place-pill');
+                pill.setAttribute('aria-pressed',String(type.value===id));
+            }
+            queueMicrotask(()=>pills.querySelector('[aria-pressed=true]')?.scrollIntoView?.({block:'nearest',inline:'nearest'}));
         }
+
+        if(!matches.length){
+            const empty=node('div',null,details,'place-empty');
+            node('strong',atStation.length?'沒有符合篩選的地方':'這一站還沒有核對過的地方',empty);
+            node('p',atStation.length?'換個類型或清除篩選看看。':'可以切換其他站點。',empty);
+            if(atStation.length)action(empty,'顯示全部',()=>{type.value='';walk.value='';walk.sync?.();free.checked=false;open.checked=false;indoor.checked=false;quiet.checked=false;draw();},'place-pill');
+        }
+        for(const point of matches)PlaceCard(details,ctx,point,{art:artworkFor(point),before:remember,open:()=>openDetail(point,selected)});
+
+        const sourceLine=sourceNotice(matches.length?matches:atStation);
+        if(sourceLine){
+            node('p',sourceLine,notice);
+            const explain=action(notice,'',()=>{evidence.scrollTop=0;evidence.showModal();},'place-notice-link');
+            explain.innerHTML='<span>資料與查核說明</span>'+glyph('chevron');
+        }
+        const reopen=ctx.ui.placeSheet&&matches.find(point=>point.id===ctx.ui.placeSheet);
+        if(reopen&&!detail)openDetail(reopen,selected);
     }
     for(const control of [station,type,walk,free,open,indoor,quiet])control.addEventListener('change',draw);
+    if(ctx.ui.focusPlace){type.value='';type.sync?.();walk.value='';free.checked=false;open.checked=false;
+        for(const extra of [indoor,quiet])if(extra&&'checked' in extra)extra.checked=false;
+        // Arriving from 我的收藏 or a recommendation opens that place's detail.
+        if(data.places.some(point=>point.id===ctx.ui.focusPlace&&point.station===station.value))ctx.ui.placeSheet=ctx.ui.focusPlace;}
     draw();
+    if(ctx.ui.focusPlace){
+        const focus=ctx.ui.focusPlace;ctx.ui.focusPlace=null;
+        requestAnimationFrame(()=>details.querySelector('[data-place="'+CSS.escape(focus)+'"]')?.scrollIntoView({block:'center'}));
+    }
+    const back=ctx.ui.placesScroll;
+    if(back&&!embedded){
+        ctx.ui.placesScroll=null;
+        if(back.station===station.value)requestAnimationFrame(()=>window.scrollTo(0,back.y));
+    }
     if(ctx.ui.mapDetailsOpen)openMapDetails();
 }
 

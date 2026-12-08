@@ -1,0 +1,57 @@
+// What a place card or detail sheet may say about a place. Only values present in the checked data are shown;
+// anything missing stays 待確認 / 未確認 / 尚未驗證 and is never filled with a guess.
+
+/** Short key facts for a card: hours, price and walking, each marked confirmed or pending. */
+export function placeFacts(point){
+    const hours=point.hours?String(point.hours).split(/[；;]/u)[0].trim():null;
+    const price=point.admission?.label??(point.price===0?'免費':null);
+    const walk=point.walking?.meters>0&&point.walking?.seconds>0
+        ?'步行約 '+Math.ceil(point.walking.seconds/60)+' 分・'+formatMeters(point.walking.meters):null;
+    return [
+        {key:'hours',icon:'clock',label:'營業時間',value:hours,pending:'營業時間待確認'},
+        {key:'price',icon:'bag',label:'價位',value:price,pending:'價位未確認'},
+        {key:'walk',icon:'walk',label:'步行',value:walk,pending:'步行尚未驗證'}
+    ].map(fact=>({...fact,confirmed:Boolean(fact.value),text:fact.value??fact.pending}));
+}
+
+export function formatMeters(meters){
+    return meters>=1000?(Math.round(meters/100)/10)+' 公里':Math.round(meters)+' 公尺';
+}
+
+/** Category chip text: type・setting・district, skipping anything unknown. */
+export function placeMeta(point){
+    return [point.type,point.setting,point.district].filter(Boolean).join('・');
+}
+
+const SOURCE_NAMES={
+    'tourism-open-data':'觀光署公開資料',
+    'taipei-tourism-api':'臺北旅遊網',
+    'museum-and-osm':'館方公告與 OpenStreetMap'
+};
+export const sourceName=kind=>SOURCE_NAMES[kind]??'公開資料';
+
+/** One shared line for the list, naming every source the shown places come from. */
+export function sourceNotice(points){
+    const names=[...new Set(points.map(point=>sourceName(point.sourceKind)))];
+    if(!names.length)return '';
+    return names.join('、')+'收錄，實際開放與費用請以場館或店家公告為準。';
+}
+
+/** Category pills for one station: 全部 plus the types found there, keeping a chosen type that has no match. */
+export function categoryPills(points,selected=''){
+    const types=[...new Set(points.map(point=>point.type).filter(Boolean))];
+    if(selected&&!types.includes(selected))types.unshift(selected);
+    return [['','全部'],...types.map(type=>[type,type])];
+}
+
+/** Saving keeps an existing row as it is, so a place marked 去過 is not turned back into 想去. */
+export function savePlace(favorites,place){
+    return favorites.some(row=>row.place===place)?favorites:[...favorites,{id:place,place,status:'wish'}];
+}
+
+/** Tourism records carry the source disclaimer as their summary; that is not an introduction to the place. */
+export const SOURCE_DISCLAIMER='觀光署公開資料收錄，實際開放與費用請以場館或店家公告為準。';
+export function placeIntro(point){
+    const text=String(point.summary??'').trim();
+    return text&&text!==SOURCE_DISCLAIMER?text:null;
+}

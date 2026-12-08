@@ -9,7 +9,7 @@ import {growthTasks,verifiedVisits} from '../core/growth.js';
 import {loadPlaceData} from '../repository.js';
 import {statePanel} from '../core/state-panel.js';
 import {stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,earnedBadges,collection,newVisit,checkPosition,newId} from './domain.js';
-import {node,action,field,opts,formFor,card,photoData,sheetRow} from './ui.js';
+import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
 
 const stationOptions=stations.map(s=>[s.id,s.name]);
 const placeOptions=[['','未指定'],...places.map(s=>[s.id,s.name])];
@@ -189,12 +189,12 @@ function plot(parent,records) {
 }
 export function history(parent,ctx) {
     plot(parent,ctx.data.visits);
-    const {form,finish}=formFor(parent,'查詢紀錄',values=>{
-        ctx.ui.historyId=null;ctx.ui.historyDate=values.get('date');ctx.ui.historyStation=values.get('station');ctx.redraw();
-    });
-    field(form,'日期','date',{type:'date',value:ctx.ui.historyDate});
-    field(form,'站點','station',{options:[['','全部'],...stationOptions],value:ctx.ui.historyStation});
-    finish();
+    // Filters apply as soon as they change; no separate 查詢 button.
+    const filters=node('div',null,parent,'history-filters');
+    const station=field(filters,'站點','station',{options:[['','全部'],...stationOptions],value:ctx.ui.historyStation});
+    const date=field(filters,'日期（選填）','date',{type:'date',value:ctx.ui.historyDate});
+    const apply=()=>{ctx.ui.historyId=null;ctx.ui.historyDate=date.value;ctx.ui.historyStation=station.value;ctx.redraw();};
+    station.addEventListener('change',apply);date.addEventListener('change',apply);
     const rows=ctx.data.visits.filter(v=>(!ctx.ui.historyId||v.id===ctx.ui.historyId)&&(!ctx.ui.historyDate||v.date===ctx.ui.historyDate)&&(!ctx.ui.historyStation||v.station===ctx.ui.historyStation));
     if(!rows.length)statePanel(parent,{type:'empty_history',actions:[{label:'開始探索',run:()=>ctx.go('explore')}]});
     const timeline=node('ol',null,parent,'node-history');
@@ -245,7 +245,7 @@ export function tasks(parent,ctx) {
         }
     }).catch(()=>{});
     ctx.badgeCollection?.(parent,'tasks');
-    const {form,finish}=formFor(parent,'儲存探索紀錄',values=>{
+    const {form,finish}=formFor(sheetRow(parent,'手動補記一筆探索',{subtitle:'展覽、散步或街區'}),'儲存探索紀錄',values=>{
         const kind=values.get('kind'),station=values.get('station');
         const place=values.get('place');
         if(kind==='walk'&&(place!=='yingge-walk'||station!=='yingge'))throw new Error('請選擇鶯歌站與指定散步路線');
@@ -258,60 +258,13 @@ export function tasks(parent,ctx) {
     finish();
     const months=[...new Set(ctx.data.visits.map(v=>v.date.slice(0,7)))].reverse();
     if(months.length) {
-        const {form,finish}=formFor(parent,'查詢任務歷史',values=>{ctx.ui.taskMonth=values.get('month');ctx.redraw();});
-        field(form,'任務月份','month',{options:opts(months),value:ctx.ui.taskMonth??months[0]});finish();
+        const month=field(parent,'任務歷史','month',{options:opts(months),value:ctx.ui.taskMonth??months[0]});
+        ctx.ui.taskMonth??=months[0];
+        month.addEventListener('change',()=>{ctx.ui.taskMonth=month.value;ctx.redraw();});
         if(ctx.ui.taskMonth) {
             const completed=taskProgress(ctx.data.visits.filter(r=>r.date.slice(0,7)<=ctx.ui.taskMonth),ctx.ui.taskMonth).filter(r=>r.complete);
             card(parent,ctx.ui.taskMonth+' · 完成紀錄',completed.map(t=>t.reward).join('、')||'本月尚無已完成任務。');
         }
-    }
-}
-export function favorites(parent,ctx){
-    const mount=node('section',null,parent);
-    const loading=node('p','正在讀取地方名稱…',mount,'node-note');
-    const render=catalog=>{
-        if(!mount.isConnected)return;
-        loading.remove();
-        renderFavorites(mount,ctx,catalog);
-    };
-    loadPlaceData().then(data=>render(data.places)).catch(()=>render([]));
-}
-function renderFavorites(parent,ctx,catalog) {
-    const known=[...places,...catalog.filter(row=>!places.some(place=>place.id===row.id))];
-    const placeName=id=>known.find(place=>place.id===id)?.name??id;
-    const rows=[...known,...ctx.data.favorites.filter(item=>!known.some(p=>p.id===item.place))
-        .map(item=>({id:item.place,name:item.place,type:'地方'}))];
-    if(!ctx.data.favorites.length)statePanel(parent,{type:'empty_favorites',actions:[{label:'瀏覽探索地點',run:()=>ctx.go('explore')}]});
-    const savedSection=node('section',null,parent,'favorites-saved');
-    const more=sheetRow(parent,'瀏覽其他地方',{className:'favorites-discover'});
-    for(const p of rows){
-        const item=ctx.data.favorites.find(v=>v.place===p.id);
-        const tile=card(item?savedSection:more,p.name,p.type+' · '+(item?(item.status==='wish'?'想去':'已去過（手動）'):'未收藏'),'purple');
-        for(const [status,caption] of [['wish','想去'],['visited','標記已去過']]) action(tile,caption,()=>ctx.change(d=>{
-            d.favorites=d.favorites.filter(f=>f.place!==p.id).concat({id:p.id,place:p.id,status});
-        },'收藏已更新'));
-        if(item)action(tile,'取消收藏',()=>ctx.change(d=>{d.favorites=d.favorites.filter(f=>f.place!==p.id);d.lists.forEach(l=>{l.items=l.items.filter(id=>id!==p.id);});},'已取消收藏'),'node-text');
-    }
-    const {form,finish}=formFor(parent,'新增收藏清單',v=>ctx.change(d=>{
-        d.lists.push({id:newId(),name:v.get('list').trim(),items:v.getAll('place')});
-    },'清單已建立'));
-    parent.append(more);
-    field(form,'清單名稱','list',{required:true,max:60});
-    for(const saved of ctx.data.favorites) {
-        const choose=field(form,placeName(saved.place),'place',{type:'checkbox',value:true});
-        choose.value=saved.place;
-    }
-    finish();
-    for(const list of ctx.data.lists){
-        const tile=card(parent,list.name,list.items.map(placeName).join('、')||'尚無收錄景點','lime');
-        for(const saved of ctx.data.favorites) {
-            const includes=list.items.includes(saved.place);
-            action(tile,(includes?'移除 ':'加入 ')+placeName(saved.place),()=>ctx.change(d=>{
-                const target=d.lists.find(l=>l.id===list.id);
-                target.items=includes?target.items.filter(id=>id!==saved.place):[...target.items,saved.place];
-            },'清單已更新'),'node-text');
-        }
-        action(tile,'刪除清單',()=>ctx.remove(d=>{d.lists=d.lists.filter(x=>x.id!==list.id);},'清單已刪除'),'node-text');
     }
 }
 export function journal(parent,ctx) {
@@ -323,7 +276,7 @@ export function journal(parent,ctx) {
     node('h3','我的繪本',parent);
     const comparison=ctx.ui.historyPair;
     const included=(ctx.data.profile.bookPages??[]).map(id=>ctx.data.entries.find(row=>row.id===id)).filter(Boolean);
-    if(!included.length)card(parent,'繪本還是空的','繪本由日誌頁組成。在下方寫第一篇日誌，保留「同時加入繪本」的勾選，就會出現在這裡。','cream');
+    if(!included.length)card(parent,'繪本還是空的','按「寫一篇日誌」寫下第一頁，預設會放進繪本。','cream');
     if(included.length){
         const preview=card(parent,'繪本預覽',included.length+' 頁','cream');
         const index=Math.min(ctx.ui.bookIndex??0,included.length-1),entry=included[index];
@@ -344,7 +297,9 @@ export function journal(parent,ctx) {
             },'已調整繪本順序'),'node-text');
         }
     }
-    const {form,finish}=formFor(parent,old?'更新日誌':'新增日誌',async values=>{
+    const compose=sheetRow(parent,old?'編輯這篇日誌':'寫一篇日誌',{className:'journal-compose',subtitle:old?old.date:'放一張照片、寫幾句，選個站就好',key:'journal-compose'});
+    if(old||comparison)openSheet(compose);
+    const {form,finish}=formFor(compose,old?'更新日誌':'儲存日誌',async values=>{
         const photo=await photoData(values.get('photo'));
         const value={id:old?.id??newId(),date:values.get('date'),station:values.get('station'),place:values.get('place'),
             type:values.get('type'),text:values.get('text').trim(),photo:photo??(values.has('deletePhoto')?'':old?.photo??'')};
@@ -366,6 +321,7 @@ export function journal(parent,ctx) {
         if(!value.text&&!value.photo&&!historySources)throw new Error('請輸入心得或加入照片');
         if(value.place && journalPlaces.find(row=>row.id===value.place)?.station!==value.station)throw new Error('景點與站點不一致');
         const intoBook=values.has('addToBook')||Boolean(comparison&&historySources);
+        compose.sheet.close();
         ctx.ui.focusEntry=value.id;
         ctx.change(d=>{
             d.entries=d.entries.filter(x=>x.id!==value.id).concat(value);
@@ -375,24 +331,32 @@ export function journal(parent,ctx) {
         },intoBook?'日誌已儲存，也加入繪本':'日誌已儲存');
 
     });
-    field(form,'探索日期','date',{type:'date',value:old?.date??localDay(),required:true});
-    field(form,'站點','station',{options:stationOptions,value:old?.station??comparison?.station??'yingge'});
-    const journalPlace=field(form,'景點','place',{options:placeOptions,value:old?.place??''});
+    field(form,'旅程照片','photo',{type:'file'});
+    field(form,'心得','text',{type:'textarea',value:old?.text??'',max:3000});
+    const journalStation=field(form,'站點','station',{options:stationOptions,value:old?.station??comparison?.station??'yingge'});
+    const journalPlace=field(form,'景點','place',{options:[['','未指定']],value:''});
+    // Only places at the chosen station are offered, so the list stays short and never mismatches.
+    const fillPlaces=keep=>{
+        const value=keep??journalPlace.value;
+        const rows=journalPlaces.filter(row=>row.station===journalStation.value);
+        journalPlace.replaceChildren(new Option('未指定',''),...rows.map(row=>new Option(row.name,row.id)));
+        journalPlace.value=rows.some(row=>row.id===value)?value:'';
+    };
+    fillPlaces(old?.place??comparison?.place??'');
+    journalStation.addEventListener('change',()=>fillPlaces());
     loadPlaceData().then(catalog=>{
         journalPlaces=[...places,...catalog.places.filter(row=>!places.some(place=>place.id===row.id))];
-        const value=journalPlace.value||old?.place||comparison?.place||'';
-        journalPlace.replaceChildren(new Option('未指定',''),...journalPlaces.map(row=>new Option(row.name,row.id)));
-        journalPlace.value=value;
+        fillPlaces(journalPlace.value||old?.place||comparison?.place||'');
     }).catch(()=>{});
-    field(form,'來源旅程','journey',{options:[['','未連結'],...journeys.map(row=>[row.id,verified.find(visit=>row.visitIds.includes(visit.id))?.date+' · '+(stationById(row.stationId)?.name??row.destination)])],value:old?.journeyId??''});
-    field(form,'旅伴','role',{options:Object.entries(roleNames),value:old?.role??ctx.data.profile.role});
-    field(form,'心情','mood',{max:40,value:old?.mood??''});
-    field(form,'主題','theme',{max:40,value:old?.theme??''});
-    field(form,'景點類別','type',{options:opts(types),value:old?.type??'車站'});
-    field(form,'心得','text',{type:'textarea',value:old?.text??'',max:3000});
-    field(form,'旅程照片','photo',{type:'file'});
-    if(old?.photo)field(form,'移除既有照片','deletePhoto',{type:'checkbox',value:false});
     field(form,'同時加入繪本','addToBook',{type:'checkbox',value:old?(ctx.data.profile.bookPages??[]).includes(old.id):true});
+    const extra=moreFields(form,'更多細節（日期、心情、旅伴…）');
+    field(extra,'探索日期','date',{type:'date',value:old?.date??localDay(),required:true});
+    field(extra,'心情','mood',{max:40,value:old?.mood??''});
+    field(extra,'主題','theme',{max:40,value:old?.theme??''});
+    field(extra,'旅伴','role',{options:Object.entries(roleNames),value:old?.role??ctx.data.profile.role});
+    field(extra,'景點類別','type',{options:opts(types),value:old?.type??'車站'});
+    field(extra,'來源旅程','journey',{options:[['','未連結'],...journeys.map(row=>[row.id,verified.find(visit=>row.visitIds.includes(visit.id))?.date+' · '+(stationById(row.stationId)?.name??row.destination)])],value:old?.journeyId??''});
+    if(old?.photo)field(extra,'移除既有照片','deletePhoto',{type:'checkbox',value:false});
     finish();
     const filterActive=Object.values(ctx.ui.journalFilter??{}).some(Boolean);
     const filterBox=sheetRow(parent,'篩選日誌',{className:'node-filter-box',subtitle:filterActive?'已套用篩選':'依日期、站點、類別或旅伴查詢'});
@@ -407,7 +371,7 @@ export function journal(parent,ctx) {
     field(filters,'查詢主題','theme',{max:40,value:filter.theme});
     apply();
     const records=ctx.data.entries.filter(e=>Object.keys(filter).every(key=>!filter[key]||e[key]===filter[key]));
-    if(!records.length)card(parent,'還沒有符合的日誌','把旅途中的小發現留在這裡');
+    if(!records.length&&ctx.data.entries.length)card(parent,'還沒有符合的日誌','換個篩選條件看看。');
     for(const entry of [...records].sort((a,b)=>b.date.localeCompare(a.date))){
         const tile=card(parent,`${entry.date} · ${stationById(entry.station).name}`,entry.type+(entry.place?' · '+(placeById(entry.place)?.name??entry.place):''),'purple');
         if(ctx.ui.focusEntry===entry.id){

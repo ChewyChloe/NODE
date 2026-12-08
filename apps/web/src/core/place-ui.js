@@ -1,0 +1,205 @@
+// Shared place pieces used by 附近探索, the map sheet, 我的收藏 and recommendations:
+// PlaceThumbnail, BookmarkButton, VerificationBadge, PlaceCard and PlaceDetailSheet.
+// The snackbar itself lives in the session toast (ctx.undoable shows 復原); raiseSnackbar keeps it above open sheets.
+import {node,action,sheetHandle} from '../local/ui.js';
+import {icon} from '../icons.js';
+import {canUseArtwork} from './location-assets.js';
+import {nodeApi} from './api.js';
+import {unsave} from '../local/favorites-data.js';
+import {placeFacts,placeIntro,placeMeta,savePlace,sourceName,SOURCE_DISCLAIMER} from './place-facts.js';
+
+const PATHS={
+    back:'M15 5l-7 7 7 7',plus:'M12 5v14M5 12h14',sliders:'M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6',
+    grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',list:'M4 6h16M4 12h16M4 18h16',
+    bookmark:'M6 3h12v18l-6-4-6 4z',more:'M12 5h.01M12 12h.01M12 19h.01',folder:'M3 6h6l2 2h10v11H3z',
+    check:'M5 12l5 5 9-10',close:'M6 6l12 12M18 6 6 18',chevron:'m9 5 7 7-7 7',pin:'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'
+};
+export const glyph=(name,filled=false)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${filled?' class="is-filled"':''}><path d="${PATHS[name]}"/></svg>`;
+export function iconButton(parent,name,label,fn,cls){
+    const button=action(parent,'',fn,cls);
+    button.innerHTML=glyph(name);button.setAttribute('aria-label',label);
+    return button;
+}
+
+// Approved scene illustrations by place type. They are illustrations, never shown as photos of the place.
+const SCENE_BY_TYPE=[
+    [['地方工藝'],'pottery_workshop_v1'],
+    [['展覽','博物館','美術館','文化市場'],'historic_street_v2'],
+    [['古蹟','文化資產','地方文化','街區','書店街'],'historic_street_v1'],
+    [['鐵道文化','車站'],'station_exterior_v2'],
+    [['公園','公共空間','校園','圖書館'],'urban_park_v2'],
+    [['步道','散步'],'mountain_trail_v1'],
+    [['咖啡廳','甜品','特色餐飲'],'cafe_exterior_v2'],
+    [['市集','地方商家'],'local_market_v1']
+];
+const SCENE_BY_PLACE={ceramics:'pottery_workshop_v1','yingge-walk':'urban_park_v2'};
+let sceneManifest=null;
+export function loadScenes(){
+    sceneManifest??=fetch(new URL('assets/scenes/manifest.json',document.baseURI)).then(r=>r.ok?r.json():{assets:[]}).catch(()=>({assets:[]}));
+    return sceneManifest;
+}
+export function artworkResolver(manifest){
+    const approved=new Map((manifest?.assets??[]).filter(asset=>canUseArtwork(asset)).map(asset=>[asset.id,asset]));
+    return row=>{
+        const id=SCENE_BY_PLACE[row.id]??SCENE_BY_TYPE.find(([types])=>types.includes(row.type))?.[1]??'urban_street_v1';
+        const asset=approved.get(id)??approved.get('urban_street_v1');
+        return asset?{src:'assets/scenes/'+asset.src,name:asset.name,kind:'illustration'}:null;
+    };
+}
+
+/** Picture for a place. AI scene art always carries a visible 情境插畫 tag so it is never read as a photo. */
+export function PlaceThumbnail(host,art,{tag='情境插畫',cls=''}={}){
+    const figure=node('span',null,host,('place-thumb '+cls).trim());
+    if(!art){figure.classList.add('is-empty');figure.innerHTML=glyph('pin');return figure;}
+    const img=node('img',null,figure);img.src=art.src;img.alt='';img.loading='lazy';img.decoding='async';
+    if(art.kind!=='photo')node('small',tag,figure,'place-art-tag');
+    return figure;
+}
+
+export const isSaved=(data,id)=>data.favorites.some(row=>row.place===id);
+
+/** Outline when not saved, filled when saved. Both directions go through ctx.undoable, so the snackbar offers 復原. */
+export function BookmarkButton(host,ctx,place,{before,cls=''}={}){
+    const saved=isSaved(ctx.data,place.id);
+    const button=action(host,'',()=>{
+        before?.();
+        const run=ctx.undoable??ctx.remove;
+        run(d=>{if(saved)unsave(d,place.id);else d.favorites=savePlace(d.favorites,place.id);},saved?'已取消收藏':'已加入收藏');
+    },('place-bookmark '+cls).trim());
+    button.innerHTML=glyph('bookmark',saved);
+    button.setAttribute('aria-pressed',String(saved));
+    button.setAttribute('aria-label',(saved?'取消收藏 ':'收藏 ')+place.name);
+    return button;
+}
+
+/** A fact row: confirmed values in ink, unverified ones at low weight with their 待確認 wording. */
+export function VerificationBadge(host,fact,tag='li'){
+    const row=node(tag,null,host,'place-fact'+(fact.confirmed?'':' is-pending'));
+    row.insertAdjacentHTML('afterbegin',icon(fact.icon));
+    node('span',fact.text,row);
+    if(fact.confirmed)row.setAttribute('aria-label',fact.label+'：'+fact.text);
+    return row;
+}
+
+/** Horizontal card: picture, name, bookmark, category chip, up to three key facts and 查看詳情. */
+export function PlaceCard(host,ctx,point,{art,open,before}){
+    const card=node('article',null,host,'place-card');
+    card.dataset.place=point.id;
+    PlaceThumbnail(card,art);
+    const body=node('div',null,card,'place-card-body');
+    const head=node('div',null,body,'place-card-head');
+    node('h3',point.name,head,'place-card-name');
+    BookmarkButton(head,ctx,point,{before});
+    const meta=placeMeta(point);
+    if(meta)node('p',meta,body,'place-chip');
+    const facts=node('ul',null,body,'place-facts');
+    for(const fact of placeFacts(point))VerificationBadge(facts,fact);
+    const more=action(body,'',open,'place-card-more');
+    more.innerHTML='<span>查看詳情</span>'+glyph('chevron');
+    more.setAttribute('aria-label','查看「'+point.name+'」詳情');
+    // The picture and name open the same detail; only the button is in the tab order.
+    card.addEventListener('click',event=>{if(!event.target.closest('button,a'))open();});
+    return card;
+}
+
+/** Price from the place API; Google is credited only when Google sent the value. */
+export function restaurantPrice(host,id){
+    const value=node('span','讀取中',host);
+    nodeApi('/api/places/price?id='+encodeURIComponent(id),{signal:AbortSignal.timeout(6000)})
+        .then(response=>response.ok?response.json():null).catch(()=>null).then(body=>{
+            if(!value.isConnected)return;
+            value.replaceChildren();
+            if(!body?.available||!body.found||(body.level===null&&!body.range)){value.textContent='價位未確認';value.closest('.place-detail-fact')?.classList.add('is-pending');return;}
+            if(body.level!==null)node('span',body.level===0?'免費':'$'.repeat(body.level),value,'price-level');
+            if(body.range)node('span',' 每人 NT$'+body.range.from+(body.range.to?'–'+body.range.to:'+'),value);
+            const credit=node('a','資料來自 Google 地圖',value,'node-text');
+            credit.href=body.maps??'https://maps.google.com/';credit.target='_blank';credit.rel='noopener noreferrer';
+        });
+}
+
+/** Keeps the snackbar on top when a modal sheet opens after it. */
+export function raiseSnackbar(){
+    const toast=document.getElementById('node-toast');
+    if(!toast||toast.hidden)return;
+    // Outside an open modal everything is inert, so the snackbar moves into the sheet to keep 復原 tappable.
+    const sheet=[...document.querySelectorAll('dialog[open]')].at(-1);
+    if(sheet&&toast.parentElement!==sheet){
+        if(toast.popover&&toast.matches(':popover-open'))toast.hidePopover();
+        sheet.append(toast);
+    }
+    if(toast.popover){if(toast.matches(':popover-open'))toast.hidePopover();toast.showPopover();}
+}
+
+function factBlock(host,iconName,label,lines,pending){
+    const block=node('div',null,host,'place-detail-fact'+(pending?' is-pending':''));
+    block.insertAdjacentHTML('afterbegin',icon(iconName));
+    const text=node('div',null,block);
+    node('dt',label,text);
+    const value=node('dd',null,text);
+    for(const line of lines)node('span',line,value);
+    return value;
+}
+
+/**
+ * Bottom sheet with everything about one place. It reopens after a redraw while ctx.ui.placeSheet names the place.
+ * `sections(body)` adds page-specific parts (stay planning, links) between the facts and the source.
+ */
+export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=[]}={}){
+    const dialog=node('dialog',null,parent,'corridor-sheet place-sheet');
+    dialog.id='place-sheet-'+point.id.replace(/[^a-z0-9_-]/gi,'');
+    sheetHandle(dialog);
+    const head=node('div',null,dialog,'corridor-sheet-head place-sheet-head');
+    const title=node('h3',point.name,head);title.id=dialog.id+'-title';
+    dialog.setAttribute('aria-labelledby',title.id);
+    BookmarkButton(head,ctx,point,{before});
+    action(head,'關閉',()=>dialog.close(),'node-text').autofocus=true;
+    const body=node('div',null,dialog,'place-sheet-body');
+    if(art){
+        const hero=PlaceThumbnail(body,art,{cls:'place-sheet-art'});
+        hero.title='AI 生成的情境插畫，不是此地照片';
+    }
+    // Closures and conflicts come before anything else in the sheet.
+    for(const warning of warnings)node('p',warning,body,'core-warning');
+    const meta=placeMeta(point);
+    if(meta)node('p',meta,body,'place-chip');
+    const intro=placeIntro(point);
+    node('p',intro??'這裡還沒有地方介紹，可以先看下方的營業與交通資訊。',body,intro?'place-sheet-intro':'node-note');
+    if(point.approach)node('p',point.approach,body,'node-note');
+
+    const facts=node('dl',null,body,'place-detail-facts');
+    const hours=point.hours?String(point.hours).split(/[；，](?=假日 |每月|辦事處|假日與)/u):null;
+    factBlock(facts,'clock','營業時間',hours??['營業時間待確認'],!hours);
+    if(point.id.startsWith('tour-restaurant_'))restaurantPrice(factBlock(facts,'bag','門票與價位',[]),point.id);
+    else{
+        const lines=point.admission?[point.admission.label,...(point.admission.note?[point.admission.note]:[]),'官網核對 '+point.admission.checked]
+            :point.price===0?['免費']:null;
+        factBlock(facts,'bag','門票與價位',lines??['價位未確認'],!lines);
+    }
+    const walk=point.walking;
+    factBlock(facts,'walk','步行距離與時間',walk?[walk.meters+' 公尺・約 '+Math.ceil(walk.seconds/60)+' 分','路線核對 '+walk.checkedOn]:['步行尚未驗證'],!walk);
+    sections?.(body,dialog);
+
+    const source=node('section',null,body,'place-sheet-source');
+    node('h4','資料來源',source);
+    node('p',sourceName(point.sourceKind)+(point.checkedOn?'・最後查核 '+point.checkedOn:'')+(point.sourceUpdated?'・來源更新 '+point.sourceUpdated.slice(0,10):''),source);
+    if(point.summary===SOURCE_DISCLAIMER)node('p',SOURCE_DISCLAIMER,source,'node-note');
+    if(point.license)node('p',point.license,source,'node-note');
+    if(art)node('p','圖片為 AI 情境插畫，不代表現場樣貌。',source,'node-note');
+    if(point.source){
+        const link=node('a','查看原始資料 ↗',source,'node-text');
+        link.href=point.source;link.target='_blank';link.rel='noopener noreferrer';
+    }
+
+    dialog.addEventListener('close',()=>{if(ctx.ui.placeSheet===point.id)ctx.ui.placeSheet=null;});
+    dialog.addEventListener('click',event=>{
+        const box=dialog.getBoundingClientRect();
+        if(event.target===dialog&&event.clientY<box.top)dialog.close();
+    });
+    const open=()=>{
+        ctx.ui.placeSheet=point.id;
+        if(!dialog.open){dialog.showModal();dialog.scrollTop=0;}
+        raiseSnackbar();
+    };
+    if(ctx.ui.placeSheet===point.id)queueMicrotask(()=>{if(dialog.isConnected&&!dialog.open){dialog.showModal();raiseSnackbar();}});
+    return {dialog,open,body};
+}

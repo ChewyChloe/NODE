@@ -1,5 +1,5 @@
 // Bump the cache version when changing the precached application shell.
-const VERSION="node-shell-20261208-50";
+const VERSION="node-shell-20261208-54";
 const SHELL=[
   "index.html",
   "manifest.webmanifest",
@@ -129,11 +129,24 @@ const SHELL=[
   "src/share/stickers.js",
   "src/share/cutout.js",
   "src/share/story-editor.js",
+  "src/share/studio-state.js",
   "assets/share/explorer/layout.json",
   "assets/share/explorer/background.webp",
   "src/local/sources.js",
   "src/local/store.js",
   "src/local/ui.js",
+  "src/local/favorites-view.js","src/core/place-ui.js","src/core/place-facts.js",
+  "src/local/favorites-data.js",
+  "assets/scenes/manifest.json",
+  "assets/scenes/assets/culture/pottery_workshop_v1.png",
+  "assets/scenes/assets/culture/historic_street_v1.png",
+  "assets/scenes/assets/culture/historic_street_v2.png",
+  "assets/scenes/assets/railway/station_exterior_v2.png",
+  "assets/scenes/assets/nature/urban_park_v2.png",
+  "assets/scenes/assets/nature/mountain_trail_v1.png",
+  "assets/scenes/assets/lifestyle/cafe_exterior_v2.png",
+  "assets/scenes/assets/lifestyle/local_market_v1.png",
+  "assets/scenes/assets/urban/urban_street_v1.png",
   "src/map.js",
   "src/model.js",
   "src/passport.js",

@@ -75,7 +75,7 @@
 .corridor-symbol {font-size:1.7rem;align-self:start}
 .corridor-saved-art,.corridor-station-art {width:100%;max-height:110px;object-fit:contain;justify-self:end}
 .corridor-filters,.corridor-place,.corridor-routes {background:var(--corridor-purple);padding:.7rem}
-.corridor-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:.56rem 0 .3rem}
+.corridor-fields {display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;margin:.56rem 0 .3rem}
 .corridor-filters .node-field {font-size:clamp(.69rem,2.9cqw,.86rem)}
 .corridor-filters .node-field select {font-size:clamp(.74rem,3cqw,1rem);padding-inline:.45rem 1.35rem}
 .corridor-filters .node-field:has(select)::after {right:.55rem}
@@ -153,7 +153,7 @@
 .corridor-sheet .node-note:empty {display:none}
 @media (max-width:340px) {
     .corridor-page {padding-inline:.6rem}
-    .corridor-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .corridor-fields {grid-template-columns:minmax(0,1fr)}
     .corridor-fields .node-field:first-child {grid-column:1/-1}
 }
 .corridor-page .node-notice {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0}
@@ -531,3 +531,19 @@ html:not([data-native-app]) #app > header {margin-block-start:env(safe-area-inse
 .corridor-fact-price dd { display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem; }
 .corridor-fact-price .price-level { font-weight:900; }
 .corridor-fact-price a.node-text { min-height:44px;padding:0 .2rem;background:none;font-size:.8rem; }
+
+/* Choice pills: replace drop-down menus everywhere (see choiceField in local/ui.js). */
+.node-choice {min-width:0;border:0;padding:0;margin:0 0 12px}
+.node-choice > legend {padding:0;margin-bottom:6px;font-weight:750;color:#484565}
+.node-choice-select {display:none}
+.node-choice-options {display:flex;flex-wrap:wrap;gap:6px}
+.node-choice-options.is-scroll {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px 4px;scroll-snap-type:x proximity}
+.node-choice-options.is-scroll::-webkit-scrollbar {display:none}
+.node-choice-option {flex:none;min-height:44px;padding:6px 14px;border:0;border-radius:999px;background:#eee7f8;color:#3d405b;font:inherit;font-weight:700;cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.node-choice-option[aria-pressed="true"] {background:#151739;color:#fff}
+.node-choice-option:disabled {opacity:.45;cursor:not-allowed}
+.node-choice-option:focus-visible {outline:3px solid #FF8600;outline-offset:2px}
+.mobile-pill-options.is-scroll {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.mobile-pill-options.is-scroll .mobile-pill-option {flex:none;white-space:nowrap}
+.node-more {display:block;width:100%;min-height:48px;margin:.4rem 0 .8rem;border:2px dashed #d9d4ec;border-radius:16px;background:transparent;color:#151739;font:inherit;font-weight:800;cursor:pointer}
+.node-choice.node-field::after,.node-field.node-choice:has(select)::after {display:none !important}

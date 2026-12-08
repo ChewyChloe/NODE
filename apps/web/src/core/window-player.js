@@ -10,7 +10,7 @@ import {journeyReminders} from '../planning/guardian.js';
 import {attachWindowScene} from './window-scene.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
 import {stations,newId} from '../local/domain.js';
-import {node,action,sheetRow} from '../local/ui.js';
+import {node,action,sheetRow,choiceField} from '../local/ui.js';
 import {icon} from '../icons.js';
 
 const LENGTHS=[[30,'30 秒'],[60,'60 秒'],[90,'90 秒']];
@@ -203,11 +203,8 @@ function mount(root,ctx,state,data){
         return button;
     }
     function chooser(parent,label,name,value,onChange){
-        const wrap=node('label',null,parent,'node-field');
-        node('span',label,wrap);
-        const select=node('select',null,wrap);select.name=name;
-        for(const station of rail){const option=node('option',station.name,select);option.value=station.id;}
-        select.value=value;select.addEventListener('change',()=>onChange(select.value));
+        const select=choiceField(parent,label,name,rail.map(station=>[station.id,station.name]),value);
+        select.addEventListener('change',()=>onChange(select.value));
         return select;
     }
     function lengthPicker(parent){
