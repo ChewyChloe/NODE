@@ -73,7 +73,7 @@ export function explorationStyle(data,period='month',today=localDay()){
 }
 
 /** Shown before the first verified station. It is a preview only: export stays off. */
-export const notStarted={id:'none',title:'準備出發',tags:['#尚未出發','#第一站待解鎖','#節點'],
+export const notStarted={id:'none',title:'探索未知的勇者',tags:['#尚未出發','#第一站待解鎖','#節點'],
     description:'嘩啦啦，\n準備探索新世界嗎！',rule:'尚未有定位確認的站點',unit:''};
 
 export function storyValues(data,{period='month',styleId=null,today=localDay()}={}){
