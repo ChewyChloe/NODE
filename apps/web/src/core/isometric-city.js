@@ -1,5 +1,6 @@
 import {cityArt} from './city-art.js';
 import {action,node} from '../local/ui.js';
+import {icon} from '../icons.js';
 
 export function project(x,y){return {x:(x-y)*32,y:(x+y)*16};}
 export function unproject(x,y){return {x:x/64+y/32,y:y/32-x/64};}
@@ -302,7 +303,7 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
         ['放大',()=>{state.zoom=Math.min(2,state.zoom+.2);},'+'],
         ['縮小',()=>{state.zoom=Math.max(.6,state.zoom-.2);},'−'],
         ['回到中央',()=>{Object.assign(state,{x:0,y:0,zoom:initialZoom});}],
-        ['切換日／夜',()=>{state.night=!state.night;},()=>state.night?'☾':'☀︎'],
+        ['切換日／夜',()=>{state.night=!state.night;},()=>icon(state.night?'moon':'sun')],
         // Developer tools stay out of the product unless the page is opened with ?debug=1.
         ...(new URLSearchParams(location.search).has('debug')?[
         ['Ground Anchor 與佔地格線',()=>{state.debug=!state.debug;}],
@@ -313,16 +314,17 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
         }]]:[])
     ]){
         const label=()=>typeof glyph==='function'?glyph():glyph??title;
-        const control=action(controls,label(),()=>{
+        const control=action(controls,'',()=>{
             change();
             if(typeof glyph==='function'){
-                control.textContent=label();
+                control.innerHTML=label();
                 control.setAttribute('aria-pressed',String(state.night));
             }
             draw();
             if(title==='放大'||title==='縮小'||title==='回到中央')status.textContent='縮放 '+Math.round(state.zoom*100)+'%';
             else if(title==='切換日／夜')status.textContent=state.night?'已切換為夜晚':'已切換為白天';
         },glyph?'node-text iso-icon-control':'node-text');
+        if(typeof glyph==='function')control.innerHTML=label();else control.textContent=label();
         if(glyph){
             control.setAttribute('aria-label',title);
             if(typeof glyph==='function')control.setAttribute('aria-pressed',String(Boolean(state.night)));

@@ -11,6 +11,7 @@ import {attachWindowScene} from './window-scene.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
 import {stations,newId} from '../local/domain.js';
 import {node,action} from '../local/ui.js';
+import {icon} from '../icons.js';
 
 const LENGTHS=[[30,'30 秒'],[60,'60 秒'],[90,'90 秒']];
 const VOICE_KEY='node.voice';
@@ -197,6 +198,13 @@ function mount(root,ctx,state,data){
         node('summary',title,box);
         return box;
     }
+    /** A button drawn with an icon; the visible label (if any) sits beside it. */
+    function iconButton(parent,name,label,run,className,{hidden=false}={}){
+        const button=action(parent,'',run,className);
+        button.innerHTML=icon(name)+(hidden?'':'<span>'+label+'</span>');
+        if(hidden)button.setAttribute('aria-label',label);
+        return button;
+    }
     function chooser(parent,label,name,value,onChange){
         const wrap=node('label',null,parent,'node-field');
         node('span',label,wrap);
@@ -234,7 +242,7 @@ function mount(root,ctx,state,data){
         node('p','選好上車站和下車站，每經過一站就播放一段有來源的地方故事。',root,'node-note');
         const pair=node('div',null,root,'ride-pair');
         chooser(pair,'上車站','rideFrom',state.from,value=>{state.from=value;draw();});
-        action(pair,'⇅',()=>{[state.from,state.to]=[state.to,state.from];draw();},'ride-swap').setAttribute('aria-label','起訖對調');
+        iconButton(pair,'swap','起訖對調',()=>{[state.from,state.to]=[state.to,state.from];draw();},'ride-swap',{hidden:true});
         chooser(pair,'下車站','rideTo',state.to,value=>{state.to=value;draw();});
         const count=rideRoute(rail,state.from,state.to).length;
         node('p',count?'共 '+count+' 站・'+nameOf(state.from)+' → '+nameOf(state.to):'上車站和下車站不能相同。',root,count?'node-note':'node-error');
@@ -270,20 +278,20 @@ function mount(root,ctx,state,data){
         drawProgress();
 
         const controls=node('div',null,root,'ride-controls');
-        const previous=action(controls,'⏮',()=>moveTo(state.index-1),'ride-button');
-        previous.setAttribute('aria-label','上一站');previous.disabled=state.index===0;
+        const previous=iconButton(controls,'previous','上一站',()=>moveTo(state.index-1),'ride-button',{hidden:true});
+        previous.disabled=state.index===0;
         const speaking=speech.utterance&&!speech.paused;
-        const toggle=action(controls,speaking?'⏸':'▶',()=>speaking?pause():resume(),'ride-button ride-play');
-        toggle.setAttribute('aria-label',speaking?'暫停':'播放本站故事');toggle.disabled=state.quiet||!current;
-        const skip=action(controls,'⏭',()=>moveTo(state.index+1),'ride-button');
-        skip.setAttribute('aria-label','下一站');skip.disabled=!next;
+        const toggle=iconButton(controls,speaking?'pause':'play',speaking?'暫停':'播放本站故事',()=>speaking?pause():resume(),'ride-button ride-play',{hidden:true});
+        toggle.disabled=state.quiet||!current;
+        const skip=iconButton(controls,'next','下一站',()=>moveTo(state.index+1),'ride-button',{hidden:true});
+        skip.disabled=!next;
 
         const tools=node('div',null,root,'ride-tools');
-        const quiet=action(tools,state.quiet?'🔇 安靜中':'🔈 安靜',()=>{state.quiet=!state.quiet;if(state.quiet)silence();state.note=state.quiet?'已切換安靜模式：不出聲，只顯示文字與下車提醒。':'';draw();},'ride-tool');
+        const quiet=iconButton(tools,state.quiet?'mute':'volume','安靜',()=>{state.quiet=!state.quiet;if(state.quiet)silence();state.note=state.quiet?'已切換安靜模式：不出聲，只顯示文字與下車提醒。':'';draw();},'ride-tool');
         quiet.setAttribute('aria-pressed',String(state.quiet));
-        const auto=action(tools,state.auto?'自動播放：開':'自動播放：關',()=>{state.auto=!state.auto;draw();},'ride-tool');
+        const auto=iconButton(tools,'autoplay','自動播放',()=>{state.auto=!state.auto;draw();},'ride-tool');
         auto.setAttribute('aria-pressed',String(state.auto));
-        action(tools,'下車',alight,'ride-tool ride-alight');
+        iconButton(tools,'alight','下車',alight,'ride-tool ride-alight');
 
         const status=node('p',state.note||(state.gps?'依手機定位切換站點'+(state.fix?'・'+state.fix:'')+'。實際到站以車廂廣播為準。':'手動切換站點。實際到站以車廂廣播為準。'),root,'node-note');
         status.setAttribute('role','status');
@@ -311,7 +319,9 @@ function mount(root,ctx,state,data){
         const list=node('ol',null,queue);
         route.forEach((stop,index)=>{
             const item=node('li',null,list);
-            const go=action(item,(index<state.index?'✓ ':index===state.index?'▶ ':'')+stop.name+(index===route.length-1?'（下車）':''),()=>moveTo(index),'ride-stop');
+            const go=action(item,'',()=>moveTo(index),'ride-stop');
+            go.innerHTML=(index<state.index?icon('check'):'<span class="ride-dot" aria-hidden="true"></span>')+'<span></span>';
+            go.lastChild.textContent=stop.name+(index===route.length-1?'（下車）':'');
             go.setAttribute('aria-current',index===state.index?'true':'false');
             if(index<state.index)go.classList.add('passed');
         });

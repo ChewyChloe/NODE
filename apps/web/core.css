@@ -516,3 +516,15 @@ html:not([data-native-app]) #app > header {margin-block-start:env(safe-area-inse
 .ride-art > div > .node-note { grid-column:2;grid-row:1;margin:0;font-size:.75rem; }
 .ride-art .scene-picker { grid-column:2;grid-row:2; }
 @media (min-width:1024px){ .ride-art > div { grid-template-columns:180px minmax(0,1fr); } .ride-art .scene-view { width:180px; } }
+/* Player icons */
+.ride-button .icon { width:24px;height:24px;fill:currentColor;stroke:currentColor;stroke-width:1.5; }
+.ride-play .icon { width:32px;height:32px;margin-inline-start:3px; }
+.ride-play[aria-label=暫停] .icon { margin-inline-start:0; }
+.ride-swap { display:grid;place-items:center; }
+.ride-swap .icon { width:22px;height:22px; }
+.ride-tool { display:inline-flex;align-items:center;justify-content:center;gap:.4rem; }
+.ride-tool .icon { width:20px;height:20px;flex:none; }
+.ride-stop { display:flex;align-items:center;gap:.6rem; }
+.ride-stop .icon { width:18px;height:18px;flex:none;color:#4b3d79; }
+.ride-dot { width:10px;height:10px;margin:4px;border-radius:50%;border:2px solid #b3a7cf;flex:none; }
+.ride-stop[aria-current=true] .ride-dot { background:#282652;border-color:#282652; }

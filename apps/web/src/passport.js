@@ -15,7 +15,7 @@ function passport({passportState}) {
         `<button data-action="stat-${key}"><span class="stat-icon ${color}">${icon(key)}</span><span>${label}<strong data-design-object="passport-stat-${key}">${values[i]}</strong></span></button>`
     ).join('')}</div></div>
     <section class="passport-band records"><h2>沿線紀錄</h2>${svg(skyline+cloud(20,62,.7)+cloud(101,40,.7))}
-    <div class="record-line" style="--progress:${total?collected.size/total:0}">${stops.map(s=>`<button data-record="${s.id}" aria-label="${s.name}：${collected.has(s.id)?'已打卡':'尚未打卡'}" class="${collected.has(s.id)?'visited':''}"><i>${collected.has(s.id)?'✓':''}</i>${s.name}</button>`).join('')}</div></section>
+    <div class="record-line" style="--progress:${total?collected.size/total:0}">${stops.map(s=>`<button data-record="${s.id}" aria-label="${s.name}：${collected.has(s.id)?'已打卡':'尚未打卡'}" class="${collected.has(s.id)?'visited':''}"><i>${collected.has(s.id)?icon('check'):''}</i>${s.name}</button>`).join('')}</div></section>
     <section class="passport-band stamps"><h2>站點印章</h2><div class="four">${stops.map(s=>
         `<button data-record="${s.id}" aria-label="${s.name}印章：${collected.has(s.id)?'已解鎖':'尚未解鎖'}" class="stamp ${collected.has(s.id)?'':'locked'}">${collected.has(s.id)?image(stampArt[s.id])+'<b>'+s.name+'</b>':'?'}</button>`
     ).join('')}</div></section>

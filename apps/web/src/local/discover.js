@@ -1,3 +1,4 @@
+import {icon} from '../icons.js';
 import {readDevicePosition} from '../core/device-position.js';
 import {createJourneyMemory,linkJourneyVisit} from '../core/journey-memory.js';
 import {calendarWindow} from '../core/calendar-import.js';
@@ -36,7 +37,7 @@ export function passportPanel(parent,ctx) {
         const got=collected.has(station.id);
         const btn=action(grid,'',()=>{ctx.ui.stamp=station.id;ctx.redraw();},'node-stamp');
         btn.setAttribute('aria-label',station.name+'印章：'+(got?'已解鎖':'未解鎖'));
-        const image=got&&artByStation[station.id] ? picture(btn,(ctx.webRoot??'')+'assets/'+artByStation[station.id]+'.png') : node('strong',got?'✓':'？',btn);
+        const image=got&&artByStation[station.id] ? picture(btn,(ctx.webRoot??'')+'assets/'+artByStation[station.id]+'.png') : (()=>{const mark=node('strong',got?null:'？',btn);if(got)mark.innerHTML=icon('check');return mark;})();
         image.className='node-stamp-art';
         node('span',station.name,btn);
     }
