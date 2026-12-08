@@ -1,15 +1,17 @@
 # 第一階段驗收
 
+> 2026-12-08 精簡：舊原型、階段截圖與 Python 瀏覽器測試腳本已移除（見 Git 歷史）。下列為當時的驗收紀錄；目前可執行的測試為 `npm --prefix apps/web test`。
+
 | 工作 | 狀態與驗收 |
 |---|---|
-| 專案盤點、需求、架構、設計及資料文件 | 完成。見 [盤點](ARCHITECTURE.md)、[PRD](PRD.md)、[設計系統](DESIGN_SYSTEM.md)、[資料模型](DATA_MODEL.md)、[API 清冊](API_REGISTRY.md)、[路線圖](ROADMAP.md) |
+| 專案盤點、需求、架構、設計及資料文件 | 完成。見 [盤點](ARCHITECTURE.md)、[PRD](PRD.md)、[設計系統](DESIGN_SYSTEM.md)、[資料模型](DATA_MODEL.md)、[API 清冊](API_REGISTRY.md) |
 | 共用 tokens、元件、資產與路由 | 完成。五頁導覽及 320／390／430／1280 px 無水平溢出檢查通過 |
 | 首頁基礎互動 | 完成。推薦進入鶯歌地圖，行程與探索進度清楚標示示意 |
 | 地圖基礎互動 | 完成。搜尋有／無結果、選站、收藏及未知時間狀態通過。真實地圖與其他運具路線待接 |
 | 探索基礎互動 | 完成。分類、卡片及 Escape 關閉通過。資料為示意 |
 | 護照及我的基礎互動 | 完成。未解鎖章、收藏重整恢復和清除通過。真實造訪、帳號與跨裝置同步待接 |
 | 讀取狀態與錯誤 | 初始等待狀態、空結果、失敗重試和已載入後離線提示。未建置離線冷啟動快取 |
-| 原圖比較與截圖 | 完成逐頁視覺校對。差異與截圖見 [視覺驗收](docs/phase1-ui/REVIEW.md) |
+| 原圖比較與截圖 | 完成逐頁視覺校對。差異與截圖見 視覺驗收 |
 | 單元及整合 | `npm --prefix apps/web test`，3 項通過：fixture repository 與進度驗證、搜尋、收藏與損壞資料 |
 | 端對端 | `python3 apps/web/tests/browser.py`，Chromium 通過五頁及上述互動。真機、螢幕閱讀器、正式服務未測 |
 | 真實時間引擎與 API | 待開發。下一切片先做手動行程、交通／步行證據 adapter、硬性期限與變動重算 |
@@ -29,9 +31,9 @@
 | 瀏覽器驗收 | P1 五頁流程通過；P2 既有首頁、設定、未知結果、重新計算、地理座標、景點、示意路線及開始探索防護通過 |
 | 真實走廊驗收 | **BLOCKED**。台北至中央大學實際接駁、全沿線覆蓋、真實 ETA 與即時重規劃待授權後驗證，原引擎／Adapter／測試保留 |
 
-[畫面與實測證據](docs/phase2/REVIEW.md)。
+畫面與實測證據。
 
-行程設定與路線詳情已按最新雙頁參考重製。暫用示意路線確認九段步驟與可展開卡片；正式交通狀態沿用 P2 限制。見 [同寬對位與截圖](docs/phase2/REVIEW.md)。
+行程設定與路線詳情已按最新雙頁參考重製。暫用示意路線確認九段步驟與可展開卡片；正式交通狀態沿用 P2 限制。見 同寬對位與截圖。
 
 ## 授權暫緩的本機工作區
 
@@ -47,7 +49,7 @@
 | 時光機／公益 | 可登錄並比較自有歷史來源；正式史料和捐血場次未取得，不創造歷史或資格判斷 |
 | Repository | 版本化本機單文件、舊車站收藏遷移、臨時失敗提示、備份匯出／匯入／清除；跨裝置未開發 |
 
-[逐組截圖與驗收](docs/local-first/REVIEW.md)。
+逐組截圖與驗收。
 
 ## 核心體驗整合與視覺暫停
 
@@ -62,7 +64,7 @@
 | 活動與公益 | 篩除快照中已過期及已標取消項目；缺乏可信場次維持空狀態 | 新增狀態待與正式稿整合 |
 | PWA、OCR、真實行程守護 | PWA、OCR 尚未交付；TDX 真實交通持續 **BLOCKED** | 無驗收 |
 
-[正式視覺及素材交接](docs/core-integration/VISUAL_HANDOFF.md) · [64 項需求＋42 項細項狀態](docs/core-integration/REQUIREMENT_MATRIX.md)。
+正式視覺及素材交接 · 64 項需求＋42 項細項狀態。
 
 ### 功能回歸紀錄（2026-12-01，Asia/Taipei）
 
@@ -75,17 +77,17 @@
 
 - 首頁、陪伴角色頁、規則旅伴與行程進行中／重規劃提示讀取相同本機角色設定。三種舊角色代碼自動對應，保留其他設定。
 - 每角 12 格共 96 檔。六格動作辨識待審。每角四種情境缺專屬圖，使用同角色替代。高解析度原圖及衍生素材分開。
-- [品質與缺圖明細](design/character-library/QUALITY.md) · [開發驗收工具](design/character-library/playground.html)。正式 App 已移除表情試玩按鈕列。維持選擇性接入，原生逐幀動畫及實機視覺驗收待辦。
+- [品質與缺圖明細](design/character-library/QUALITY.md)。正式 App 已移除表情試玩按鈕列。維持選擇性接入，原生逐幀動畫及實機視覺驗收待辦。
 
 ## 印章徽章素材交接
 
 36 張 PNG 與三張原檔已加入 [素材登錄](design/stamp-badge-library/manifest.json)。放射線依最新指示保留。14 項試規則、規則單元測試、護照與任務開發驗收入口已建立。其餘 22 項解鎖規則待定。功能測試與素材核准分開記錄，正式頁面素材仍待核准。
 
-[開發驗收工具](design/stamp-badge-library/index.html) · [驗收交接](docs/core-integration/VISUAL_HANDOFF.md)
+開發驗收工具 · 驗收交接
 
 ## 狀態插畫交接
 
-24 張透明素材與兩張原圖已收錄 [Asset Registry](design/state-illustration-library/manifest.json)。共用狀態元件接入搜尋、載入失敗、離線、定位引導、護照紀錄、收藏、行程等待與交通未知。新插畫待視覺確認，P2 持續 BLOCKED。[語意與缺圖](design/state-illustration-library/README.md) · [驗收工具](design/state-illustration-library/index.html)
+24 張透明素材與兩張原圖已收錄 [Asset Registry](design/state-illustration-library/manifest.json)。共用狀態元件接入搜尋、載入失敗、離線、定位引導、護照紀錄、收藏、行程等待與交通未知。新插畫待視覺確認，P2 持續 BLOCKED。[語意與缺圖](design/state-illustration-library/README.md) · 驗收工具
 
 ## 場景插畫素材交接
 
@@ -95,7 +97,7 @@
 
 ## 智慧行程與個人化探索
 
-先完成 ICS／課表核對及行事曆空檔，接續可行探索排序與驚喜滑桿。開發預覽補入本機提醒、公開快照活動篩選、個人探索版圖、圖片核對、共遊及 PWA。需求層級仍依 [原需求狀態矩陣](docs/core-integration/REQUIREMENT_MATRIX.md)。[可操作預覽、手機畫面、限制](docs/core-integration/smart-workspace/README.md)
+先完成 ICS／課表核對及行事曆空檔，接續可行探索排序與驚喜滑桿。開發預覽補入本機提醒、公開快照活動篩選、個人探索版圖、圖片核對、共遊及 PWA。需求層級仍依 原需求狀態矩陣。可操作預覽、手機畫面、限制
 
 ## 真實地方資料與產品整合
 
@@ -104,4 +106,4 @@
 - [ ] 補齊接駁全站序、站口及步行覆蓋、公益活動來源、實拍 OCR 和手機實機驗收。
 - [ ] 新增畫面待視覺確認。TDX 為 BLOCKED，Share Template Library 為 PENDING_DESIGN_APPROVAL。
 
-[來源、預覽與驗收](docs/core-integration/real-places/README.md)
+來源、預覽與驗收

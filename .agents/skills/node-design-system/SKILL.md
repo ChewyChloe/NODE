@@ -11,7 +11,7 @@ description: 新增頁面、設計Tokens、品牌資產或設計審查時使用�
 
 ## 參考與前置條件
 
-從儲存庫根目錄讀 `DESIGN.md`（此領域唯一規範來源），需要時讀 `INTERACTION.md` 與 `docs/design-v2/DIRECTIONS.md`、`docs/design-v2/CHARACTERS.md`。本Skill不重定義主文件中的業務數值或安全政策；若文件缺少必要規則，提出具體缺口而非自行假設。
+從儲存庫根目錄讀 `DESIGN_SYSTEM.md`（此領域唯一規範來源）與 `docs/prototypes/pic` 參考圖。本Skill不重定義主文件中的業務數值或安全政策；若文件缺少必要規則，提出具體缺口而非自行假設。
 
 ## 工作流程
 

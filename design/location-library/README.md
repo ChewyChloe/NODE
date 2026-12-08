@@ -26,4 +26,3 @@ if (asset) image.src = new URL(asset.src, manifestUrl).href;
 
 解析優先依素材 ID、景點、站點、通用類別。類別替代限於 `generic`。未找到核准的素材時沿用既有占位。使用 `object-fit: contain` 並保留比例；插畫在文字旁僅為裝飾時，使用空的替代文字。分享圖最後才合成獨立圖資。
 
-從專案 HTTP 開發伺服器開啟 [驗收工具](index.html)。工具獨立於 App，提供 12 個索引項目、三種背景、五種顯示尺寸，以及景點卡與地圖標記樣式。

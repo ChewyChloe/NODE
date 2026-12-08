@@ -1,6 +1,6 @@
 # NODE／節點場景素材庫
 
-[24 張總覽](overview.png) · [Asset Playground](index.html) · [素材索引](manifest.json) · [車窗開發預覽](../../apps/web/#core-window)
+[素材索引](manifest.json) · [車窗開發預覽](../../apps/web/#core-window)
 
 ## 原圖與索引
 
@@ -25,6 +25,4 @@ Resolver 先套用品質核准，再使用手動選擇或實際提供的時間�
 - 主頁、探索、地圖站點詳情、日誌、地方故事、小城市及分享僅先登錄可用情境。正式車窗已可操作，其餘頁面僅保留素材對應。
 - 工程檢查採專案設計／動效規範，參考 Hallmark 和 Impeccable 做人工版面檢查，使用 Playwright 截圖。工作區未找到獨立 avoid-ai-writing Skill，文案按專案寫作要求檢查。
 
-[手機分層測試](mobile-layer-test.png) · [App 車窗實測](mobile-window-test.png)
 
-車窗場景框預設透明。驗收工具可切換透明或棋盤格；[透明邊緣總覽](overview-transparency.png) 顯示所有場景輪廓。24 檔的四角均為 Alpha 0。窗外和場景內的地景屬於插畫內容。車窗選單依場景分組，採原生鍵盤操作及節點樣式。

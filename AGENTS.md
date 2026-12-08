@@ -1,6 +1,6 @@
 # 節點 NODE 開發規範
 
-目前視覺以使用者確認的四張彩色 [參考圖](docs/prototypes/pic) 與 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) 為準。舊城市接線台、手繪 v2 和全圖互動預覽保留作歷史資料。
+目前視覺以使用者確認的四張彩色 [參考圖](docs/prototypes/pic) 與 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) 為準。舊城市接線台、手繪 v2 等原型已移除，需要時查 Git 歷史。
 
 本輪依正式產品開發指令執行 P1-UI。從 [PRD.md](PRD.md)、[ARCHITECTURE.md](ARCHITECTURE.md)、[DATA_MODEL.md](DATA_MODEL.md) 與 [TASKS.md](TASKS.md) 讀取本階段範圍。公開部署或付費操作須另獲授權。
 

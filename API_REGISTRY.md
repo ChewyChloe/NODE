@@ -125,7 +125,7 @@ Pages Free目前500 builds/月、20000 files/site、單資產25MiB；Pages Funct
 TDX 真實交通驗收標 **BLOCKED**。Google Calendar OAuth、CWA 授權碼與正式帳號同步同樣暫不申請。本地行事曆在 Asia/Taipei 展開每日／每週重複，與正式 OAuth 無關。
 
 - [文化部活動資料](https://data.gov.tw/dataset/6478)：由官方列出的公開 JSON 取得 1,183 筆回應，選取經 UID 去重且具有有效期的臺北／鶯歌／中壢區 12 筆快照。本地顯示擷取時間、來源、授權，逾期不列出。未宣稱即時取消、票況或活動可行性；[官方中繼資料](https://data.gov.tw/api/v2/rest/dataset/6478)標記免費、每日更新。本地為單次快照，未開啟定時輪詢。
-- Open-Meteo／FOSSGIS、鶯歌陶博館時段：保留 [P2 來源與驗證](docs/phase2/REVIEW.md)。Open-Meteo 加讀公開現況天氣代碼，使用明確晴天代碼與降水分別觸發旅伴情境；條款及低量快取依 P2。
+- Open-Meteo／FOSSGIS、鶯歌陶博館時段：保留 P2 來源與驗證。Open-Meteo 加讀公開現況天氣代碼，使用明確晴天代碼與降水分別觸發旅伴情境；條款及低量快取依 P2。
 - [台灣血液基金會](https://www.blood.org.tw/xcevent)：本機提供官方參考連結。活動座標和更新／授權未確認，圖層及詳情顯示空狀態。
 - 城市時光機：使用者可在裝置登錄有權使用的照片及來源。官方歷史圖層尚無具備權利證據的資產。
 
@@ -150,4 +150,4 @@ TDX 真實交通驗收標 **BLOCKED**。Google Calendar OAuth、CWA 授權碼與
 - 台灣血液基金會與桃園公車目前為官方查詢入口，動態資料授權及穩定更新尚未驗證。
 - OCR 只透過本機選配端點執行，使用 Apache-2.0 授權的 Tesseract fast 語言模型，無外部金鑰或呼叫費用。一次執行一張，8 MB／1200 萬像素上限，15 秒程序逾時。
 
-[逐筆來源與驗收](docs/core-integration/real-places/README.md)
+逐筆來源與驗收

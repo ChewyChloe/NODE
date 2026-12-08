@@ -69,6 +69,6 @@ visibilitychange / resume 必須標示資料停止時間並重算。網頁背景
 
 ## 隔離概念實驗的實際證據
 
-experiments/time_window_poc.py只驗證「已給定、假設合法完整的回程事件集合」的時間窗選取，不是production router。8個unittest已通過：期限邊界/晚1分鐘、晚出發快車反例、取消班次、stale/incomplete回unknown、protected休息不可壓縮、跨午夜與naive時間拒絕。
+Phase 0 的時間窗實驗（已移除，見 Git 歷史）只驗證「已給定、假設合法完整的回程事件集合」的時間窗選取，不是production router。8個unittest已通過：期限邊界/晚1分鐘、晚出發快車反例、取消班次、stale/incomplete回unknown、protected休息不可壓縮、跨午夜與naive時間拒絕。
 
 這只支持事件枚舉與保守狀態的有限概念，不涵蓋真實routing、wait分解、GPS、營業、provider授權、通知、實際deadline安全或完整ALG/AC驗收。上表產品測試仍Not Run。

@@ -11,7 +11,7 @@ description: 地圖、Time Lens控制、marker/list同步與位置互動時使�
 
 ## 參考與前置條件
 
-從儲存庫根目錄讀 `INTERACTION.md`（此領域唯一規範來源），需要時讀 `specs/time-lens-guardian.md`。本Skill不重定義主文件中的業務數值或安全政策；若文件缺少必要規則，提出具體缺口而非自行假設。
+從儲存庫根目錄讀 `specs/time-lens-guardian.md`（此領域唯一規範來源）與 `DESIGN_SYSTEM.md`。本Skill不重定義主文件中的業務數值或安全政策；若文件缺少必要規則，提出具體缺口而非自行假設。
 
 ## 工作流程
 

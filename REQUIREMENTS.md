@@ -117,7 +117,7 @@
 
 ## 完整性界線
 
-§1–2 → PRODUCT.md / ARCHITECTURE.md；§3–10 → 主表與細項；§11–12 → INTERACTION.md；§13 → API_REGISTRY.md / DATA_SOURCES.md；§14–15 → ARCHITECTURE.md / DATABASE.md；§16 → TESTING.md 使用者研究；§17 → SECURITY.md / PRIVACY.md；§18 → specs/records.md；§19 → 64 主項；§20 → ROADMAP.md / BACKLOG.md；§21 → ROADMAP.md 競賽研究；§22–23 → DESIGN.md / PRODUCT.md。
+§1–2 → PRODUCT.md / ARCHITECTURE.md；§3–10 → 主表與細項；§11–12 → DESIGN_SYSTEM.md / specs/time-lens-guardian.md；§13 → API_REGISTRY.md / DATA_SOURCES.md；§14–15 → ARCHITECTURE.md / DATABASE.md；§16 → TASKS.md 使用者研究；§17 → SECURITY.md / PRIVACY.md；§18 → specs/records.md；§19 → 64 主項；§20 → ROADMAP.md / BACKLOG.md；§21 → ROADMAP.md 競賽研究；§22–23 → DESIGN.md / PRODUCT.md。
 
 下一輪每個進入實作的複合主項，須再產生原子 acceptance cases 與具體檔案連結。尚未逐項產品負責人簽認，因此這是可追溯基線，不聲稱需求驗收已完成。
 

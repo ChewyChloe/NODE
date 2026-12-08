@@ -19,7 +19,7 @@
 | 上傳惡意圖片 | MIME實際驗證、尺寸上限、解碼重編碼、去EXIF、物件儲存私有、隔離OCR | polyglot/過大圖片/外部可執行內容 |
 | 共遊邀請濫用 | token hash、期限、可撤銷、最小共享 | 猜測/重放/退出後讀取拒絕 |
 | 通知錯誤與競態 | versioned plan、outbox、idempotency、撤銷舊版 | 改期限後舊提醒不發送；背景狀態顯示正確 |
-| 第三方技能供應鏈 | pin SHA、逐檔審查、不執行未審腳本、不關sandbox | 看 SKILLS_REGISTRY.md；Impeccable完整runtime暫不採用 |
+| 第三方技能供應鏈 | pin SHA、逐檔審查、不執行未審腳本、不關sandbox | Impeccable完整runtime暫不採用 |
 
 正式公開前需對 OWASP Top 10 相關邊界逐項驗證、依賴稽核與具來源的威脅模型更新。MVP不處理支付或醫療資格；不保存不必要健康資料。服務端授權不可依賴前端隱藏按鈕。
 

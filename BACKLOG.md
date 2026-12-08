@@ -123,4 +123,4 @@
 
 ## 核心整合交接
 
-[需求矩陣](docs/core-integration/REQUIREMENT_MATRIX.md) 補充原始清單的目前狀態。新增介面與正式分享構圖未通過視覺驗收，待提供稿件及透明分件。視覺缺口與功能進度分開記錄於 [交接清單](docs/core-integration/VISUAL_HANDOFF.md) 和 [TASKS.md](TASKS.md)。
+需求矩陣 補充原始清單的目前狀態。新增介面與正式分享構圖未通過視覺驗收，待提供稿件及透明分件。視覺缺口與功能進度分開記錄於 交接清單 和 [TASKS.md](TASKS.md)。
