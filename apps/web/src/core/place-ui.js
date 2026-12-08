@@ -285,14 +285,6 @@ export function pills(parent,label,items,value,onPick){
 }
 
 /** Empty state with a real next step: an icon, what is missing, why, and one or more actions. */
-export function EmptyState(parent,{icon='pin',title,text,actions=[]}){
-    const box=node('section',null,parent,'node-empty');
-    const mark=node('span',null,box,'node-empty-icon');mark.innerHTML=glyph(icon);
-    node('h3',title,box);
-    if(text)node('p',text,box);
-    for(const [index,[label,run]] of actions.entries())action(box,label,run,index?'node-empty-secondary':'node-empty-primary');
-    return box;
-}
 
 /**
  * Vertical route timeline. Each step: {time, title, sub, kind}. A missing time shows 待確認, never a guess.

@@ -1,5 +1,5 @@
 import {calendarPlanCurrent} from '../planning/handoff.js';
-import {currentWeather, corridorActivities, windowRide} from './context-evidence.js';
+import {currentWeather,corridorActivities,windowRide} from './context-evidence.js';
 import {calendarWindow} from './calendar-import.js';
 import {localDay} from '../local/domain.js';
 

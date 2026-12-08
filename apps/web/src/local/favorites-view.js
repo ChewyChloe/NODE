@@ -4,8 +4,7 @@ import {node,action,sheetHandle} from './ui.js';
 import {places,stations} from './domain.js';
 import {loadPlaceData} from '../core/local-places.js';
 import {glyph,iconButton,loadScenes,artworkResolver,PlaceThumbnail,BookmarkButton} from '../core/place-ui.js';
-import {STATUS_LABELS,SORTS,LIST_SUGGESTIONS,favoriteRows,statusCounts,visibleRows,typesOf,setStatus,unsave,deleteList,
-    listName,toggleListItem,listCover} from './favorites-data.js';
+import {STATUS_LABELS,SORTS,LIST_SUGGESTIONS,favoriteRows,statusCounts,visibleRows,typesOf,setStatus,unsave,deleteList,listName,toggleListItem,listCover} from './favorites-data.js';
 import {newId} from './domain.js';
 
 const svg=glyph;

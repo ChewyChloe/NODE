@@ -10,7 +10,7 @@ import {loadPlaceData} from '../repository.js';
 import {statePanel} from '../core/state-panel.js';
 import {stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,checkPosition,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
-import {pageTop,pills,glyph,linkRow,EmptyState,PlaceThumbnail,loadScenes,artworkResolver} from '../core/place-ui.js';
+import {pageTop,pills,glyph,linkRow,PlaceThumbnail,loadScenes,artworkResolver} from '../core/place-ui.js';
 
 const stationOptions=stations.map(s=>[s.id,s.name]);
 const placeOptions=[['','未指定'],...places.map(s=>[s.id,s.name])];
@@ -229,7 +229,6 @@ export function checkin(parent,ctx) {
     },'checkin-practice-row');
     practice.insertAdjacentHTML('afterbegin','<span class="checkin-practice-icon">'+glyph('play')+'</span>');
     node('p','演練紀錄 '+ctx.data.demoVisits.length+' 筆・正式紀錄 '+ctx.data.visits.filter(v=>v.origin==='device').length+' 筆',demo,'node-note');
-    linkRow(parent,'查看護照','已取得的站點章與紀念章',()=>ctx.go('passport'),'checkin-passport');
     if(ctx.data.entries.some(row=>row.id===ctx.ui.checkMemory)){
         action(parent,'查看旅行回憶',()=>ctx.go('local-journal'));
         action(parent,'分享這段回憶',()=>{ctx.ui.shareTheme='journal';ctx.ui.shareEntry=ctx.ui.checkMemory;ctx.go('local-share');},'node-text');

@@ -3,7 +3,7 @@ import {verifiedVisits} from './growth.js';
 import {planTrip} from '../planning/engine.js';
 import {sampleScenario} from '../planning/scenario.js';
 import {node,action,card} from '../local/ui.js';
-import {StatusTiles,EmptyState,RouteTimeline,glyph,linkRow} from './place-ui.js';
+import {StatusTiles,RouteTimeline,glyph,linkRow} from './place-ui.js';
 
 const day='2026-11-30';
 const midnight=Date.parse(day+'T00:00:00+08:00');

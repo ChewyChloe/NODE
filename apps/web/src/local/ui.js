@@ -214,17 +214,6 @@ export function distanceField(parent,label,limits,initial){
 }
 
 /** Long lists show the first few items and one 看更多 button, instead of many screens of cards. */
-export function showMore(container,limit=3,selector=':scope > .node-card'){
-    const items=[...container.querySelectorAll(selector)];
-    if(items.length<=limit+1)return;
-    const rest=items.slice(limit);
-    for(const item of rest)item.hidden=true;
-    const button=action(container,'看更多（還有 '+rest.length+' 筆）',()=>{
-        for(const item of rest)item.hidden=false;
-        button.remove();rest[0].querySelector('h3,button,a')?.focus?.({preventScroll:true});
-    },'node-more');
-    rest.at(-1).after(button);
-}
 
 /** Optional fields fold away under one line; FormData still reads them while folded. */
 export function moreFields(form,label='更多細節'){

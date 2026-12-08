@@ -2,7 +2,7 @@ import {cityScenes,isometricCity} from './isometric-city.js';
 import {cityEvidence,placeCityObject,verifiedVisits} from './growth.js';
 import {loadPlaceData} from './local-places.js';
 import {drawCompanion} from '../local/personal.js';
-import {stations,newId,localDay,roleNames} from '../local/domain.js';
+import {stations,localDay,roleNames} from '../local/domain.js';
 import {node,action,card,sheetRow} from '../local/ui.js';
 import {glyph} from './place-ui.js';
 
@@ -17,16 +17,6 @@ function sourceLink(parent,entry){
     node('p',entry.building+'官方網站。'+entry.rights,source,'node-note');
     const link=node('a','開啟館方官網（新分頁）',source,'node-text');
     link.href=entry.source;link.target='_blank';link.rel='noopener noreferrer';
-}
-export function heritageCard(parent,entry,ctx){
-    const story=card(parent,entry.building,entry.story,'pink');
-    sourceLink(story,entry);
-    const saved=ctx.data.favorites.some(row=>row.place===entry.place);
-    action(story,saved?'已加入收藏':'收藏故事與地點',()=>{
-        if(saved){ctx.go('local-favorites');return;}
-        ctx.change(d=>d.favorites.push({id:newId(),place:entry.place,status:'wish'}),'已加入探索收藏');
-    },'node-text');
-    return story;
 }
 const objects=[
     ['ceramics','鶯歌陶器','在鶯歌車站完成定位打卡','assets/station-pottery.png'],

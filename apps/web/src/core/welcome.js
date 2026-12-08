@@ -8,10 +8,6 @@ export function welcome(parent,ctx){
         card(parent,'在原本的路上，多探索一站','先安排好抵達時間，再看看沿路有沒有值得停留的地方。','lime');
         action(parent,'看看展示範例',()=>ctx.go('core-demo'),'node-text');
         action(parent,'開始設定',()=>{ctx.ui.welcomeStep=1;ctx.redraw();});
-        action(parent,'體驗示意通勤',()=>{
-            ctx.ui.lens={demo:true,journeyId:'demo:'+newId(),depart:600,arrive:780,buffer:5};
-            ctx.go('core-lens');
-        },'node-text');
     }else if(step===1){
         const {form,finish}=formFor(parent,'儲存並繼續',async values=>{
             const origin=values.get('origin').trim(),destination=values.get('destination').trim();

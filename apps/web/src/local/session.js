@@ -24,7 +24,7 @@ import {camera} from '../core/camera.js';
 import {companionConversation} from '../core/companion-conversation.js';
 import {empty} from './store.js';
 import {createWorkspaceRepository} from './database.js';
-import {collection,localDay,taskProgress,earnedBadges,stations,roleNames} from './domain.js';
+import {collection,localDay,earnedBadges,stations,roleNames} from './domain.js';
 import {moods,transition} from './companion.js';
 import {personalSettings,commute,calendar,backups,drawCompanion} from './personal.js';
 import {passportPanel,checkin,history,tasks,journal,memoryWall} from './discover.js';
@@ -129,23 +129,11 @@ function exploreMagazine(section,ctx){
     }).catch(()=>node('p','地點資料暫時無法載入，可稍後再試。',list,'node-note'));
     node('h2','其他探索工具',section,'explore-mag-head');
     const tools=node('div',null,section,'explore-tools');
-    for(const [icon,label,route] of [['map','地圖','map'],['clock','時間透鏡','core-lens'],['camera','探索相機','core-camera'],['flag','探索任務','local-tasks'],
+    for(const [icon,label,route] of [['clock','時間透鏡','core-lens'],['camera','探索相機','core-camera'],
         ['star','個人化探索','core-recommend'],['window','車窗導覽','core-window'],['users','和朋友一起','core-group'],['heart','順路公益','local-community']]){
         const tile=action(tools,'',()=>ctx.go(route),'explore-tool');tile.innerHTML='<span>'+glyph(icon)+'</span>'+label;
     }
 }
-function navigationCards(parent,routeList,go) {
-    const menu=node('div',null,parent,'node-menu');
-    for(const [index,key] of routeList.entries()){
-        const button=action(menu,sections[key][0],()=>go(key),'node-menu-card '+['purple','pink','lime','cream'][index%4]);
-        node('small',sections[key][1],button);
-        expectArrow(button);
-    }
-}
-function expectArrow(button) {
-    const lead=node('span','›',button,'node-menu-arrow');lead.setAttribute('aria-hidden','true');
-}
-
 export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFactory) {
     const repo=createWorkspaceRepository(storage,databaseFactory);
     const ui={};

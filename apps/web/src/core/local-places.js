@@ -8,7 +8,7 @@ import {statePanel} from './state-panel.js';
 import {eligibleActivities,loadActivities,loadPlaceData,validatePlaceData} from '../repository.js';
 export {loadPlaceData,validatePlaceData};
 import {placeMap} from './place-map.js';
-import {nodeApi} from './api.js';
+
 import {node,action,field,card,capsuleField,distanceField,sheetHandle,sheetRow} from '../local/ui.js';
 import {PlaceCard,PlaceDetailSheet,Sheet,glyph,iconButton,loadScenes,artworkResolver} from './place-ui.js';
 import {categoryPills,sourceName,sourceNotice} from './place-facts.js';
@@ -491,8 +491,6 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
         const sourceLine=sourceNotice(matches.length?matches:atStation);
         if(sourceLine){
             node('p',sourceLine,notice);
-            const explain=action(notice,'',()=>{evidence.scrollTop=0;evidence.showModal();},'place-notice-link');
-            explain.innerHTML='<span>資料與查核說明</span>'+glyph('chevron');
         }
         const reopen=ctx.ui.placeSheet&&matches.find(point=>point.id===ctx.ui.placeSheet);
         if(reopen&&!detail)openDetail(reopen,selected);

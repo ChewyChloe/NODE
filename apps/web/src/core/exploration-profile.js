@@ -1,7 +1,7 @@
 import {loadPlaceData} from '../repository.js';
 import {verifiedVisits} from './growth.js';
 import {badgeProgress,badgeRules} from './badge-rules.js';
-import {node,action,field,formFor,card,sheetRow} from '../local/ui.js';
+import {node,action,field,formFor,sheetRow} from '../local/ui.js';
 import {localDay,newId,stations} from '../local/domain.js';
 import {StatusTiles,glyph,linkRow,pills} from './place-ui.js';
 
@@ -74,7 +74,6 @@ export function explorationAtlas(parent,ctx){
         if(progress.status==='HIDDEN')continue;
         node('p',id+'・'+progress.rule.label+'・'+progress.count+'/'+progress.target,badges);
     }
-    const passport=action(parent,'',()=>ctx.go('passport'),'node-primary is-dark');passport.innerHTML=glyph('book')+'<span>查看護照</span>';
 }
 
 

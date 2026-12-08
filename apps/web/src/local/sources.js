@@ -4,10 +4,10 @@ import {activeCommunity,communityFeed} from '../core/community-data.js';
 export {eligibleActivities};
 import {eligibleActivities,loadActivities} from '../repository.js';
 import {loadPlaceData} from '../core/local-places.js';
-import {activityFilters,announcementDrafts} from '../core/activity-radar.js';
-import {heritage,heritageCard} from '../core/heritage.js';
-import {node,action,field,formFor,card,photoData,capsuleField,sheetRow,showMore} from './ui.js';
-import {pageTop,Sheet,glyph,linkRow,pills,PlaceThumbnail,BookmarkButton} from '../core/place-ui.js';
+import {activityFilters} from '../core/activity-radar.js';
+import {heritage} from '../core/heritage.js';
+import {node,action,field,formFor,card,photoData,sheetRow} from './ui.js';
+import {pageTop,Sheet,glyph,linkRow,pills,BookmarkButton} from '../core/place-ui.js';
 import {newId,localDay} from './domain.js';
 
 const operator='https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951';
