@@ -1,0 +1,541 @@
+{
+ "version": 1,
+ "checkedOn": "2026-12-09",
+ "source": {
+  "api": "https://travel.tycg.gov.tw/open-api/zh-tw/Travel/Attraction",
+  "pages": 30,
+  "records": 342,
+  "declaredUpdated": "2026/12/09 11:12:46",
+  "sha256": "078c3479bb0f532bd3f1e56bf2f0de5ca9c27bb8f7fbc9ee23c2cee8c77acef7"
+ },
+ "crossCheck": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Attraction-json.zip",
+ "license": "桃園觀光導覽網公開資料；桃園市政府資料開放平臺查核當日無法連線，授權條款待核對",
+ "regions": [
+  {
+   "id": "taoyuan",
+   "name": "桃園",
+   "station": "taoyuan",
+   "stationName": "桃園車站",
+   "city": "桃園市",
+   "district": "桃園區",
+   "phase": 1,
+   "lead": "車站前後走得到的舊城：鐵道倉庫、日式宿舍、百年大廟與文學館。"
+  },
+  {
+   "id": "neili",
+   "name": "內壢",
+   "station": "neili",
+   "stationName": "內壢車站",
+   "city": "桃園市",
+   "district": "中壢區",
+   "phase": 1,
+   "lead": "通勤族天天經過的一站。地方歷史與公園資料仍在補官方來源。"
+  },
+  {
+   "id": "zhongli",
+   "name": "中壢",
+   "station": "zhongli",
+   "stationName": "中壢車站",
+   "city": "桃園市",
+   "district": "中壢區",
+   "phase": 1,
+   "lead": "火車站前的商圈旁，藏著三組日式老屋與一條整治後的老街溪。"
+  }
+ ],
+ "outsideTaoyuan": [
+  {
+   "station": "yingge",
+   "city": "新北市",
+   "district": "鶯歌區"
+  },
+  {
+   "station": "fengming",
+   "city": "新北市",
+   "district": "鶯歌區"
+  }
+ ],
+ "stories": [
+  {
+   "id": "rail-vision",
+   "station": "taoyuan",
+   "city": "桃園市",
+   "theme": "1936 年的鐵道倉庫，怎麼變成認識軌道的場館",
+   "type": "鐵道文化",
+   "tags": [
+    "鐵道",
+    "歷史建築",
+    "親子"
+   ],
+   "era": 1936,
+   "art": "assets/taoyuan/rail-vision-warehouse.webp",
+   "stamp": "assets/taoyuan/stamps/rail-vision.webp",
+   "artSource": "使用者提供插畫（無文字）",
+   "checkedOn": "2026-12-09",
+   "timeline": [
+    {
+     "year": 1936,
+     "event": "鐵道舊倉庫興建"
+    },
+    {
+     "year": 2016,
+     "event": "指定為歷史建築，修復後設軌道願景館"
+    }
+   ],
+   "name": "桃園軌道願景館",
+   "district": "桃園區",
+   "address": "萬壽路3段245號",
+   "lat": 24.98994,
+   "lon": 121.31553,
+   "placeId": "tour-attraction_376430000a_001423",
+   "story": "這棟和洋折衷的建築，原本是 1936 年興建的鐵道舊倉庫，2016 年指定為歷史建築。修復後改作軌道願景館，展示桃園鐵路地下化與捷運的規劃，館內還有等比例重現的桃園舊火車站。",
+   "hours": "週一固定休館，週二至週日10:00-16:30",
+   "ticket": "免費",
+   "notice": [
+    "15人以上之團體參觀，無論是否需導覽解說，皆須先於官網或來電預約",
+    "每日12:30~13:00 桃園號小火車暫停行駛",
+    "館內禁止飲食",
+    "禁止攜帶寵物入館(導盲犬除外)",
+    "全館區禁菸"
+   ],
+   "phone": "886-3-3392100",
+   "source": {
+    "provider": "桃園市政府觀光旅遊局・桃園觀光導覽網",
+    "url": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/1423",
+    "api": "https://travel.tycg.gov.tw/open-api/zh-tw/Travel/Attraction",
+    "modified": "2025-03-19T09:33:35+08:00"
+   },
+   "status": "verified",
+   "statusNote": "官方資料已查核；開放時間為例行時段，當日公休與臨時異動仍以場館公告為準。",
+   "sourceNote": "官方資料記載為「鐵道舊倉庫」，未見「肥料倉庫」說法，故採官方用語。"
+  },
+  {
+   "id": "art-77",
+   "station": "taoyuan",
+   "city": "桃園市",
+   "theme": "日式宿舍與文創空間的再生",
+   "type": "藝文街區",
+   "tags": [
+    "日式宿舍",
+    "藝文",
+    "市集"
+   ],
+   "era": null,
+   "art": "assets/taoyuan/art-77-dormitory.webp",
+   "stamp": "assets/taoyuan/stamps/art-77.webp",
+   "artSource": "使用者提供插畫（無文字）",
+   "checkedOn": "2026-12-09",
+   "timeline": [],
+   "name": "桃園77藝文町",
+   "district": "桃園區",
+   "address": "中正路77巷5號",
+   "lat": 24.99172,
+   "lon": 121.3115,
+   "placeId": "tour-attraction_376430000a_001424",
+   "story": "前身是桃園警察局的日式宿舍群，就在桃園車站前的商圈裡。市府修復後改作文創園區，用展覽、藝文表演和市集讓老宿舍重新有人走動。",
+   "hours": "園區開放時間：每週二至週日；上午09:00~晚上10:00 (每週一公休)農曆春節(除夕)休園",
+   "ticket": "免費入園",
+   "notice": [
+    "園區四棟建物均備有活動斜坡輔具。建物內部因較多柱子，對於使用輪椅等輔具者較為不便。",
+    "為維護木質地板，進入各館皆須脫鞋。",
+    "園內各館聯繫電話小売部：03-3321859手作坊：03-3321869成真咖啡：03-3326898"
+   ],
+   "phone": "886-3-3321969",
+   "source": {
+    "provider": "桃園市政府觀光旅遊局・桃園觀光導覽網",
+    "url": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/1424",
+    "api": "https://travel.tycg.gov.tw/open-api/zh-tw/Travel/Attraction",
+    "modified": "2026-01-07T11:56:10+08:00"
+   },
+   "status": "verified",
+   "statusNote": "官方資料已查核；開放時間為例行時段，當日公休與臨時異動仍以場館公告為準。"
+  },
+  {
+   "id": "jingfu-temple",
+   "station": "taoyuan",
+   "city": "桃園市",
+   "theme": "舊城街區與地方信仰",
+   "type": "宮廟",
+   "tags": [
+    "信仰",
+    "舊城",
+    "節慶"
+   ],
+   "era": null,
+   "art": "assets/taoyuan/jingfu-temple.webp",
+   "stamp": "assets/taoyuan/stamps/jingfu-temple.webp",
+   "artSource": "使用者提供插畫（無文字）",
+   "checkedOn": "2026-12-09",
+   "timeline": [],
+   "name": "景福宮",
+   "district": "桃園區",
+   "address": "中正路208號",
+   "lat": 24.99468,
+   "lon": 121.31102,
+   "placeId": "tour-attraction_376430000a_000013",
+   "story": "桃園人口中的「大廟」，是百年來的地方信仰中心。每年開漳聖王聖誕與祈福建醮時，舊城街區鑼鼓喧天，像一場地方的民俗節慶。",
+   "hours": "06:00-21:00",
+   "ticket": "免費",
+   "notice": [
+    "開車較不易找停車位，建議搭乘大眾運輸工具"
+   ],
+   "phone": "886-3-3337552",
+   "source": {
+    "provider": "桃園市政府觀光旅遊局・桃園觀光導覽網",
+    "url": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/13",
+    "api": "https://travel.tycg.gov.tw/open-api/zh-tw/Travel/Attraction",
+    "modified": "2025-12-08T13:17:28+08:00"
+   },
+   "status": "verified",
+   "statusNote": "官方資料已查核；開放時間為例行時段，當日公休與臨時異動仍以場館公告為準。"
+  },
+  {
+   "id": "literature",
+   "station": "taoyuan",
+   "city": "桃園市",
+   "theme": "城市中的文學記憶",
+   "type": "文學館",
+   "tags": [
+    "文學",
+    "舊城",
+    "閱讀"
+   ],
+   "era": null,
+   "art": "assets/taoyuan/taoyuan-literature.webp",
+   "stamp": "assets/taoyuan/stamps/literature.webp",
+   "artSource": "使用者提供插畫（無文字）",
+   "checkedOn": "2026-12-09",
+   "timeline": [],
+   "name": "桃園文學館",
+   "district": "桃園區",
+   "address": "東門里忠孝街11號",
+   "lat": 24.9939077,
+   "lon": 121.3145679,
+   "placeId": "tycg-attraction-2396",
+   "story": "保存桃園在地文學資產的場館，也想讓舊城重新熱鬧起來。館內持續辦展覽與推廣活動，並和周邊的文化據點串在一起。",
+   "hours": "10:00-18:00(每週二至週日，週一休館)",
+   "ticket": "免費入館",
+   "notice": [
+    "週一休館，若遇到國定假日仍會開館歡迎預約導覽（預約表單見官方頁面）。館內有三階段學習單可供取用，適合年齡為7歲以上。"
+   ],
+   "phone": "886-3-3322101",
+   "source": {
+    "provider": "桃園市政府觀光旅遊局・桃園觀光導覽網",
+    "url": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/2396",
+    "api": "https://travel.tycg.gov.tw/open-api/zh-tw/Travel/Attraction",
+    "modified": "2026-11-05T17:38:14+08:00"
+   },
+   "status": "verified",
+   "statusNote": "官方資料已查核；開放時間為例行時段，當日公休與臨時異動仍以場館公告為準。"
+  },
+  {
+   "id": "neili-village",
+   "station": "neili",
+   "city": "桃園市",
+   "theme": "從早期中壢十二庄認識內壢的地方發展",
+   "type": "地方歷史",
+   "tags": [
+    "地方歷史",
+    "中壢十二庄",
+    "車站"
+   ],
+   "era": 1901,
+   "art": "assets/taoyuan/neili-farmhouse.webp",
+   "stamp": "assets/taoyuan/stamps/neili-village.webp",
+   "artSource": "使用者提供插畫（無文字）",
+   "checkedOn": "2026-12-09",
+   "timeline": [
+    {
+     "year": 1901,
+     "event": "崁仔腳驛設站（今內壢車站）"
+    },
+    {
+     "year": 1919,
+     "event": "車站遷至埔頂與內壢交界"
+    },
+    {
+     "year": 1953,
+     "event": "站名改為內壢（民國 42 年）"
+    }
+   ],
+   "name": "內壢庄",
+   "district": "中壢區",
+   "placeId": null,
+   "lat": null,
+   "lon": null,
+   "hours": null,
+   "ticket": null,
+   "source": {
+    "provider": "桃園市中壢區戶政事務所・線上檔案風華展「十二庄大小事－漫步澗仔壢」",
+    "url": "https://www.zhongli-hro.tycg.gov.tw/News_Photo_Content.aspx?n=12615&s=1100124",
+    "urlNote": "網頁說明展覽介紹中壢十二庄各里名由來與景點；「拾貳、內壢庄」看板內容依使用者提供的展覽照片轉錄。",
+    "related": [
+     {
+      "title": "國家文化記憶庫「中壢郡中壢庄內壢」（臺灣文獻館文獻檔案，1931 年，CC BY-NC 3.0 TW）",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=CultureMemory_FC&id=00011237004"
+     },
+     {
+      "title": "芋傳媒專欄〈內壢鬧獨立的省思〉（2022-05-24，評論文章，僅作背景參考）",
+      "url": "https://taronews.tw/2022/05/24/834025/"
+     }
+    ],
+    "modified": "2026-01-01T00:00:00+08:00"
+   },
+   "sourceNote": "看板記載民國 35 年後劃為 10 里；2022 年專欄引用社區地圖列出今日 11 里（多興華里），故事採看板說法。",
+   "status": "verified",
+   "statusNote": "依中壢區戶政事務所展覽看板改寫，年代與里名照錄。內壢庄沒有單一地點，打卡以內壢車站為準。",
+   "story": "「壢」指地面凹下的澗谷地，內壢就是內側的澗谷。這一帶屬埔心溪源流，日治時期稱內壢庄，範圍約是中壢區東部與桃園區交界處。內壢車站 1901 年設站時叫崁仔腳驛，1919 年遷到埔頂與內壢交界，1953 年（民國 42 年）才改名內壢。戰後內壢庄劃為內壢、成功、福德、中原、忠孝、復興、復華、文化、和平、內定等 10 里。"
+  },
+  {
+   "id": "neili-park",
+   "station": "neili",
+   "city": "桃園市",
+   "theme": "通勤站附近的日常休憩空間",
+   "type": "公園",
+   "tags": [
+    "公園",
+    "日常",
+    "交通教育"
+   ],
+   "era": null,
+   "art": "assets/taoyuan/neili-culture-park.webp",
+   "stamp": "assets/taoyuan/stamps/neili-park.webp",
+   "artSource": "使用者提供插畫（無文字）",
+   "checkedOn": "2026-12-09",
+   "timeline": [],
+   "name": "文化公園",
+   "aka": "內壢文化公園",
+   "district": "中壢區",
+   "address": "文化路399號",
+   "lat": 24.98004293699422,
+   "lon": 121.24921543105188,
+   "hours": null,
+   "ticket": null,
+   "source": {
+    "provider": "桃園市政府工務局・桃園市共融遊戲場網站",
+    "url": "https://playfulpark-taoyuan.tycg.gov.tw/playgrounds/16",
+    "modified": null
+   },
+   "status": "verified",
+   "statusNote": "位置與設施依市府遊戲場網站；網站未列開放時間，現場狀況以公所公告為準。",
+   "story": "中壢區文化路上的社區公園，以交通教育為主題，有組合遊具、天幕籃球場與公廁，旁邊設有 YouBike 站。遊具設計給 2 到 12 歲的孩子，由中壢區公所維護管理。",
+   "placeId": "tycg-playground-16"
+  },
+  {
+   "id": "zhongping-story",
+   "station": "zhongli",
+   "city": "桃園市",
+   "theme": "日式老屋與過往居民的生活",
+   "type": "日式老屋",
+   "tags": [
+    "日式老屋",
+    "歷史建築",
+    "生活"
+   ],
+   "era": 1930,
+   "art": "assets/taoyuan/zhongping-story-house.webp",
+   "stamp": "assets/taoyuan/stamps/zhongping-story.webp",
+   "artSource": "使用者提供插畫（無文字）",
+   "checkedOn": "2026-12-09",
+   "timeline": [
+    {
+     "year": 1930,
+     "event": "雙併日式宿舍興建"
+    },
+    {
+     "year": 2010,
+     "event": "登錄為歷史建築（民國 99 年）"
+    }
+   ],
+   "name": "中平路故事館",
+   "district": "中壢區",
+   "address": "復興路99號",
+   "lat": 24.95536,
+   "lon": 121.22444,
+   "placeId": "tour-attraction_376430000a_000997",
+   "story": "1930 年興建的雙併日式宿舍，早期住著兩戶公務員家庭。屋瓦、窗櫺、拉門與樑柱多是日治時期的原件，2010 年（民國 99 年）登錄歷史建築，文化局修復後成為認識中壢日常生活的「城市文化客廳」。",
+   "hours": "10:00-17:00，週一休館國定假日照常開館。",
+   "ticket": "免費",
+   "notice": [
+    "入內參觀需脫鞋並穿著襪子",
+    "凡10人以上團體，需於參訪前一週預約"
+   ],
+   "phone": "886-3-4255008",
+   "source": {
+    "provider": "桃園市政府觀光旅遊局・桃園觀光導覽網",
+    "url": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/997",
+    "api": "https://travel.tycg.gov.tw/open-api/zh-tw/Travel/Attraction",
+    "modified": "2025-08-14T16:46:16+08:00"
+   },
+   "status": "verified",
+   "statusNote": "官方資料已查核；開放時間為例行時段，當日公休與臨時異動仍以場館公告為準。"
+  },
+  {
+   "id": "lijing",
+   "station": "zhongli",
+   "city": "桃園市",
+   "theme": "警察宿舍群與城市歷史",
+   "type": "日式老屋",
+   "tags": [
+    "警察宿舍",
+    "民主",
+    "歷史建築"
+   ],
+   "era": 1941,
+   "art": "assets/taoyuan/lijing-dormitory.webp",
+   "stamp": "assets/taoyuan/stamps/lijing.webp",
+   "artSource": "使用者提供插畫（無文字）",
+   "checkedOn": "2026-12-09",
+   "timeline": [
+    {
+     "year": 1941,
+     "event": "中壢郡役所官舍興建"
+    },
+    {
+     "year": 2012,
+     "event": "登錄為歷史建築"
+    },
+    {
+     "year": 2019,
+     "event": "修復完成後開館"
+    }
+   ],
+   "name": "壢景町",
+   "district": "中壢區",
+   "address": "延平路627號",
+   "lat": 24.95362,
+   "lon": 121.22211,
+   "placeId": "tour-attraction_376430000a_001572",
+   "story": "1941 年興建的中壢郡役所官舍，日治時期起由臺灣人警察家族居住，戰後見證了中壢事件。2012 年登錄歷史建築，2019 年開館，展示中壢的發展與臺灣民主發展史。",
+   "hours": "A棟「町之美」每週三至週日 10:00－17:00B棟「食在地、食有機」蕃薯藤Café & Eats，每週一至週日 11:00－20:30，服務專線：03-4262728C棟「買在地、買有機」有機生活賣店，週一至週日 09:30－20:30，服務專線：03-4222108",
+   "ticket": "免費",
+   "notice": [
+    "本館為日式建築，入館請脫鞋著襪"
+   ],
+   "phone": "886-3-3322592#8218",
+   "source": {
+    "provider": "桃園市政府觀光旅遊局・桃園觀光導覽網",
+    "url": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/1572",
+    "api": "https://travel.tycg.gov.tw/open-api/zh-tw/Travel/Attraction",
+    "modified": "2025-07-25T17:42:46+08:00"
+   },
+   "status": "verified",
+   "statusNote": "官方資料已查核；開放時間為例行時段，當日公休與臨時異動仍以場館公告為準。"
+  },
+  {
+   "id": "lixiao-forest",
+   "station": "zhongli",
+   "city": "桃園市",
+   "theme": "百年教職員宿舍與地方教育記憶",
+   "type": "日式老屋",
+   "tags": [
+    "教師宿舍",
+    "親子",
+    "繪本"
+   ],
+   "era": null,
+   "art": "assets/taoyuan/lixiao-story-forest.webp",
+   "stamp": "assets/taoyuan/stamps/lixiao-forest.webp",
+   "artSource": "使用者提供插畫（無文字）",
+   "checkedOn": "2026-12-09",
+   "timeline": [],
+   "name": "壢小故事森林",
+   "district": "中壢區",
+   "address": "博愛路52號",
+   "lat": 24.95392,
+   "lon": 121.22054,
+   "placeId": "tour-attraction_376430000a_001571",
+   "story": "由百年教師宿舍活化而成的親子共學空間。講座、繪本故事、食育與手作課，讓學習走出課本。",
+   "hours": "A棟<讀讀小茶屋>：週二～週五 10:00-16:00(週一公休)，週六～週日 11:00-18:30(週一公休)B棟<故事憨仔店>：週二~週日 10:00-17:00 (週一公休)C棟餐廳<御前上茶>：週二~週日 11:00-18:30 (週一公休)",
+   "ticket": "免費",
+   "notice": [
+    "本館A、B棟為日式建築，入館請脫鞋著襪。"
+   ],
+   "phone": "886-3-4251345",
+   "source": {
+    "provider": "桃園市政府觀光旅遊局・桃園觀光導覽網",
+    "url": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/1571",
+    "api": "https://travel.tycg.gov.tw/open-api/zh-tw/Travel/Attraction",
+    "modified": "2025-07-23T18:38:08+08:00"
+   },
+   "status": "verified",
+   "statusNote": "官方資料已查核；開放時間為例行時段，當日公休與臨時異動仍以場館公告為準。"
+  },
+  {
+   "id": "laojie-river",
+   "station": "zhongli",
+   "city": "桃園市",
+   "theme": "城市水岸與環境教育",
+   "type": "河川教育",
+   "tags": [
+    "河川",
+    "環境教育",
+    "水岸"
+   ],
+   "era": null,
+   "art": "assets/taoyuan/laojie-river.webp",
+   "stamp": "assets/taoyuan/stamps/laojie-river.webp",
+   "artSource": "使用者提供插畫（無文字）",
+   "checkedOn": "2026-12-09",
+   "timeline": [],
+   "name": "老街溪河川教育中心",
+   "district": "中壢區",
+   "address": "中原路58號",
+   "lat": 24.95365,
+   "lon": 121.2183,
+   "placeId": "tour-attraction_376430000a_000602",
+   "story": "全臺第一座以河川為主題的環境教育場域。從室外水岸到室內展示，說明老街溪的過去、整治與現在，也不定期辦河畔市集、淨溪與手作活動。",
+   "hours": "09:00~17:00（週一、國定假日休館）",
+   "ticket": "免費",
+   "notice": [
+    "若需團體導覽服務，需於10個工作天前電話預約，滿10人即可申請解說服務",
+    "連絡電話：老街溪故事館 03-4221469，河川生態教育館 03-4223786"
+   ],
+   "phone": "886-3-4221469",
+   "source": {
+    "provider": "桃園市政府觀光旅遊局・桃園觀光導覽網",
+    "url": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/602",
+    "api": "https://travel.tycg.gov.tw/open-api/zh-tw/Travel/Attraction",
+    "modified": "2025-10-03T10:26:31+08:00"
+   },
+   "status": "verified",
+   "statusNote": "官方資料已查核；開放時間為例行時段，當日公休與臨時異動仍以場館公告為準。"
+  },
+  {
+   "id": "zhongping-shops",
+   "station": "zhongli",
+   "city": "桃園市",
+   "theme": "火車站前的商業與生活文化",
+   "type": "商圈",
+   "tags": [
+    "商圈",
+    "小吃",
+    "車站前"
+   ],
+   "era": null,
+   "art": "assets/taoyuan/zhongping-shops.webp",
+   "stamp": "assets/taoyuan/stamps/zhongping-shops.webp",
+   "artSource": "使用者提供插畫（無文字）",
+   "checkedOn": "2026-12-09",
+   "timeline": [],
+   "name": "中平路商圈",
+   "district": "中壢區",
+   "address": "中平路周邊",
+   "lat": 24.9556052,
+   "lon": 121.2228968,
+   "placeId": "tour-attraction_376430000a_000967",
+   "story": "中壢車站前站出口步行約一分鐘就到，有「桃園西門町」之稱。服飾、古早味和異國料理都集中在這一帶。",
+   "hours": "視各店營業時間而定",
+   "ticket": "免門票",
+   "notice": null,
+   "phone": "886-3-3322101",
+   "source": {
+    "provider": "桃園市政府觀光旅遊局・桃園觀光導覽網",
+    "url": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/967",
+    "api": "https://travel.tycg.gov.tw/open-api/zh-tw/Travel/Attraction",
+    "modified": "2025-06-26T20:45:19+08:00"
+   },
+   "status": "verified",
+   "statusNote": "商圈沒有統一開放時間，以各店營業時間為準。"
+  }
+ ]
+}

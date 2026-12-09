@@ -1,14 +1,30 @@
 export const stations = [
     {id:'taipei', name:'臺北車站', lat:25.0479308, lon:121.5170046, mark:'臺', color:'purple'},
     {id:'yingge', name:'鶯歌車站', lat:24.9545549, lon:121.3551602, mark:'陶', color:'pink'},
+    {id:'taoyuan', name:'桃園車站', lat:24.98942, lon:121.31384, mark:'桃', color:'yellow'},
+    {id:'neili', name:'內壢車站', lat:24.97281, lon:121.25826, mark:'內', color:'purple'},
     {id:'zhongli', name:'中壢車站', lat:24.9533168, lon:121.2261602, mark:'壢', color:'lime'}
 ];
+// Station stamps: the Taoyuan phase-one set (桃園、內壢、中壢) uses the supplied stamp illustrations.
+export const STATION_STAMPS={taipei:'assets/stamp-2.png',yingge:'assets/stamp-0.png',
+    taoyuan:'assets/taoyuan/stamps/rail-vision.webp',neili:'assets/taoyuan/stamps/neili-village.webp',zhongli:'assets/taoyuan/stamps/zhongping-shops.webp'};
 // Every stop on the Taipei–Zhongli line, in order (mirrors assets/data/local-places.json rail).
 export const lineStops = [['taipei','臺北'],['wanhua','萬華'],['banqiao','板橋'],['fuzhou','浮洲'],['shulin','樹林'],['shanjia','山佳'],
     ['yingge','鶯歌'],['fengming','鳳鳴'],['taoyuan','桃園'],['neili','內壢'],['zhongli','中壢']];
 export const places = [
     {id:'ceramics', station:'yingge', name:'鶯歌陶瓷博物館', type:'展覽'},
-    {id:'yingge-walk', station:'yingge', name:'鶯歌站至陶博館', type:'散步'}
+    {id:'yingge-walk', station:'yingge', name:'鶯歌站至陶博館', type:'散步'},
+    // 桃園第一階段：官方資料已查核的地方（與 assets/data/taoyuan-stories.json 同一組 id）
+    {id:'tour-attraction_376430000a_001423', station:'taoyuan', name:'桃園軌道願景館', type:'展覽'},
+    {id:'tour-attraction_376430000a_001424', station:'taoyuan', name:'桃園77藝文町', type:'街區'},
+    {id:'tour-attraction_376430000a_000013', station:'taoyuan', name:'景福宮', type:'街區'},
+    {id:'tycg-attraction-2396', station:'taoyuan', name:'桃園文學館', type:'展覽'},
+    {id:'tour-attraction_376430000a_000997', station:'zhongli', name:'中平路故事館', type:'展覽'},
+    {id:'tour-attraction_376430000a_001572', station:'zhongli', name:'壢景町', type:'展覽'},
+    {id:'tycg-playground-16', station:'neili', name:'文化公園', type:'公園'},
+    {id:'tour-attraction_376430000a_001571', station:'zhongli', name:'壢小故事森林', type:'展覽'},
+    {id:'tour-attraction_376430000a_000602', station:'zhongli', name:'老街溪河川教育中心', type:'散步'},
+    {id:'tour-attraction_376430000a_000967', station:'zhongli', name:'中平路商圈', type:'街區'}
 ];
 export const interests = ['陶藝','展覽','散步','街區','歷史','書店','咖啡','地方美食','自然','鐵道'];
 import {roleNames} from './companion.js';
@@ -61,6 +77,10 @@ export function checkPosition(position,station,now=Date.now(),radius=180) {
 export function collection(visits) {
     return new Set(visits.filter(v=>v.origin==='device' && v.kind==='visit').map(v=>v.station));
 }
+// Catalog ids of the phase-one Taoyuan places (assets/data/taoyuan-stories.json).
+export const TY={rail:'tour-attraction_376430000a_001423',art77:'tour-attraction_376430000a_001424',jingfu:'tour-attraction_376430000a_000013',
+    literature:'tycg-attraction-2396',zhongping:'tour-attraction_376430000a_000997',lijing:'tour-attraction_376430000a_001572',
+    lixiao:'tour-attraction_376430000a_001571',river:'tour-attraction_376430000a_000602',neiliPark:'tycg-playground-16'};
 export const taskRules = [
     {id:'new-station',label:'第一次造訪車站',target:1,kind:'unique',period:'once',requires:0,reward:'初站徽章'},
     {id:'district',label:'走訪鶯歌街區',target:1,kind:'district',period:'monthly',requires:0,reward:'街角徽章'},

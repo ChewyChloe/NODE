@@ -45,7 +45,7 @@ export function rankVoices(voices){
 export function stationStory(data,stationId,preferredPlace){
     const places=data.places.filter(p=>p.station===stationId&&p.summary);
     const knowledge=id=>data.knowledge?.find(entry=>entry.place===id&&entry.trust==='verified-static');
-    const place=places.find(p=>p.id===preferredPlace)??places.find(p=>knowledge(p.id))??places[0];
+    const place=places.find(p=>p.id===preferredPlace)??places.find(p=>knowledge(p.id))??places.find(p=>p.storyId)??places[0];
     if(!place)return null;
     const fact=knowledge(place.id);
     return {place:fact?{...place,summary:fact.summary}:place,source:fact?.source??place.source,others:places.length-1};

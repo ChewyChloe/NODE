@@ -95,10 +95,16 @@ class TDXClient:
     def _token(self):
         if self.token and self.clock()<self.expires:
             return self.token
-        client,secret=self.credentials()
-        if not client or not secret:
-            raise ProviderFailure('needs-credentials')
-        body=urlencode({'grant_type':'client_credentials','client_id':client,'client_secret':secret}).encode()
+        # TDX_PROXY_AUTH=1: an egress proxy adds HTTP Basic client credentials to the
+        # token request, so this process never holds the secret.
+        if os.getenv('TDX_PROXY_AUTH')=='1':
+            form={'grant_type':'client_credentials'}
+        else:
+            client,secret=self.credentials()
+            if not client or not secret:
+                raise ProviderFailure('needs-credentials')
+            form={'grant_type':'client_credentials','client_id':client,'client_secret':secret}
+        body=urlencode(form).encode()
         issued=self.clock()
         try:
             payload=self._request(TOKEN_PATH,{'Content-Type':'application/x-www-form-urlencoded'},body)

@@ -3,7 +3,7 @@
 // Preview and export call the same render() with the same 1080 × 1920 coordinates.
 import {node,action,download} from '../local/ui.js';
 import {roleNames} from '../local/companion.js';
-import {earnedBadges} from '../local/domain.js';
+import {earnedBadges,stations,STATION_STAMPS} from '../local/domain.js';
 import {loadTemplate,drawTextLayers} from './template.js';
 import {storyValues,explorationStyles} from './story-data.js';
 import {createSticker,hitTest,moveSticker,scaleSticker,rotateSticker,pinch,reorder,fitScale,MIN_SCALE,MAX_SCALE} from './stickers.js';
@@ -11,7 +11,7 @@ import {removeBackground,addOutline,framePhoto} from './cutout.js';
 import {createHistory,textBox,drawTextLayer,TEXT_COLORS,DRAFT_KEY,parseDraft,serializeDraft} from './studio-state.js';
 
 const TEMPLATE='assets/share/explorer/layout.json';
-const STAMPS=[['yingge','鶯歌','stamp-0'],['taipei','臺北','stamp-1'],['zhongli','中壢','stamp-2']];
+const STAMPS=stations.map(row=>[row.id,row.name.replace(/車站$/,''),STATION_STAMPS[row.id]]);
 const POSES=['happy','wave'];
 const PERIODS=[['week','本週'],['month','本月'],['all','全部']];
 const W=1080,H=1920;
@@ -386,7 +386,7 @@ export function storyEditor(parent,ctx){
         if(tab==='role')grid(panelBody,Object.entries(roleNames).flatMap(([id,name])=>POSES.map(pose=>[name,'assets/characters/'+id+'/'+pose+'.png'])),'');
         else if(tab==='stamp'){
             const collected=new Set(ctx.data.visits.filter(r=>r.origin==='device'&&r.kind==='visit').map(r=>r.station));
-            grid(panelBody,STAMPS.filter(([id])=>collected.has(id)).map(([,name,file])=>[name+'印章','assets/'+file+'.png']),'到站打卡後可使用該站印章');
+            grid(panelBody,STAMPS.filter(([id])=>collected.has(id)).map(([,name,file])=>[name+'印章',file]),'到站打卡後可使用該站印章');
         }else if(tab==='badge'){
             grid(panelBody,earnedBadges(ctx.data.visits).map((badge,i)=>[badge.reward??'徽章','assets/badge-'+i%3+'.png']),'完成探索任務後可使用徽章');
         }else{

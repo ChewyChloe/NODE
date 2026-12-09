@@ -8,14 +8,15 @@ import {localMemoryPreview} from '../core/history-source.js';
 import {growthTasks,verifiedVisits} from '../core/growth.js';
 import {loadPlaceData} from '../repository.js';
 import {statePanel} from '../core/state-panel.js';
-import {stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,checkPosition,newId} from './domain.js';
+import {loadTaoyuanStories} from '../core/taoyuan.js';
+import {missionProgress} from '../core/taoyuan-missions.js';
+import {STATION_STAMPS,stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,checkPosition,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
 import {pageTop,pills,glyph,linkRow,PlaceThumbnail,loadScenes,artworkResolver} from '../core/place-ui.js';
 
 const stationOptions=stations.map(s=>[s.id,s.name]);
 const placeOptions=[['','未指定'],...places.map(s=>[s.id,s.name])];
 const labels={visit:'定位打卡',exhibition:'展覽',walk:'散步',district:'街區',goal:'個人目標'};
-const artByStation={taipei:'stamp-2',yingge:'stamp-0',zhongli:'stamp-1'};
 function picture(parent,src,title='') {
     const im=node('img',null,parent);
     im.src=src;im.alt=title;
@@ -40,7 +41,7 @@ export function passportPanel(parent,ctx) {
             const btn=action(grid,'',()=>{ctx.ui.stamp=ctx.ui.stamp===station.id?null:station.id;ctx.redraw();},'node-stamp'+(got?'':' is-locked'));
             btn.setAttribute('aria-label',station.name+'印章：'+(got?'已解鎖':'未解鎖'));
             btn.setAttribute('aria-pressed',String(ctx.ui.stamp===station.id));
-            const image=got&&artByStation[station.id] ? picture(btn,(ctx.webRoot??'')+'assets/'+artByStation[station.id]+'.png') : (()=>{const mark=node('strong',null,btn);mark.innerHTML=got?icon('check'):glyph('lock');return mark;})();
+            const image=got&&STATION_STAMPS[station.id] ? picture(btn,(ctx.webRoot??'')+STATION_STAMPS[station.id]) : (()=>{const mark=node('strong',null,btn);mark.innerHTML=got?icon('check'):glyph('lock');return mark;})();
             image.className='node-stamp-art';
             node('span',station.name.replace(/車站$/,''),btn);
         }
@@ -49,15 +50,32 @@ export function passportPanel(parent,ctx) {
             const found=ctx.data.visits.find(r=>r.station===selected.id&&r.origin==='device');
             const tile=card(body,selected.name+'印章',found?'首次取得 · '+found.date:'尚未解鎖 · 在站點附近以裝置定位打卡','pink');
             if(!found)action(tile,'前往站點打卡',()=>{ctx.ui.checkStation=selected.id;ctx.go('local-checkin');});
-            if(selected.id==='yingge')action(tile,'閱讀陶藝地方故事',()=>ctx.go('local-culture'),'node-text');
+            if(selected.id==='yingge')action(tile,'閱讀陶藝地方故事',()=>{ctx.ui.storyId='yingge';ctx.go('local-culture');},'node-text');
+            if(['taoyuan','neili','zhongli'].includes(selected.id))action(tile,'閱讀這站的地方故事',()=>{ctx.ui.storyId=null;ctx.go('local-culture');},'node-text');
         }
     } else if(tab==='place'){
         node('h3','景點印章（'+placesEarned.size+'）',body);
+        // Taoyuan phase one: every story has its own stamp; it unlocks only from a device check-in at that place.
+        const local=node('section',null,body,'passport-local');
+        node('h4','桃園地方印章',local);
+        const localGrid=node('div',null,local,'node-stamps');
         const grid=node('div',null,body,'node-stamps');
         if(!placesEarned.size)node('p','還沒有景點章。在景點附近用裝置定位打卡就會出現；手動補記不會產生印章。',body,'node-note');
-        loadPlaceData().then(catalog=>{
+        Promise.all([loadPlaceData(),loadTaoyuanStories()]).then(([catalog,taoyuan])=>{
             if(!grid.isConnected)return;
+            for(const story of taoyuan.stories){
+                // 內壢庄 has no single site: its stamp comes from the device check-in at 內壢車站.
+                const visit=story.placeId?placesEarned.get(story.placeId):
+                    ctx.data.visits.find(row=>row.origin==='device'&&row.kind==='visit'&&row.station===story.station&&!row.place);
+                const tile=action(localGrid,'',()=>{ctx.ui.storyId=story.id;ctx.go('local-culture');},'node-stamp'+(visit?'':' is-locked'));
+                tile.setAttribute('aria-label',story.name+'印章：'+(visit?'已解鎖 '+visit.date:story.status==='verified'?'未解鎖，到場定位打卡後取得':'資料待補，暫不開放'));
+                if(visit)picture(tile,story.stamp).className='node-stamp-art';
+                else node('strong',null,tile,'node-stamp-art').innerHTML=glyph('lock');
+                node('span',story.name,tile);
+                node('small',visit?visit.date:story.status==='verified'?'未解鎖':'資料待補',tile);
+            }
             for(const [id,visit] of placesEarned){
+                if(taoyuan.stories.some(story=>story.placeId===id))continue;
                 const place=catalog.places.find(row=>row.id===id&&row.station===visit.station);
                 if(!place)continue;
                 const tile=node('article',null,grid,'node-stamp');
@@ -67,6 +85,7 @@ export function passportPanel(parent,ctx) {
             }
         }).catch(()=>node('p','景點資料暫時無法載入。',body,'node-note'));
     } else {
+        taoyuanMissions(body,ctx,true);
         node('h3','任務徽章（'+new Set(badges.map(b=>b.reward)).size+'/'+taskRules.length+'）',body);
         const list=node('div',null,body,'passport-marks');
         for(const rule of taskRules){
@@ -290,6 +309,26 @@ export function history(parent,ctx) {
         node('small',row.date+' · '+(labels[row.kind]??row.kind)+' · '+(row.origin==='manual'?'手動記錄（非打卡）':row.origin==='demo'?'練習':'裝置定位'),text);
     }
 }
+
+function taoyuanMissions(parent,ctx,compact=false){
+    // 12 桃園探索任務: badge art from the supplied set; unlocks only from evidence on this device.
+    const section=node('section',null,parent,'ty-missions');
+    const head=node('h3',null,section,'quest-heading');
+    const grid=node('div',null,section,'ty-badges');
+    loadPlaceData().then(catalog=>{
+        if(!grid.isConnected)return;
+        const rows=missionProgress(ctx.data,catalog);
+        head.textContent='桃園探索徽章（'+rows.filter(row=>row.complete).length+' / '+rows.length+'）';
+        for(const row of rows){
+            const card=action(grid,'',()=>{if(row.story){ctx.ui.storyId=row.story;ctx.go('local-culture');}},'ty-badge'+(row.complete?' is-done':row.pending?' is-pending':''));
+            card.setAttribute('aria-label',row.title+'：'+(row.complete?'已取得 '+row.date:row.pending?'資料待補':'未取得，'+row.condition));
+            const img=node('img',null,card);img.src=row.badge;img.alt='';img.loading='lazy';
+            node('strong',row.title,card);
+            node('small',row.complete?'已取得・'+row.date:row.pending?'資料待補':row.place,card);
+            if(!compact)node('span',row.pending??row.condition,card,'ty-badge-rule');
+        }
+    }).catch(()=>{head.textContent='桃園探索徽章';node('p','地點資料暫時無法載入。',grid,'node-note');});
+}
 export function tasks(parent,ctx) {
     pageTop(parent,ctx,'探索任務',{fallback:'passport'});
     const period=localDay().slice(0,7);
@@ -303,6 +342,7 @@ export function tasks(parent,ctx) {
     const bar=node('progress',null,summary,'quest-bar');bar.max=rules.length;bar.value=done.length;bar.setAttribute('aria-label','任務完成進度');
     node('p','每月任務在每月 1 日重算，一次限定的任務完成後保留。',summary,'node-note');
     if(ctx.data.profile.goal)node('p','我的目標：'+ctx.data.profile.goal,summary,'quest-goal');
+    taoyuanMissions(parent,ctx);
     const open=rules.filter(rule=>!rule.complete);
     node('h3','進行中（'+open.length+'）',parent,'quest-heading');
     const list=node('ul',null,parent,'quest-list');

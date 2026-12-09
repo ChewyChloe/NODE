@@ -108,6 +108,20 @@
         "lat": 24.97281,
         "lon": 121.25826,
         "traId": "1090"
+      },
+      {
+        "id": "tour-attraction_376430000a_001423",
+        "name": "桃園軌道願景館",
+        "kind": "place",
+        "lat": 24.98994,
+        "lon": 121.31553
+      },
+      {
+        "id": "tour-attraction_376430000a_000997",
+        "name": "中平路故事館",
+        "kind": "place",
+        "lat": 24.95536,
+        "lon": 121.22444
       }
     ],
     "defaults": {
@@ -123,6 +137,22 @@
       [
         "ceramics",
         "yingge"
+      ],
+      [
+        "taoyuan",
+        "tour-attraction_376430000a_001423"
+      ],
+      [
+        "tour-attraction_376430000a_001423",
+        "taoyuan"
+      ],
+      [
+        "zhongli",
+        "tour-attraction_376430000a_000997"
+      ],
+      [
+        "tour-attraction_376430000a_000997",
+        "zhongli"
       ]
     ],
     "venues": [
@@ -137,7 +167,8 @@
           "opens": "09:30",
           "weekdayClose": "17:00",
           "weekendClose": "18:00",
-          "checked": "2026-12-02"
+          "checked": "2026-12-02",
+          "closedFirstMonday": true
         },
         "admission": {
           "price": 80,
@@ -145,6 +176,52 @@
           "note": "新北市民、65 歲以上與未滿 12 歲等身分可免費",
           "source": "https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196423054308732923",
           "checked": "2026-12-08"
+        }
+      },
+      {
+        "id": "tour-attraction_376430000a_001423",
+        "station": "taoyuan",
+        "weeklyHours": "週二至週日 10:00–16:30，週一固定休館",
+        "status": "unknown",
+        "source": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/1423",
+        "verified": "2026-12-09",
+        "planningHours": {
+          "opens": "10:00",
+          "weekdayClose": "16:30",
+          "weekendClose": "16:30",
+          "closedWeekdays": [
+            0
+          ],
+          "checked": "2026-12-09"
+        },
+        "admission": {
+          "price": 0,
+          "label": "免費",
+          "source": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/1423",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "tour-attraction_376430000a_000997",
+        "station": "zhongli",
+        "weeklyHours": "10:00–17:00，週一休館，國定假日照常開館",
+        "status": "unknown",
+        "source": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/997",
+        "verified": "2026-12-09",
+        "planningHours": {
+          "opens": "10:00",
+          "weekdayClose": "17:00",
+          "weekendClose": "17:00",
+          "closedWeekdays": [
+            0
+          ],
+          "checked": "2026-12-09"
+        },
+        "admission": {
+          "price": 0,
+          "label": "免費",
+          "source": "https://travel.tycg.gov.tw/zh-tw/travel/attraction/997",
+          "checked": "2026-12-09"
         }
       }
     ],

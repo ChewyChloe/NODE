@@ -52,7 +52,8 @@ def scheduled_visits(evidence, day, venues, nodes, walks):
     local_day=date.fromisoformat(day)
     for venue in venues:
         hours=venue.get('planningHours')
-        if not hours or (local_day.weekday()==0 and local_day.day<=7):
+        if not hours or local_day.weekday() in hours.get('closedWeekdays',[]) or (
+                hours.get('closedFirstMonday') and local_day.weekday()==0 and local_day.day<=7):
             continue
         if not 0<=(local_day-date.fromisoformat(hours['checked'])).days<=14:
             continue

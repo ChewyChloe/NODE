@@ -4,6 +4,7 @@ import {activeCommunity,communityFeed} from '../core/community-data.js';
 export {eligibleActivities};
 import {eligibleActivities,loadActivities} from '../repository.js';
 import {loadPlaceData} from '../core/local-places.js';
+import {loadTaoyuanStories} from '../core/taoyuan.js';
 import {activityFilters} from '../core/activity-radar.js';
 import {heritage} from '../core/heritage.js';
 import {node,action,field,formFor,card,photoData,sheetRow} from './ui.js';
@@ -15,6 +16,69 @@ function link(parent,label,url) {
     const a=node('a',label,parent,'node-text');a.href=url;
 }
 export function culture(parent,ctx) {
+    // Taoyuan first (phase one: 桃園、內壢、中壢). Illustrations are separate images; all text is live text with its source.
+    const id=ctx.ui.storyId??'rail-vision';
+    if(id==='yingge'){yinggeStory(parent,ctx);storyLinks(parent,ctx);return;}
+    const host=node('div',null,parent,'story-host');
+    const loading=node('p','正在讀取桃園地方故事…',host,'node-note');
+    Promise.all([loadTaoyuanStories(),loadPlaceData()]).then(([data,places])=>{
+        if(!host.isConnected)return;
+        loading.remove();
+        const story=data.stories.find(row=>row.id===id)??data.stories[0];
+        const region=data.regions.find(row=>row.station===story.station);
+        pills(host,'桃園探索區',data.regions.map(row=>[row.station,row.name]),story.station,station=>{
+            ctx.ui.storyId=data.stories.find(row=>row.station===station)?.id;ctx.redraw();
+        });
+        const article=node('article',null,host,'story-article');
+        node('span',(region?region.name+'・':'')+story.district+'｜地方故事',article,'story-tag');
+        const head=node('div',null,article,'story-head');
+        node('h3',story.name,head);
+        if(story.placeId)BookmarkButton(head,ctx,{id:story.placeId,name:story.name});
+        node('p',story.theme,article,'story-lead');
+        const art=node('figure',null,article,'story-art');
+        const img=node('img',null,art);img.src=story.art;img.alt='';img.decoding='async';
+        node('figcaption','插畫',art,'place-art-tag');
+        if(story.status!=='verified'){
+            node('p','資料待補',article,'story-pending');
+            node('p',story.statusNote,article,'story-body');
+        }else{
+            node('p',story.story,article,'story-body');
+            const facts=node('dl',null,article,'story-facts');
+            const place=places.places.find(row=>row.id===story.placeId);
+            const walk=place&&places.walks.find(row=>row.from===story.station&&row.to===place.id);
+            for(const [label,value] of [['開放時間',story.hours],['票價',story.ticket],['地址',story.address?story.district+story.address:null],['打卡地點',story.placeId?null:(region?.stationName??'車站')+'（定位打卡）'],
+                [story.placeId?'從'+(region?.stationName??'車站')+'步行':'',!story.placeId?null:walk?.meters?'約 '+walk.meters+' 公尺・約 '+Math.ceil(walk.seconds/60)+' 分鐘（OpenStreetMap 路徑估算）':'待確認'],
+                ['參觀提醒',story.notice?.join('\n')]]){
+                if(!value)continue;
+                node('dt',label,facts);node('dd',value,facts);
+            }
+            node('p',story.statusNote,article,'node-note');
+            if(story.source.urlNote)node('p',story.source.urlNote,article,'node-note');
+            const done=(ctx.data.profile.storyReads??[]).includes(story.id);
+            const read=action(article,done?'已讀完這篇故事':'讀完了',()=>ctx.change(d=>{
+                d.profile.storyReads=[...new Set([...(d.profile.storyReads??[]),story.id])];
+            },'已記下：讀完'+story.name+'的故事'),'story-read'+(done?' is-done':''));
+            read.disabled=done;
+            const source=node('a',null,article,'story-source');
+            source.href=story.source.url;source.target='_blank';source.rel='noopener noreferrer';
+            source.innerHTML='<span><small>資料來源・查核 '+story.checkedOn+'</small><strong></strong></span>'+glyph('external');
+            source.querySelector('strong').textContent=story.source.provider+(story.source.modified?'（更新 '+story.source.modified.slice(0,10)+'）':'');
+        }
+        const others=node('section',null,host,'story-others');
+        node('h4',(region?.name??'')+'的其他故事',others);
+        for(const row of data.stories.filter(item=>item.station===story.station&&item.id!==story.id))
+            linkRow(others,row.name,row.status==='verified'?row.theme:'資料待補',()=>{ctx.ui.storyId=row.id;ctx.redraw();});
+        storyLinks(parent,ctx);
+    }).catch(()=>{loading.textContent='桃園地方故事暫時無法載入，可稍後再試。';});
+}
+function storyLinks(parent,ctx){
+    const next=node('div',null,parent,'story-next');
+    const time=action(next,'',()=>ctx.go('local-time'),'story-next-lime');time.innerHTML=glyph('clock')+'<span>時光機</span>';
+    const ride=action(next,'',()=>{ctx.ui.guide={index:1,sim:false,reverse:false};ctx.go('core-window');},'story-next-dark');ride.innerHTML=glyph('window')+'<span>車窗導覽</span>';
+    if(ctx.ui.storyId!=='yingge')linkRow(parent,'沿線其他故事','鶯歌陶瓷（新北市鶯歌區）',()=>{ctx.ui.storyId='yingge';ctx.redraw();});
+    else linkRow(parent,'回到桃園故事','桃園・內壢・中壢',()=>{ctx.ui.storyId=null;ctx.redraw();});
+}
+function yinggeStory(parent,ctx) {
     // 3-4 mockup: a reading page. Only text from the museum's own notice and our checked summary; no invented history.
     const entry=heritage.ceramics;
     const article=node('article',null,parent,'story-article');
@@ -31,9 +95,6 @@ export function culture(parent,ctx) {
     source.href=operator;source.target='_blank';source.rel='noopener noreferrer';
     source.innerHTML='<span><small>資料來源</small><strong>'+entry.building+'（官方參觀資訊）</strong></span>'+glyph('external');
     node('p',entry.rights,article,'node-note');
-    const next=node('div',null,parent,'story-next');
-    const time=action(next,'',()=>ctx.go('local-time'),'story-next-lime');time.innerHTML=glyph('clock')+'<span>時光機</span>';
-    const ride=action(next,'',()=>{ctx.ui.guide={index:1,sim:false,reverse:false};ctx.go('core-window');},'story-next-dark');ride.innerHTML=glyph('window')+'<span>車窗導覽</span>';
 }
 function comparison(panel,photos){
         const scene=node('div',null,panel,'node-compare');
@@ -49,10 +110,16 @@ export function timeMachine(parent,ctx) {
     node('p','沿線地方從前的樣子，每一筆都附來源。',parent,'page-lead');
     const timelineSection=node('section',null,parent,'time-section');
     const loading=node('p','正在讀取地方資料…',timelineSection,'node-note');
-    loadPlaceData().then(data=>{
+    Promise.all([loadPlaceData(),loadTaoyuanStories().catch(()=>({stories:[]}))]).then(([catalog,taoyuan])=>{
         if(!timelineSection.isConnected)return;
         loading.remove();
-        const choices=data.places.filter(place=>data.knowledge.some(item=>item.place===place.id)||ctx.data.sources.some(item=>item.placeId===place.id));
+        // Taoyuan milestones come only from the dated lines of the official descriptions.
+        const milestones=taoyuan.stories.flatMap(story=>(story.timeline??[]).map(entry=>({id:'ty-'+story.id+'-'+entry.year,
+            name:story.name+'・'+entry.event,year:entry.year,summary:story.theme,place:story.placeId,source:story.source.url})));
+        const fresh=milestones.filter(row=>!catalog.knowledge.some(item=>item.place===row.place&&item.year===row.year));
+        const data={...catalog,knowledge:[...fresh,...catalog.knowledge]};
+        const choices=data.places.filter(place=>data.knowledge.some(item=>item.place===place.id)||ctx.data.sources.some(item=>item.placeId===place.id))
+            .sort((a,b)=>Number(!a.storyId)-Number(!b.storyId));
         const current=choices.some(place=>place.id===ctx.ui.historyPlace)?ctx.ui.historyPlace:'';
         pills(timelineSection,'地方時間軸',[['','全線'],...choices.map(place=>[place.id,place.name])],current,id=>{
             ctx.ui.historyPlace=id;ctx.ui.knowledgeId=null;ctx.redraw();
@@ -170,7 +237,7 @@ export function timeMachine(parent,ctx) {
     field(form,'我已核對來源與使用權','rightsChecked',{type:'checkbox',required:true});
     finish();
     const more=node('section',null,parent,'time-section time-links');
-    linkRow(more,'地方故事','鶯歌陶瓷博物館與陶業',()=>ctx.go('local-culture'));
+    linkRow(more,'地方故事','桃園軌道願景館、中平路故事館等',()=>{ctx.ui.storyId=null;ctx.go('local-culture');});
     linkRow(more,'車窗導覽','坐車經過時聽沿線故事',()=>{ctx.ui.guide={index:1,sim:false,reverse:false};ctx.go('core-window');});
 }
 export function community(parent,ctx) {

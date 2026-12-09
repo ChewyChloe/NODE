@@ -108,14 +108,6 @@ export function calendarImport(parent,ctx){
             ctx.ui.announcementText=text.value.trim().slice(0,3000);
             ctx.go('local-announcement');
         },'node-text');
-        const weekly=sheetRow(parent,'整理課表',{});
-        node('p','格式：週一 09:00–11:00 課程｜教室',weekly,'node-note');
-        const monday=field(weekly,'課表首週星期一','firstMonday',{type:'date'});
-        action(weekly,'建立每週待核對列',()=>{
-            const result=timetableDrafts(text.value,monday.value);
-            if(!result.length){notice.textContent='請確認起始日是星期一，文字也符合課表格式。';return;}
-            state.rows.push(...result.slice(0,100));ctx.redraw();
-        },'node-text');
         const ocrMode=field(parent,'圖片文字版型','ocrMode',{options:[['text','海報或公告'],['table','課表'],['sparse','站牌或零散文字']],value:'text'});
         action(parent,'嘗試本地 OCR',async()=>{
             if(!activeFile){
@@ -143,6 +135,24 @@ export function calendarImport(parent,ctx){
             }));
         });
     }
+    const weekly=sheetRow(parent,'課表匯入',{subtitle:'依節次建立每週課程，到學期最後一天'});
+    node('p','一行一門課，例如「週三 3-4 課程名稱｜E1-137」或「週三 10:00-11:50 課程名稱｜教室」。不用匯入的課直接不寫。',weekly,'node-note');
+    const school=field(weekly,'節次對照','school',{options:[['ncu','國立中央大學（1–8、Z 節）'],['','不用節次，只寫時間']],value:state.school??'ncu'});
+    const from=field(weekly,'從哪天開始','timetableFrom',{type:'date',value:state.timetableFrom??localDay()});
+    const until=field(weekly,'學期最後一天','timetableUntil',{type:'date',value:state.timetableUntil??''});
+    const lines=field(weekly,'課程','timetable',{type:'textarea',value:state.timetable??'',max:4000});
+    const keep=()=>Object.assign(state,{school:school.value,timetableFrom:from.value,timetableUntil:until.value,timetable:lines.value});
+    for(const input of [school,from,until,lines])input.addEventListener('input',keep);
+    node('p','國定假日、停課與補課不會自動扣除，請對照校曆，在「我的行事曆」刪除或調整那幾堂。',weekly,'node-note');
+    const weeklyNote=node('p',null,weekly,'node-note');weeklyNote.setAttribute('role','status');
+    action(weekly,'建立每週課程',()=>{
+        keep();
+        if(!until.value){weeklyNote.textContent='請填學期最後一天。';return;}
+        const result=timetableDrafts(lines.value,from.value,{school:school.value,until:until.value});
+        if(!result.length){weeklyNote.textContent='沒有可建立的課程：請確認日期，以及每行是「星期 節次或時間 課名｜教室」。';return;}
+        state.rows.push(...result.slice(0,60));
+        weekly.sheet.addEventListener('close',()=>ctx.redraw(),{once:true});weekly.sheet.close();
+    });
     for(const warning of state.warnings)node('p',warning,parent,'node-note');
     const manualRow=action(parent,'新增人工核對列',()=>{
         state.rows.push({title:'',date:localDay(),time:'09:00',endTime:'',location:'',repeat:'none',until:'',selected:true});

@@ -23,7 +23,12 @@ const objects=[
     ['ceramics-workshop','陶藝工坊','在鶯歌陶瓷博物館附近完成景點打卡','assets/scenes/assets/culture/pottery_workshop_v1.png'],
     ['park-garden','小花園','在已查核的公園附近完成景點打卡','assets/scenes/assets/nature/urban_park_v2.png'],
     ['book-house','小書屋','在已查核的書店或圖書館附近完成景點打卡',null],
-    ['railway','沿線鐵道','在兩座不同的沿線鐵道站點完成定位打卡','assets/corridor-railway.png']
+    ['railway','沿線鐵道','在兩座不同的沿線鐵道站點完成定位打卡','assets/corridor-railway.png'],
+    ['ty-rail-warehouse','鐵道倉庫','在桃園軌道願景館附近完成景點打卡','assets/taoyuan/rail-vision-warehouse.webp'],
+    ['ty-japanese-house','日式老屋','在中平路故事館、壢景町或壢小故事森林完成景點打卡','assets/taoyuan/zhongping-story-house.webp'],
+    ['ty-art-street','藝文街區','在桃園77藝文町附近完成景點打卡','assets/taoyuan/art-77-dormitory.webp'],
+    ['ty-river','老街溪水岸','在老街溪河川教育中心附近完成景點打卡','assets/taoyuan/laojie-river.webp'],
+    ['ty-temple','舊城大廟','在桃園景福宮附近完成景點打卡','assets/taoyuan/jingfu-temple.webp']
 ];
 export function cityObjects(data,catalog){
     const evidence=cityEvidence(data,catalog);

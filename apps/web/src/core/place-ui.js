@@ -48,6 +48,7 @@ export function loadScenes(){
 export function artworkResolver(manifest){
     const approved=new Map((manifest?.assets??[]).filter(asset=>canUseArtwork(asset)).map(asset=>[asset.id,asset]));
     return row=>{
+        if(row.art)return {src:row.art,name:row.name,kind:'illustration'};
         const id=SCENE_BY_PLACE[row.id]??SCENE_BY_TYPE.find(([types])=>types.includes(row.type))?.[1]??'urban_street_v1';
         const asset=approved.get(id)??approved.get('urban_street_v1');
         return asset?{src:'assets/scenes/'+asset.src,name:asset.name,kind:'illustration'}:null;

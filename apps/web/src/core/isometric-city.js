@@ -63,7 +63,9 @@ function terrainKey(scene,x,y){
 }
 const features={
     'ceramics-workshop':'buildings.pottery-workshop','book-house':'buildings.bookstore',
-    railway:'buildings.station','park-garden':'nature.small-tree',ceramics:'buildings.pottery-workshop'
+    railway:'buildings.station','park-garden':'nature.small-tree',ceramics:'buildings.pottery-workshop',
+    'ty-rail-warehouse':'buildings.taoyuan-rail-warehouse','ty-japanese-house':'buildings.taoyuan-japanese-house',
+    'ty-art-street':'buildings.taoyuan-art-street','ty-river':'buildings.taoyuan-river','ty-temple':'buildings.taoyuan-temple'
 };
 export function citySpriteBox(art,point){
     const h=art.width*art.dimensions[1]/art.dimensions[0];

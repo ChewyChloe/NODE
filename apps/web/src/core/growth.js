@@ -1,4 +1,7 @@
-export const cityObjectIds=['ceramics','ceramics-workshop','park-garden','book-house','railway'];
+import {TY} from '../local/domain.js';
+
+export const cityObjectIds=['ceramics','ceramics-workshop','park-garden','book-house','railway',
+    'ty-rail-warehouse','ty-japanese-house','ty-art-street','ty-river','ty-temple'];
 
 export function verifiedVisits(data){
     return data.visits.filter(row=>row.origin==='device'&&row.kind==='visit')
@@ -22,7 +25,13 @@ export function cityEvidence(data,catalog={}){
         'ceramics-workshop':matches(place=>place.id==='ceramics'),
         'park-garden':matches(place=>place.type==='公園'),
         'book-house':matches(place=>place.type==='書店'||place.type==='圖書館'),
-        railway:railVisits[1]
+        railway:railVisits[1],
+        // Taoyuan objects: a device check-in within 70 m of the named place (verified-static catalog entry).
+        'ty-rail-warehouse':matches(place=>place.id===TY.rail),
+        'ty-japanese-house':matches(place=>[TY.zhongping,TY.lijing,TY.lixiao].includes(place.id)),
+        'ty-art-street':matches(place=>place.id===TY.art77),
+        'ty-river':matches(place=>place.id===TY.river),
+        'ty-temple':matches(place=>place.id===TY.jingfu)
     };
 }
 
@@ -50,6 +59,7 @@ export function growthTasks(data,catalog,day){
     return [
         ['daily-spot','今日地方探索','每日',today.some(row=>places.has(row.place))],
         ['weekly-station','本週解鎖一站','每週',week.some(row=>!visits.some(prior=>prior.station===row.station&&getDay(prior.date)<weekStart))],
+        ['taoyuan-culture','桃園地方文化探索','地方限定',visits.some(row=>places.get(row.place)?.storyId)],
         ['culture','鶯歌陶藝探索','地方限定',visits.some(row=>row.place==='ceramics')],
         ['arts','書香與藝文','長期',visits.some(row=>type(row,['書店','圖書館','美術館','展覽']))],
         ['nature','走進公園','長期',visits.some(row=>type(row,['公園','步道']))],

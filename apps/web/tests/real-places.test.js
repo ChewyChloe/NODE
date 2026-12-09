@@ -56,6 +56,14 @@ test('ICS handles UTC-to-local midnight, IANA timezone, exclusions, cancellation
     assert.equal(data.events[1].title,'已改期');
     assert.equal(parseICS(fields.replace('Asia/Tokyo','America/New_York').replace('20261202T235000','20261101T013000')).warnings.length,2);
     assert.equal(timetableDrafts('週三 09:00–11:00 課程｜教室','2026-11-30')[0].date,'2026-12-02');
+    const periods=timetableDrafts('週一 5-7 課程甲｜A1-001\n週三 3,4 課程乙\n週五 2-3,6 課程丙｜B2\n週二 9 未核對節次',
+        '2026-12-09',{school:'ncu',until:'2026-12-25'});
+    assert.deepEqual(periods.map(row=>[row.date,row.time,row.endTime,row.location]),[
+        ['2026-12-14','13:00','15:50','國立中央大學 A1-001'],['2026-12-09','10:00','11:50','國立中央大學'],
+        ['2026-12-11','09:00','10:50','國立中央大學 B2'],['2026-12-11','14:00','14:50','國立中央大學 B2']]);
+    assert.ok(periods.every(row=>row.repeat==='weekly'&&row.until==='2026-12-25'));
+    assert.equal(timetableDrafts('週一 1 課程','2026-12-22',{school:'ncu',until:'2026-12-25'}).length,0);
+    assert.equal(timetableDrafts('週一 1 課程','2026-12-09',{school:'ncu',until:'2026-12-01'}).length,0);
 });
 test('stats count only personal records and keep duration and analytics unknown',()=>{
     const data=empty();

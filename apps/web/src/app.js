@@ -120,6 +120,7 @@ app.addEventListener('click',event=>{
  switch(action){
   case 'companion-back': if(history.state?.nodeFrom)history.back();else go(mode()==='local-activities'?'explore':'home');break;
   case 'yingge': local.selectStation('yingge');go('map');break;
+  case 'taoyuan': local.selectStation('taoyuan');go('map');break;
   case 'profile': go('local-avatar');break;
   case 'passport': go('passport');break;
   case 'notifications':show('通知',local.notifications());break;

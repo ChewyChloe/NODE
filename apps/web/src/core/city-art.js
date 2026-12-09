@@ -922,5 +922,90 @@ export const cityArt={
       1,
       2
     ]
+  },
+  "buildings.taoyuan-rail-warehouse": {
+    "src": "assets/city/buildings-taoyuan-rail-warehouse.webp",
+    "dimensions": [
+      330,
+      198
+    ],
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "footprint": [
+      2,
+      2
+    ],
+    "width": 118,
+    "origin": "使用者提供插畫轉製"
+  },
+  "buildings.taoyuan-japanese-house": {
+    "src": "assets/city/buildings-taoyuan-japanese-house.webp",
+    "dimensions": [
+      330,
+      143
+    ],
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "footprint": [
+      2,
+      2
+    ],
+    "width": 118,
+    "origin": "使用者提供插畫轉製"
+  },
+  "buildings.taoyuan-art-street": {
+    "src": "assets/city/buildings-taoyuan-art-street.webp",
+    "dimensions": [
+      330,
+      201
+    ],
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "footprint": [
+      2,
+      2
+    ],
+    "width": 118,
+    "origin": "使用者提供插畫轉製"
+  },
+  "buildings.taoyuan-river": {
+    "src": "assets/city/buildings-taoyuan-river.webp",
+    "dimensions": [
+      330,
+      166
+    ],
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "footprint": [
+      2,
+      2
+    ],
+    "width": 118,
+    "origin": "使用者提供插畫轉製"
+  },
+  "buildings.taoyuan-temple": {
+    "src": "assets/city/buildings-taoyuan-temple.webp",
+    "dimensions": [
+      330,
+      211
+    ],
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "footprint": [
+      2,
+      2
+    ],
+    "width": 118,
+    "origin": "使用者提供插畫轉製"
   }
 };

@@ -1,5 +1,5 @@
 // Bump the cache version when changing the precached application shell.
-const VERSION="node-shell-20261209-72";
+const VERSION="node-shell-20261209-76";
 const SHELL=[
   "index.html",
   "manifest.webmanifest",
@@ -227,7 +227,50 @@ const SHELL=[
   "assets/data/taoyuan-places.json",
   "assets/data/activities.json",
   "assets/data/activities-tourism.json",
-  "assets/data/corridor-boundary.json"
+  "assets/data/corridor-boundary.json",
+  "src/core/taoyuan.js",
+  "assets/data/taoyuan-stories.json",
+  "assets/taoyuan/art-77-dormitory.webp",
+  "assets/taoyuan/jingfu-temple.webp",
+  "assets/taoyuan/laojie-river.webp",
+  "assets/taoyuan/lijing-dormitory.webp",
+  "assets/taoyuan/lixiao-story-forest.webp",
+  "assets/taoyuan/neili-culture-park.webp",
+  "assets/taoyuan/neili-farmhouse.webp",
+  "assets/taoyuan/rail-vision-warehouse.webp",
+  "assets/taoyuan/taoyuan-literature.webp",
+  "assets/taoyuan/zhongping-shops.webp",
+  "assets/taoyuan/zhongping-story-house.webp",
+  "assets/taoyuan/stamps/art-77.webp",
+  "assets/taoyuan/stamps/jingfu-temple.webp",
+  "assets/taoyuan/stamps/laojie-river.webp",
+  "assets/taoyuan/stamps/lijing.webp",
+  "assets/taoyuan/stamps/literature.webp",
+  "assets/taoyuan/stamps/lixiao-forest.webp",
+  "assets/taoyuan/stamps/ncu.webp",
+  "assets/taoyuan/stamps/neili-park.webp",
+  "assets/taoyuan/stamps/neili-village.webp",
+  "assets/taoyuan/stamps/rail-vision.webp",
+  "assets/taoyuan/stamps/zhongping-shops.webp",
+  "assets/taoyuan/stamps/zhongping-story.webp",
+  "assets/city/buildings-taoyuan-art-street.webp",
+  "assets/city/buildings-taoyuan-japanese-house.webp",
+  "assets/city/buildings-taoyuan-rail-warehouse.webp",
+  "assets/city/buildings-taoyuan-river.webp",
+  "assets/city/buildings-taoyuan-temple.webp",
+  "src/core/taoyuan-missions.js",
+  "assets/taoyuan/badges/art-palette.webp",
+  "assets/taoyuan/badges/book-pen.webp",
+  "assets/taoyuan/badges/campus-gate.webp",
+  "assets/taoyuan/badges/heritage-door.webp",
+  "assets/taoyuan/badges/historic-window.webp",
+  "assets/taoyuan/badges/market-shop.webp",
+  "assets/taoyuan/badges/park-bench.webp",
+  "assets/taoyuan/badges/rice-farmhouse.webp",
+  "assets/taoyuan/badges/river-bridge.webp",
+  "assets/taoyuan/badges/storybook-tree.webp",
+  "assets/taoyuan/badges/temple-lantern.webp",
+  "assets/taoyuan/badges/train-ticket.webp"
 ];
 
 const scope=new URL(self.registration.scope);

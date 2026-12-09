@@ -1,10 +1,9 @@
 import {icon} from './icons.js';
 import {svg,skyline,cloud,image} from './art.js';
-import {stations,lineStops} from './local/domain.js';
+import {stations,lineStops,STATION_STAMPS} from './local/domain.js';
 
 // One station list for the whole passport: the stations a device check-in can actually collect.
 const stops=stations.map(row=>({id:row.id,name:row.name.replace(/車站$/,'')}));
-const stampArt={yingge:'stamp-0',zhongli:'stamp-1',taipei:'stamp-2'};
 const stats=[['pin','已收集站點','lime'],['task','完成任務','rose'],['star','獲得徽章','yellow']];
 const book = () => `<div class="passport-art">${image('passport-book')}</div>`;
 function passport({passportState}) {
@@ -20,7 +19,7 @@ function passport({passportState}) {
         :`<span class="record-stop"><i></i>${name}</span>`).join('')}</div>
     <p class="record-legend"><i></i>可打卡收集印章的站</p></section>
     <section class="passport-band stamps"><h2>站點印章（${collected.size}）</h2><div class="four">${stops.map(s=>
-        `<button data-record="${s.id}" aria-label="${s.name}印章：${collected.has(s.id)?'已解鎖':'尚未解鎖'}" class="stamp ${collected.has(s.id)?'':'locked'}">${collected.has(s.id)?image(stampArt[s.id])+'<b>'+s.name+'</b>':'?'}</button>`
+        `<button data-record="${s.id}" aria-label="${s.name}印章：${collected.has(s.id)?'已解鎖':'尚未解鎖'}" class="stamp ${collected.has(s.id)?'':'locked'}">${collected.has(s.id)?`<img class='art' src='${STATION_STAMPS[s.id]}' alt=''>`+'<b>'+s.name+'</b>':'?'}</button>`
     ).join('')}</div></section>
     <section class="passport-band badges"><h2>我的徽章（${complete.length}）</h2><div class="four">${[0,1,2].map(i=>
         `<button data-badge="${i}" class="badge-slot ${complete[i]?'':'locked'}">${complete[i]?image('badge-'+i):'?'}</button>`

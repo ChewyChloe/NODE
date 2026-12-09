@@ -50,11 +50,11 @@ function initialState(ctx){
     const asked=ctx.ui.guide??{};
     ctx.ui.guide=null;
     const station=asked.selectedStation??stations[asked.index??0]?.id??'taipei';
-    const state=ctx.ui.player??={status:'setup',from:station,to:station==='yingge'?'zhongli':'yingge',index:0,
+    const state=ctx.ui.player??={status:'setup',from:station,to:station==='zhongli'?'taoyuan':'zhongli',index:0,
         length:60,quiet:false,gps:false,auto:true,place:null,passed:0,sceneChoice:''};
     if(asked.selectedStation||asked.index!==undefined){
         silence();Object.assign(state,{status:'setup',from:station,place:asked.selectedPlace??null});
-        if(state.to===station)state.to=station==='zhongli'?'yingge':'zhongli';
+        if(state.to===station)state.to=station==='zhongli'?'taoyuan':'zhongli';
     }
     return state;
 }

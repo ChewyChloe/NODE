@@ -181,17 +181,49 @@ export function suggestScheduleText(text){
     return {title,date,time:hours[0],endTime:hours[1]??'',location,repeat:'none',until:'',selected:false};
 }
 
-export function timetableDrafts(text,anchor){
-    if(!/^\d{4}-\d\d-\d\d$/.test(anchor)||!Number.isFinite(dayAt(anchor)))return [];
-    const monday=new Date(anchor+'T12:00Z').getUTCDay();
-    if(monday!==1)return [];
-    const weekdays='一二三四五六日';
+// 節次對照取自國立中央大學選課系統課表顯示的時段（2026-12-09 核對）。
+// 第 8 節之後的時段尚未核對，不提供換算。
+export const SCHOOL_PERIODS={
+    ncu:{name:'國立中央大學',order:['1','2','3','4','Z','5','6','7','8'],
+        times:{1:['08:00','08:50'],2:['09:00','09:50'],3:['10:00','10:50'],4:['11:00','11:50'],Z:['12:00','12:50'],
+            5:['13:00','13:50'],6:['14:00','14:50'],7:['15:00','15:50'],8:['16:00','16:50']}}
+};
+function periodBlocks(spec,school){
+    const order=school.order,picked=new Set();
+    for(const part of spec.toUpperCase().split(/[,，、\s]+/).filter(Boolean)){
+        const [from,to=from]=part.split(/[-–—~～]/);
+        const a=order.indexOf(from),b=order.indexOf(to);
+        if(a<0||b<0||b<a)return null;
+        for(let i=a;i<=b;i++)picked.add(i);
+    }
+    const sorted=[...picked].sort((x,y)=>x-y),blocks=[];
+    for(const index of sorted){
+        const last=blocks.at(-1);
+        if(last&&last.at(-1)===index-1)last.push(index);else blocks.push([index]);
+    }
+    return blocks.map(block=>[school.times[order[block[0]]][0],school.times[order[block.at(-1)]][1]]);
+}
+// 每列一門課：「週三 3-4 課名｜教室」或「週三 09:00–11:00 課名｜教室」。
+// 第一次上課取 anchor 當天或之後的那個星期幾；until 為學期最後一天。
+export function timetableDrafts(text,anchor,{school:schoolId,until=''}={}){
+    if(!/^\d{4}-\d\d-\d\d$/.test(anchor)||!Number.isFinite(dayAt(anchor))||localDay(dayAt(anchor))!==anchor)return [];
+    if(until&&(!/^\d{4}-\d\d-\d\d$/.test(until)||until<anchor))return [];
+    const school=SCHOOL_PERIODS[schoolId];
+    const weekdays='日一二三四五六',startDay=new Date(anchor+'T12:00Z').getUTCDay();
     return text.split(/\r?\n/).flatMap(line=>{
-        const match=/^\s*(?:週|星期)\s*([一二三四五六日])\s+(\d\d:\d\d)\s*[–—-]\s*(\d\d:\d\d)\s+([^|｜]{1,200})(?:[|｜](.{1,200}))?$/.exec(line);
+        const match=/^\s*(?:週|星期|禮拜)?\s*([一二三四五六日天])\s+(\d\d:\d\d\s*[–—~～-]\s*\d\d:\d\d|[0-9A-Za-z]+(?:\s*[-–—~～,，、]\s*[0-9A-Za-z]+)*)\s+([^|｜]{1,200}?)\s*(?:[|｜]\s*(.{1,200}))?$/.exec(line);
         if(!match)return [];
-        const [,day,time,endTime,title,location='']=match;
-        if(![time,endTime].every(t=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t))||time>=endTime)return [];
-        return [{title:title.trim(),location:location.trim(),date:shift(anchor,weekdays.indexOf(day)),
-            time,endTime,repeat:'weekly',until:'',selected:false}];
+        const [,dayChar,slot,title,room='']=match;
+        const day=weekdays.indexOf(dayChar==='天'?'日':dayChar);
+        let ranges;
+        const clock=/^(\d\d:\d\d)\s*[–—~～-]\s*(\d\d:\d\d)$/.exec(slot);
+        if(clock)ranges=[[clock[1],clock[2]]];
+        else if(school)ranges=periodBlocks(slot,school);
+        if(!ranges)return [];
+        const date=shift(anchor,(day-startDay+7)%7);
+        if(until&&date>until)return [];
+        const location=school?(school.name+' '+room.trim()).trim():room.trim();
+        return ranges.filter(([time,endTime])=>[time,endTime].every(t=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t))&&time<endTime)
+            .map(([time,endTime])=>({title:title.trim(),location,date,time,endTime,repeat:'weekly',until,selected:true}));
     });
 }

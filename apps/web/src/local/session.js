@@ -32,7 +32,8 @@ import {favorites} from './favorites-view.js';
 import {share} from './share.js';
 import {culture,timeMachine,community,communityDetail,activities} from './sources.js';
 import {node,action,card} from './ui.js';
-import {pageTop,glyph,linkRow,PlaceThumbnail,artworkResolver,loadScenes} from '../core/place-ui.js';
+import {pageTop,glyph,linkRow,PlaceThumbnail} from '../core/place-ui.js';
+import {loadTaoyuanStories,featuredStories,storyArt} from '../core/taoyuan.js';
 
 const sections = {
     'core-demo':['示意工作區','競賽展示・與正式紀錄隔離',demoWorkspace],
@@ -105,7 +106,7 @@ function exploreMagazine(section,ctx){
         if(match)ctx.ui.placeStation=match.station;
         ctx.go('core-local-places');
     }).catch(()=>ctx.go('core-local-places'));
-    for(const [icon,label,run] of [['vase','陶藝',()=>{ctx.ui.placeFilters={...(ctx.ui.placeFilters??{}),kind:''};ctx.ui.placeStation='yingge';ctx.go('core-local-places');}],
+    for(const [icon,label,run] of [['train','老建築',()=>{ctx.ui.placeFilters={...(ctx.ui.placeFilters??{}),kind:''};ctx.ui.placeStation='taoyuan';ctx.go('core-local-places');}],
         ['event','活動',()=>ctx.go('local-activities')],['book','故事',()=>ctx.go('local-culture')],['food','美食',()=>openType('特色餐飲')],
         ['walk','散步',()=>ctx.go('core-recommend')],['camera','拍照',()=>ctx.go('core-camera')],['flag','任務',()=>ctx.go('local-tasks')]]){
         const chip=action(interests,'',run,'explore-chip');chip.innerHTML=glyph(icon)+'<span>'+label+'</span>';
@@ -116,20 +117,21 @@ function exploreMagazine(section,ctx){
         if(more){const link=action(row,'',run,'explore-more');link.innerHTML='<span>'+more+'</span>'+glyph('chevron');}
         return row;
     };
-    head('精選探索','看更多',()=>{ctx.ui.placeStation='yingge';ctx.go('core-local-places');});
+    head('桃園精選探索','看更多',()=>{ctx.ui.placeStation='taoyuan';ctx.go('core-local-places');});
     const list=node('div',null,section,'explore-features');
-    Promise.all([loadPlaceData(),loadScenes()]).then(([data,manifest])=>{
+    Promise.all([loadPlaceData(),loadTaoyuanStories()]).then(([data,stories])=>{
         if(!list.isConnected)return;
-        const art=artworkResolver(manifest);
-        const rows=data.places.filter(row=>row.station==='yingge').slice(0,4);
+        const rows=featuredStories(stories).slice(0,4);
         if(!rows.length)node('p','目前沒有可顯示的地點。',list,'node-note');
-        for(const row of rows){
-            const item=action(list,'',()=>{ctx.ui.placeStation=row.station;ctx.ui.focusPlace=row.id;ctx.go('core-local-places');},'explore-feature');
-            node('strong',row.name,item);
-            PlaceThumbnail(item,art(row));
+        for(const story of rows){
+            const place=data.places.find(row=>row.id===story.placeId);
+            const item=action(list,'',()=>{ctx.ui.placeStation=story.station;ctx.ui.focusPlace=story.placeId;ctx.ui.storyId=story.id;ctx.go('local-culture');},'explore-feature');
+            node('strong',story.name,item);
+            PlaceThumbnail(item,storyArt(story),{tag:'插畫'});
+            node('small',story.theme,item,'explore-feature-theme');
             const tags=node('span',null,item,'explore-feature-tags');
-            const walk=data.walks.find(w=>w.from===row.station&&w.to===row.id);
-            node('span',row.type,tags);
+            const walk=place&&data.walks.find(w=>w.from===story.station&&w.to===place.id);
+            node('span',story.district,tags);
             node('span',walk?.meters?'步行約 '+walk.meters+' 公尺':'步行待確認',tags,walk?.meters?'is-lime':'');
         }
     }).catch(()=>node('p','地點資料暫時無法載入，可稍後再試。',list,'node-note'));
@@ -437,13 +439,14 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 const interests=[...data.profile.interests,...(data.profile.recommendation?.category??[])];
                 const matches=catalog.places.find(row=>interests.some(value=>
                     (row.type+' '+row.name+' '+row.summary).includes(value)));
-                const candidate=(real?catalog.places.find(row=>row.id===real.id):null)??matches??catalog.places.find(row=>row.id==='ceramics');
+                const candidate=(real?catalog.places.find(row=>row.id===real.id):null)??matches??catalog.places.find(row=>row.id==='tour-attraction_376430000a_001423');
                 if(!candidate)return;
                 spotlight.querySelector('b').textContent=real?.id===candidate.id?(handoff.result.source==='scheduled'?'班表推估':'可行探索'):matches?'符合興趣的地方':'沿線地方精選';
-                spotlight.querySelector('h2').textContent=candidate.id==='ceramics'?'鶯歌':candidate.name;
+                spotlight.querySelector('h2').textContent=candidate.name;
                 spotlight.querySelector('p').textContent=real?.id===candidate.id
                     ?'可停留 '+Math.floor(real.visitSeconds/60)+' 分鐘':'可瀏覽與收藏';
-                if(candidate.id!=='ceramics')spotlight.querySelector('img').hidden=true;
+                if(candidate.storyId)loadTaoyuanStories().then(stories=>{const art=storyArt(stories.stories.find(row=>row.id===candidate.storyId));if(art&&spotlight.isConnected)spotlight.querySelector('img').src=art.src;}).catch(()=>{});
+                else if(candidate.id!=='tour-attraction_376430000a_001423')spotlight.querySelector('img').hidden=true;
                 const cta=spotlight.querySelector('button');
                 cta.removeAttribute('data-action');
                 cta.addEventListener('click',()=>{if(real?.id===candidate.id)go('core-recommend');else{ui.placeStation=candidate.station;go('map');}});

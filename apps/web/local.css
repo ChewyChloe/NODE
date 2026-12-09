@@ -1375,3 +1375,35 @@
 /* 小城市 scene picker: three labelled cards, no arrows. */
 .city-scenes { display:block;margin:12px 0 4px; }
 .city-scene-name { display:block;margin-top:4px;font-size:12px;font-weight:800;color:#3d3a66;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+
+/* ── 桃園地方故事: illustration and data are separate; facts as a definition list. ── */
+#app .story-host .story-art { position:relative;height:auto;aspect-ratio:4/3;padding:10px;background:#fbeee4; }
+#app .story-host .story-art img { width:100% !important;height:100% !important;object-fit:contain;object-position:center; }
+#app .story-host .story-art .place-art-tag { position:absolute;right:12px;bottom:10px; }
+.story-host .place-pills { margin:4px 0 6px; }
+.story-pending { justify-self:start;margin:0;padding:4px 12px;border-radius:999px;background:#f1e9ee;color:var(--feedback-attention);font-weight:900; }
+.story-facts { display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:2px 0;padding:14px;border-radius:20px;background:var(--surface-raised);box-shadow:inset 0 0 0 1.5px #f0e3e6; }
+.story-facts dt { font-weight:900;font-size:.88rem;white-space:nowrap; }
+.story-facts dd { margin:0;font-size:.92rem;line-height:1.6;overflow-wrap:anywhere; }
+.story-others { display:grid;gap:6px;margin:16px 0 4px; }
+.story-others h4 { margin:0 0 4px;font-size:1.05rem;font-weight:900; }
+.explore-feature-theme { font-size:12.5px;line-height:1.45;color:var(--text-muted);font-weight:700; }
+#app .explore-feature .place-thumb { background:#fbeee4; }
+#app .explore-feature .place-thumb img { object-fit:contain; }
+@media (max-width:359px){ .story-facts { grid-template-columns:1fr; } .story-facts dt { margin-top:4px; } }
+.story-facts dd { white-space:pre-line; }
+#app .poster.wide .poster-copy h2 { max-width:9em;font-size:clamp(1.5rem,7.4cqw,2.6rem);line-height:1.15;white-space:normal;text-shadow:0 2px 0 rgba(255,255,255,.7); }
+#app .poster.wide .poster-copy { max-width:58%;z-index:1; }
+/* 桃園探索徽章 */
+.ty-missions { margin:14px 0 6px; }
+.ty-badges { display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px; }
+.ty-badge { display:grid;justify-items:center;align-content:start;gap:4px;padding:10px 6px 12px;border:0;border-radius:20px;background:var(--surface-raised);box-shadow:inset 0 0 0 1.5px #f0e3e6;color:var(--ink);font:inherit;text-align:center;cursor:pointer;min-height:44px; }
+.ty-badge img { width:72px;height:72px;border-radius:50%;filter:grayscale(1) opacity(.45); }
+.ty-badge.is-done img { filter:none; }
+.ty-badge.is-done { background:#f3fbe3;box-shadow:inset 0 0 0 1.5px #c8f773; }
+.ty-badge strong { font-size:.9rem;font-weight:900;line-height:1.3; }
+.ty-badge small { font-size:.75rem;font-weight:800;color:var(--text-muted); }
+.ty-badge.is-pending small { color:var(--feedback-attention); }
+.ty-badge-rule { font-size:.72rem;line-height:1.45;color:var(--text-muted); }
+.story-read { justify-self:start;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--lime);color:var(--ink);font:inherit;font-weight:900;cursor:pointer; }
+.story-read.is-done { background:#ece4fd; }

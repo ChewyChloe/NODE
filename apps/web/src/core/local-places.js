@@ -185,7 +185,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
         display();
     }
     const choice=(label,key,options,value)=>embedded?capsuleField(filters,label,options,value):field(filters,label,key,{options,value});
-    const station=choice('查看站點','station',stops.map(s=>[s.id,s.name]),ctx.ui.placeStation??'yingge');
+    const station=choice('查看站點','station',stops.map(s=>[s.id,s.name]),ctx.ui.placeStation??'taoyuan');
     // On the list page the type is chosen with the category pills; the map keeps it in its filter sheet.
     const typeOptions=[['','不限'],...[...new Set(data.places.map(p=>p.type))].map(p=>[p,p])];
     let type;
@@ -411,7 +411,8 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
         row('車窗模式','坐車經過時聽這一站的故事',go('core-window',()=>{
             ctx.ui.guide={index:0,sim:false,reverse:false,selectedStation:selected,selectedPlace:point.id};
         }));
-        if(point.id==='ceramics')row('地方故事','鶯歌陶瓷的故事',go('local-culture'));
+        if(point.id==='ceramics')row('地方故事','鶯歌陶瓷的故事',go('local-culture',()=>{ctx.ui.storyId='yingge';}));
+        if(point.storyId)row('地方故事',point.name+'的故事與官方資料',go('local-culture',()=>{ctx.ui.storyId=point.storyId;}));
     }
 
     function selectStop(id){
