@@ -5,7 +5,7 @@ import {demoWorkspace,persistDemo} from '../core/demo-workspace.js';
 import {journeys,refreshJourneys} from '../core/journey-view.js';
 import {welcome} from '../core/welcome.js';
 import {calendarWindow} from '../core/calendar-import.js';
-import {loadActivities,loadPlaceData} from '../repository.js';
+import {eligibleActivities,loadActivities,loadPlaceData} from '../repository.js';
 import {statsPage} from '../core/exploration-stats.js';
 import {localPlaces} from '../core/local-places.js';
 import {appInstall} from '../core/pwa.js';
@@ -24,7 +24,7 @@ import {camera} from '../core/camera.js';
 import {companionConversation} from '../core/companion-conversation.js';
 import {empty} from './store.js';
 import {createWorkspaceRepository} from './database.js';
-import {collection,localDay,earnedBadges,stations,roleNames} from './domain.js';
+import {collection,localDay,earnedBadges,stations,roleNames,taskProgress} from './domain.js';
 import {moods,transition} from './companion.js';
 import {personalSettings,commute,calendar,backups,drawCompanion} from './personal.js';
 import {passportPanel,checkin,history,tasks,journal,memoryWall} from './discover.js';
@@ -91,11 +91,13 @@ function companionPage(parent,ctx) {
     action(memories,'查看小城市與配件',()=>ctx.go('core-city'),'node-text');
     action(parent,'換一位旅伴',()=>ctx.go('local-settings'));
 }
-/** 探索 (3-1 mockup): interests, nearby picks from the checked place data, and every explore tool. */
+/** 探索: category chips, the featured pick, 精選探索, today's task, nearby activities, then every tool. */
 function exploreMagazine(section,ctx){
     section.classList.add('explore-mag');
-    node('h2','依興趣探索',section,'explore-mag-head');
-    const interests=node('div',null,section,'explore-interests');
+    const poster=section.parentElement.querySelector('.poster');
+    const interests=node('div',null,null,'explore-chips');
+    (poster??section).before(interests);
+    interests.setAttribute('aria-label','依興趣探索');
     const byType=(type,data)=>data.places.find(row=>row.type===type);
     const openType=type=>loadPlaceData().then(data=>{
         const match=byType(type,data);
@@ -103,34 +105,72 @@ function exploreMagazine(section,ctx){
         if(match)ctx.ui.placeStation=match.station;
         ctx.go('core-local-places');
     }).catch(()=>ctx.go('core-local-places'));
-    for(const [icon,label,run] of [['vase','陶藝工藝',()=>{ctx.ui.placeFilters={...(ctx.ui.placeFilters??{}),kind:''};ctx.ui.placeStation='yingge';ctx.go('core-local-places');}],['book','地方故事',()=>ctx.go('local-culture')],
-        ['event','文化活動',()=>ctx.go('local-activities')],['food','美食飲食',()=>openType('特色餐飲')],
-        ['walk','步行探索',()=>ctx.go('core-recommend')],['camera','拍照取景',()=>ctx.go('core-camera')]]){
-        const chip=action(interests,'',run,'explore-interest');chip.innerHTML=glyph(icon)+'<span>'+label+'</span>';
+    for(const [icon,label,run] of [['vase','陶藝',()=>{ctx.ui.placeFilters={...(ctx.ui.placeFilters??{}),kind:''};ctx.ui.placeStation='yingge';ctx.go('core-local-places');}],
+        ['event','活動',()=>ctx.go('local-activities')],['book','故事',()=>ctx.go('local-culture')],['food','美食',()=>openType('特色餐飲')],
+        ['walk','散步',()=>ctx.go('core-recommend')],['camera','拍照',()=>ctx.go('core-camera')],['flag','任務',()=>ctx.go('local-tasks')]]){
+        const chip=action(interests,'',run,'explore-chip');chip.innerHTML=glyph(icon)+'<span>'+label+'</span>';
     }
-    const picks=node('section',null,section,'explore-picks');
-    node('h2','附近精選去處',picks,'explore-mag-head');
-    const where=node('p',null,picks,'explore-picks-where');where.innerHTML=glyph('pin');where.append('鶯歌周邊・精選探索地點');
-    const list=node('div',null,picks,'explore-picks-list');
+    const head=(title,more,run)=>{
+        const row=node('div',null,section,'explore-head');
+        node('h2',title,row);
+        if(more){const link=action(row,'',run,'explore-more');link.innerHTML='<span>'+more+'</span>'+glyph('chevron');}
+        return row;
+    };
+    head('精選探索','看更多',()=>{ctx.ui.placeStation='yingge';ctx.go('core-local-places');});
+    const list=node('div',null,section,'explore-features');
     Promise.all([loadPlaceData(),loadScenes()]).then(([data,manifest])=>{
         if(!list.isConnected)return;
         const art=artworkResolver(manifest);
-        const rows=data.places.filter(row=>row.station==='yingge').slice(0,3);
+        const rows=data.places.filter(row=>row.station==='yingge').slice(0,4);
         if(!rows.length)node('p','目前沒有可顯示的地點。',list,'node-note');
         for(const row of rows){
-            const item=action(list,'',()=>{ctx.ui.placeStation=row.station;ctx.ui.focusPlace=row.id;ctx.go('core-local-places');},'explore-pick');
+            const item=action(list,'',()=>{ctx.ui.placeStation=row.station;ctx.ui.focusPlace=row.id;ctx.go('core-local-places');},'explore-feature');
+            node('strong',row.name,item);
             PlaceThumbnail(item,art(row));
-            const text=node('span',null,item,'explore-pick-text');
-            node('strong',row.name,text);
-            node('small',[row.type,row.district].filter(Boolean).join('・'),text);
-            item.insertAdjacentHTML('beforeend',glyph('chevron'));
+            const tags=node('span',null,item,'explore-feature-tags');
+            const walk=data.walks.find(w=>w.from===row.station&&w.to===row.id);
+            node('span',row.type,tags);
+            node('span',walk?.meters?'步行約 '+walk.meters+' 公尺':'步行待確認',tags,walk?.meters?'is-lime':'');
         }
-        action(picks,'看全部附近地點',()=>{ctx.ui.placeStation='yingge';ctx.go('core-local-places');},'explore-picks-all');
     }).catch(()=>node('p','地點資料暫時無法載入，可稍後再試。',list,'node-note'));
-    node('h2','其他探索工具',section,'explore-mag-head');
+
+    const rules=taskProgress(ctx.data.visits,localDay().slice(0,7)).filter(rule=>rule.unlocked);
+    const next=rules.find(rule=>!rule.complete)??rules[0];
+    const quest=action(section,'',()=>ctx.go('local-tasks'),'explore-quest');
+    const questText=node('span',null,quest,'explore-quest-text');
+    node('strong','今日探索任務',questText);
+    node('small',next?next.label:'完成第一次打卡就會開放任務',questText);
+    const track=node('span',null,questText,'explore-quest-bar');
+    const fill=node('em',null,node('i',null,track));
+    fill.style.width=next?(next.progress/next.target*100)+'%':'0%';
+    node('b',next?next.progress+'/'+next.target:'0/1',track);
+    const flag=node('img',null,quest,'explore-quest-art');flag.src='assets/characters/mint_flag_guide/happy.png';flag.alt='';
+
+    head('共遊・附近活動','看全部',()=>ctx.go('local-activities'));
+    const events=node('div',null,section,'explore-events');
+    loadActivities().then(feed=>{
+        if(!events.isConnected)return;
+        const items=eligibleActivities(feed,localDay()).slice(0,4);
+        if(!items.length){node('p','近 7 天沒有核對過的活動資料。',events,'explore-empty');return;}
+        items.forEach((item,index)=>{
+            const box=action(events,'',()=>{ctx.ui.activityId=item.id;ctx.go('local-activities');},'explore-event');
+            const pic=node('span',null,box,'explore-event-art');
+            const img=node('img',null,pic);img.src=index%2?'assets/exhibit.png':'assets/market.png';img.alt='';
+            node('small','示意插畫',pic);
+            node('strong',item.title,box);
+            const meta=node('span',null,box,'explore-event-meta');
+            node('span',null,meta).innerHTML=glyph('cal')+'<span>'+(item.start===item.end||!item.end?item.start:item.start+'～'+item.end)+'</span>';
+            if(item.venue)node('span',null,meta).innerHTML=glyph('pin')+'<span></span>';
+            if(item.venue)meta.lastElementChild.lastElementChild.textContent=item.venue;
+        });
+    }).catch(()=>{if(events.isConnected)node('p','活動資料暫時無法載入。',events,'explore-empty');});
+    const group=linkRow(section,'和朋友一起探索','建立共遊計畫，邀朋友一起決定',()=>ctx.go('core-group'),'explore-group');
+    group.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('users')+'</span>');
+
+    head('其他探索工具');
     const tools=node('div',null,section,'explore-tools');
     for(const [icon,label,route] of [['clock','時間透鏡','core-lens'],['camera','探索相機','core-camera'],
-        ['star','個人化探索','core-recommend'],['window','車窗導覽','core-window'],['users','和朋友一起','core-group'],['heart','順路公益','local-community']]){
+        ['star','個人化探索','core-recommend'],['window','車窗導覽','core-window'],['heart','順路公益','local-community'],['book','地方故事','local-culture']]){
         const tile=action(tools,'',()=>ctx.go(route),'explore-tool');tile.innerHTML='<span>'+glyph(icon)+'</span>'+label;
     }
 }
@@ -411,9 +451,11 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             const month=today.slice(0,7);
             const visited=collection(data.visits.filter(record=>record.date.startsWith(month))).size;
             parent.querySelector('[data-design-object=monthly-station-number]').textContent=String(visited);
+            parent.querySelector('[data-design-object=monthly-station-total]').textContent=String(stations.length);
+            parent.querySelector('.home-month-bar i').style.width=Math.min(100,visited/stations.length*100)+'%';
             const chips=parent.querySelector('.home-month-stations');
             const monthIds=[...collection(data.visits.filter(record=>record.date.startsWith(month)))];
-            if(!monthIds.length)node('span','這個月還沒有定位打卡',chips,'home-month-empty');
+            if(!monthIds.length)node('span','到站打卡就會記一站',chips,'home-month-empty');
             for(const id of monthIds.slice(0,4)){
                 const station=stations.find(row=>row.id===id);
                 action(chips,(station?.name??id).replace(/車站$/,''),()=>{ui.placeStation=id;go('map');},'home-month-chip');
