@@ -18,7 +18,9 @@ test('real points and source route keep correct station order, provenance and un
     assert.equal(data.coverage.fares,'unknown');
     assert.ok(data.bikes.every(item=>!Object.hasOwn(item,'available_rent_bikes')));
     assert.equal(surroundingPlaces(data,'yingge',{walk:1000})[0].walking.meters,856);
-    assert.equal(surroundingPlaces(data,'taipei',{walk:1000}).length,0);
+    const nearTaipei=surroundingPlaces(data,'taipei',{walk:1000});
+    assert.ok(nearTaipei.length>0&&nearTaipei.every(row=>row.walking.meters<=1000));
+    assert.ok(data.places.every(row=>data.walks.some(w=>w.from===row.station&&w.to===row.id)),'every place has a checked walk from its station');
     assert.equal(surroundingPlaces(data,'yingge',{free:true}).length,0);
     assert.ok(project(data.rail[0],11).x>project(data.rail.at(-1),11).x);
     assert.throws(()=>validatePlaceData({...data,walks:[{...data.walks[0],geometry:{coordinates:[]}}]}),/步行/);

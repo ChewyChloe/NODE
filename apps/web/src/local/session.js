@@ -442,7 +442,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 spotlight.querySelector('b').textContent=real?.id===candidate.id?(handoff.result.source==='scheduled'?'班表推估':'可行探索'):matches?'符合興趣的地方':'沿線地方精選';
                 spotlight.querySelector('h2').textContent=candidate.id==='ceramics'?'鶯歌':candidate.name;
                 spotlight.querySelector('p').textContent=real?.id===candidate.id
-                    ?'可停留 '+Math.floor(real.visitSeconds/60)+' 分鐘':'可瀏覽與收藏・交通可行性待確認';
+                    ?'可停留 '+Math.floor(real.visitSeconds/60)+' 分鐘':'可瀏覽與收藏';
                 if(candidate.id!=='ceramics')spotlight.querySelector('img').hidden=true;
                 const cta=spotlight.querySelector('button');
                 cta.removeAttribute('data-action');
@@ -455,7 +455,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             parent.querySelector('.home-month-bar i').style.width=Math.min(100,visited/stations.length*100)+'%';
             const chips=parent.querySelector('.home-month-stations');
             const monthIds=[...collection(data.visits.filter(record=>record.date.startsWith(month)))];
-            if(!monthIds.length)node('span','到站打卡就會記一站',chips,'home-month-empty');
+            if(!monthIds.length)node('span','記得到站打卡喔～',chips,'home-month-empty');
             for(const id of monthIds.slice(0,4)){
                 const station=stations.find(row=>row.id===id);
                 action(chips,(station?.name??id).replace(/車站$/,''),()=>{ui.placeStation=id;go('map');},'home-month-chip');
@@ -513,8 +513,9 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             }
             const more=node('div',null,section,'passport-links');
             node('h3','更多紀錄',more);
-            for(const [key,sub] of [['local-history','依時間回看每次打卡與手動紀錄'],['local-checkin','在站點附近以裝置定位取得印章'],['core-stats','依月份回顧自己的探索紀錄'],['local-memory','地方心得與投稿草稿'],['local-story','用自己的紀錄做限時動態']])
-                linkRow(more,sections[key][0],sub,()=>go(key));
+            for(const [key,sub] of [['local-story','用自己的紀錄做限時動態'],['local-history','依時間回看每次打卡與手動紀錄'],['local-checkin','在站點附近以裝置定位取得印章'],['core-stats','依月份回顧自己的探索紀錄'],['local-memory','地方心得與投稿草稿']])
+                // Read-only for now: shown so people know they exist, not opened yet.
+                linkRow(more,sections[key][0],sub,key==='local-story'?()=>go(key):null);
         } else {
             exploreMagazine(section,ctx);
 

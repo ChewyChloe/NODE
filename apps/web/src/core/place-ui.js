@@ -100,7 +100,12 @@ export function PlaceCard(host,ctx,point,{art,open,before}){
     const meta=placeMeta(point);
     if(meta)node('p',meta,body,'place-chip');
     const facts=node('ul',null,body,'place-facts');
-    for(const fact of placeFacts(point))VerificationBadge(facts,fact);
+    // On a card, unconfirmed hours and price share one quiet line instead of two grey rows.
+    const shown=placeFacts(point),pending=shown.filter(fact=>!fact.confirmed&&fact.key!=='walk');
+    for(const fact of shown){
+        if(pending.length>1&&fact===pending[0])VerificationBadge(facts,{...fact,text:pending.map(item=>item.label).join('、')+'待確認'});
+        else if(pending.length<2||!pending.includes(fact))VerificationBadge(facts,fact);
+    }
     const more=action(body,'',open,'place-card-more');
     more.innerHTML='<span>查看詳情</span>'+glyph('chevron');
     more.setAttribute('aria-label','查看「'+point.name+'」詳情');
@@ -265,10 +270,11 @@ export function Sheet(parent,ctx,{key,title,done='關閉'}){
 
 /** A tappable row that opens something: title, optional subtitle and a chevron. */
 export function linkRow(parent,title,sub,run,cls=''){
-    const button=action(parent,'',run,('node-row place-row '+cls).trim());
+    const button=action(parent,'',run??(()=>{}),('node-row place-row '+cls).trim());
     const text=node('span',null,button,'node-row-text');
     node('span',title,text,'node-row-title');
     if(sub)node('span',sub,text,'node-row-sub');
+    if(!run){button.disabled=true;button.classList.add('is-readonly');return button;}
     button.insertAdjacentHTML('beforeend',glyph('chevron'));
     return button;
 }

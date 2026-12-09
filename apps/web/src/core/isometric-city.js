@@ -79,7 +79,10 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
     const canvas=node('canvas',null,panel);
     canvas.width=480;canvas.height=385;
     canvas.setAttribute('aria-label','等角小城市，亦可使用下方九格鍵盤操作');
-    const ctx=canvas.getContext('2d');
+    const screen=canvas.getContext('2d');
+    // The town is drawn on its own layer so night can tint only the town, not the sky.
+    const layer=document.createElement('canvas');layer.width=canvas.width;layer.height=canvas.height;
+    const ctx=layer.getContext('2d');
     const images=new Map();
     function load(key){
         const art=cityArt[key];
@@ -118,6 +121,7 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
     state.y??=0;
     const status=node('p',building?'拖曳收藏物件，或選擇素材後點按場景。':null,panel,'node-note');
     status.setAttribute('role','status');
+    if(!building)status.classList.add('visually-hidden');
     let gesture=null;
     let animation=0,started=0,elapsed=0;
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -134,10 +138,80 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
         if(!document.hidden&&!gesture)draw();
         animation=requestAnimationFrame(animate);
     }
+    state.light??=state.night?1:0;
+    const stars=Array.from({length:46},(_,i)=>({x:(i*97.3)%480,y:(i*53.7)%210,r:.6+(i%4)*.35,t:i%7}));
+    function sky(light){
+        const W=canvas.width,H=canvas.height,mix=(a,b)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*light)).join(',')+')';
+        const gradient=screen.createLinearGradient(0,0,0,H);
+        gradient.addColorStop(0,mix([166,214,255],[16,20,52]));
+        gradient.addColorStop(.6,mix([222,240,255],[39,43,92]));
+        gradient.addColorStop(1,mix([252,245,233],[58,52,104]));
+        screen.fillStyle=gradient;screen.fillRect(0,0,W,H);
+        if(light<1){
+            // Sun and soft clouds by day.
+            screen.globalAlpha=1-light;
+            const sun=screen.createRadialGradient(412,52,0,412,52,46);
+            sun.addColorStop(0,'rgba(255,236,150,1)');sun.addColorStop(.35,'rgba(255,214,102,.9)');sun.addColorStop(1,'rgba(255,214,102,0)');
+            screen.fillStyle=sun;screen.beginPath();screen.arc(412,52,46,0,Math.PI*2);screen.fill();
+            screen.fillStyle='rgba(255,255,255,.92)';
+            for(const [x,y,k] of [[70,46,1],[170,28,.7],[300,64,.85]]){
+                screen.beginPath();
+                screen.ellipse(x,y,26*k,10*k,0,0,Math.PI*2);screen.ellipse(x+18*k,y-7*k,17*k,12*k,0,0,Math.PI*2);screen.ellipse(x-16*k,y-3*k,13*k,9*k,0,0,Math.PI*2);
+                screen.fill();
+            }
+            screen.globalAlpha=1;
+        }
+        if(light>0){
+            screen.globalAlpha=light;
+            screen.fillStyle='#fff8dc';
+            for(const star of stars){
+                screen.globalAlpha=light*(.45+.55*((star.t+Math.floor(elapsed/600))%7)/7);
+                screen.beginPath();screen.arc(star.x,star.y,star.r,0,Math.PI*2);screen.fill();
+            }
+            // Crescent moon.
+            screen.globalAlpha=light;
+            const glow=screen.createRadialGradient(64,58,0,64,58,60);
+            glow.addColorStop(0,'rgba(255,244,200,.45)');glow.addColorStop(1,'rgba(255,244,200,0)');
+            screen.fillStyle=glow;screen.beginPath();screen.arc(64,58,60,0,Math.PI*2);screen.fill();
+            // Crescent: the disc minus an offset disc, clipped so nothing is cut out of the sky.
+            screen.save();
+            screen.beginPath();screen.arc(64,58,18,0,Math.PI*2);screen.clip();
+            screen.beginPath();screen.rect(40,34,48,48);screen.arc(74,50,16,0,Math.PI*2);
+            screen.fillStyle='#fff1b8';screen.fill('evenodd');
+            screen.restore();
+            screen.globalAlpha=1;
+        }
+    }
+    function lights(things,light){
+        if(light<=0)return;
+        screen.save();
+        screen.translate(240+state.x,anchorY+state.y);screen.scale(state.zoom,state.zoom);
+        screen.globalCompositeOperation='lighter';
+        const glow=(x,y,r,color,alpha)=>{
+            const g=screen.createRadialGradient(x,y,0,x,y,r);
+            g.addColorStop(0,color.replace('A',String(alpha*light)));g.addColorStop(1,color.replace('A','0'));
+            screen.fillStyle=g;screen.beginPath();screen.arc(x,y,r,0,Math.PI*2);screen.fill();
+        };
+        for(const row of things){
+            if(!row.asset)continue;
+            const point=groundPoint(row),art=cityArt[row.asset];
+            if(row.asset==='furniture.lamp'){
+                const box=citySpriteBox(art,point);
+                glow(point.x,box.y+box.h*.12,34,'rgba(255,214,120,A)',.85);
+                glow(point.x,point.y,30,'rgba(255,190,90,A)',.35);
+            }else if(row.asset.startsWith('buildings.')){
+                const box=citySpriteBox(art,point);
+                glow(point.x,box.y+box.h*.62,box.w*.5,'rgba(255,196,110,A)',.42);
+            }else if(row.asset==='transportation.train'){
+                glow(point.x-14,point.y-6,26,'rgba(255,246,200,A)',.6);
+            }
+        }
+        screen.restore();
+    }
     function draw(){
+        const light=state.light;
+        sky(light);
         ctx.clearRect(0,0,canvas.width,canvas.height);
-        ctx.fillStyle=state.night?'#272b45':'#fcf5e9';
-        ctx.fillRect(0,0,canvas.width,canvas.height);
         ctx.save();
         ctx.translate(240+state.x,anchorY+state.y);
         ctx.scale(state.zoom,state.zoom);
@@ -226,6 +300,28 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
             }
         }
         ctx.restore();
+        if(light>0){
+            // Moonlight: tint only the town's own pixels.
+            ctx.save();ctx.globalCompositeOperation='source-atop';
+            ctx.fillStyle='rgba(28,34,96,'+(.5*light)+')';ctx.fillRect(0,0,layer.width,layer.height);
+            ctx.restore();
+        }
+        screen.drawImage(layer,0,0);
+        lights(things,light);
+    }
+    let fade=0;
+    function setNight(night){
+        state.night=night;
+        const from=state.light,to=night?1:0,begin=performance.now();
+        cancelAnimationFrame(fade);
+        if(motion.matches){state.light=to;draw();return;}
+        const step=now=>{
+            const k=Math.min(1,(now-begin)/700);
+            state.light=from+(to-from)*(1-(1-k)**3);
+            draw();
+            if(k<1&&panel.isConnected)fade=requestAnimationFrame(step);
+        };
+        fade=requestAnimationFrame(step);
     }
     const position=event=>{
         const rect=canvas.getBoundingClientRect();
@@ -234,8 +330,43 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
         const tile=unproject((x-240-state.x)/state.zoom,(y-anchorY-state.y)/state.zoom);
         return {x,y,tile:{x:Math.round(tile.x),y:Math.round(tile.y)}};
     };
+    // Two fingers pinch to zoom; ctrl/⌘ + wheel (or a trackpad pinch) zooms on desktop; double tap zooms in.
+    const touches=new Map();let pinch=null,lastTap=0;
+    const clampZoom=z=>Math.min(2,Math.max(.5,z));
+    function zoomAt(next,cx,cy){
+        const z=clampZoom(next),k=z/state.zoom;
+        state.x=cx-240-(cx-240-state.x)*k;state.y=cy-anchorY-(cy-anchorY-state.y)*k;state.zoom=z;
+    }
     canvas.addEventListener('pointerdown',event=>{
-        if(!event.isPrimary||event.button!==0)return;
+        touches.set(event.pointerId,{x:event.clientX,y:event.clientY});
+        if(touches.size===2){
+            const [a,b]=[...touches.values()];
+            pinch={d:Math.hypot(a.x-b.x,a.y-b.y),zoom:state.zoom};gesture=null;return;
+        }
+    },{capture:true});
+    const release=event=>{touches.delete(event.pointerId);if(touches.size<2)pinch=null;};
+    canvas.addEventListener('pointerup',release,{capture:true});
+    canvas.addEventListener('pointercancel',release,{capture:true});
+    canvas.addEventListener('pointermove',event=>{
+        if(!touches.has(event.pointerId))return;
+        touches.set(event.pointerId,{x:event.clientX,y:event.clientY});
+        if(pinch&&touches.size===2){
+            const [a,b]=[...touches.values()],rect=canvas.getBoundingClientRect();
+            const cx=((a.x+b.x)/2-rect.left)*480/rect.width,cy=((a.y+b.y)/2-rect.top)*canvas.height/rect.height;
+            zoomAt(pinch.zoom*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,cx,cy);draw();
+            event.stopImmediatePropagation();
+        }
+    },{capture:true});
+    canvas.addEventListener('wheel',event=>{
+        if(!event.ctrlKey&&!event.metaKey)return;
+        event.preventDefault();
+        const p=position(event);zoomAt(state.zoom*Math.exp(-event.deltaY/300),p.x,p.y);draw();
+    },{passive:false});
+    canvas.addEventListener('pointerdown',event=>{
+        if(!event.isPrimary||event.button!==0||pinch)return;
+        const now=performance.now();
+        if(now-lastTap<300&&!building){const p=position(event);zoomAt(state.zoom+.3,p.x,p.y);draw();lastTap=0;return;}
+        lastTap=now;
         canvas.setPointerCapture(event.pointerId);
         const p=position(event);
         const hit=visibleRows().sort(cityDepthOrder).reverse().find(row=>{
@@ -299,36 +430,31 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
             draw();
         });
     }
-    for(const [title,change,glyph] of [
-        ['放大',()=>{state.zoom=Math.min(2,state.zoom+.2);},'+'],
-        ['縮小',()=>{state.zoom=Math.max(.6,state.zoom-.2);},'−'],
-        ['回到中央',()=>{Object.assign(state,{x:0,y:0,zoom:initialZoom});}],
-        ['切換日／夜',()=>{state.night=!state.night;},()=>icon(state.night?'moon':'sun')],
-        // Developer tools stay out of the product unless the page is opened with ?debug=1.
-        ...(new URLSearchParams(location.search).has('debug')?[
-        ['Ground Anchor 與佔地格線',()=>{state.debug=!state.debug;}],
-        ['播放／暫停測試動態',()=>{
+    const zoomNote=()=>{status.textContent='縮放 '+Math.round(state.zoom*100)+'%';};
+    const tool=(label,html,run,extra='')=>{
+        const button=action(controls,'',()=>{run(button);draw();},'iso-float '+extra);
+        button.innerHTML=html;button.setAttribute('aria-label',label);button.title=label;
+        return button;
+    };
+    const dayNight=tool(state.night?'切換為白天':'切換為夜晚',icon(state.night?'sun':'moon'),button=>{
+        setNight(!state.night);
+        button.innerHTML=icon(state.night?'sun':'moon');
+        button.setAttribute('aria-label',state.night?'切換為白天':'切換為夜晚');button.title=button.getAttribute('aria-label');
+        status.textContent=state.night?'夜晚':'白天';
+        button.setAttribute('aria-pressed',String(state.night));
+    },'is-sky');
+    dayNight.setAttribute('aria-pressed',String(Boolean(state.night)));
+    tool('放大','<b>+</b>',()=>{zoomAt(state.zoom+.2,240,canvas.height/2);zoomNote();});
+    tool('縮小','<b>−</b>',()=>{zoomAt(state.zoom-.2,240,canvas.height/2);zoomNote();});
+    tool('回到中央',icon('locate'),()=>{Object.assign(state,{x:0,y:0,zoom:initialZoom});zoomNote();});
+    // Developer tools stay out of the product unless the page is opened with ?debug=1.
+    if(new URLSearchParams(location.search).has('debug')){
+        action(panel,'Ground Anchor 與佔地格線',()=>{state.debug=!state.debug;draw();},'node-text');
+        action(panel,'播放／暫停測試動態',()=>{
             state.playing=!state.playing;
             if(state.playing&&!motion.matches){started=0;animation=requestAnimationFrame(animate);}
             else if(animation){cancelAnimationFrame(animation);animation=0;}
-        }]]:[])
-    ]){
-        const label=()=>typeof glyph==='function'?glyph():glyph??title;
-        const control=action(controls,'',()=>{
-            change();
-            if(typeof glyph==='function'){
-                control.innerHTML=label();
-                control.setAttribute('aria-pressed',String(state.night));
-            }
-            draw();
-            if(title==='放大'||title==='縮小'||title==='回到中央')status.textContent='縮放 '+Math.round(state.zoom*100)+'%';
-            else if(title==='切換日／夜')status.textContent=state.night?'已切換為夜晚':'已切換為白天';
-        },glyph?'node-text iso-icon-control':'node-text');
-        if(typeof glyph==='function')control.innerHTML=label();else control.textContent=label();
-        if(glyph){
-            control.setAttribute('aria-label',title);
-            if(typeof glyph==='function')control.setAttribute('aria-pressed',String(Boolean(state.night)));
-        }
+        },'node-text');
     }
     state.playing??=!building;
     if(state.playing&&!motion.matches)animation=requestAnimationFrame(animate);

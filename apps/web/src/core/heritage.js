@@ -62,18 +62,14 @@ export function miniCity(parent,ctx){
             sceneButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(String(i)===select.value)));
             draw();
         };
-        const prev=action(carousel,'',()=>pick(Number(select.value)-1),'city-scene-arrow');
-        prev.setAttribute('aria-label','上一個場景');prev.textContent='‹';
         const track=node('div',null,carousel,'city-scene-track');
         scenes.forEach(([title,art],index)=>{
             const button=action(track,'',()=>pick(index),'city-scene-thumb');
             const image=node('img',null,button);image.src=art;image.alt='';image.loading='lazy';
-            node('span',title,button,'visually-hidden');
+            node('span',title,button,'city-scene-name');
             button.setAttribute('aria-pressed',String(String(index)===select.value));
             sceneButtons.push(button);
         });
-        const next=action(carousel,'',()=>pick(Number(select.value)+1),'city-scene-arrow');
-        next.setAttribute('aria-label','下一個場景');next.textContent='›';
         const status=node('p',null,content,'node-note');status.setAttribute('aria-live','polite');
         const panelTabs=node('div',null,content,'city-panel-tabs');
         panelTabs.setAttribute('role','group');panelTabs.setAttribute('aria-label','建築面板');
@@ -85,6 +81,8 @@ export function miniCity(parent,ctx){
         const toolTiles=node('div',null,content,'city-tools');
         const shelf=node('div',null,content,'city-shelf');
         toolTiles.hidden=panel!=='tools';shelf.hidden=panel!=='list';
+        // 檢視 is for looking around: the building panels only show while editing.
+        if(!building){panelTabs.hidden=true;toolTiles.hidden=true;shelf.hidden=true;}
         const keyboard=sheetRow(content,'以格位編輯',{className:'city-keyboard',key:'city-keyboard'});
         const cells=node('div',null,keyboard,'growth-cells');
         cells.setAttribute('aria-label','城市配置');

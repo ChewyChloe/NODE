@@ -15,6 +15,8 @@ export function action(parent,label,fn,cls='node-action') {
 export function sheetHandle(sheet){
     const handle=action(sheet,'',()=>sheet.close(),'node-sheet-handle');
     handle.setAttribute('aria-label','收合面板');
+    // Sheets open with focus on their own close button; the drag handle stays out of the tab order.
+    handle.tabIndex=-1;
     let start=null;
     handle.addEventListener('pointerdown',event=>{
         if(!event.isPrimary||event.button!==0)return;

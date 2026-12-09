@@ -35,7 +35,6 @@
 
 .core-camera-frame {display:grid;justify-items:center;align-items:center;min-height:110px;background:#e3d5fc}
 .core-camera-frame img,.core-camera-frame video {max-width:100%;max-height:300px;border-radius:12px}
-.core-camera-frame:has([hidden]+[hidden])::before {content:'照片預覽';font-weight:900}
 
 
 
@@ -499,9 +498,13 @@ html:not([data-native-app]) #app > header {margin-block-start:env(safe-area-inse
 .ride-stop { width:100%;min-height:44px;text-align:start;padding-inline:.8rem;border-radius:12px;background:transparent;font-weight:700; }
 .ride-stop[aria-current=true] { background:#e9dffc;font-weight:900; }
 .ride-stop.passed { color:#7a7391; }
-.ride-voice-row { display:grid;grid-template-columns:1fr auto;gap:.4rem;align-items:center; }
-.ride-voice-option { min-height:44px;text-align:start;padding-inline:.7rem;border-radius:12px;background:#f1eafc; }
-.ride-voice-option[aria-pressed=true] { background:var(--lime);font-weight:900; }
+.ride-voice-row { display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center;padding:.35rem 0;border-bottom:1px solid #eee4f6; }
+.ride-voice-row:last-of-type { border-bottom:0; }
+.ride-voice-option { display:flex;align-items:center;gap:.7rem;min-height:56px;width:100%;text-align:start;padding:.4rem .9rem;border-radius:16px;background:transparent;border:0;font:inherit;font-weight:700;color:var(--ink); }
+.ride-voice-option::before { content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #b9a8d6;background:#fff; }
+.ride-voice-option[aria-pressed=true] { background:#f3fbe2; }
+.ride-voice-option[aria-pressed=true]::before { border-color:var(--ink);background:radial-gradient(circle,var(--ink) 0 5px,#fff 6px); }
+.ride-voice-row .node-text { min-height:44px; }
 @media (prefers-reduced-motion:reduce){ .ride-progress progress::-webkit-progress-value{transition:none;} }
 .ride-art { padding:.5rem; }
 .ride-art > div { display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:.3rem .7rem; }
@@ -542,3 +545,29 @@ html:not([data-native-app]) #app > header {margin-block-start:env(safe-area-inse
 .mobile-pill-options.is-scroll .mobile-pill-option {flex:none;white-space:nowrap}
 .node-more {display:block;width:100%;min-height:48px;margin:.4rem 0 .8rem;border:2px dashed #d9d4ec;border-radius:16px;background:transparent;color:#151739;font:inherit;font-weight:800;cursor:pointer}
 .node-choice.node-field::after,.node-field.node-choice:has(select)::after {display:none !important}
+.node-sheet-handle:focus { outline:none; }
+.core-camera-empty { margin:0;font-weight:900;color:#5b4f7a; }
+.core-camera-frame { min-height:180px; }
+.core-camera-add { display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:.4rem 0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:900;border:0; }
+.core-camera-choices { display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.2rem 0 .8rem; }
+.core-camera-choice { min-height:52px;border-radius:16px;background:#f1eafc;border:1px solid #e0d4f3;font:inherit;font-weight:800;color:var(--ink); }
+.core-camera-edit { margin:1rem 0;padding:1rem;border-radius:20px;background:#fffaf5;border:1px solid #eee4f6; }
+.core-camera-tools { display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0; }
+.core-camera-tool { min-height:48px;border-radius:999px;background:#f1eafc;border:0;font:inherit;font-weight:800;color:var(--ink);padding:0 .4rem; }
+/* Sheet titles keep their icon on the same line on every browser. */
+.corridor-sheet-head h3 { display:flex;align-items:center;gap:.45rem;margin:0;min-width:0;font-size:1.15rem;line-height:1.3; }
+.corridor-sheet-head h3 > svg, .corridor-sheet-head h3 > .icon { flex:none;width:22px;height:22px;display:block; }
+.ride-pair { grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:end; }
+.ride-station-field { display:grid;gap:.35rem;min-width:0; }
+.ride-station-field select { width:100%;min-height:52px;padding:0 2rem 0 .9rem;border-radius:16px;border:1px solid #d9cdee;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b2041' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .7rem center/16px;appearance:none;-webkit-appearance:none;font:inherit;font-weight:800;color:var(--ink); }
+.ride-pair .ride-swap { margin-bottom:4px; }
+
+/* 小城市: map-style floating controls over the canvas. */
+.city-stage .iso-prototype { position:relative; }
+.city-stage .iso-prototype>.iso-view-controls { position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px;padding:0;z-index:2; }
+.iso-float { display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 2px 8px rgba(20,20,60,.18);font:inherit;font-size:1.3rem;line-height:1; }
+.iso-float b { font-weight:900; }
+.iso-float .icon { width:22px;height:22px; }
+.iso-float.is-sky { background:#1f2350;color:#ffe9a8; }
+.iso-float.is-sky[aria-pressed=true] { background:#fff3c4;color:#8a5a00; }
+.city-stage canvas { background:#cfe7ff; }

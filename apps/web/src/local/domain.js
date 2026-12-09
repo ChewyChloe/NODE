@@ -3,6 +3,9 @@ export const stations = [
     {id:'yingge', name:'鶯歌車站', lat:24.9545549, lon:121.3551602, mark:'陶', color:'pink'},
     {id:'zhongli', name:'中壢車站', lat:24.9533168, lon:121.2261602, mark:'壢', color:'lime'}
 ];
+// Every stop on the Taipei–Zhongli line, in order (mirrors assets/data/local-places.json rail).
+export const lineStops = [['taipei','臺北'],['wanhua','萬華'],['banqiao','板橋'],['fuzhou','浮洲'],['shulin','樹林'],['shanjia','山佳'],
+    ['yingge','鶯歌'],['fengming','鳳鳴'],['taoyuan','桃園'],['neili','內壢'],['zhongli','中壢']];
 export const places = [
     {id:'ceramics', station:'yingge', name:'鶯歌陶瓷博物館', type:'展覽'},
     {id:'yingge-walk', station:'yingge', name:'鶯歌站至陶博館', type:'散步'}

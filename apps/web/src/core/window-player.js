@@ -11,7 +11,7 @@ import {journeyReminders} from '../planning/guardian.js';
 import {attachWindowScene} from './window-scene.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
 import {stations,newId} from '../local/domain.js';
-import {node,action,sheetRow,choiceField} from '../local/ui.js';
+import {node,action,sheetRow} from '../local/ui.js';
 import {icon} from '../icons.js';
 
 const LENGTHS=[[30,'30 秒'],[60,'60 秒'],[90,'90 秒']];
@@ -61,7 +61,7 @@ function initialState(ctx){
 
 export function windowPlayer(parent,ctx){
     pageTop(parent,ctx,'車窗導覽');
-    node('p','一站一站聽地方故事。',parent,'page-lead');
+    node('p','一站一站聽地方故事～',parent,'page-lead');
     const state=initialState(ctx);
     const root=node('section',null,parent,'ride-player');
     const loading=node('p','正在讀取沿線站點…',root,'node-note');
@@ -205,8 +205,13 @@ function mount(root,ctx,state,data){
         if(hidden)button.setAttribute('aria-label',label);
         return button;
     }
+    // A plain dropdown: eleven stations do not fit as pills beside the swap button.
     function chooser(parent,label,name,value,onChange){
-        const select=choiceField(parent,label,name,rail.map(station=>[station.id,station.name]),value);
+        const wrap=node('label',null,parent,'ride-station-field');
+        node('span',label,wrap,'ride-label');
+        const select=node('select',null,wrap);select.name=name;
+        for(const station of rail){const option=node('option',station.name,select);option.value=station.id;}
+        select.value=value;
         select.addEventListener('change',()=>onChange(select.value));
         return select;
     }
@@ -225,11 +230,10 @@ function mount(root,ctx,state,data){
         const current=chosenVoice()?.voiceURI;
         for(const {voice,online,quality} of list){
             const row=node('div',null,box,'ride-voice-row');
-            const pick=action(row,voice.name+(quality?'（較自然）':'')+(online?'・線上':'・離線'),()=>{storeVoice(voice.voiceURI);draw();},'ride-voice-option');
+            const pick=action(row,voice.name+(quality?'（較自然）':'')+(online?'・線上':''),()=>{storeVoice(voice.voiceURI);draw();},'ride-voice-option');
             pick.setAttribute('aria-pressed',String(voice.voiceURI===current));
             action(row,'試聽',()=>{storeVoice(voice.voiceURI);speak('窗外的風景，正一站一站往後退。');draw();},'node-text');
         }
-        node('p','線上聲音會把導覽文字送到語音服務',box,'node-note');
     }
     window.speechSynthesis?.addEventListener('voiceschanged',()=>{if(alive()&&!speech.utterance)draw();},{signal:listeners.signal});
 

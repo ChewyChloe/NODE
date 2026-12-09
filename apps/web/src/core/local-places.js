@@ -64,8 +64,8 @@ function corridorSheet(parent,buttons,id,title,symbol,label,style){
     return sheet;
 }
 
-function taoyuanDirectory(parent,controls){
-    const sheet=corridorSheet(parent,controls,'taoyuan-directory','全桃園景點','map','全桃園景點','node-text');
+function taoyuanDirectory(parent,controls,style='node-text'){
+    const sheet=corridorSheet(parent,controls,'taoyuan-directory','全桃園景點','map','全桃園景點',style);
     let loaded=false;
     sheet.addEventListener('toggle',async()=>{
         if(!sheet.open||loaded)return;
@@ -228,7 +228,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
     const summary=labels?decorate(action(labels,'',()=>panel.showModal(),'map-summary'),'filter'):null;
     if(embedded)action(panel,'套用篩選',()=>{draw();const point=stops.find(row=>row.id===station.value);if(point)map.focus(point);panel.close();},'node-action');
     const routeSheet=corridorSheet(parent,labels??moreLinks,'map-corridor-route','沿線站序','train','沿線站序',embedded?'map-summary':'place-link');
-    taoyuanDirectory(parent,labels??moreLinks);
+    taoyuanDirectory(parent,labels??moreLinks,embedded?'node-text':'place-link');
     const routes=node('section',null,routeSheet,'corridor-routes');
     node('p','即時班次待確認',routes,'node-note');
     const track=node('div',null,routes,'corridor-track');

@@ -34,8 +34,11 @@ const qualityWords=/premium|enhanced|neural|natural|google|增強|高品質/i;
 const taiwanese=voice=>/^(zh|cmn)[-_](TW|Hant(?:[-_]TW)?)$/i.test(voice.lang)||/^cmn[-_]Hant[-_]TW$/i.test(voice.lang);
 /** Traditional Chinese voices, better-sounding ones first. Online voices are marked. */
 export function rankVoices(voices){
+    const seen=new Set();
     return voices.filter(taiwanese).map(voice=>({voice,online:!voice.localService,quality:qualityWords.test(voice.name)}))
-        .sort((a,b)=>Number(b.quality)-Number(a.quality)||Number(a.online)-Number(b.online)||a.voice.name.localeCompare(b.voice.name));
+        .sort((a,b)=>Number(b.quality)-Number(a.quality)||Number(a.online)-Number(b.online)||a.voice.name.localeCompare(b.voice.name))
+        // Some devices list the same voice twice (e.g. two copies of 美佳); keep one per name.
+        .filter(({voice})=>!seen.has(voice.name)&&seen.add(voice.name));
 }
 
 /** Story material for a station: a place with a summary, preferring the one asked for and verified knowledge. */

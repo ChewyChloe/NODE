@@ -94,3 +94,11 @@ test('eight companion roles share state mapping and never borrow a fallback',asy
         assert.equal(validateData(data).profile.role,expected);
     }
 });
+
+test('passport line stops match the rail list in order',async()=>{
+    const {lineStops}=await import('../src/local/domain.js');
+    const {readFile}=await import('node:fs/promises');
+    const data=JSON.parse(await readFile(new URL('../assets/data/local-places.json',import.meta.url),'utf8'));
+    const rail=[...data.rail].sort((a,b)=>a.order-b.order).map(row=>[row.id,row.name.replace(/車站$/,'')]);
+    assert.deepEqual(lineStops,rail);
+});
