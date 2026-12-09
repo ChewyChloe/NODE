@@ -100,11 +100,11 @@ export function storyEditor(parent,ctx){
     const toolButtons={};
     for(const [id,name,label] of [['layout','layout','版型'],['photo','photo','照片'],['sticker','sticker','貼紙'],['text','text','文字']])
         toolButtons[id]=iconButton(tools,name,label,()=>openPanel(id),'studio-tool');
+    const moreButton=iconButton(tools,'more','更多',()=>openPanel('more'),'studio-tool');
     const actions=node('div',null,dock,'studio-actions');
     const igButton=iconButton(actions,'instagram','Instagram 限時動態',()=>share('instagram'),'studio-share studio-ig');
     igButton.querySelector('span').textContent='限時動態';
     const saveButton=iconButton(actions,'save','儲存圖片',()=>share('save'),'studio-share studio-save');
-    const moreButton=iconButton(actions,'more','更多',()=>openPanel('more'),'studio-more');
 
     const panel=node('section',null,studio,'studio-panel');
     panel.hidden=true;panel.setAttribute('role','region');
