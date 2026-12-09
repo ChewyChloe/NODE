@@ -12,6 +12,7 @@ const PATHS={
     back:'M15 5l-7 7 7 7',share:'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',city:'M3 21h18M5 21V11h5v10M10 21V5h7v16M17 21v-7h3v7M13 9h1M13 13h1',lock:'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',chat:'M4 5h16v11H9l-5 4z',photo:'M4 5h16v14H4zM4 15l5-5 5 5 3-3 3 3M15 9h.01',filter:'M4 5h16l-6 8v6l-4-2v-4z',move:'M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',rotate:'M20 12a8 8 0 1 1-3-6.2M20 4v5h-5',plus:'M12 5v14M5 12h14',sliders:'M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6',
     grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',list:'M4 6h16M4 12h16M4 18h16',
     bookmark:'M6 3h12v18l-6-4-6 4z',more:'M12 5h.01M12 12h.01M12 19h.01',folder:'M3 6h6l2 2h10v11H3z',
+    steps:'M8 3c-2 0-3 3-3 6s1 4 3 4 3-2 3-5-1-5-3-5zM6 15h4v2a2 2 0 0 1-4 0zM16 7c2 0 3 3 3 6s-1 4-3 4-3-2-3-5 1-5 3-5zM14 19h4v.5a2 2 0 0 1-4 0z',
     check:'M5 12l5 5 9-10',minus:'M5 12h14',train:'M7 3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 10h16M8 14h.01M16 14h.01M8 21l2-4M16 21l-2-4',
     clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',flag:'M5 21V4M5 4h11l-2 4 2 4H5',
     pencil:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',refresh:'M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',walk:'M13 4a1.5 1.5 0 1 0 0 .01M10 21l2-6 3 3v3M9 11l3-3 3 3 3 1M12 8l-1 5',
