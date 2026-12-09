@@ -28,7 +28,7 @@ function services(env) {
 export const trafficConfigured = env => Boolean(env.TDX_CLIENT_ID && env.TDX_CLIENT_SECRET);
 
 function json(body, status = 200, extra = {}) {
-    return Response.json(body, {status, headers: {...noStore, ...extra}});
+    return Response.json(body, {status, headers: {'Content-Type': 'application/json; charset=utf-8', ...noStore, ...extra}});
 }
 
 export default {

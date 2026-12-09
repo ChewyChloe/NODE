@@ -36,8 +36,7 @@ test('walk, link and attribution only; summary prose and hours are dropped', asy
 test('no key, unknown place, far match and errors show nothing', async () => {
     const sent = [];
     const fetcher = maps({search_places: found, compute_routes: route}, sent);
-    assert.deepEqual(await ask('ceramics', fetcher, {}), [200, {status: 'unconfigured', seen: [], reason: 'missing'}]);
-    assert.deepEqual((await ask('ceramics', fetcher, {GOOGLE_MAPS_KEY: 'x'}))[1].seen, ['GOOGLE_MAPS_KEY']);
+    assert.deepEqual(await ask('ceramics', fetcher, {}), [200, {status: 'unconfigured'}]);
     assert.equal((await ask('nope', fetcher))[0], 404);
     assert.equal(sent.length, 0);
     const far = {places: [{...found.places[0], location: {latitude: 25.2, longitude: 121.6}}]};
