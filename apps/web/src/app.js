@@ -6,7 +6,7 @@ import {drawCompanion} from './local/personal.js';
 import {paintCompanion} from './local/companion-view.js';
 import {mountLocal,localRoutes,sectionOwner} from './local/session.js';
 import {mountPlanning,planningRoutes} from './planning/session.js';
-import {nav,header,navigation} from './components.js';
+import {routes,header,navigation} from './components.js';
 import {home} from './home.js';
 import {explore} from './explore.js';
 import {passport} from './passport.js';
@@ -15,7 +15,7 @@ const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
 const mode = () => {
  const key=location.hash.slice(1);
- return nav.some(([name])=>name===key)||planningRoutes.includes(key)||localRoutes.includes(key)?key:'home';
+ return routes.includes(key)||planningRoutes.includes(key)||localRoutes.includes(key)?key:'home';
 };
 const show = (title, message) => {
  document.querySelector('#detail').textContent = title;
@@ -72,7 +72,7 @@ function render() {
  updateCompanions();
  for(const button of app.querySelectorAll('[data-action=profile]')){
     button.append(profileAvatar(local.data.profile,button.classList.contains('profile-avatar-large')));
-    button.setAttribute('aria-label','更換大頭貼');
+    button.setAttribute('aria-label',page==='user'?'更換大頭貼':'我的');
  }
  const labels = {notifications:'通知',save:'收藏站點',filters:'地圖篩選'};
  for (const [key,label] of Object.entries(labels)) {
@@ -121,7 +121,7 @@ app.addEventListener('click',event=>{
   case 'companion-back': if(history.state?.nodeFrom)history.back();else go(mode()==='local-activities'?'explore':'home');break;
   case 'yingge': local.selectStation('yingge');go('map');break;
   case 'taoyuan': local.selectStation('taoyuan');go('map');break;
-  case 'profile': go('local-avatar');break;
+  case 'profile': go(mode()==='user'?'local-avatar':'user');break;
   case 'passport': go('passport');break;
   case 'notifications':show('通知',local.notifications());break;
   case 'conditions':show('為什麼顯示「待確認」？','即時交通與天氣暫無資料。搭車前請查官方資訊。');break;

@@ -23,6 +23,14 @@ test('10:00 臺北至中央大學，13:00 前，含緩衝與完整段落',()=>{
     assert.ok(candidate.arrival+300000<=request.arriveBy);
     assert.deepEqual([...new Set(candidate.legs.map(leg=>leg.mode))],['wait','rail','walk','visit','bus']);
 });
+test('最晚出發時間：照這個時間出發仍能在期限與緩衝內抵達',()=>{
+    const result=plan();
+    assert.ok(result.latestDepart>=request.now);
+    const later=plan({departAt:result.latestDepart,now:result.latestDepart});
+    assert.notEqual(later.status,'infeasible');
+    assert.ok(later.baseline.arrival+300000<=request.arriveBy);
+    assert.equal(plan({departAt:result.latestDepart+60000,now:result.latestDepart+60000}).status,'infeasible');
+});
 test('只夠通勤，沒有探索推薦',()=>{
     assert.equal(plan({arriveBy:at('11:40')}).status,'direct-only');
     assert.equal(plan({arriveBy:at('11:39')}).status,'infeasible');

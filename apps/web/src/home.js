@@ -1,14 +1,12 @@
 import {icon} from './icons.js';
-import {svg,cloud,skyline} from './art.js';
-import {poster} from './components.js';
-import {glyph} from './core/place-ui.js';
-// Layout follows the approved 1-1 今天 mockup. Values are filled from local data in session.enhance; nothing here is a sample number.
-const quick=[['places','pin','探索地點'],['camera','camera','探索相機'],['group','users','和朋友一起'],['favorites','bookmark','我的收藏']];
-const home = () => `<section class="greeting home-hero"><div class="home-hero-bg" aria-hidden="true">${svg(skyline,'0 0 340 200','home-skyline')}${svg(cloud(4,4,1.1),'0 0 70 40','home-cloud')}</div><div class="art home-companion" data-companion><button type="button" data-companion-tap><img alt="" data-companion-image></button><span class="companion-sr" aria-live="polite" data-companion-copy></span></div><h2>嗨！今天想<br>探索哪個節點？</h2><p></p></section>`
-+`<div class="conditions"><button type="button" class="pill weather" data-action="conditions" aria-haspopup="dialog">${svg(cloud(1,0,1), '0 0 62 30','cloud-icon')}<span><small>天氣</small>待確認</span></button><button type="button" class="pill lime" data-action="conditions" aria-haspopup="dialog">${icon('train')}<span><small>交通狀態</small>待確認</span></button></div>`
-+`${poster(true)}`
-+`<div class="home-tiles"><section class="home-next"><div class="home-next-head"><b>下一個行程</b><span class="home-next-icon">${glyph('cal')}</span></div><strong data-design-object="next-calendar-event">尚無行程</strong><p class="home-next-sub">設定出發與到達，開始探索吧！</p><button type="button" class="home-next-cta" data-home="trip">${glyph('plus')}<span>設定行程</span></button></section>`
-+`<section class="home-month"><button type="button" class="home-month-count" data-action="passport"><span class="home-next-head"><b>本月探索</b><span class="home-next-icon is-lime">${glyph('flag')}</span></span><strong><span data-design-object="monthly-station-number">0</span><small> / <span data-design-object="monthly-station-total">11</span> 站</small></strong><span class="home-month-bar"><i></i></span></button><div class="home-month-stations"></div><img class="home-month-art" src="assets/characters/yellow_star_companion/happy.png" alt=""></section></div>`
-+`<section class="home-quick"><h3>快速開始</h3><div class="home-quick-grid">${quick.map(([id,g,label])=>`<button type="button" data-home="${id}"><span>${glyph(g)}</span>${label}</button>`).join('')}</div></section>`;
-
-export { home };
+// 今天：只有三件事——下一個行程與空檔、順路可去、三站紀念章。內容由 local/today.js 依本機資料填入；這裡沒有示例數字。
+const arrow=`<span class="today-arrow">${icon('arrow')}</span>`;
+const home=()=>`<section class="today-card today-hero" aria-labelledby="today-title">`
++`<p class="today-when">下一個行程</p><h2 id="today-title" class="today-title">還沒有行程</h2><p class="today-gap"></p>`
++`<button type="button" class="today-cta" data-home="trip"><span>匯入課表或行事曆</span>${arrow}</button>`
++`<img class="today-art" src="assets/empty/trip.webp" alt="" decoding="async"></section>`
++`<section class="today-picks" aria-labelledby="today-picks-title" hidden><div class="today-label"><h3 id="today-picks-title">順路可去</h3><button type="button" class="today-all" data-home="map">全部${arrow}</button></div><div class="today-pick-grid"></div></section>`
++`<button type="button" class="today-card today-stamp" data-action="passport"><span class="today-crew" aria-hidden="true">`
++['taoyuan','neili','zhongli'].map(id=>`<img data-crew="${id}" src="assets/taoyuan/mascots/${id}.webp" alt="">`).join('')
++`</span><span class="today-stamp-text"><b>桃園三站<br>紀念章</b><small data-stamp-count>還沒有打卡</small></span><span class="today-round">${icon('arrow')}</span></button>`;
+export {home};

@@ -56,11 +56,10 @@ export function artworkResolver(manifest){
 }
 
 /** Picture for a place. AI scene art always carries a visible 情境插畫 tag so it is never read as a photo. */
-export function PlaceThumbnail(host,art,{tag='情境插畫',cls=''}={}){
+export function PlaceThumbnail(host,art,{cls=''}={}){
     const figure=node('span',null,host,('place-thumb '+cls).trim());
     if(!art){figure.classList.add('is-empty');figure.innerHTML=glyph('pin');return figure;}
     const img=node('img',null,figure);img.src=art.src;img.alt='';img.loading='lazy';img.decoding='async';
-    if(art.kind!=='photo')node('small',tag,figure,'place-art-tag');
     return figure;
 }
 

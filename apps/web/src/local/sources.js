@@ -37,7 +37,6 @@ export function culture(parent,ctx) {
         node('p',story.theme,article,'story-lead');
         const art=node('figure',null,article,'story-art');
         const img=node('img',null,art);img.src=story.art;img.alt='';img.decoding='async';
-        node('figcaption','插畫',art,'place-art-tag');
         if(story.status!=='verified'){
             node('p','資料待補',article,'story-pending');
             node('p',story.statusNote,article,'story-body');

@@ -113,6 +113,9 @@ export function planTrip(request, evidence) {
     result.mode={scheduled:'SCHEDULED',live:'LIVE',fixture:'DEMO'}[source];
     if(directLegs.some(leg=>leg.mode==='bike'))result.validUntil=Math.min(result.validUntil,...directLegs.filter(leg=>leg.mode==='bike').map(leg=>leg.validUntil));
     result.baseline = {depart:start,arrival:direct.time,durationSeconds:(direct.time-start)/second,legs:directLegs,metrics};
+    // Latest time to leave the origin and still arrive before the cutoff (buffer included), from the same verified edges.
+    const latest=returnSearch.get(origin)?.time;
+    result.latestDepart=Number.isFinite(latest)&&latest>=start?latest:start;
     if(directLegs.some(leg=>leg.mode==='bike')){
         const fallback=search(edges.filter(leg=>leg.mode!=='bike'),origin,start).get(destination);
         if(fallback&&fallback.time<=cutoff){

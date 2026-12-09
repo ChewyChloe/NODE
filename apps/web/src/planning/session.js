@@ -684,7 +684,8 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         const corridor=corridors['taipei-ncu'];
         const match=text=>stationMatch(corridor,text);
         const origin=match(window.commute?.origin??profile.origin),destination=match(window.next.location);
-        if(!origin||!destination||origin===destination)return null;
+        if(!origin)return {reason:'origin'};
+        if(!destination||origin===destination)return null;
         const key=[window.next.occurrence,origin,destination].join('/');
         const started=Date.now();
         if(homeLookup?.key!==key||started-homeLookup.at>=300000){

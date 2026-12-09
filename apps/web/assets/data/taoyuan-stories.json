@@ -67,7 +67,7 @@
     "親子"
    ],
    "era": 1936,
-   "art": "assets/taoyuan/rail-vision-warehouse.webp",
+   "art": "assets/taoyuan/prints/01-railway-warehouse.webp",
    "stamp": "assets/taoyuan/stamps/rail-vision.webp",
    "artSource": "使用者提供插畫（無文字）",
    "checkedOn": "2026-12-09",
@@ -120,7 +120,7 @@
     "市集"
    ],
    "era": null,
-   "art": "assets/taoyuan/art-77-dormitory.webp",
+   "art": "assets/taoyuan/prints/02-arts-77.webp",
    "stamp": "assets/taoyuan/stamps/art-77.webp",
    "artSource": "使用者提供插畫（無文字）",
    "checkedOn": "2026-12-09",
@@ -161,7 +161,7 @@
     "節慶"
    ],
    "era": null,
-   "art": "assets/taoyuan/jingfu-temple.webp",
+   "art": "assets/taoyuan/prints/03-jingfu-temple.webp",
    "stamp": "assets/taoyuan/stamps/jingfu-temple.webp",
    "artSource": "使用者提供插畫（無文字）",
    "checkedOn": "2026-12-09",
@@ -200,7 +200,7 @@
     "閱讀"
    ],
    "era": null,
-   "art": "assets/taoyuan/taoyuan-literature.webp",
+   "art": "assets/taoyuan/prints/04-literature-house.webp",
    "stamp": "assets/taoyuan/stamps/literature.webp",
    "artSource": "使用者提供插畫（無文字）",
    "checkedOn": "2026-12-09",
@@ -239,7 +239,7 @@
     "車站"
    ],
    "era": 1901,
-   "art": "assets/taoyuan/neili-farmhouse.webp",
+   "art": "assets/taoyuan/prints/05-neili-village.webp",
    "stamp": "assets/taoyuan/stamps/neili-village.webp",
    "artSource": "使用者提供插畫（無文字）",
    "checkedOn": "2026-12-09",
@@ -297,7 +297,7 @@
     "交通教育"
    ],
    "era": null,
-   "art": "assets/taoyuan/neili-culture-park.webp",
+   "art": "assets/taoyuan/prints/06-neili-cultural-park.webp",
    "stamp": "assets/taoyuan/stamps/neili-park.webp",
    "artSource": "使用者提供插畫（無文字）",
    "checkedOn": "2026-12-09",
@@ -332,7 +332,7 @@
     "生活"
    ],
    "era": 1930,
-   "art": "assets/taoyuan/zhongping-story-house.webp",
+   "art": "assets/taoyuan/prints/07-zhongping-story-house.webp",
    "stamp": "assets/taoyuan/stamps/zhongping-story.webp",
    "artSource": "使用者提供插畫（無文字）",
    "checkedOn": "2026-12-09",
@@ -381,7 +381,7 @@
     "歷史建築"
    ],
    "era": 1941,
-   "art": "assets/taoyuan/lijing-dormitory.webp",
+   "art": "assets/taoyuan/prints/08-lijing-housing.webp",
    "stamp": "assets/taoyuan/stamps/lijing.webp",
    "artSource": "使用者提供插畫（無文字）",
    "checkedOn": "2026-12-09",
@@ -433,7 +433,7 @@
     "繪本"
    ],
    "era": null,
-   "art": "assets/taoyuan/lixiao-story-forest.webp",
+   "art": "assets/taoyuan/prints/09-story-forest.webp",
    "stamp": "assets/taoyuan/stamps/lixiao-forest.webp",
    "artSource": "使用者提供插畫（無文字）",
    "checkedOn": "2026-12-09",
@@ -472,7 +472,7 @@
     "水岸"
    ],
    "era": null,
-   "art": "assets/taoyuan/laojie-river.webp",
+   "art": "assets/taoyuan/prints/10-laojie-river.webp",
    "stamp": "assets/taoyuan/stamps/laojie-river.webp",
    "artSource": "使用者提供插畫（無文字）",
    "checkedOn": "2026-12-09",
@@ -512,7 +512,7 @@
     "車站前"
    ],
    "era": null,
-   "art": "assets/taoyuan/zhongping-shops.webp",
+   "art": "assets/taoyuan/prints/11-zhongping-shopping.webp",
    "stamp": "assets/taoyuan/stamps/zhongping-shops.webp",
    "artSource": "使用者提供插畫（無文字）",
    "checkedOn": "2026-12-09",

@@ -112,10 +112,7 @@ TIMELINE = {
 STAMPS = {'rail-vision': 'rail-vision', 'art-77': 'art-77', 'jingfu-temple': 'jingfu-temple', 'literature': 'literature',
           'neili-village': 'neili-village', 'neili-park': 'neili-park', 'zhongping-story': 'zhongping-story', 'lijing': 'lijing',
           'lixiao-forest': 'lixiao-forest', 'laojie-river': 'laojie-river', 'zhongping-shops': 'zhongping-shops'}
-ART = {'rail-vision': 'rail-vision-warehouse', 'art-77': 'art-77-dormitory', 'jingfu-temple': 'jingfu-temple',
-       'literature': 'taoyuan-literature', 'neili-village': 'neili-farmhouse', 'neili-park': 'neili-culture-park',
-       'zhongping-story': 'zhongping-story-house', 'lijing': 'lijing-dormitory', 'lixiao-forest': 'lixiao-story-forest',
-       'laojie-river': 'laojie-river', 'zhongping-shops': 'zhongping-shops'}
+ART = {'rail-vision': 'prints/01-railway-warehouse', 'art-77': 'prints/02-arts-77', 'jingfu-temple': 'prints/03-jingfu-temple', 'literature': 'prints/04-literature-house', 'neili-village': 'prints/05-neili-village', 'neili-park': 'prints/06-neili-cultural-park', 'zhongping-story': 'prints/07-zhongping-story-house', 'lijing': 'prints/08-lijing-housing', 'lixiao-forest': 'prints/09-story-forest', 'laojie-river': 'prints/10-laojie-river', 'zhongping-shops': 'prints/11-zhongping-shopping'}
 
 
 def text(node, tag):

@@ -128,7 +128,7 @@ function render(host,ctx,catalog,artworkFor){
         const card=action(li,'',editor.open,'fav-list-card');
         const cover=listCover(saved,savedIds,id=>artworkFor(rows.find(row=>row.id===id)??{id,type:''}));
         const coverBox=node('span',null,card,'fav-list-cover');
-        if(cover){const img=node('img',null,coverBox);img.src=cover.src;img.alt='';img.loading='lazy';node('small','情境插畫',coverBox,'fav-art-tag');}
+        if(cover){const img=node('img',null,coverBox);img.src=cover.src;img.alt='';img.loading='lazy';}
         else coverBox.innerHTML=svg('folder');
         const text=node('span',null,card,'fav-copy');
         node('strong',saved.name,text,'fav-name');

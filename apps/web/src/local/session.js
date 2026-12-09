@@ -1,10 +1,8 @@
 import {privacyView} from './privacy-view.js';
 import {accountView} from './account-view.js';
-import {buildCompanionContext,companionSuggestion,contextCompanionMood} from '../core/companion-context.js';
 import {demoWorkspace,persistDemo} from '../core/demo-workspace.js';
 import {journeys,refreshJourneys} from '../core/journey-view.js';
 import {welcome} from '../core/welcome.js';
-import {calendarWindow} from '../core/calendar-import.js';
 import {eligibleActivities,loadActivities,loadPlaceData} from '../repository.js';
 import {statsPage} from '../core/exploration-stats.js';
 import {localPlaces} from '../core/local-places.js';
@@ -13,8 +11,8 @@ import {groupPlan} from '../core/group-plan.js';
 import {explorationAtlas,routeRecords} from '../core/exploration-profile.js';
 import {announcementDrafts} from '../core/activity-radar.js';
 import {reminderCenter} from '../core/reminders.js';
-import {rankForProfile,recommendationPage} from '../core/recommendation-view.js';
-import {calendarImport,calendarPlanFor} from '../core/calendar-view.js';
+import {recommendationPage} from '../core/recommendation-view.js';
+import {calendarImport} from '../core/calendar-view.js';
 import {avatarSettings} from './avatar.js';
 import {lens,lensRoute,lensActive} from '../core/lens.js';
 import {miniCity} from '../core/heritage.js';
@@ -32,6 +30,7 @@ import {favorites} from './favorites-view.js';
 import {share} from './share.js';
 import {culture,timeMachine,community,communityDetail,activities} from './sources.js';
 import {node,action,card} from './ui.js';
+import {today} from './today.js';
 import {pageTop,glyph,linkRow,PlaceThumbnail} from '../core/place-ui.js';
 import {loadTaoyuanStories,featuredStories,storyArt} from '../core/taoyuan.js';
 
@@ -127,7 +126,7 @@ function exploreMagazine(section,ctx){
             const place=data.places.find(row=>row.id===story.placeId);
             const item=action(list,'',()=>{ctx.ui.placeStation=story.station;ctx.ui.focusPlace=story.placeId;ctx.ui.storyId=story.id;ctx.go('local-culture');},'explore-feature');
             node('strong',story.name,item);
-            PlaceThumbnail(item,storyArt(story),{tag:'插畫'});
+            PlaceThumbnail(item,storyArt(story));
             node('small',story.theme,item,'explore-feature-theme');
             const tags=node('span',null,item,'explore-feature-tags');
             const walk=place&&data.walks.find(w=>w.from===story.station&&w.to===place.id);
@@ -158,7 +157,6 @@ function exploreMagazine(section,ctx){
             const box=action(events,'',()=>{ctx.ui.activityId=item.id;ctx.go('local-activities');},'explore-event');
             const pic=node('span',null,box,'explore-event-art');
             const img=node('img',null,pic);img.src=index%2?'assets/exhibit.png':'assets/market.png';img.alt='';
-            node('small','示意插畫',pic);
             node('strong',item.title,box);
             const meta=node('span',null,box,'explore-event-meta');
             node('span',null,meta).innerHTML=glyph('cal')+'<span>'+(item.start===item.end||!item.end?item.start:item.start+'～'+item.end)+'</span>';
@@ -344,127 +342,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         else build(parent,ctx);
     }
     function enhance(parent,page,recommendHome) {
-        if(page==='home'){
-            const today=localDay();
-            const weekday=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',weekday:'short'}).format(new Date()).replace('週','');
-            parent.querySelector('.greeting p').textContent=today+'（週'+weekday+'）';
-            const upcoming=calendarWindow(data);
-            const tripButton=parent.querySelector('[data-home=trip]');
-            tripButton.addEventListener('click',()=>{
-                if(upcoming){ui.calendarPlan=calendarPlanFor(upcoming,data.profile);go('plan');return;}
-                go(!data.profile.welcomeSeen&&!data.events.length&&!data.profile.origin?'core-welcome':'plan');
-            });
-            const quickRoutes={places:'core-local-places',camera:'core-camera',group:'core-group',favorites:'local-favorites'};
-            for(const button of parent.querySelectorAll('.home-quick [data-home]'))button.addEventListener('click',()=>go(quickRoutes[button.dataset.home]));
-            if(upcoming){
-                const {next,freeMinutes}=upcoming;
-                const row=parent.querySelector('.home-next');
-                row.querySelector('[data-design-object=next-calendar-event]').textContent=next.time+'　'+next.title;
-                tripButton.querySelector('span').textContent='規劃這趟';
-                const summary=row.querySelector('.home-next-sub');
-                summary.textContent='';
-                const meta=node('span',null,summary,'p3-schedule-meta');
-                node('span',[next.occurrence===today?'今天':next.occurrence,next.location].filter(Boolean).join('・'),meta);
-                node('span','提前 '+(next.early??data.profile.early??0)+' 分鐘',meta);
-                node('span',freeMinutes===null?'空檔待確認':'空檔 '+freeMinutes+' 分鐘（未扣交通）',meta);
-            }
-            const spotlight=parent.querySelector('.poster');
-            const handoff=window.nodePlanningContext;
-            let prompt, automaticPanel;
-            const refreshPrompt=(catalog,activityFeed)=>{
-                prompt?.remove();
-                const context=buildCompanionContext(data,{handoff,catalog,activityFeed,online:navigator.onLine,demo:Boolean(ui.demoWorkspace)});
-                const contextMood=contextCompanionMood(context);
-                if(contextMood&&contextMood!==mood)ctx.react(contextMood);
-                const suggestion=companionSuggestion(context,{paused:data.profile.companionPrompt?.paused||data.profile.reminders?.muted||!data.profile.notices,
-                    history:data.profile.companionPrompt});
-                if(suggestion&&spotlight&&!automaticPanel){
-                    prompt=node('aside',null,spotlight.parentElement,'node-note');
-                    spotlight.before(prompt);
-                    node('strong',suggestion.title,prompt);
-                    node('p',suggestion.body,prompt);
-                    action(prompt,suggestion.action,async()=>{
-                        if(await ctx.change(draft=>{
-                            draft.profile.companionPrompt={...draft.profile.companionPrompt,openedAt:Date.now()};
-                        },null)){
-                            if(suggestion.eventId)ui.activityId=suggestion.eventId;
-                            go(suggestion.route);
-                        }
-                    },'node-text');
-                    action(prompt,'今天略過',()=>ctx.change(draft=>{
-                        draft.profile.companionPrompt={...draft.profile.companionPrompt,dismissedDay:context.day};
-                    },'今天已略過探索提示'),'node-text');
-                }
-            };
-            const recommendationCard=(title,details,open,skip)=>{
-                prompt?.remove();
-                const panel=automaticPanel=node('section',null,parent,'node-card home-auto-recommendation');
-                spotlight.before(panel);
-                node('h3',title,panel);
-                for(const line of details)node('p',line,panel);
-                action(panel,'查看行程',open);
-                action(panel,'今天略過',skip,'node-text');
-                return panel;
-            };
-            refreshPrompt();
-            if(upcoming&&recommendHome&&!ui.demoWorkspace&&data.profile.notices&&!data.profile.companionPrompt?.paused&&
-                !data.profile.reminders?.muted&&data.profile.companionPrompt?.dismissedDay!==today){
-                recommendHome(upcoming).then(current=>{
-                    if(!current||!spotlight?.isConnected||!navigator.onLine)return;
-                    const suggestion=rankForProfile(current.result,data,{weather:current.weather}).ranked[0];
-                    if(!suggestion&&!current.result.baseline)return;
-                    const leave=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-                    const details=suggestion?[
-                        '可停 '+Math.floor(suggestion.visitSeconds/60)+' 分鐘・最晚 '+leave.format(suggestion.leaveBy)+' 離開',
-                        '預估 '+leave.format(suggestion.arrival)+' 抵達・'+suggestion.reasons.slice(0,2).join('。')
-                    ]:['沒有符合抵達期限與偏好的探索方案。'];
-                    const panel=recommendationCard(suggestion?.title??'這次建議直接前往',details,
-                        ()=>{ui.calendarPlan=calendarPlanFor(upcoming,data.profile);go('plan');},
-                        ()=>ctx.change(draft=>{
-                            draft.profile.companionPrompt={...draft.profile.companionPrompt,dismissedDay:today};
-                        },'今天已略過探索提示'));
-                    setTimeout(()=>{if(panel.isConnected){panel.remove();automaticPanel=null;refreshPrompt();}},
-                        Math.max(0,Math.min(current.result.validUntil,current.weather?.validUntil??Infinity)-Date.now()));
-                }).catch(()=>{});
-            }
-
-            Promise.all([loadPlaceData(),loadActivities()]).then(([catalog,activities])=>{
-                if(spotlight?.isConnected)refreshPrompt(catalog,activities);
-            }).catch(()=>{});
-            const real=navigator.onLine&&!ui.demoWorkspace&&handoff?.evidence?.complete&&!handoff.evidence.archive&&['live','scheduled'].includes(handoff?.result?.source)&&rankForProfile(
-                {...handoff.result,arriveBy:handoff.request.arriveBy},data,{weather:buildCompanionContext(data,{handoff}).weather}
-            ).ranked[0];
-            loadPlaceData().then(catalog=>{
-                if(!spotlight.isConnected)return;
-                const interests=[...data.profile.interests,...(data.profile.recommendation?.category??[])];
-                const matches=catalog.places.find(row=>interests.some(value=>
-                    (row.type+' '+row.name+' '+row.summary).includes(value)));
-                const candidate=(real?catalog.places.find(row=>row.id===real.id):null)??matches??catalog.places.find(row=>row.id==='tour-attraction_376430000a_001423');
-                if(!candidate)return;
-                spotlight.querySelector('b').textContent=real?.id===candidate.id?(handoff.result.source==='scheduled'?'班表推估':'可行探索'):matches?'符合興趣的地方':'沿線地方精選';
-                spotlight.querySelector('h2').textContent=candidate.name;
-                spotlight.querySelector('p').textContent=real?.id===candidate.id
-                    ?'可停留 '+Math.floor(real.visitSeconds/60)+' 分鐘':'可瀏覽與收藏';
-                if(candidate.storyId)loadTaoyuanStories().then(stories=>{const art=storyArt(stories.stories.find(row=>row.id===candidate.storyId));if(art&&spotlight.isConnected)spotlight.querySelector('img').src=art.src;}).catch(()=>{});
-                else if(candidate.id!=='tour-attraction_376430000a_001423')spotlight.querySelector('img').hidden=true;
-                const cta=spotlight.querySelector('button');
-                cta.removeAttribute('data-action');
-                cta.addEventListener('click',()=>{if(real?.id===candidate.id)go('core-recommend');else{ui.placeStation=candidate.station;go('map');}});
-            }).catch(()=>{});
-            const month=today.slice(0,7);
-            const visited=collection(data.visits.filter(record=>record.date.startsWith(month))).size;
-            parent.querySelector('[data-design-object=monthly-station-number]').textContent=String(visited);
-            parent.querySelector('[data-design-object=monthly-station-total]').textContent=String(stations.length);
-            parent.querySelector('.home-month-bar i').style.width=Math.min(100,visited/stations.length*100)+'%';
-            const chips=parent.querySelector('.home-month-stations');
-            const monthIds=[...collection(data.visits.filter(record=>record.date.startsWith(month)))];
-            if(!monthIds.length)node('span','記得到站打卡喔～',chips,'home-month-empty');
-            for(const id of monthIds.slice(0,4)){
-                const station=stations.find(row=>row.id===id);
-                action(chips,(station?.name??id).replace(/車站$/,''),()=>{ui.placeStation=id;go('map');},'home-month-chip');
-            }
-            return;
-        }
+        if(page==='home'){today(parent,ctx,recommendHome);return;}
         if(page==='map'){
             parent.classList.add('node-local','corridor-page');
             localPlaces(parent,ctx);

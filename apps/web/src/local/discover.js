@@ -153,7 +153,7 @@ export function checkin(parent,ctx) {
         picture.replaceChildren();
         const img=node('img',null,picture);img.alt='';
         if(choose.value==='yingge')img.src='assets/yingge-station.png';
-        else{img.src='assets/scenes/assets/railway/station_exterior_v2.png';node('small','情境插畫',picture,'place-art-tag');}
+        else{img.src='assets/scenes/assets/railway/station_exterior_v2.png';}
     };
     drawStation();
     const linked=ctx.data.journeys.find(row=>row.id===ctx.ui.checkinJourney);

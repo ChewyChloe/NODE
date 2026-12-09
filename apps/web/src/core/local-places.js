@@ -277,7 +277,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             ctx.ui.mapGeo=geo;
             parent.classList.toggle('is-geo',geo);
             illustration.element.hidden=geo;mapPanel.hidden=!geo;
-            toggle.innerHTML=glyph(geo?'train':'map')+'<span>'+(geo?'沿線插畫':'地理地圖')+'</span>';
+            toggle.innerHTML=glyph(geo?'train':'map')+'<span>'+(geo?'沿線圖':'地理地圖')+'</span>';
             toggle.setAttribute('aria-label',geo?'切換為沿線插畫地圖':'切換為地理地圖');
             const point=stops.find(row=>row.id===station.value);
             if(geo&&point)requestAnimationFrame(()=>map.focus(point));
@@ -322,7 +322,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
     node('p','名稱、座標與營業時間來自'+[...new Set(data.places.map(point=>sourceName(point.sourceKind)))].join('、')+'，摘要為 NODE 自撰。',placeSources);
     node('p','步行路線由 OpenStreetMap 路由核對；沒有核對的地點顯示「步行尚未驗證」。',placeSources);
     node('p','沒有官方資料的營業時間、價位一律標示待確認或未確認，不推估開放狀態、評分或距離。',placeSources);
-    node('p','地點圖片為 AI 情境插畫，標有「情境插畫」，不是現場照片。',placeSources);
+    node('p','地點圖片是插畫，不是現場照片。',placeSources);
     const snapshot=node('section',null,evidence,'corridor-fare-status');
     node('h4','資料查核日期',snapshot);
     const checked=node('time',data.checkedOn,snapshot);

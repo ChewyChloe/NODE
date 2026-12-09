@@ -1,0 +1,61 @@
+/* 簡潔版：一頁一件主要的事。白色大圓角卡、黑色主按鈕配黃色圓箭頭、淡色分區。 */
+:root{--s-bg:#f6f2ee;--s-card:#fff;--s-ink:#1e1e26;--s-mute:#625d66;--s-line:#e9e2dc;
+ --s-yellow:#ffe28a;--s-ty:#ffd3cc;--s-nl:#d3ead8;--s-zl:#d4e4fb;--s-radius:28px}
+#app{background:var(--s-bg)}
+/* 頂列 */
+#app>header{padding:12px 16px 8px;gap:10px}
+#app>header h1{font-size:22px;letter-spacing:0;text-shadow:none}
+#app>header .round{width:44px;height:44px;background:var(--s-card);box-shadow:none}
+/* 底部導覽：四項，選中只加深字色和一個點 */
+#app>nav{grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-radius:24px 24px 0 0;background:var(--s-card);box-shadow:0 -1px 0 var(--s-line);padding:6px 10px max(8px,env(safe-area-inset-bottom))}
+#app>nav a{background:none!important;color:var(--s-mute);font-weight:400;font-size:12px;min-height:54px;gap:3px;position:relative}
+#app>nav a .icon{width:24px;height:24px;stroke-width:1.9;fill:none!important}
+#app>nav a[aria-current=page]{color:var(--s-ink);font-weight:900}
+#app>nav a[aria-current=page]::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--s-ink)}
+/* 共用元件 */
+.today-arrow,.today-round{display:inline-grid;place-items:center;border-radius:50%;flex:none}
+.today-arrow{width:34px;height:34px;background:var(--s-yellow);color:var(--s-ink)}
+.today-arrow .icon{width:18px;height:18px}
+.today-card{display:block;background:var(--s-card);border-radius:var(--s-radius);padding:22px;color:var(--s-ink);text-align:start}
+/* 今天 */
+#app[data-page=home] .screen{padding:18px 16px 20px;display:grid;gap:14px;font-size:15px;align-content:start;min-height:0}
+.today-hero{position:relative;overflow:hidden;padding-bottom:24px}
+.today-when{font-size:14px;color:var(--s-mute);padding-right:120px}
+.today-title{font-size:32px;line-height:1.2;margin:8px 0 6px;padding-right:96px;overflow-wrap:anywhere}
+.today-gap{font-size:16px;line-height:1.6;padding-right:24px}
+.today-gap b{font-size:18px}
+.today-meta{display:block;font-size:14px;color:var(--s-mute)}
+.today-link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.today-suggest{margin-top:12px;font-size:14px;line-height:1.5;background:#fff6d6;border-radius:16px;padding:10px 14px}
+.today-cta{margin-top:18px;display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 8px 0 22px;border-radius:999px;background:var(--s-ink);color:#fff;font-size:16px}
+.today-art{position:absolute;right:22px;top:22px;width:108px;pointer-events:none}
+.today-hero.has-trip .today-art{right:-22px;width:128px}
+.today-picks{display:grid;gap:4px}
+.today-label{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.today-label h3{font-size:14px;font-weight:400;color:var(--s-mute);letter-spacing:.06em}
+.today-all{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
+.today-all .today-arrow{width:24px;height:24px}.today-all .today-arrow .icon{width:14px;height:14px}
+.today-pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.today-pick{display:flex;flex-direction:column;gap:6px;border-radius:22px;padding:10px 10px 12px;text-align:start;min-height:44px;background:var(--s-card)}
+.today-pick.is-taoyuan{background:var(--s-ty)}.today-pick.is-neili{background:var(--s-nl)}.today-pick.is-zhongli{background:var(--s-zl)}
+.today-pick img,.today-pick-blank{width:100%;height:68px;object-fit:contain}
+.today-pick strong{font-size:14px;line-height:1.3;font-weight:900}
+.today-pick small{font-size:12px;color:#47424b}
+.today-stamp{background:var(--s-yellow);position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;min-height:136px;margin-top:14px;align-self:start}
+.today-stamp-text{display:grid;gap:4px}
+.today-stamp b{font-size:20px;line-height:1.4}
+.today-stamp small{font-size:14px}
+.today-crew{position:absolute;right:18px;top:-16px;display:flex;align-items:flex-end;gap:2px}
+.today-crew img{height:54px;width:auto}
+.today-crew img.is-off{filter:grayscale(1);opacity:.35}
+.today-round{width:44px;height:44px;background:var(--s-card)}
+.today-round .icon{width:20px;height:20px}
+@media (max-width:359px){.today-title{font-size:27px;padding-right:72px}.today-art{width:84px;right:16px}.today-hero.has-trip .today-art{width:100px}.today-pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.today-pick:nth-child(3){display:none}}
+@media (prefers-reduced-motion:no-preference){.today-cta,.today-pick,.today-stamp{transition:transform .15s ease}.today-cta:active,.today-pick:active,.today-stamp:active{transform:scale(.97)}}
+.today-gap:empty{display:none}
+/* 地方版畫插畫：保留紙邊與印刷邊緣，不裁切、不拉伸。 */
+img[src*="/taoyuan/prints/"]{object-fit:contain!important;object-position:center!important;background:#fffdf8;aspect-ratio:auto}
+.poster > img[src*="/taoyuan/prints/"]{max-height:92%;height:auto;width:auto;max-width:46%;bottom:4%;right:2%;border-radius:12px}
+:is(.place-thumb,.story-art):has(> img[src*="/taoyuan/prints/"]){position:relative;overflow:hidden}
+#app :is(.place-thumb,.story-art) > img[src*="/taoyuan/prints/"]{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none}
+:is(.place-thumb,.story-art):has(> img[src*="/taoyuan/prints/"])::after{display:none}
