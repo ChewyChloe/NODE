@@ -1,5 +1,5 @@
 // Google 地圖 facts for a place sheet: walking time from the station and a link for hours.
-// Fetched from the planning server, which holds the key. Nothing shows when it is not running.
+// Fetched from the server, which holds the key. Nothing shows when the server has no key or is absent.
 import {nodeApi} from './api.js';
 import {node} from '../local/ui.js';
 
@@ -24,7 +24,7 @@ export function googleFactLines(result,stationName){
 }
 
 export function googleFactsSection(body,point,stationName){
-    if(!document.body.hasAttribute('data-planning')||!navigator.onLine)return;
+    if(!navigator.onLine)return;
     const section=node('section',null,null,'place-sheet-section google-facts');
     section.setAttribute('aria-live','polite');
     nodeApi('/api/place-facts?'+new URLSearchParams({id:point.id}),{cache:'no-store'})

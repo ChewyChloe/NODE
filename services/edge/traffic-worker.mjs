@@ -3,6 +3,7 @@ import {TRAFFIC_PATHS, trafficResponse} from './traffic/handler.mjs';
 import {jsonTransport, Memo, publicSources, tdxFromEnv} from './traffic/providers.mjs';
 import {AI_PATHS, aiResponse} from './ai/handler.mjs';
 import {PRICE_PATH, priceResponse} from './places/price.mjs';
+import {FACTS_PATH, factsResponse} from './places/facts.mjs';
 
 const noStore = {'Cache-Control': 'no-store'};
 // Services that only exist on the full planning server answer "not configured" here.
@@ -46,6 +47,10 @@ export default {
         }
         if (url.pathname === PRICE_PATH) {
             const [status, body] = await priceResponse(request, env, url);
+            return json(body, status);
+        }
+        if (url.pathname === FACTS_PATH) {
+            const [status, body] = await factsResponse(request, env, url);
             return json(body, status);
         }
         if (AI_PATHS.has(url.pathname)) {
