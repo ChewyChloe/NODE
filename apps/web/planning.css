@@ -31,6 +31,7 @@
     height: 12.1cqw;
     font-size: 5.2cqw;
 }
+@media (max-width:1023px){
 #app:is([data-page="plan"],[data-page="plan-route"]) nav {
     margin: 0 1.5cqw;
     padding: 3.2cqw 2cqw;
@@ -42,6 +43,7 @@
 }
 #app:is([data-page="plan"],[data-page="plan-route"]) nav a {
     font-size: 3.8cqw;
+}
 }
 .plan-screen:is(.plan,.plan-route) {
     position: relative;
@@ -580,3 +582,5 @@
 .plan-result-card[data-demo] .plan-result-time::before { content:'示意 '; font-size:.75em; }
 .plan-official-links { display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.4rem 0 1rem; }
 .plan-official-links a { min-height:44px;display:inline-flex;align-items:center;font-weight:800;color:#3b2a86; }
+.plan-screen .plan-official-links,.plan-screen .plan-demo-warning { margin-inline:5.1cqw 3.8cqw; }
+.plan-settings-content > .plan-lens-link { display:flex;justify-content:center;width:calc(100% - 8.9cqw);min-height:48px;margin:10px 3.8cqw 0 5.1cqw;border-radius:999px;background:#fffaf8;color:var(--ink);box-shadow:inset 0 0 0 1.5px #d9cdf6;font-weight:900; }

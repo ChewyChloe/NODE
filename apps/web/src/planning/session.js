@@ -1,5 +1,4 @@
 import {nodeApi} from '../core/api.js';
-import {choiceField} from '../local/ui.js';
 import {calendarPlanCurrent,withinCalendarPlan} from './handoff.js';
 import {currentWeather} from '../core/context-evidence.js';
 import {advisoryFor} from '../core/place-intelligence.js';
@@ -37,7 +36,12 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             onChange();
             refreshEvidence(id,daily.format(new Date()),{overview:'1'});
         }
-    }).catch(() => {}) : Promise.resolve();
+    }).catch(() => {}) : fetch('assets/data/corridors.json').then(response=>response.ok?response.json():null).then(list=>{
+        // Without the planning service the form still lists the corridor's stations; results stay 待確認.
+        if(!list||id)return;
+        corridors=list;id=Object.keys(list)[0];
+        if(location.hash==='#plan')onChange();
+    }).catch(()=>{});
     const react = detail => window.dispatchEvent(new CustomEvent('node:companion',{detail}));
     function go(route) {
         if (location.hash === '#' + route) onChange();
@@ -102,13 +106,16 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             });
             return;
         }
+        if(!document.body.hasAttribute('data-planning')){
+            const note=status(host,'即時交通來源目前未連線，計算結果會顯示「待確認」，不能用來實際搭車。');
+            note.classList.add('plan-demo-warning');
+            const links=el('p',null,host);links.className='plan-official-links';
+            for(const [text,href] of [['臺鐵官方網站','https://www.railway.gov.tw/'],['高鐵官方網站','https://www.thsrc.com.tw/']]){
+                const a=el('a',text,links);a.href=href;a.target='_blank';a.rel='noopener';
+            }
+        }
         const form = el('form',null,host);
         function field(title, name, options, initial, type='datetime-local') {
-            if(options){
-                const control=choiceField(form,title,name,options,initial);
-                control.closest('fieldset').dataset.field=name;
-                return control;
-            }
             const wrapper = el('label',null,form);
             wrapper.className = 'plan-field';
             wrapper.dataset.field = name;
@@ -116,7 +123,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             caption.className = 'plan-field-label';
             const shell = el('span',null,wrapper);
             shell.className = 'plan-field-control';
-            planAsset(shell,'icon-'+name,'plan-field-icon');
+            planAsset(shell,'icon-'+({maxWalk:'walk',maxFare:'rail'}[name]??name),'plan-field-icon');
             const control = el(options ? 'select' : 'input',null,shell);
             control.name = name;
             control.required = (!options && type!=='number') || Boolean(options && options.every(([value]) => value !== ''));
@@ -246,7 +253,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         calculate(true,original);
     });
     function sample(host) {
-        const control = button(host,'執行示意驗證',() => {
+        const control = button(host,'執行示意驗證（不代表即時班次）',() => {
             const day = '2026-11-30', at = clock => Date.parse(`${day}T${clock}:00+08:00`);
             result = planTrip({origin:'taipei',destination:'ncu',departAt:at('10:00'),now:at('10:00'),
                 arriveBy:at('13:00'),bufferSeconds:300,modes:['rail','bus'],preferredPlace:'ceramics'},sampleScenario(day));
@@ -530,7 +537,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             const controls=el('section',null,host);
             controls.className='plan-settings-content';
             form(controls);
-            button(controls,'開啟時間透鏡',()=>go('core-lens'));
+            button(controls,'開啟時間透鏡',()=>go('core-lens')).classList.add('plan-lens-link');
             sample(controls);
             planAsset(host,'hills-settings','plan-hills');
             return;

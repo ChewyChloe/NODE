@@ -795,20 +795,7 @@
 
 /* ── 探索 (3-1 mockup). ── */
 .explore-mag { padding:0 2px 16px; }
-.explore-mag-head { margin:18px 0 10px;font-size:1.2rem;font-weight:900; }
 .explore-mag svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none; }
-.explore-interests { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
-.explore-interest { display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 8px;border:1px solid #ebe2ee;border-radius:999px;background:#fffaf4;color:var(--ink);font-weight:900;font-size:.86rem;cursor:pointer;white-space:nowrap; }
-.explore-interest svg { width:20px;height:20px;color:#5b46b5; }
-.explore-picks-where { display:flex;align-items:center;gap:4px;margin:-4px 0 8px;color:var(--text-muted);font-weight:800;font-size:.88rem; }
-.explore-picks-where svg { width:18px;height:18px;color:var(--pink); }
-.explore-picks-list { display:grid;gap:10px; }
-.explore-pick { display:grid;grid-template-columns:104px minmax(0,1fr) 22px;align-items:center;gap:12px;padding:8px;border:1px solid #efe6ef;border-radius:22px;background:#fffaf4;color:var(--ink);text-align:left;cursor:pointer; }
-.explore-pick .place-thumb { width:104px;height:80px;border-radius:16px; }
-.explore-pick-text { display:grid;gap:3px;min-width:0; }
-.explore-pick-text strong { font-size:1.02rem;font-weight:900; }
-.explore-pick-text small { color:var(--text-muted);font-weight:800; }
-.explore-picks-all { margin-top:8px;min-height:44px;padding:0 16px;border:1px solid #e2d9e6;border-radius:999px;background:#fffaf4;font-weight:900;color:var(--ink);cursor:pointer; }
 .explore-tools { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
 .explore-tool { display:grid;justify-items:center;gap:6px;min-height:82px;padding:10px 2px;border:1px solid #efe6ef;border-radius:20px;background:#fffaf4;color:var(--ink);font-weight:900;font-size:.78rem;cursor:pointer;line-height:1.2; }
 .explore-tool > span { display:grid;place-items:center;width:38px;height:38px;border-radius:14px;background:#efe9fb; }
@@ -1347,3 +1334,20 @@
 #app[data-page=home] .home-month-empty { font-size:.74rem;font-weight:800;color:#4b4370; }
 .home-month-art { position:absolute;right:-10px;bottom:-14px;width:78px;pointer-events:none; }
 @media (min-width:1024px){ #app[data-page=home] .greeting.home-hero { min-height:300px; } }
+
+/* 護照: 徽章 band. */
+#app .passport-band.badges { position:relative;min-height:0;padding-bottom:16px;background:#ebf6d4; }
+#app .badges .four { display:grid;grid-template-columns:repeat(3,72px);justify-content:start;gap:14px;width:auto;margin:10px 0 0; }
+.badge-slot { display:grid;place-items:center;width:72px;height:72px;padding:0;border:4px solid #fff;border-radius:50%;background:#fff;overflow:hidden;cursor:pointer;box-shadow:0 2px 6px #21194718; }
+.badge-slot .art,.badge-slot img { width:100%;height:100%;object-fit:cover; }
+.badge-slot.locked { border:2.5px dashed #b9a9ee;background:#f7f2fb;color:#b5a5ed;font-size:1.8rem;font-weight:900;box-shadow:none; }
+.badges-buddy { position:absolute;right:-6px;bottom:-10px;width:92px;pointer-events:none; }
+#app .passport-band.records { padding-bottom:18px; }
+#app .record-line { width:100%;margin-top:14px; }
+#app .record-line i { width:30px;height:30px;border-width:3.5px; }
+#app .record-line button { font-size:15px;gap:6px; }
+#app .record-line:before,#app .record-line:after { top:15px;height:4px; }
+#app .passport-band.records > button.node-text { position:absolute;top:10px;right:12px;min-height:40px;padding:0 14px;border-radius:999px;background:#fffaf4;font-size:13px;font-weight:900; }
+#app .passport-band.stamps .stamp { height:auto;aspect-ratio:1; }
+#app .passport-band h2 { font-size:1.25rem;font-weight:900; }
+@media (min-width:1024px){ .atlas-route { max-width:560px;margin-inline:auto; } }

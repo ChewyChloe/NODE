@@ -93,3 +93,13 @@ test('閉館後可替換具備完整證據的景點，保留原本偏好但不�
     assert.equal(next.action,'replace');
     assert.equal(next.id,'other-museum');
 });
+
+test('static corridor list matches the planning service corridors', async () => {
+    const {readFile} = await import('node:fs/promises');
+    const service = JSON.parse(await readFile(new URL('../../../services/planning/data/corridors.json', import.meta.url)));
+    const copy = JSON.parse(await readFile(new URL('../assets/data/corridors.json', import.meta.url)));
+    for (const [key, corridor] of Object.entries(service))
+        for (const name of ['name','nodes','defaults','venues'])
+            assert.deepEqual(copy[key][name], corridor[name], key + '.' + name);
+    assert.deepEqual(Object.keys(copy), Object.keys(service));
+});
