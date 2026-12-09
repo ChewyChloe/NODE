@@ -31,7 +31,7 @@ import {share} from './share.js';
 import {culture,timeMachine,community,communityDetail,activities} from './sources.js';
 import {node,action,card} from './ui.js';
 import {today} from './today.js';
-import {pageTop,glyph,linkRow,PlaceThumbnail} from '../core/place-ui.js';
+import {pageTop,glyph,linkRow,PlaceThumbnail,BookmarkButton} from '../core/place-ui.js';
 import {loadTaoyuanStories,featuredStories,storyArt} from '../core/taoyuan.js';
 
 const sections = {
@@ -407,6 +407,8 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         get ready(){return ready;},
         get mood(){return ctx.mood;},
         selectStation(id){ui.placeStation=id;},
+        openPlace(station,id){ui.placeStation=station;ui.focusPlace=id;go('map');},
+        bookmark:(host,place)=>BookmarkButton(host,ctx,place),
         get calendarPlan(){return ui.calendarPlan;},
         clearCalendarPlan(){ui.calendarPlan=null;},
         greet:()=>ctx.react('tap'),

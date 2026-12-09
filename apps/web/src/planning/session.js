@@ -8,6 +8,8 @@ import {planAsset,planHeading,planTimeline} from './presentation.js';
 import {planTrip} from './engine.js';
 import {newId,localDay} from '../local/domain.js';
 import {sampleScenario} from './scenario.js';
+import {loadPlaceData} from '../repository.js';
+import {PlaceThumbnail,glyph} from '../core/place-ui.js';
 
 export const planningRoutes = ['plan','plan-results','plan-station','plan-place','plan-route','plan-active','plan-replan'];
 const clock = new Intl.DateTimeFormat('zh-TW', {timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -27,6 +29,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
     let state = 'idle';
     let previousResult;
     let calculation = 0;
+    let stationTab = 'stations', placeKind = '', placeData = null, busOpen = false, busStops = null;
     const init = document.body.hasAttribute('data-planning') ? withStateTimeout(signal=>nodeApi('/api/corridors', {cache:'no-store',signal})).then(async response => {
         if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return;
         corridors = await response.json();
@@ -463,6 +466,126 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         if(!fixture&&option===(result.recommendations[0]??result.baseline))button(actions,'在行程守護保存候選',()=>go('core-journeys'))
             .insertAdjacentHTML('afterbegin',icon('task'));
     }
+    // Station detail: a vertical line of the trip's stations, and a tab of illustrated places near them.
+    const STATION_ART={taoyuan:'taoyuan-region',neili:'neili-region',zhongli:'zhongli-region'};
+    const LINE_ART={'tour-attraction_376430000a_001423':'railway-warehouse','tour-attraction_376430000a_001424':'arts-77','tour-attraction_376430000a_000013':'jingfu-temple','tycg-attraction-2396':'literature-house'};
+    const lineArt=(parent,name)=>{const img=el('img',null,parent);img.src='assets/taoyuan/line/'+name+'.webp';img.alt='';img.loading='lazy';return img;};
+    const MAIN_STATIONS=['taoyuan','neili','zhongli','thsr-taoyuan'];
+    const PLACE_KINDS=[['','全部'],['history','歷史'],['arts','藝文'],['park','公園']];
+    const kindOf=type=>/鐵道|老屋|宮廟|古蹟/.test(type)?'history':/藝文|文學|美術|展覽/.test(type)?'arts':/公園|步道/.test(type)?'park':'';
+    const shortName=name=>name.replace(/（.*?）/,'').replace(/車站$/,'');
+    function stationRow(parent,node,{bus=false}={}){
+        const row=el('button',null,parent);row.type='button';
+        row.className='station-line-row'+(bus?' is-bus':'')+(stop?.id===node.id?' is-current':'');
+        if(stop?.id===node.id)row.setAttribute('aria-current','true');
+        if(bus)lineArt(row,'bus').className='station-line-bus';
+        el('strong',bus?node.name.replace(/（.*?）/,''):shortName(node.name),row);
+        const art=STATION_ART[node.id];
+        if(art&&!bus)lineArt(row,art);
+        if(!bus){const go=el('span',null,row);go.className='station-line-go';go.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h13M9.5 3l5 5-5 5"/></svg>';}
+        if(bus){
+            const more=el('span','沿途 12 站',row);more.className='station-bus-toggle';
+            row.setAttribute('aria-expanded',String(busOpen));
+            row.addEventListener('click',()=>{busOpen=!busOpen;onChange();});
+        } else row.addEventListener('click',()=>{stop=node;onChange();});
+        return row;
+    }
+    // Bus stops between 中壢 and 中央大學. Order and addresses are from the city's stop table; stories are unverified.
+    function busStopList(parent){
+        const box=el('div',null,parent);box.className='station-bus-stops';
+        if(!busStops){
+            el('p','正在載入沿途站點…',box).className='plan-state';
+            fetch('assets/data/ncu-bus-stops.json').then(r=>r.ok?r.json():Promise.reject()).then(data=>{busStops=data;onChange();})
+                .catch(()=>{busStops={stops:[],failed:true};onChange();});
+            return;
+        }
+        if(busStops.failed){el('p','沿途站點暫時無法載入。',box).className='plan-state';return;}
+        const head=el('p',null,box);head.className='station-bus-note';
+        head.append(document.createTextNode(busStops.routes.join('、')+' 路・'+busStops.direction+'・'));
+        const official=el('a','站序：桃園市公車站址表',head);official.href=busStops.stopSource;official.target='_blank';official.rel='noopener noreferrer';
+        const list=el('ol',null,box);
+        for(const item of busStops.stops){
+            const li=el('li',null,list);
+            // Stops without a matching source show only their name and picture.
+            const detail=item.story?el('details',null,li):li;
+            const summary=el(item.story?'summary':'div',null,detail);
+            if(!item.story)summary.className='station-bus-plain';
+            const img=el('img',null,summary);img.src=item.icon;img.alt='';img.loading='lazy';
+            el('strong',item.name,summary);
+            if(!item.story)continue;
+            const body=el('div',null,detail);body.className='station-bus-story';
+            el('p',item.story,body);
+            if(item.nearby)el('p','周邊：'+item.nearby,body);
+            if(item.sources.length){
+                const refs=el('p',null,body);refs.className='station-bus-refs';
+                refs.append(document.createTextNode('參考：'));
+                item.sources.forEach((url,index)=>{
+                    if(index)refs.append(document.createTextNode('、'));
+                    const a=el('a',new URL(url).hostname.replace(/^www\./,''),refs);a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+                });
+            }
+        }
+        const end=el('li',null,list);end.className='station-bus-end';
+        el('strong','中央大學正門 → 中央大學警衛室',end);
+        el('p',busStops.illustrationNote,box).className='station-bus-note';
+    }
+    function stationList(host,geo){
+        const tabs=el('div',null,host);tabs.className='station-tabs';tabs.setAttribute('role','tablist');
+        for(const [key,text] of [['stations','車站'],['places','附近景點']]){
+            const tab=el('button',text,tabs);tab.type='button';tab.setAttribute('role','tab');
+            tab.setAttribute('aria-selected',String(stationTab===key));
+            tab.addEventListener('click',()=>{stationTab=key;onChange();});
+        }
+        const nodes=current()?.nodes ?? [];
+        const main=MAIN_STATIONS.map(key=>nodes.find(node=>node.id===key)).filter(Boolean);
+        if(stationTab==='stations'){
+            const line=el('div',null,host);line.className='station-line';
+            for(const node of main)stationRow(line,node);
+            for(const node of nodes.filter(node=>node.kind==='bus'))stationRow(line,node,{bus:true});
+            if(busOpen&&nodes.some(node=>node.kind==='bus'))busStopList(line);
+            const others=nodes.filter(node=>node.kind==='rail'&&!MAIN_STATIONS.includes(node.id));
+            if(others.length){
+                const more=el('details',null,host);more.className='station-more';
+                if(stop&&others.some(node=>node.id===stop.id))more.open=true;
+                el('summary','其他沿線車站',more);
+                const list=el('div',null,more);list.className='station-more-list';
+                for(const node of others)button(list,shortName(node.name),()=>{stop=node;onChange();});
+            }
+        } else {
+            const stations=[...main.map(node=>node.id),...nodes.filter(node=>node.kind==='bus').map(node=>node.id)];
+            if(!placeData){
+                el('p','正在載入附近景點…',host).className='plan-state';
+                loadPlaceData().then(data=>{placeData=data;onChange();}).catch(()=>{});
+            } else {
+                const rows=placeData.places.filter(row=>stations.includes(row.station)&&row.art);
+                const chips=el('div',null,host);chips.className='station-kinds';
+                for(const [key,text] of PLACE_KINDS){
+                    const chip=el('button',text,chips);chip.type='button';chip.setAttribute('aria-pressed',String(placeKind===key));
+                    chip.addEventListener('click',()=>{placeKind=key;onChange();});
+                }
+                const list=el('ul',null,host);list.className='station-places';
+                const shown=rows.filter(row=>!placeKind||kindOf(row.type)===placeKind).sort((a,b)=>!LINE_ART[a.id]-!LINE_ART[b.id]);
+                if(!shown.length)el('li','這個分類目前沒有核對過的景點。',list).className='station-places-empty';
+                const stationName=key=>shortName(nodes.find(node=>node.id===key)?.name ?? '');
+                for(const row of shown){
+                    const item=el('li',null,list);
+                    const open=el('button',null,item);open.type='button';open.className='station-place';
+                    if(LINE_ART[row.id]){const thumb=el('span',null,open);thumb.className='station-place-line';lineArt(thumb,LINE_ART[row.id]);}
+                    else PlaceThumbnail(open,{src:row.art});
+                    const text=el('span',null,open);
+                    el('strong',row.name,text);
+                    el('small',row.type+'・'+stationName(row.station)+'站',text);
+                    open.addEventListener('click',()=>preferences().openPlace?.(row.station,row.id));
+                    preferences().bookmark?.(item,row);
+                }
+            }
+        }
+        const map=el('button',null,host);map.type='button';map.className='station-map-link';
+        map.innerHTML=glyph('pin');map.append(document.createTextNode(geo.hidden?'查看地圖':'收起地圖'));
+        map.setAttribute('aria-expanded','false');
+        map.addEventListener('click',()=>{geo.hidden=!geo.hidden;map.setAttribute('aria-expanded',String(!geo.hidden));
+            map.lastChild.textContent=geo.hidden?'查看地圖':'收起地圖';if(!geo.hidden)geo.scrollIntoView({block:'nearest'});});
+    }
     function mapsLink(host,title,destination,mode,origin) {
         if(!destination||!Number.isFinite(destination.lat)||!Number.isFinite(destination.lon))return;
         const coords=node=>node.lat+','+node.lon;
@@ -572,25 +695,8 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             const title=el('div',null,host);title.className='station-heading';
             el('h2','站點詳情',title);
             button(title,'行程設定',()=>go('plan')).insertAdjacentHTML('afterbegin',icon('filter'));
-            const hero=el('section',null,host);hero.className='station-hero';
-            el('p','瀏覽路廊',hero);
             const geo=el('div',null,host);
             geo.hidden=true;
-            const browse=button(hero,'瀏覽實際地理路廊 →',()=>{
-                geo.hidden=!geo.hidden;
-                browse.setAttribute('aria-expanded',String(!geo.hidden));
-            });
-            browse.setAttribute('aria-expanded','false');
-            const landmarks=el('ol',null,hero);landmarks.className='station-landmarks';
-            for(const [labelText,art] of [
-                ['國立中央大學','campus'],[id==='thsr-ncu'?'高鐵桃園站':'中壢車站','railway'],['臺北車站','taipei']
-            ]){
-                const point=el('li',null,landmarks);
-                el('strong',labelText,point);
-                const image=el('img',null,point);image.src='assets/corridor-'+art+'.png';image.alt='';
-            }
-            const buddy=el('img',null,hero);buddy.className='station-buddy';buddy.alt='';
-            buddy.src='assets/characters/green_explorer/wave.png';
             drawRoutes(geo);
             if(evidence?.busTransfer){
                 const bus=el('section',null,host);
@@ -619,17 +725,12 @@ export function mountPlanning(onChange, preferences = () => ({})) {
                 }
                 bus.append(tools);
             }
-            el('h3','關鍵站點',host);
-            const keys=el('div',null,host);keys.className='station-key-stops';
-            for (const node of current()?.nodes ?? []) if (node.kind!=='place') {
-                button(keys,node.name,()=>{stop=node;onChange();}).insertAdjacentHTML('afterbegin',icon('pin'));
-            }
+            stationList(host,geo);
             if (stop) {
                 el('p',`${stop.name} · ${stop.lat.toFixed(5)}, ${stop.lon.toFixed(5)} · 即時班次待確認`,host);
                 mapsLink(host,'查詢站點位置',stop,'search');
                 mapsLink(host,'從目前位置前往',stop,'walking');
             }
-            for (const v of current()?.venues ?? []) button(host,label(v.id),()=>{place=v;go('plan-place');});
             return;
         }
         if (page==='plan-place') {

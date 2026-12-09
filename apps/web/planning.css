@@ -347,19 +347,6 @@
 .station-heading h2 {font-size:clamp(1.45rem,6cqw,2.2rem)}
 .station-heading button,.station-key-stops button {display:inline-flex;align-items:center;gap:.3rem;margin:0;padding:.5rem .7rem}
 .station-detail .icon {width:1.25em;height:1.25em;flex:none;vertical-align:middle}
-.station-hero {position:relative;isolation:isolate;overflow:hidden;margin:.45rem 0 .7rem;padding:.75rem;
-    border-radius:22px;background:#e5d7fb;min-height:148px}
-.station-hero p {font-size:.8rem;margin:0;font-weight:800;color:#4c4268}
-.station-hero button {position:relative;z-index:1;font-size:.78rem;padding-inline:.75rem}
-.station-landmarks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:.2rem 0 0;
-    padding:0;width:81%;position:relative;isolation:isolate;text-align:center}
-.station-landmarks::before {content:'';position:absolute;background:#ab94ef;transform:rotate(-11deg);
-    height:5px;border-radius:10px;left:10%;right:12%;top:48%;z-index:-1}
-.station-landmarks li {display:grid;justify-items:center;align-self:end;font-size:.67rem;line-height:1.15}
-.station-landmarks li:nth-child(2){transform:translateY(-7px)}
-.station-landmarks li:nth-child(3){transform:translateY(-14px)}
-.station-landmarks img {width:100%;height:clamp(27px,11cqw,60px);object-fit:contain}
-.station-buddy {position:absolute;right:0;bottom:-8%;width:30%;max-width:130px;z-index:-1}
 .station-transfer-intro {padding:.7rem .8rem;background:#fff8f1;border-radius:19px}
 .station-transfer-intro h3,.station-bus-card h3 {margin:0;font-size:clamp(1rem,4.85cqw,1.45rem)}
 .station-transfer-intro h3 .icon,.station-bus-card h3 .icon {margin-right:.4rem;padding:.23rem;width:1.8em;height:1.8em;border-radius:9px;background:#d7c3fa}

@@ -32,7 +32,7 @@ function updateCompanions(animate=false){
  for(const host of app.querySelectorAll('[data-companion]'))
     paintCompanion(host,local.data.profile.role,local.mood,{animate});
 }
-const planning = mountPlanning(() => { render(); }, () => ({...local.data.profile,calendarPlan:local.calendarPlan,clearCalendarPlan:local.clearCalendarPlan,events:local.data.events,announcementDrafts:local.data.announcementDrafts}));
+const planning = mountPlanning(() => { render(); }, () => ({...local.data.profile,calendarPlan:local.calendarPlan,clearCalendarPlan:local.clearCalendarPlan,events:local.data.events,announcementDrafts:local.data.announcementDrafts,openPlace:local.openPlace,bookmark:local.bookmark}));
 
 let renderedPage=null;
 /** Remember the focused control so a redraw of the same page does not throw keyboard users to the top. */

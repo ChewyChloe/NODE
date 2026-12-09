@@ -1,0 +1,196 @@
+{
+ "routes": [
+  "132",
+  "133"
+ ],
+ "direction": "中壢往中央大學",
+ "stopSource": "https://ebus.tycg.gov.tw/cms/api/route/133/stop-address.pdf",
+ "illustrationNote": "圖標為原創簡化插畫，不是實景照片。",
+ "stops": [
+  {
+   "order": 1,
+   "name": "第一銀行",
+   "icon": "assets/taoyuan/bus-stops/01-first-bank.webp",
+   "address": "桃園市中壢區中正路146號",
+   "lat": 24.955272,
+   "lon": 121.221993,
+   "illustration": "photo_reference",
+   "story": null,
+   "nearby": null,
+   "sources": [],
+   "district": "中壢區"
+  },
+  {
+   "order": 2,
+   "name": "第一市場",
+   "icon": "assets/taoyuan/bus-stops/02-first-market.webp",
+   "address": "桃園市中壢區中正路224號",
+   "lat": 24.955503,
+   "lon": 121.220118,
+   "illustration": "photo_reference",
+   "story": "創立於 1905 年。1927 年在市場前興建高兩丈的標準時計台，成為老中壢人碰面的地標「大時鐘」。「中壢三寶」中，花生酥糖早期就在第一市場一帶販售、發展，是和這裡淵源最深的一項；牛肉麵多指興起於新明市場一帶；鐮刀則是隨地方農耕與打鐵五金產業逐漸累積名氣。",
+   "nearby": "市場已改建為保留大時鐘意象的玻璃帷幕大樓，緊鄰中平商圈徒步區，可順遊壢小故事森林。",
+   "sources": [
+    "https://www.zhongli.tycg.gov.tw/cp.aspx?n=6361",
+    "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=296065",
+    "https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%A3%A2%E4%B8%89%E5%AF%B6",
+    "https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%A3%A2%E7%AC%AC%E4%B8%80%E5%85%AC%E6%9C%89%E9%9B%B6%E5%94%AE%E5%B8%82%E5%A0%B4",
+    "https://vip.udn.com/newmedia/2021/cities/Taoyuan/zhongli-clock"
+   ],
+   "district": "中壢區"
+  },
+  {
+   "order": 3,
+   "name": "舊社",
+   "icon": "assets/taoyuan/bus-stops/03-jiushe.webp",
+   "address": "桃園市中壢區中正路370號",
+   "lat": 24.95554,
+   "lon": 121.216369,
+   "illustration": "symbolic_pending_photo",
+   "story": "地名中的「社」見證了平埔族（澗仔力社、霄裡社）早年在此居住；漢人移民入墾後於他處建立新聚落，原部落遺址便稱為「舊社」。",
+   "nearby": "鄰近老街溪畔與老街溪河川教育中心，河岸公園適合沿水岸步道散步。",
+   "sources": [
+    "https://blog.udn.com/stonejung/131463779",
+    "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=163588"
+   ],
+   "district": "中壢區"
+  },
+  {
+   "order": 4,
+   "name": "新明國中（民族路）",
+   "icon": "assets/taoyuan/bus-stops/04-xinming-junior-high.webp",
+   "address": "桃園市平鎮區民族路99號對面",
+   "lat": 24.956226,
+   "lon": 121.21246,
+   "illustration": "photo_reference",
+   "story": "創校於 1956 年（原為楊梅中學新明分部），見證戰後中壢人口快速增長與國民教育普及；「新明」也反映當地從農村轉型為文教與住宅區。",
+   "nearby": "離新明市場與中壢觀光夜市不遠，傍晚可順道吃客家菜包與夜市小吃。",
+   "sources": [
+    "https://www.tyctdf.org.tw/media/%E4%B8%80%E5%BC%B5%E5%9C%B0%E5%9C%96%E8%B5%B0%E8%AE%80%E6%A1%83%E5%9C%92%E9%9B%99%E5%9F%8E%E3%80%804%E6%A2%9D%E6%95%A3%E6%AD%A5%E8%B7%AF%E7%B7%9A104%E5%A0%B4%E5%B0%8E%E8%A6%BD%E9%82%80%E6%97%85/"
+   ],
+   "district": "平鎮區"
+  },
+  {
+   "order": 5,
+   "name": "廣興",
+   "icon": "assets/taoyuan/bus-stops/05-guangxing.webp",
+   "address": "桃園市中壢區民族路166號",
+   "lat": 24.956134,
+   "lon": 121.211105,
+   "illustration": "symbolic_pending_photo",
+   "story": "清乾隆 9 年（1744 年），廣東嘉應州客籍宋姓、戴姓先民來此拓墾，取「廣東移民興業」之意命名「廣興庄」（今平鎮宋屋、廣興一帶的古地名）。",
+   "nearby": "附近保有客家開墾水圳「八字圳」的歷史脈絡，可順遊八字圳水岸公園。",
+   "sources": [
+    "https://www.pingzhen.tycg.gov.tw/cp.aspx?n=7184",
+    "https://tlc.tyc.edu.tw/%E8%AE%80%E6%A1%83%E5%9C%92-%E8%B5%B0%E8%AE%80%E6%A1%83%E5%9C%92/%E8%AE%80%E6%A1%83%E5%9C%92-%E8%B5%B0%E8%AE%80%E6%A1%83%E5%9C%92-%E6%95%99%E6%9D%90%E5%B0%88%E5%8D%80/%E8%B5%B0%E8%AE%80%E5%B9%B3%E9%8E%AE-%E5%B9%B3%E5%A2%83%E5%AE%89%E5%B1%85%E3%80%81%E9%8E%AE%E5%A5%AE%E5%8D%93%E5%9F%9F/",
+    "https://tw.news.yahoo.com/-092908551.html",
+    "https://km4821511.pixnet.net/blog/posts/11403468943"
+   ],
+   "district": "中壢區"
+  },
+  {
+   "order": 6,
+   "name": "仁愛新村",
+   "icon": "assets/taoyuan/bus-stops/06-renai-village.webp",
+   "address": "桃園市中壢區民族路240號",
+   "lat": 24.956739,
+   "lon": 121.209399,
+   "illustration": "symbolic_pending_photo",
+   "story": "早期由兩棟平行辦公房舍隔間安置軍眷，住戶共用廚房與衛浴，形成大江南北融合的眷村飲食文化；後改建為集合住宅「仁愛新城」，2018 年拆除並留存門柱作為歷史見證。",
+   "nearby": "原址已闢為仁愛公園，入口仍保留「仁愛新城」門柱。",
+   "sources": [
+    "https://www.facebook.com/groups/1251508029092820/posts/1365608771016078/"
+   ],
+   "district": "中壢區"
+  },
+  {
+   "order": 7,
+   "name": "青果市場",
+   "icon": "assets/taoyuan/bus-stops/07-qingguo-market.webp",
+   "address": "桃園市中壢區民族路332號",
+   "lat": 24.957468,
+   "lon": 121.207343,
+   "illustration": "photo_reference",
+   "story": "前身是 1952 年中壢火車站旁的蔬果批發集中場，1976 年因腹地不足遷到民族路與環西路口，是全臺少見保留完整「店鋪式商號聯盟」體系的批發市場。",
+   "nearby": "中壢志廣綜合批發市場凌晨到清晨最熱鬧，白天可在周邊吃平價傳統早午餐。",
+   "sources": [
+    "https://mida0928.pixnet.net/blog/posts/17323418625"
+   ],
+   "district": "中壢區"
+  },
+  {
+   "order": 8,
+   "name": "五權",
+   "icon": "assets/taoyuan/bus-stops/08-wuquan.webp",
+   "address": "桃園市中壢區民族路二段108號",
+   "lat": 24.957436,
+   "lon": 121.205652,
+   "illustration": "symbolic_pending_photo",
+   "story": null,
+   "nearby": null,
+   "sources": [],
+   "district": "中壢區"
+  },
+  {
+   "order": 9,
+   "name": "高雙里",
+   "icon": "assets/taoyuan/bus-stops/09-gaoshuang.webp",
+   "address": "桃園市中壢區民族路三段52號右側5公尺",
+   "lat": 24.957233,
+   "lon": 121.196774,
+   "illustration": "symbolic_pending_photo",
+   "story": "由「高山下」與「雙連陂」兩個舊地名各取首字合併而成。「雙連陂」原指兩口相連的灌溉陂塘，日治時期地圖文書以「坡」代「陂」，演變為今日的雙連坡。",
+   "nearby": "屬平鎮廣隆宮（大伯公）祭祀圈，廟中有巨大的觀音山石雕土地公神像，是當地客庄的信仰中心。",
+   "sources": [
+    "https://hakka.ncu.edu.tw/Hakka_ePaper/paper/paper288/288(2).html",
+    "https://hch.hakka.gov.tw/reportdetail.asp?MenuID=11&SubID=29&ArID=2653&pageNums=2",
+    "http://www.hunhsin.com.tw/page8.php?id=112"
+   ],
+   "district": "中壢區"
+  },
+  {
+   "order": 10,
+   "name": "三民五興路口",
+   "icon": "assets/taoyuan/bus-stops/10-sanmin-wuxing.webp",
+   "address": "桃園市中壢區三民路五段五興路（官方表原文）",
+   "lat": 24.959759,
+   "lon": 121.196858,
+   "illustration": "symbolic_pending_photo",
+   "story": null,
+   "nearby": null,
+   "sources": [],
+   "district": "中壢區"
+  },
+  {
+   "order": 11,
+   "name": "土地公廟",
+   "icon": "assets/taoyuan/bus-stops/11-tudigong-temple.webp",
+   "address": "桃園市中壢區三民路土地公廟對面",
+   "lat": 24.962372,
+   "lon": 121.200741,
+   "illustration": "nearby_photo_pending_match",
+   "story": "桃園素有「千塘之鄉」之稱，田頭田尾設有「伯公」（客家人對土地公的親暱稱呼），守護水圳灌溉與庄頭平安。",
+   "nearby": "周邊保有農田與埤塘交錯的景觀，可感受桃園台地的水圳與伯公信仰。",
+   "sources": [
+    "https://hch.hakka.gov.tw/reportdetail.asp?MenuID=11&SubID=29&ArID=2653&pageNums=2",
+    "https://reading.udn.com/read/story/7009/8291103"
+   ],
+   "district": "中壢區"
+  },
+  {
+   "order": 12,
+   "name": "三民中正路口",
+   "icon": "assets/taoyuan/bus-stops/12-sanmin-zhongzheng.webp",
+   "address": "桃園市中壢區三民路一段489號對面",
+   "lat": 24.964275,
+   "lon": 121.202805,
+   "illustration": "symbolic_pending_photo",
+   "story": "中正路（雙連坡段）自古是連接中壢市區與雙連坡高地的幹道。1968 年國立中央大學在此復校後，這個路口成為學生與居民往返市區的門戶。",
+   "nearby": "緊鄰中央大學正門，校園內有百花川、中大湖與松林步道。",
+   "sources": [
+    "https://yunbus.tw/lite/route.php?id=TAO133"
+   ],
+   "district": "中壢區"
+  }
+ ]
+}
