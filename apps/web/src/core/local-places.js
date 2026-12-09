@@ -9,6 +9,7 @@ import {eligibleActivities,loadActivities,loadPlaceData,validatePlaceData} from 
 export {loadPlaceData,validatePlaceData};
 import {placeMap} from './place-map.js';
 import {corridorIllustration} from './corridor-art.js';
+import {googleFactsSection} from './google-facts.js';
 
 import {node,action,field,card,capsuleField,distanceField,sheetHandle,sheetRow} from '../local/ui.js';
 import {PlaceCard,PlaceDetailSheet,Sheet,glyph,iconButton,loadScenes,artworkResolver} from './place-ui.js';
@@ -367,6 +368,8 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
     }
     function detailSections(body,point,selected){
         const advisory=advisoryFor(ctx.data.announcementDrafts,{id:point.id,day:localDay()});
+        const home=data.rail.find(row=>row.id===point.station);
+        if(home&&data.places.some(row=>row.id===point.id))googleFactsSection(body,point,home.name);
         if(point.crowdEvidence?.length){
             const crowd=crowdInformation(point.crowdEvidence);
             node('p','人潮：'+(crowd.message??'有來源資料可供核對'),body,'node-note');

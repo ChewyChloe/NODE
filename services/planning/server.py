@@ -18,12 +18,14 @@ from guardian_evidence import apply_rail_live
 from fares import apply_fares
 from traffic import boarding_arrivals, rail_evidence
 from local_ocr import MAX_BYTES, recognize
+from google_maps import MAPS
 
 ROOT = Path(__file__).resolve().parents[2]
 RELEASE_FILE = ROOT/'preview-release.json'
 RELEASE = json.loads(RELEASE_FILE.read_text()) if RELEASE_FILE.is_file() else None
 BUS_TRANSFER = json.loads((Path(__file__).parent/'data/taoyuan-transfer.json').read_text(encoding='utf-8'))
 THSR_TRANSFER = json.loads((Path(__file__).parent/'data/thsr-transfer.json').read_text(encoding='utf-8'))
+LOCAL_PLACES = json.loads((ROOT/'apps/web/assets/data/local-places.json').read_text(encoding='utf-8'))
 CORRIDORS = json.loads((Path(__file__).parent/'data/corridors.json').read_text(encoding='utf-8'))
 
 BIKE_ROUTES = json.loads((Path(__file__).parent/'data/bike-transfers.json').read_text(encoding='utf-8'))
@@ -180,6 +182,13 @@ class Handler(SimpleHTTPRequestHandler):
         if url.path == '/api/corridors':
             return self.send_json({key:{name:corridor[name] for name in ('name','nodes','defaults','venues')}
                                    for key,corridor in CORRIDORS.items()})
+        if url.path == '/api/place-facts':
+            place_id=parse_qs(url.query).get('id',[''])[0]
+            place=next((p for p in LOCAL_PLACES['places'] if p['id']==place_id),None)
+            station=next((s for s in LOCAL_PLACES['rail'] if place and s['id']==place.get('station')),None)
+            if place is None or station is None or not isinstance(place.get('lat'),(int,float)):
+                return self.send_json({'error':'unknown place'},404)
+            return self.send_json(MAPS.lookup(place,station))
         if url.path == '/api/boarding-arrivals':
             key=parse_qs(url.query).get('id',[''])[0]
             transfers={'taipei-ncu':BUS_TRANSFER,'thsr-ncu':THSR_TRANSFER}
