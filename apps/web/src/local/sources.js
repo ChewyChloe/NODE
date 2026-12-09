@@ -8,7 +8,7 @@ import {loadTaoyuanStories} from '../core/taoyuan.js';
 import {activityFilters} from '../core/activity-radar.js';
 import {heritage} from '../core/heritage.js';
 import {node,action,field,formFor,card,photoData,sheetRow} from './ui.js';
-import {pageTop,Sheet,glyph,linkRow,pills,BookmarkButton} from '../core/place-ui.js';
+import {pageTop,Sheet,glyph,linkRow,pills,BookmarkButton,placeTone} from '../core/place-ui.js';
 import {newId,localDay} from './domain.js';
 
 const operator='https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951';
@@ -36,6 +36,7 @@ export function culture(parent,ctx) {
         if(story.placeId)BookmarkButton(head,ctx,{id:story.placeId,name:story.name});
         node('p',story.theme,article,'story-lead');
         const art=node('figure',null,article,'story-art');
+        art.style.setProperty('--tone',placeTone(story.art));
         const img=node('img',null,art);img.src=story.art;img.alt='';img.decoding='async';
         if(story.status!=='verified'){
             node('p','資料待補',article,'story-pending');

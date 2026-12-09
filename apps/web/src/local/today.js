@@ -6,6 +6,7 @@ import {rankForProfile} from '../core/recommendation-view.js';
 import {loadTaoyuanStories,storyForPlace,storyArt,TAOYUAN_STATIONS} from '../core/taoyuan.js';
 import {localDay} from './domain.js';
 import {node} from './ui.js';
+import {placeTone} from '../core/place-ui.js';
 
 const NAMES={taoyuan:'桃園',neili:'內壢',zhongli:'中壢'};
 const clock=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -97,7 +98,7 @@ export function today(parent,ctx,recommendHome){
             const tile=node('button',null,grid,'today-pick is-'+row.station);
             tile.type='button';
             const art=stories&&(storyArt(storyForPlace(stories,row.id))??storyArt(stories.stories.find(s=>s.id===row.storyId)));
-            if(art){const img=node('img',null,tile);img.src=art.src;img.alt='';img.decoding='async';}
+            if(art){tile.style.setProperty('--tone',placeTone(art.src));const img=node('img',null,tile);img.src=art.src;img.alt='';img.decoding='async';}
             else node('span',null,tile,'today-pick-blank');
             node('strong',row.name,tile);
             const meta=[row.walking?'步行 '+Math.max(1,Math.round(row.walking.seconds/60))+' 分':NAMES[row.station]+'站',row.price===0?'免費':null].filter(Boolean).join('・');

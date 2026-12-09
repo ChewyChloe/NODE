@@ -56,9 +56,18 @@ export function artworkResolver(manifest){
 }
 
 /** Picture for a place. AI scene art always carries a visible 情境插畫 tag so it is never read as a photo. */
+// Background colours for place pictures, from the retro palette; each picture keeps the same colour everywhere.
+export const PLACE_TONES=['#FDADBB','#EFD3AB','#BBD6B0','#FFCCCC','#A3BFB8','#E5DA77','#E9A58D','#C9A3D4','#ECDED0','#A6C2A2','#E2AD60','#C4C290'];
+export function placeTone(key=''){
+    const print=String(key).match(/prints\/(\d+)-/);
+    if(print)return PLACE_TONES[(Number(print[1])-1)%PLACE_TONES.length];
+    let hash=0;for(const char of String(key))hash=(hash*31+char.codePointAt(0))>>>0;
+    return PLACE_TONES[hash%PLACE_TONES.length];
+}
 export function PlaceThumbnail(host,art,{cls=''}={}){
     const figure=node('span',null,host,('place-thumb '+cls).trim());
     if(!art){figure.classList.add('is-empty');figure.innerHTML=glyph('pin');return figure;}
+    figure.style.setProperty('--tone',placeTone(art.src));
     const img=node('img',null,figure);img.src=art.src;img.alt='';img.loading='lazy';img.decoding='async';
     return figure;
 }
@@ -161,23 +170,18 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
     dialog.id='place-sheet-'+point.id.replace(/[^a-z0-9_-]/gi,'');
     sheetHandle(dialog);
     const head=node('div',null,dialog,'corridor-sheet-head place-sheet-head');
-    const title=node('h3',point.name,head);title.id=dialog.id+'-title';
-    dialog.setAttribute('aria-labelledby',title.id);
-    BookmarkButton(head,ctx,point,{before});
     action(head,'關閉',()=>dialog.close(),'node-text').autofocus=true;
     const body=node('div',null,dialog,'place-sheet-body');
     if(art){
         const hero=PlaceThumbnail(body,art,{cls:'place-sheet-art'});
-        hero.title='AI 生成的情境插畫，不是此地照片';
+        hero.dataset.station=point.station??'';
     }
     // Closures and conflicts come before anything else in the sheet.
     for(const warning of warnings)node('p',warning,body,'core-warning');
-    const meta=placeMeta(point);
-    if(meta)node('p',meta,body,'place-chip');
-    const intro=placeIntro(point);
-    node('p',intro??'這裡還沒有地方介紹，可以先看下方的營業與交通資訊。',body,intro?'place-sheet-intro':'node-note');
-    if(point.approach)node('p',point.approach,body,'node-note');
-
+    const tags=node('div',null,body,'place-sheet-tags');
+    [point.district,point.type,point.setting].filter(Boolean).forEach((text,index)=>node('span',text,tags,index?'':'is-area'));
+    const title=node('h2',point.name,body,'place-sheet-title');title.id=dialog.id+'-title';
+    dialog.setAttribute('aria-labelledby',title.id);
     const facts=node('dl',null,body,'place-detail-facts');
     const hours=point.hours?String(point.hours).split(/[；，](?=假日 |每月|辦事處|假日與)/u):null;
     factBlock(facts,'clock','營業時間',hours??['營業時間待確認'],!hours);
@@ -189,6 +193,9 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
     }
     const walk=point.walking;
     factBlock(facts,'walk','步行距離與時間',walk?[walk.meters+' 公尺・約 '+Math.ceil(walk.seconds/60)+' 分','路線核對 '+walk.checkedOn]:['步行尚未驗證'],!walk);
+    const intro=placeIntro(point);
+    node('p',intro??'這裡還沒有地方介紹，可以先看上方的營業與交通資訊。',body,intro?'place-sheet-intro':'node-note');
+    if(point.approach)node('p',point.approach,body,'node-note');
     sections?.(body,dialog);
 
     const source=node('section',null,body,'place-sheet-source');
@@ -202,6 +209,13 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
         link.href=point.source;link.target='_blank';link.rel='noopener noreferrer';
     }
 
+    // Bottom dock: save, and check in at this place's station.
+    const dock=node('div',null,dialog,'place-sheet-dock');
+    BookmarkButton(dock,ctx,point,{before,cls:'place-dock-save'});
+    if(point.station){
+        const go=action(dock,'',()=>{before?.();ctx.ui.placeSheet=null;ctx.ui.checkStation=point.station;ctx.ui.checkMode='place';dialog.close();ctx.go('local-checkin');},'place-dock-checkin');
+        go.innerHTML='<span>我到了，打卡</span><span class="dot-arrow">'+icon('arrow')+'</span>';
+    }
     dialog.addEventListener('close',()=>{if(ctx.ui.placeSheet===point.id)ctx.ui.placeSheet=null;});
     dialog.addEventListener('click',event=>{
         const box=dialog.getBoundingClientRect();
