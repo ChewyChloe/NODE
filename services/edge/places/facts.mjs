@@ -76,7 +76,7 @@ export async function factsResponse(request, env, url, fetcher = fetch, now = Da
     if (request.method !== 'GET') return [405, {error: 'method'}];
     if (!factsConfigured(env)) {
         // Names only, never values: helps spot a mistyped secret name or a value that is not a key.
-        const names = Object.keys(env ?? {}).filter(name => /GOOGLE|MAPS/i.test(name));
+        const names = Object.keys(env ?? {}).filter(name => /GOOGLE|MAPS|TDX/i.test(name));
         const value = env?.GOOGLE_MAPS_API_KEY;
         return [200, {status: 'unconfigured', seen: names,
             reason: value === undefined ? 'missing' : typeof value !== 'string' ? 'not-text' : 'too-short'}];
