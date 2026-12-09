@@ -139,48 +139,35 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
         animation=requestAnimationFrame(animate);
     }
     state.light??=state.night?1:0;
-    const stars=Array.from({length:46},(_,i)=>({x:(i*97.3)%480,y:(i*53.7)%210,r:.6+(i%4)*.35,t:i%7}));
+    // Sky pieces: Kenney "Background Elements Redux" (CC0), see assets/city/sky/LICENSE-kenney-CC0.txt.
+    const skyArt={};
+    for(const name of ['sun','moon','cloud1','cloud2','cloud3']){
+        const img=new Image();img.src='assets/city/sky/'+name+'.webp';
+        img.addEventListener('load',()=>draw(),{once:true});skyArt[name]=img;
+    }
+    const stars=Array.from({length:40},(_,i)=>({x:(i*97.3)%480,y:(i*53.7)%170,r:.7+(i%3)*.4}));
     function sky(light){
         const W=canvas.width,H=canvas.height,mix=(a,b)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*light)).join(',')+')';
         const gradient=screen.createLinearGradient(0,0,0,H);
-        gradient.addColorStop(0,mix([166,214,255],[16,20,52]));
-        gradient.addColorStop(.6,mix([222,240,255],[39,43,92]));
-        gradient.addColorStop(1,mix([252,245,233],[58,52,104]));
+        gradient.addColorStop(0,mix([125,196,245],[18,22,58]));
+        gradient.addColorStop(.65,mix([206,233,252],[45,48,102]));
+        gradient.addColorStop(1,mix([246,241,226],[70,60,118]));
         screen.fillStyle=gradient;screen.fillRect(0,0,W,H);
-        if(light<1){
-            // Sun and soft clouds by day.
-            screen.globalAlpha=1-light;
-            const sun=screen.createRadialGradient(412,52,0,412,52,46);
-            sun.addColorStop(0,'rgba(255,236,150,1)');sun.addColorStop(.35,'rgba(255,214,102,.9)');sun.addColorStop(1,'rgba(255,214,102,0)');
-            screen.fillStyle=sun;screen.beginPath();screen.arc(412,52,46,0,Math.PI*2);screen.fill();
-            screen.fillStyle='rgba(255,255,255,.92)';
-            for(const [x,y,k] of [[70,46,1],[170,28,.7],[300,64,.85]]){
-                screen.beginPath();
-                screen.ellipse(x,y,26*k,10*k,0,0,Math.PI*2);screen.ellipse(x+18*k,y-7*k,17*k,12*k,0,0,Math.PI*2);screen.ellipse(x-16*k,y-3*k,13*k,9*k,0,0,Math.PI*2);
-                screen.fill();
-            }
-            screen.globalAlpha=1;
-        }
+        const put=(img,x,y,w,alpha)=>{
+            if(!img.complete||!img.naturalWidth||alpha<=0)return;
+            screen.globalAlpha=alpha;screen.drawImage(img,x,y,w,w*img.naturalHeight/img.naturalWidth);
+        };
         if(light>0){
-            screen.globalAlpha=light;
             screen.fillStyle='#fff8dc';
-            for(const star of stars){
-                screen.globalAlpha=light*(.45+.55*((star.t+Math.floor(elapsed/600))%7)/7);
-                screen.beginPath();screen.arc(star.x,star.y,star.r,0,Math.PI*2);screen.fill();
-            }
-            // Crescent moon.
-            screen.globalAlpha=light;
-            const glow=screen.createRadialGradient(64,58,0,64,58,60);
-            glow.addColorStop(0,'rgba(255,244,200,.45)');glow.addColorStop(1,'rgba(255,244,200,0)');
-            screen.fillStyle=glow;screen.beginPath();screen.arc(64,58,60,0,Math.PI*2);screen.fill();
-            // Crescent: the disc minus an offset disc, clipped so nothing is cut out of the sky.
-            screen.save();
-            screen.beginPath();screen.arc(64,58,18,0,Math.PI*2);screen.clip();
-            screen.beginPath();screen.rect(40,34,48,48);screen.arc(74,50,16,0,Math.PI*2);
-            screen.fillStyle='#fff1b8';screen.fill('evenodd');
-            screen.restore();
-            screen.globalAlpha=1;
+            for(const star of stars){screen.globalAlpha=light*.8;screen.beginPath();screen.arc(star.x,star.y,star.r,0,Math.PI*2);screen.fill();}
         }
+        // The sun sets as the moon rises.
+        put(skyArt.sun,382,22+light*60,62,1-light);
+        put(skyArt.moon,34,78-light*56,46,light);
+        put(skyArt.cloud1,40,30,92,1-light*.75);
+        put(skyArt.cloud3,190,12,70,1-light*.75);
+        put(skyArt.cloud2,300,58,64,1-light*.75);
+        screen.globalAlpha=1;
     }
     function lights(things,light){
         if(light<=0)return;

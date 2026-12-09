@@ -24,3 +24,5 @@
 錯誤策略提案：read-only可重試最多2次，指數backoff+jitter並尊重Retry-After；OAuth、寫入或非冪等操作不可盲重試。單provider timeout預算按操作決定，必須小於總請求deadline；失敗走unknown/手動/官方連結，不捏造成功。
 
 研究證據：docs/research/public-source-probes.json記來源時間、hash與最小schema結果。文化部重複UID主要涉及多分類，部分場次不同，應保留多值而非盲刪；觀光署zip需按manifest/指定EventList.json讀取。這些是資料接入規格，不是活動真實營業/取消驗證。
+
+圖像素材：小城市天空的太陽、月亮與雲取自 Kenney「Background Elements Redux」（CC0，經 OpenGameArt 下載，2026-12-09），授權檔在 apps/web/assets/city/sky/LICENSE-kenney-CC0.txt。
