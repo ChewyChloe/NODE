@@ -5,8 +5,9 @@ import {ProviderFailure} from './tdx-client.mjs';
 import {taipeiParts} from './time.mjs';
 
 // 日期篩選放在 OData 會讓 TDX 回 500，所以只篩城市，結束日在這裡判斷。
-export const ACTIVITY_PATH = '/api/tourism/service/odata/V2/Tourism/Event?' +
-    new URLSearchParams({$filter: "PostalAddress/City eq '桃園市'", $top: '500', $format: 'JSON'});
+// 依 TDX 官方範例的寫法：$ 不編碼、空格用 %20（$top 上限 500）。
+export const ACTIVITY_PATH = '/api/tourism/service/odata/V2/Tourism/Event?$filter=' +
+    encodeURIComponent("PostalAddress/City eq '桃園市'") + '&$top=500&$format=JSON';
 const SOURCE_URL = 'https://tdx.transportdata.tw/';
 const LICENSE = '政府資料開放授權條款第 1 版（TDX 運輸資料流通服務，觀光署供應資料）';
 const STATUS = {EventCancelled: 'cancelled', EventPostponed: 'postponed', EventScheduled: 'scheduled'};

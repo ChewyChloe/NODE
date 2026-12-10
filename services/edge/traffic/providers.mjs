@@ -18,7 +18,11 @@ export function jsonTransport(fetcher = fetch) {
             throw new NetworkError('network');
         }
         if (response.status < 200 || response.status >= 300) {
-            await response.body?.cancel();
+            // 400 只記錄到 Worker log 方便除錯（不回傳給 App，也不含授權標頭）。
+            if (response.status === 400) {
+                const note = await response.text().catch(() => '');
+                console.warn('provider 400', new URL(url).pathname, note.slice(0, 300));
+            } else await response.body?.cancel();
             throw new HttpError(response.status, response.headers.get('Retry-After'));
         }
         let raw;
