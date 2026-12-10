@@ -31,7 +31,7 @@
     height: 12.1cqw;
     font-size: 5.2cqw;
 }
-@media (max-width:1023px){
+@media all{
 #app:is([data-page="plan"],[data-page="plan-route"]) nav {
     margin: 0 1.5cqw;
     padding: 3.2cqw 2cqw;

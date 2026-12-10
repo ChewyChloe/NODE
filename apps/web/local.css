@@ -505,9 +505,6 @@
   .place-card-name { font-size:.98rem; }
   .place-fact { font-size:.8rem; }
 }
-@media (min-width:900px){
-  .place-list { display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); }
-}
 /* Map sheet: the same cards inside the station sheet. */
 .map-station-sheet .place-list-head { margin-top:0; }
 .map-station-sheet .place-card { box-shadow:0 1px 0 #ebe3ea; }
@@ -625,11 +622,9 @@
 
 /* ── Shell: secondary pages use only the compact back bar; nav stays at the bottom of the viewport. ── */
 #app > .specimen { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0;margin:-1px; }
-@media (max-width:1023px){
-    #app { display:flex;flex-direction:column;min-height:100vh;min-height:100dvh; }
-    #app > .screen { flex:1 0 auto; }
-    #app > nav { margin-top:auto; }
-}
+#app { display:flex;flex-direction:column;min-height:100vh;min-height:100dvh; }
+#app > .screen { flex:1 0 auto; }
+#app > nav { margin-top:auto; }
 .page-compact { padding:0 14px 28px; }
 .page-compact .page-lead { margin-top:-2px; }
 
@@ -896,11 +891,11 @@
 #app .map-labels{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 #app .map-labels::-webkit-scrollbar{display:none}
 #app .map-labels>*{flex:none;margin:0}
-@media (max-width:1023px){
+@media all{
 #app .map .node-map-viewport{height:clamp(280px,calc(100dvh - 470px),560px)}
 #app .map-preview{margin-top:-18px}
 }
-@media (max-width:1023px) and (min-height:700px){#app .map-preview{position:sticky;bottom:calc(63px + env(safe-area-inset-bottom,0px))}}
+@media (min-height:700px){#app .map-preview{position:sticky;bottom:calc(63px + env(safe-area-inset-bottom,0px))}}
 
 /* Batch 3b: passport, stamps and records */
 .passport-tools { margin-bottom:12px; }
@@ -1254,7 +1249,7 @@
 #app .map-drawer-actions { grid-template-columns:1fr 1fr;margin-top:10px; }
 #app .map-drawer-btn { min-height:44px;border:0;background:#f3edf9;font-size:14px; }
 #app .corridor-page > .map-labels { margin:12px 14px 0;flex-wrap:wrap; }
-@media (max-width:1023px) and (min-height:700px){#app .map-preview{position:static}}
+@media (min-height:700px){#app .map-preview{position:static}}
 
 /* 探索 page, reference order. */
 .explore-chips { display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px 0 12px;padding:2px 2px 4px; }
@@ -1333,7 +1328,6 @@
 .home-month-dot.is-done.is-zhongli { background:#d4e4fb; }
 #app[data-page=home] .home-month-empty { margin:8px 0 0;font-size:.84rem;font-weight:800;line-height:1.3;color:#4b4370; }
 .home-month-art { flex:none;width:46px;height:46px;margin:-8px -4px -6px 0;object-fit:contain;pointer-events:none; }
-@media (min-width:1024px){ #app[data-page=home] .greeting.home-hero { min-height:300px; } }
 
 /* 護照: 徽章 band. */
 #app .passport-band.badges { position:relative;min-height:0;padding-bottom:16px;background:#ebf6d4; }
@@ -1350,7 +1344,6 @@
 #app .passport-band.records > button.node-text { position:absolute;top:10px;right:12px;min-height:40px;padding:0 14px;border-radius:999px;background:#fffaf4;font-size:13px;font-weight:900; }
 #app .passport-band.stamps .stamp { height:auto;aspect-ratio:1; }
 #app .passport-band h2 { font-size:1.25rem;font-weight:900; }
-@media (min-width:1024px){ .atlas-route { max-width:560px;margin-inline:auto; } }
 
 /* Rows shown but not opened yet. */
 .node-row.is-readonly { cursor:default;opacity:.62; }

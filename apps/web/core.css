@@ -512,7 +512,6 @@ html:not([data-native-app]) #app > header {margin-block-start:env(safe-area-inse
 .ride-art .scene-view figcaption,.ride-art .scene-status { display:none; }
 .ride-art > div > .node-note { grid-column:2;grid-row:1;margin:0;font-size:.75rem; }
 .ride-art .scene-picker { grid-column:2;grid-row:2; }
-@media (min-width:1024px){ .ride-art > div { grid-template-columns:180px minmax(0,1fr); } .ride-art .scene-view { width:180px; } }
 /* Player icons */
 .ride-button .icon { width:24px;height:24px;fill:currentColor;stroke:currentColor;stroke-width:1.5; }
 .ride-play .icon { width:32px;height:32px;margin-inline-start:3px; }

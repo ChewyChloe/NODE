@@ -613,7 +613,10 @@ dialog .dark {
     font-size:1rem}
 dialog::backdrop {
     background:#13163855}
+/* 桌機也顯示手機介面：App 固定手機寬度置中，兩側留底色。 */
 @media(min-width:550px) {
+    body {
+    background:#efe8f1}
     #app {
     box-shadow:0 10px 55px #311e2c24}
 }
