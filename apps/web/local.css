@@ -779,7 +779,6 @@
 .home-month-count strong { font-size:1.35rem;font-weight:900; }
 .home-month-icon svg { color:var(--pink); }
 .home-month-stations { display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:flex-end; }
-.home-month-chip { min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#e2d7fa;font-weight:900;color:var(--ink);cursor:pointer; }
 .home-month-empty { color:var(--text-muted);font-weight:700;font-size:.85rem; }
 .home-quick h3 { margin:14px 2px 8px;font-size:1.05rem;font-weight:900; }
 .home-quick-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px; }
@@ -1326,11 +1325,14 @@
 #app[data-page=home] .home-month-count { display:grid;gap:4px;width:100%;min-height:0;text-align:left; }
 #app[data-page=home] .home-month-count > strong { font-size:clamp(1.9rem,9vw,2.4rem);line-height:1.05; }
 #app[data-page=home] .home-month-count > strong small { font-size:1rem;font-weight:900; }
-.home-month-bar { display:block;width:72%;height:14px;margin-top:6px;border-radius:999px;background:#fff;overflow:hidden; }
-.home-month-bar i { display:block;width:0;height:100%;border-radius:inherit;background:#8bd13f; }
-#app[data-page=home] .home-month-stations { display:flex;flex-wrap:wrap;gap:4px;max-width:66%; }
-#app[data-page=home] .home-month-empty { font-size:.74rem;font-weight:800;color:#4b4370; }
-.home-month-art { position:absolute;right:-10px;bottom:-14px;width:78px;pointer-events:none; }
+#app[data-page=home] .home-month-stations { display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:6px;max-width:none;margin-top:8px; }
+.home-month-dot { display:grid;place-items:center;flex:none;width:clamp(32px,10vw,40px);height:clamp(32px,10vw,40px);padding:0;border:2px dashed #b9acd9;border-radius:50%;background:#f4effd;color:#8a80a8;font:inherit;font-size:.72rem;font-weight:900;cursor:pointer; }
+.home-month-dot.is-done { border:2px solid var(--ink);color:var(--ink); }
+.home-month-dot.is-done.is-taoyuan { background:#ffd3cc; }
+.home-month-dot.is-done.is-neili { background:#d3ead8; }
+.home-month-dot.is-done.is-zhongli { background:#d4e4fb; }
+#app[data-page=home] .home-month-empty { margin:8px 0 0;font-size:.84rem;font-weight:800;line-height:1.3;color:#4b4370; }
+.home-month-art { flex:none;width:46px;height:46px;margin:-8px -4px -6px 0;object-fit:contain;pointer-events:none; }
 @media (min-width:1024px){ #app[data-page=home] .greeting.home-hero { min-height:300px; } }
 
 /* 護照: 徽章 band. */

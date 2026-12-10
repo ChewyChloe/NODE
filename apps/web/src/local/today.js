@@ -52,11 +52,14 @@ export function today(parent,ctx,recommendHome){
     const month=day.slice(0,7);
     const done=[...stationCheckins(data.visits.filter(row=>row.date?.startsWith(month)))];
     parent.querySelector('[data-design-object=monthly-station-number]').textContent=String(done.length);
-    parent.querySelector('.home-month-bar i').style.width=Math.min(100,done.length/3*100)+'%';
+    // 三站小圓章：沒打卡是灰色虛線，本月打過卡就換成該站顏色。
     const chips=parent.querySelector('.home-month-stations');
-    if(!done.length)node('span','記得到站打卡～',chips,'home-month-empty');
-    for(const id of done){
-        const chip=node('button',NAMES[id],chips,'home-month-chip');chip.type='button';
+    for(const id of Object.keys(NAMES)){
+        const got=done.includes(id);
+        const chip=node('button',NAMES[id],chips,'home-month-dot is-'+id+(got?' is-done':''));chip.type='button';
+        chip.setAttribute('aria-label',NAMES[id]+'站：'+(got?'本月已打卡':'本月尚未打卡'));
         chip.addEventListener('click',()=>{ui.placeStation=id;go('map');});
     }
+    const left=Object.keys(NAMES).length-done.length;
+    parent.querySelector('.home-month-empty').textContent=!done.length?'記得到站打卡～':left?'再 '+left+' 站就集滿':'這個月三站都到過了';
 }
