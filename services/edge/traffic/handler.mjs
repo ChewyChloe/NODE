@@ -8,11 +8,14 @@ import {bikeConnection} from './bike.mjs';
 import {WALK_MAX_AGE, addObservedBusConnections, scheduledConnection} from './bus-planning.mjs';
 import {applyRailLive} from './guardian.mjs';
 import {railStatus} from './station-status.mjs';
+import {taoyuanActivities} from './activities.mjs';
 import {applyFares} from './fares.mjs';
 import {boardingArrivals, railEvidence} from './traffic.mjs';
 import {addDays, isServiceDay, taipeiParts} from './time.mjs';
 
-export const TRAFFIC_PATHS = new Set(['/api/corridors', '/api/corridor-evidence', '/api/boarding-arrivals', '/api/station-status']);
+export const TRAFFIC_PATHS = new Set(['/api/corridors', '/api/corridor-evidence', '/api/boarding-arrivals', '/api/station-status', '/api/activities']);
+// 不需要 TDX 金鑰也能回應的路徑。
+export const KEYLESS_PATHS = new Set(['/api/station-status']);
 // 首頁可查的車站（桃園第一階段）。
 const STATUS_STATIONS = ['taoyuan', 'neili', 'zhongli'];
 export const DATA = {corridors, busTransfer, thsrTransfer, bikeRoutes, busProfiles};
@@ -83,8 +86,12 @@ export async function trafficResponse(url, deps, data = DATA) {
         const id = param(query, 'station', 'taoyuan');
         const node = STATUS_STATIONS.includes(id) ? data.corridors['taipei-ncu'].nodes.find(row => row.id === id) : null;
         if (!node?.traId) return [404, {error: 'unknown station'}];
-        const [rail, conditions] = await Promise.all([railStatus(tdx, node.traId, now()), weather(node)]);
+        const [rail, conditions] = await Promise.all([tdx ? railStatus(tdx, node.traId, now()) : {status: 'not-configured'}, weather(node)]);
         return [200, {station: id, name: node.name, rail, weather: conditions}];
+    }
+    if (url.pathname === '/api/activities') {
+        if (param(query, 'city', 'Taoyuan') !== 'Taoyuan') return [404, {error: 'unknown city'}];
+        return taoyuanActivities(tdx, now());
     }
     if (url.pathname !== '/api/corridor-evidence') return [404, {error: 'not found'}];
 

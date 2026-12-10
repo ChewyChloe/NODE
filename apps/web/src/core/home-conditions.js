@@ -34,6 +34,7 @@ export function conditionText(body,now){
         out.rail={label,detail:name+'即時看板（TDX）：'+r.trains+' 班列車'+(r.delayed?'，'+r.delayed+' 班誤點':'')+
             (r.cancelled?'，'+r.cancelled+' 班停駛':'')+'，'+clock.format(r.sourceUpdated)+' 更新。'};
     }else if(r?.status==='stale')out.rail.detail=name+'即時看板資料已過期。';
+    else if(r?.status==='not-configured')out.rail.detail='交通即時資料尚未設定（伺服器缺 TDX 金鑰）。';
     return out;
 }
 

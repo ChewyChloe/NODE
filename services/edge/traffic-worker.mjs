@@ -1,5 +1,5 @@
 // NODE Worker: static Web App plus read-only traffic evidence computed at the edge.
-import {TRAFFIC_PATHS, trafficResponse} from './traffic/handler.mjs';
+import {KEYLESS_PATHS, TRAFFIC_PATHS, trafficResponse} from './traffic/handler.mjs';
 import {jsonTransport, Memo, publicSources, tdxFromEnv} from './traffic/providers.mjs';
 import {AI_PATHS, aiResponse} from './ai/handler.mjs';
 import {PRICE_PATH, priceResponse} from './places/price.mjs';
@@ -36,9 +36,12 @@ export default {
         const url = new URL(request.url);
         if (TRAFFIC_PATHS.has(url.pathname)) {
             if (request.method !== 'GET') return new Response(null, {status: 405, headers: {Allow: 'GET', ...noStore}});
-            if (!trafficConfigured(env)) return json({error: 'traffic-unavailable'}, 503);
+            const configured = trafficConfigured(env);
+            // 天氣不需要 TDX：station-status 沒有金鑰時仍回天氣，交通標成 not-configured。
+            if (!configured && !KEYLESS_PATHS.has(url.pathname)) return json({error: 'traffic-not-configured'}, 503);
             try {
-                const [status, body] = await trafficResponse(url, services(env));
+                const deps = services(env);
+                const [status, body] = await trafficResponse(url, configured ? deps : {...deps, tdx: null});
                 return json(body, status);
             } catch (error) {
                 console.error('traffic evidence failed', error?.name);

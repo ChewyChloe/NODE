@@ -21,3 +21,10 @@ test('stale, failed or malformed data stays 待確認', ()=>{
     assert.equal(conditionText({rail:{...rail,trains:'4'}},now).rail.label,'待確認');
     assert.equal(conditionText({rail:{status:'unavailable'}},now).rail.label,'待確認');
 });
+
+test('weather still shows when TDX is not configured', ()=>{
+    const text=conditionText({weather,rail:{status:'not-configured'}},now);
+    assert.equal(text.weather.label,'22°C 多雲');
+    assert.equal(text.rail.label,'待確認');
+    assert.match(text.rail.detail,/TDX/);
+});

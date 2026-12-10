@@ -1,5 +1,6 @@
 import {withStateTimeout} from './core/state-panel.js';
 import {validateCatalog} from './model.js';
+import {nodeApi} from './core/api.js';
 
 export async function loadCatalog() {
     return validateCatalog(await import('./fixtures.js'));
@@ -29,27 +30,43 @@ export function loadPlaceData(){
 }
 
 let activityRequest;
-async function fetchActivitySnapshot(file){
-    const response=await withStateTimeout(signal=>fetch('assets/data/'+file,{signal}));
-    if(!response.ok)throw new Error('活動資料無法取得');
-    const feed=await response.json();
-    if(!sourceURL(feed.sourceURL)||!Number.isFinite(Date.parse(feed.retrievedAt))||!Array.isArray(feed.items)||
+function checkFeed(feed){
+    if(!sourceURL(feed?.sourceURL)||!Number.isFinite(Date.parse(feed.retrievedAt))||!Array.isArray(feed.items)||
         !feed.items.every(item=>item&&typeof item.id==='string'&&typeof item.title==='string'&&typeof item.end==='string'))
         throw new Error('活動資料格式錯誤');
     return feed;
 }
+async function fetchActivitySnapshot(file){
+    const response=await withStateTimeout(signal=>fetch('assets/data/'+file,{signal}));
+    if(!response.ok)throw new Error('活動資料無法取得');
+    return checkFeed(await response.json());
+}
+// 桃園即時活動：worker 從 TDX 觀光資料抓取（需 TDX 金鑰）；失敗就只用 App 內的快照。
+async function fetchTaoyuanLive(){
+    if(!navigator.onLine)throw new Error('離線');
+    const response=await withStateTimeout(signal=>nodeApi('/api/activities?city=Taoyuan',{signal,cache:'no-store'}));
+    if(!response.ok)throw new Error('桃園活動資料無法取得');
+    return checkFeed(await response.json());
+}
+// 桃園的活動排前面；桃園市政府的資料編號含 376430000A。其餘（新北等）保留在後面。
+export const isTaoyuanActivity=item=>item.region==='taoyuan'||/376430000a/i.test(item.id)||/桃園|中壢|內壢|平鎮|楊梅|大溪/.test(item.sourceAddress??'');
+export function mergeActivityFeeds(feeds){
+    const latest=feeds.reduce((a,b)=>Date.parse(a.retrievedAt)>=Date.parse(b.retrievedAt)?a:b);
+    const seen=new Set();
+    const items=feeds.flatMap(feed=>feed.items.map(item=>({...item,retrievedAt:feed.retrievedAt,sourceURL:feed.sourceURL})))
+        .filter(item=>{const key=item.title.replace(/\s/g,'')+'|'+item.start;if(seen.has(key))return false;seen.add(key);return true;});
+    const local=items.filter(isTaoyuanActivity);
+    return {...latest,sources:feeds.map(({source,sourceURL,retrievedAt,license})=>({source,sourceURL,retrievedAt,license})),
+        items:[...local,...items.filter(item=>!isTaoyuanActivity(item))]};
+}
 export function loadActivities(){
-    activityRequest??=Promise.allSettled(['activities.json','activities-tourism.json'].map(fetchActivitySnapshot)).then(results=>{
+    activityRequest??=Promise.allSettled([fetchTaoyuanLive(),...['activities.json','activities-tourism.json'].map(fetchActivitySnapshot)]).then(results=>{
         const feeds=results.filter(row=>row.status==='fulfilled').map(row=>row.value);
         if(!feeds.length)throw new Error('活動資料無法取得');
-        const latest=feeds.reduce((a,b)=>Date.parse(a.retrievedAt)>=Date.parse(b.retrievedAt)?a:b);
-        return {...latest,sources:feeds.map(({source,sourceURL,retrievedAt,license})=>({source,sourceURL,retrievedAt,license})),
-            items:feeds.flatMap(feed=>feed.items.map(item=>({...item,
-                retrievedAt:feed.retrievedAt,sourceURL:feed.sourceURL})))};
+        return mergeActivityFeeds(feeds);
     }).catch(error=>{activityRequest=null;throw error;});
     return activityRequest;
 }
-
 export function eligibleActivities(feed,day) {
     const snapshot=Date.parse(feed.retrievedAt);
     if(!Number.isFinite(snapshot)||Date.parse(day+'T00:00:00+08:00')-snapshot>7*86400000)return [];
