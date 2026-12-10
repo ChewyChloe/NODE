@@ -86,7 +86,9 @@ export function routeRecords(parent,ctx){
     const {routes,journeys}=ctx.data;
     const completed=journeys.filter(journey=>journey.status==='completed');
     if(!routes.length&&!completed.length){
-        action(parent,'新增常用路線',()=>ctx.go('local-commute'),'node-text');
+        // 唯讀：只顯示，不能點。
+        const add=action(parent,'新增常用路線',()=>{},'node-text route-add-readonly');
+        add.disabled=true;
         return;
     }
     const panel=node('div',null,parent,'passport-route-records');

@@ -174,7 +174,7 @@ export function timeMachine(parent,ctx) {
     const mine=node('section',null,parent,'time-section');
     node('h3','我登錄的史料',mine,'time-heading');
     const timeline=ctx.data.sources.filter(row=>!ctx.ui.historyPlace||row.placeId===ctx.ui.historyPlace).sort((a,b)=>a.date.localeCompare(b.date));
-    if(!timeline.length)node('p','還沒有可展示的歷史照片。有來源及使用權的照片才能加入時間軸。',mine,'node-note');
+    if(!timeline.length)node('p','還沒有可展示的歷史照片（有來源及使用權的照片才能加入時間軸）',mine,'node-note');
     const groups=new Map();
     for(const entry of timeline.filter(x=>x.photo&&x.site&&!x.placeId)){
         const group=groups.get(entry.site)??[];

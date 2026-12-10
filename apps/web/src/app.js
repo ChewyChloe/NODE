@@ -8,6 +8,7 @@ import {mountLocal,localRoutes,sectionOwner} from './local/session.js';
 import {mountPlanning,planningRoutes} from './planning/session.js';
 import {routes,header,navigation} from './components.js';
 import {home} from './home.js';
+import {conditionsMessage} from './core/home-conditions.js';
 import {explore} from './explore.js';
 import {passport} from './passport.js';
 import {profile} from './profile.js';
@@ -124,7 +125,7 @@ app.addEventListener('click',event=>{
   case 'profile': go(mode()==='user'?'local-avatar':'user');break;
   case 'passport': go('passport');break;
   case 'notifications':show('通知',local.notifications());break;
-  case 'conditions':show('為什麼顯示「待確認」？','即時交通與天氣暫無資料。搭車前請查官方資訊。');break;
+  case 'conditions':show('天氣與交通狀態（桃園站）',conditionsMessage());break;
   case 'schedule':go('local-calendar');break;
   case 'stat-pin': go('local-passport');break;
   case 'stat-task': case 'stat-star': go('local-tasks');break;

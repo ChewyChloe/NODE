@@ -267,14 +267,14 @@ export function miniCity(parent,ctx){
         const companion=card(content,roleNames[ctx.data.profile.role]+'的旅行回憶',null,'cream');companion.classList.add('city-companion');
         drawCompanion(companion,ctx.data,ctx.mood,()=>ctx.react('tap'));
         const role=ctx.data.profile.role;
-        const unlocked=verifiedVisits(ctx.data).some(row=>row.role===role&&row.station==='yingge'&&row.place==='ceramics');
+        const unlocked=verifiedVisits(ctx.data).some(row=>row.role===role&&row.station==='taoyuan'&&row.place==='tour-attraction_376430000a_001423');
         if(unlocked){
             const equipped=ctx.data.profile.companionPins?.includes(role);
-            action(companion,equipped?'取下陶藝旅行徽章':'佩戴陶藝旅行徽章',()=>ctx.change(data=>{
+            action(companion,equipped?'取下鐵道旅行徽章':'佩戴鐵道旅行徽章',()=>ctx.change(data=>{
                 const pins=data.profile.companionPins??[];
                 data.profile.companionPins=equipped?pins.filter(id=>id!==role):[...pins,role];
             },'旅伴配件已更新'),'node-text');
-        }else node('p','和這位旅伴在陶博館完成景點打卡，即可取得陶藝旅行徽章',companion,'node-note');
+        }else node('p','到軌道願景館打卡解鎖徽章',companion,'node-note');
         const met=ctx.data.profile.companionMet?.[role];
         if(met){
             const visits=verifiedVisits(ctx.data).filter(row=>row.role===role&&row.date>=met);

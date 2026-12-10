@@ -8,10 +8,10 @@
 #app>header .round{width:44px;height:44px;background:var(--s-card);box-shadow:none}
 /* 底部導覽：四項，選中只加深字色和一個點 */
 #app>nav{grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-radius:24px 24px 0 0;background:var(--s-card);box-shadow:0 -1px 0 var(--s-line);padding:6px 10px max(8px,env(safe-area-inset-bottom))}
-#app>nav a{background:none!important;color:var(--s-mute);font-weight:400;font-size:12px;min-height:54px;gap:3px;position:relative}
+#app>nav a{background:none!important;color:var(--s-mute);font-weight:400;font-size:12px;min-height:54px;gap:3px;position:relative;padding-bottom:9px}
 #app>nav a .icon{width:24px;height:24px;stroke-width:1.9;fill:none!important}
 #app>nav a[aria-current=page]{color:var(--s-ink);font-weight:900}
-#app>nav a[aria-current=page]::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--s-ink)}
+#app>nav a[aria-current=page]::after{content:"";position:absolute;bottom:1px;width:5px;height:5px;border-radius:50%;background:var(--s-ink)}
 /* 共用元件 */
 .today-arrow,.today-round{display:inline-grid;place-items:center;border-radius:50%;flex:none}
 .today-arrow{width:34px;height:34px;background:var(--s-yellow);color:var(--s-ink)}

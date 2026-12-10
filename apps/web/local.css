@@ -1298,11 +1298,11 @@
 #app .corridor-page > .map-labels svg { width:18px;height:18px; }
 
 /* 今天: big greeting with the companion in front of a small city. */
-#app[data-page=home] .greeting.home-hero { height:auto;min-height:232px;padding:34px 4px 18px;margin:0 0 6px; }
-#app[data-page=home] .home-hero-bg { position:absolute;z-index:-2;right:-12px;bottom:0;width:56%;height:84%;border-radius:120px 120px 0 0;background:#5f9cf3;overflow:hidden; }
+#app[data-page=home] .greeting.home-hero { height:auto;min-height:190px;padding:22px 4px 14px;margin:0 0 6px; }
+#app[data-page=home] .home-hero-bg { position:absolute;z-index:-2;right:-12px;bottom:0;width:56%;height:90%;border-radius:120px 120px 0 0;background:#5f9cf3;overflow:hidden; }
 #app[data-page=home] .home-skyline { position:absolute;left:-8%;bottom:-2px;width:116%;height:auto; }
 #app[data-page=home] .home-cloud { position:absolute;left:14%;top:12%;width:64px;height:auto; }
-#app[data-page=home] .greeting.home-hero .art { right:-6px;bottom:0;width:50%;height:94%;z-index:1; }
+#app[data-page=home] .greeting.home-hero .art { right:-6px;bottom:0;width:50%;height:100%;z-index:1; }
 #app[data-page=home] .greeting.home-hero .art img { object-position:right bottom; }
 #app[data-page=home] .greeting.home-hero h2 { position:relative;z-index:2;max-width:62%;margin:0;font-size:clamp(1.45rem,7.3vw,2.1rem);line-height:1.22;letter-spacing:-.02em; }
 #app[data-page=home] .greeting.home-hero p { position:relative;z-index:2;margin:10px 0 0;font-size:.95rem;color:#4b4370; }
@@ -1361,8 +1361,6 @@
 #app .record-line.is-full > * { flex:none;width:58px;display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink); }
 #app .record-line.is-full .record-stop i { width:16px;height:16px;margin-top:7px;margin-bottom:7px;border-radius:50%;background:#fff;border:3px solid #9db8fb; }
 #app .record-line.is-full .is-stamp { font-size:14px;font-weight:900;background:none;border:0;padding:0; }
-#app .record-legend { display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12px;color:#5b4f7a; }
-#app .record-legend i { width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #4d85fb; }
 #app .passport-band.records > button.node-text { position:static;display:inline-flex;align-items:center;margin-top:10px; }
 
 /* 小城市 scene picker: three labelled cards, no arrows. */
@@ -1400,3 +1398,19 @@
 .ty-badge-rule { font-size:.72rem;line-height:1.45;color:var(--text-muted); }
 .story-read { justify-self:start;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--lime);color:var(--ink);font:inherit;font-weight:900;cursor:pointer; }
 .story-read.is-done { background:#ece4fd; }
+/* 首頁沿線精選：插畫上、右、下留一樣的間距，不貼齊卡片邊緣。 */
+#app .poster.home-feature > .art { top:3.2cqw;right:3.2cqw;bottom:auto;width:auto;height:calc(100% - 6.4cqw);max-height:none;aspect-ratio:559/564;object-fit:contain; }
+/* 全桃園景點：一個景點一張卡，名稱與地址在左，地圖按鈕在右。 */
+.taoyuan-place-list { list-style:none;margin:12px 0;padding:0;display:grid;gap:8px; }
+.taoyuan-place-list li { display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px #efe6ef; }
+.taoyuan-place-text { display:grid;gap:2px;flex:1;min-width:0; }
+.taoyuan-place-text strong { font-size:1rem;line-height:1.35; }
+.taoyuan-place-text span { font-size:.82rem;color:var(--text-muted,#6b6385);font-weight:700; }
+#app .taoyuan-place-map { flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#e8defd;color:var(--ink);font-size:.85rem;font-weight:900;text-decoration:none;white-space:nowrap; }
+/* 探索頁精選副標：只在「・」之後換行，地名不會被拆開。 */
+.poster-tags span { white-space:nowrap; }
+/* 探索頁故事卡：標題一行不預留空白；說明固定兩行高，標籤在每張卡都對齊。 */
+.explore-feature > strong { min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.explore-feature-theme { display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.9em; }
+/* 護照沿線紀錄：「新增常用路線」唯讀，不可點。 */
+#app .route-add-readonly:disabled { cursor:default;opacity:.55;pointer-events:none; }

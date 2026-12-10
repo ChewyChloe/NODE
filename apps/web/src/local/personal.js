@@ -16,9 +16,9 @@ export function drawCompanion(parent, data, mood, onTap, label='和旅伴互動'
     const image=node('img',null,button);
     image.alt='';image.dataset.companionImage='';
     if(data.profile.companionPins?.includes(data.profile.role)&&data.visits.some(row=>row.origin==='device'&&row.kind==='visit'&&
-        row.role===data.profile.role&&row.station==='yingge'&&row.place==='ceramics')){
+        row.role===data.profile.role&&row.station==='taoyuan'&&row.place==='tour-attraction_376430000a_001423')){
         const pin=node('img',null,hero,'companion-travel-pin');
-        pin.src='assets/stamp-0.png';pin.alt='陶藝旅行徽章';
+        pin.src='assets/taoyuan/stamps/rail-vision.webp';pin.alt='鐵道旅行徽章';
     }
     const speech=node('span',null,hero,'node-speech');
     speech.dataset.companionCopy='';

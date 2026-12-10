@@ -83,10 +83,13 @@ function taoyuanDirectory(parent,controls,style='node-text'){
                 rows.replaceChildren();
                 for(const place of catalog.places.filter(item=>item.district===filter.value)){
                     const row=node('li',null,rows);
-                    node('strong',place.name,row);
-                    if(place.address)node('p',place.address,row);
+                    const text=node('div',null,row,'taoyuan-place-text');
+                    node('strong',place.name,text);
+                    if(place.address)node('span',place.address,text);
                     const query=new URLSearchParams({api:'1',query:place.lat+','+place.lon});
-                    link(row,'在地圖查看 '+place.name,'https://www.google.com/maps/search/?'+query);
+                    const map=link(row,'地圖 ↗','https://www.google.com/maps/search/?'+query);
+                    map.className='taoyuan-place-map';
+                    map.setAttribute('aria-label','在 Google 地圖查看'+place.name+'（另開視窗）');
                 }
             };
             filter.addEventListener('change',draw);

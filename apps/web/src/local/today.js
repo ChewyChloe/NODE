@@ -3,6 +3,7 @@ import {calendarPlanFor} from '../core/calendar-view.js';
 import {TAOYUAN_STATIONS} from '../core/taoyuan.js';
 import {localDay} from './domain.js';
 import {node} from './ui.js';
+import {fillConditions} from '../core/home-conditions.js';
 
 const NAMES={taoyuan:'桃園',neili:'內壢',zhongli:'中壢'};
 const weekday=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',weekday:'short'});
@@ -20,6 +21,7 @@ export function today(parent,ctx,recommendHome){
     const {data,ui,go}=ctx;
     const day=localDay();
     parent.querySelector('.greeting p').textContent=day+'（'+weekday.format(new Date())+'）';
+    if(!ctx.ui?.demoWorkspace)fillConditions(parent,'taoyuan');
     const upcoming=calendarWindow(data);
     const tile=parent.querySelector('.home-next');
     const cta=tile.querySelector('[data-home=trip]');

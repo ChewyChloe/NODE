@@ -203,7 +203,6 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
     node('p',sourceName(point.sourceKind)+(point.checkedOn?'・最後查核 '+point.checkedOn:'')+(point.sourceUpdated?'・來源更新 '+point.sourceUpdated.slice(0,10):''),source);
     if(point.summary===SOURCE_DISCLAIMER)node('p',SOURCE_DISCLAIMER,source,'node-note');
     if(point.license)node('p',point.license,source,'node-note');
-    if(art)node('p','圖片為 AI 情境插畫，不代表現場樣貌。',source,'node-note');
     if(point.source){
         const link=node('a','查看原始資料 ↗',source,'node-text');
         link.href=point.source;link.target='_blank';link.rel='noopener noreferrer';

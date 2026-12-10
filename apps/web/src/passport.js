@@ -17,7 +17,7 @@ function passport({passportState}) {
     <div class="record-line is-full">${lineStops.map(([id,name])=>stops.some(s=>s.id===id)
         ?`<button data-record="${id}" aria-label="${name}：${collected.has(id)?'已打卡':'尚未打卡'}" class="is-stamp ${collected.has(id)?'visited':''}"><i>${collected.has(id)?icon('check'):''}</i>${name}</button>`
         :`<span class="record-stop"><i></i>${name}</span>`).join('')}</div>
-    <p class="record-legend"><i></i>可打卡收集印章的站</p></section>
+    </section>
     <section class="passport-band stamps"><h2>站點印章（${collected.size}）</h2><div class="four">${stops.map(s=>
         `<button data-record="${s.id}" aria-label="${s.name}印章：${collected.has(s.id)?'已解鎖':'尚未解鎖'}" class="stamp ${collected.has(s.id)?'':'locked'}">${collected.has(s.id)?`<img class='art' src='${STATION_STAMPS[s.id]}' alt=''>`+'<b>'+s.name+'</b>':'?'}</button>`
     ).join('')}</div></section>

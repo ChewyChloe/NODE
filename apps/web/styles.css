@@ -854,3 +854,7 @@ button.pill { border:0;font:inherit;color:inherit;cursor:pointer;min-height:44px
 header .round { min-width:44px;min-height:44px; }
 .poster .dark { min-height:44px; }
 .record-line button { min-height:44px; }
+/* 手機介面不顯示捲軸：可以照常捲動，只是不畫出捲軸。 */
+html, * { scrollbar-width:none; }
+*::-webkit-scrollbar { display:none; }
+#message { white-space:pre-line; }

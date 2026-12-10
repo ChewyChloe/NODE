@@ -164,7 +164,8 @@ function exploreMagazine(section,ctx){
             if(item.venue)meta.lastElementChild.lastElementChild.textContent=item.venue;
         });
     }).catch(()=>{if(events.isConnected)node('p','活動資料暫時無法載入。',events,'explore-empty');});
-    const group=linkRow(section,'和朋友一起探索','建立共遊計畫，邀朋友一起決定',()=>ctx.go('core-group'),'explore-group');
+    // 唯讀：只顯示，不能點（linkRow 沒給動作時會停用並拿掉箭頭）。
+    const group=linkRow(section,'和朋友一起探索','建立共遊計畫，邀朋友一起決定',null,'explore-group');
     group.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('users')+'</span>');
 
     head('其他探索工具');

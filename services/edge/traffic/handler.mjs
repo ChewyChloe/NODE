@@ -7,11 +7,14 @@ import busProfiles from '../../planning/data/bus-travel-profiles.json' with {typ
 import {bikeConnection} from './bike.mjs';
 import {WALK_MAX_AGE, addObservedBusConnections, scheduledConnection} from './bus-planning.mjs';
 import {applyRailLive} from './guardian.mjs';
+import {railStatus} from './station-status.mjs';
 import {applyFares} from './fares.mjs';
 import {boardingArrivals, railEvidence} from './traffic.mjs';
 import {addDays, isServiceDay, taipeiParts} from './time.mjs';
 
-export const TRAFFIC_PATHS = new Set(['/api/corridors', '/api/corridor-evidence', '/api/boarding-arrivals']);
+export const TRAFFIC_PATHS = new Set(['/api/corridors', '/api/corridor-evidence', '/api/boarding-arrivals', '/api/station-status']);
+// 首頁可查的車站（桃園第一階段）。
+const STATUS_STATIONS = ['taoyuan', 'neili', 'zhongli'];
 export const DATA = {corridors, busTransfer, thsrTransfer, bikeRoutes, busProfiles};
 
 async function currentTransferWalks(walk, transfer, station, now) {
@@ -75,6 +78,13 @@ export async function trafficResponse(url, deps, data = DATA) {
         const key = param(query, 'id', '');
         if (!Object.hasOwn(transfers, key)) return [404, {error: 'unknown corridor'}];
         return [200, await boardingArrivals(tdx, transfers[key], now)];
+    }
+    if (url.pathname === '/api/station-status') {
+        const id = param(query, 'station', 'taoyuan');
+        const node = STATUS_STATIONS.includes(id) ? data.corridors['taipei-ncu'].nodes.find(row => row.id === id) : null;
+        if (!node?.traId) return [404, {error: 'unknown station'}];
+        const [rail, conditions] = await Promise.all([railStatus(tdx, node.traId, now()), weather(node)]);
+        return [200, {station: id, name: node.name, rail, weather: conditions}];
     }
     if (url.pathname !== '/api/corridor-evidence') return [404, {error: 'not found'}];
 
