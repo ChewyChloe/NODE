@@ -2,7 +2,7 @@
   "source": "交通部觀光署",
   "sourceURL": "https://data.gov.tw/dataset/7778",
   "license": "政府資料開放授權條款第 1 版（觀光署供應資料）",
-  "retrievedAt": "2026-12-03T22:35:03+08:00",
+  "retrievedAt": "2026-12-10T12:40:00+08:00",
   "items": [
     {
       "id": "tour-event_382000000a_003888",
@@ -20,7 +20,7 @@
         "to": "2026-12-27T15:59:59+08:00"
       },
       "sourceAddress": "新北市立鶯歌陶瓷博物館 3樓特展室",
-      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "retrievedAt": "2026-12-10T12:40:00+08:00",
       "price": null
     },
     {
@@ -39,7 +39,7 @@
         "to": "2026-12-13T15:59:59+08:00"
       },
       "sourceAddress": "文化路200號(鶯歌陶瓷博物館-陽光特展室)",
-      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "retrievedAt": "2026-12-10T12:40:00+08:00",
       "price": null
     },
     {
@@ -58,7 +58,7 @@
         "to": "2026-12-31T15:59:59+08:00"
       },
       "sourceAddress": "府中路15號",
-      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "retrievedAt": "2026-12-10T12:40:00+08:00",
       "price": null
     },
     {
@@ -77,7 +77,7 @@
         "to": "2026-12-13T15:59:59+08:00"
       },
       "sourceAddress": "國定古蹟林本源園邸",
-      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "retrievedAt": "2026-12-10T12:40:00+08:00",
       "price": null
     },
     {
@@ -96,7 +96,7 @@
         "to": "2026-12-27T15:59:59+08:00"
       },
       "sourceAddress": "",
-      "retrievedAt": "2026-12-03T22:35:03+08:00",
+      "retrievedAt": "2026-12-10T12:40:00+08:00",
       "price": null
     },
     {
@@ -115,8 +115,9 @@
         "to": "2027-03-01T23:59:59+08:00"
       },
       "sourceAddress": "中原文創園區10倉、戶外展區",
-      "retrievedAt": "2026-12-03T22:35:03+08:00",
-      "price": null
+      "retrievedAt": "2026-12-10T12:40:00+08:00",
+      "price": null,
+      "region": "taoyuan"
     },
     {
       "id": "tour-event_376430000a_007114",
@@ -134,8 +135,9 @@
         "to": "2026-12-20T23:59:59+08:00"
       },
       "sourceAddress": "中壢銀河廣場（九和一街35號）",
-      "retrievedAt": "2026-12-03T22:35:03+08:00",
-      "price": null
+      "retrievedAt": "2026-12-10T12:40:00+08:00",
+      "price": null,
+      "region": "taoyuan"
     },
     {
       "id": "tour-event_376430000a_007147",
@@ -153,8 +155,309 @@
         "to": "2026-12-27T23:59:59+08:00"
       },
       "sourceAddress": "桃園市政府文化局第一、二展覽室及2、3樓畫廊 (縣府路21號)",
-      "retrievedAt": "2026-12-03T22:35:03+08:00",
-      "price": null
+      "retrievedAt": "2026-12-10T12:40:00+08:00",
+      "price": null,
+      "region": "taoyuan"
+    },
+    {
+      "id": "tour-event_376430000a_006675",
+      "venue": "復興區",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "復興區",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2026探索北橫永續遊程活動",
+      "start": "2026-10-15",
+      "end": "2027-03-31",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-10-30T16:57:00+08:00",
+      "providerWindow": {
+        "from": "2026-10-15T00:00:00+08:00",
+        "to": "2027-03-31T23:59:59+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_376430000a_007097",
+      "venue": "復興區",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "復興區",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2026探索北橫｜搭乘北橫接駁趣・打卡集點換好禮",
+      "start": "2026-10-15",
+      "end": "2026-12-31",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-10-20T10:14:27+08:00",
+      "providerWindow": {
+        "from": "2026-10-15T00:00:00+08:00",
+        "to": "2026-12-31T23:59:59+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_376430000a_007099",
+      "venue": "復興區",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "復興區",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2026探索北橫｜北橫集好玩・兩點換好康",
+      "start": "2026-10-16",
+      "end": "2026-12-31",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-10-16T16:12:38+08:00",
+      "providerWindow": {
+        "from": "2026-10-16T00:00:00+08:00",
+        "to": "2026-12-31T23:59:59+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_376430000a_006686",
+      "venue": "大溪區",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "大溪區",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2026大溪豆干旅遊節",
+      "start": "2026-10-20",
+      "end": "2026-12-31",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-11-02T15:49:59+08:00",
+      "providerWindow": {
+        "from": "2026-10-20T00:00:00+08:00",
+        "to": "2026-12-31T23:59:59+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_376430000a_006854",
+      "venue": "楊梅休閒農業區",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "楊梅區楊梅休閒農業區",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2026仙草嘉年華",
+      "start": "2026-12-05",
+      "end": "2026-12-20",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-11-25T13:53:05+08:00",
+      "providerWindow": {
+        "from": "2026-12-05T00:00:00+08:00",
+        "to": "2026-12-20T23:59:59+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_376430000a_007127",
+      "venue": "富岡火車站前廣場及周邊街區",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "楊梅區富岡火車站前廣場及周邊街區",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2026桃園富岡鐵道藝術生活節",
+      "start": "2026-12-05",
+      "end": "2026-12-20",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-11-16T15:44:48+08:00",
+      "providerWindow": {
+        "from": "2026-12-05T00:00:00+08:00",
+        "to": "2026-12-20T23:59:59+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_376430000a_007134",
+      "venue": "富岡火車站前(富岡里成功路37 號)",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "楊梅區富岡火車站前(富岡里成功路37 號)",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2026桃園藝術巡演楊梅場-FOCASA馬戲團《馬戲探險家》馬戲表演(配合富岡鐵道藝術 生活節)",
+      "start": "2026-12-05",
+      "end": "2026-12-20",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-11-25T13:53:41+08:00",
+      "providerWindow": {
+        "from": "2026-12-05T00:00:00+08:00",
+        "to": "2026-12-20T23:59:59+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_376430000a_007133",
+      "venue": "航空城博物館園區-05警戒區(桃航三路456巷60號)",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "大園區航空城博物館園區-05警戒區(桃航三路456巷60號)",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2026桃園藝術巡演大園場-宋坤傳藝《酬神》擊樂表演",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-11-25T13:54:12+08:00",
+      "providerWindow": {
+        "from": "2026-12-19T00:00:00+08:00",
+        "to": "2026-12-19T23:59:59+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_376430000a_007151",
+      "venue": "桃園市客家文化館 (中正路三林段500號)",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "龍潭區桃園市客家文化館 (中正路三林段500號)",
+      "region": "taoyuan",
+      "price": null,
+      "title": "桃園市客家文化館開館系列活動",
+      "start": "2026-12-19",
+      "end": "2027-01-30",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-12-04T15:26:56+08:00",
+      "providerWindow": {
+        "from": "2026-12-19T00:00:00+08:00",
+        "to": "2027-01-30T23:59:59+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_376430000a_007153",
+      "venue": "中原文創園區14倉",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "中壢區中原文創園區14倉",
+      "region": "taoyuan",
+      "price": null,
+      "title": "中原文創聖誕節活動《逃跑薑餅人》",
+      "start": "2026-12-19",
+      "end": "2026-12-27",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-12-08T10:20:00+08:00",
+      "providerWindow": {
+        "from": "2026-12-19T00:00:00+08:00",
+        "to": "2026-12-27T23:59:59+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_376430000a_006685",
+      "venue": "機捷A16橫山站旁航青路與群英大道口廣場",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "大園區機捷A16橫山站旁航青路與群英大道口廣場",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2027桃園跨年晚會",
+      "start": "2026-12-31",
+      "end": "2027-01-01",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-12-09T09:48:03+08:00",
+      "providerWindow": {
+        "from": "2026-12-31T00:00:00+08:00",
+        "to": "2027-01-01T23:59:59+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_a15010000h_081966",
+      "venue": "忠貞新村文化園區",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "平鎮區忠貞新村文化園區",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2027 桃園龍岡米干節",
+      "start": "2027-04-25",
+      "end": "2027-05-02",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-12-09T02:00:03+08:00",
+      "providerWindow": {
+        "from": "2027-04-25T00:00:00+08:00",
+        "to": "2027-05-02T00:00:00+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_a15010000h_082097",
+      "venue": "竹圍漁港",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "大園區竹圍漁港",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2027桃園地景藝術節",
+      "start": "2027-07-04",
+      "end": "2027-08-30",
+      "status": "scheduled",
+      "originalSource": "https://taoyuanlandart.tycg.tw/",
+      "sourceUpdated": "2026-12-09T02:00:03+08:00",
+      "providerWindow": {
+        "from": "2027-07-04T00:00:00+08:00",
+        "to": "2027-08-30T00:00:00+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_a15010000h_082115",
+      "venue": "青埔市立美術館、中原文創園區",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "中壢區青埔市立美術館、中原文創園區",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2027台灣設計展",
+      "start": "2027-09-24",
+      "end": "2027-10-11",
+      "status": "scheduled",
+      "originalSource": "https://www.facebook.com/Taiwandesignexpo/?locale=zh_TW",
+      "sourceUpdated": "2026-12-09T02:00:03+08:00",
+      "providerWindow": {
+        "from": "2027-09-24T00:00:00+08:00",
+        "to": "2027-10-11T00:00:00+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
+    },
+    {
+      "id": "tour-event_a15010000h_082125",
+      "venue": "桃園藝文廣場",
+      "placeId": null,
+      "category": "地方活動",
+      "sourceAddress": "桃園區桃園藝文廣場",
+      "region": "taoyuan",
+      "price": null,
+      "title": "2027桃園萬聖城",
+      "start": "2027-10-24",
+      "end": "2027-11-01",
+      "status": "scheduled",
+      "originalSource": "https://media.taiwan.net.tw/XMLReleaseALL_public/v2.0/Zh_tw/Event-json.zip",
+      "sourceUpdated": "2026-12-09T02:00:03+08:00",
+      "providerWindow": {
+        "from": "2027-10-24T00:00:00+08:00",
+        "to": "2027-11-01T00:00:00+08:00"
+      },
+      "retrievedAt": "2026-12-10T12:40:00+08:00"
     }
   ]
 }
