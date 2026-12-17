@@ -4,6 +4,17 @@
 
 從原本的生活行程與通勤路線，找出不影響下一個行程的探索機會，打卡、集章、日誌與分享自己的旅遊生活！
 
+<!-- readme-screenshots:start -->
+## 畫面預覽
+
+手機版網頁畫面；交通與天氣尚待確認的狀態保留在介面中。
+
+| 今日首頁 | 附近探索 |
+|:---:|:---:|
+| <a href="docs/screenshots/node-mobile.png"><img src="docs/screenshots/node-mobile.png" alt="今日首頁" width="300"></a> | <a href="docs/screenshots/node-explore.png"><img src="docs/screenshots/node-explore.png" alt="附近探索" width="300"></a> |
+
+<!-- readme-screenshots:end -->
+
 ## 執行
 
 ```bash
