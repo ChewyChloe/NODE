@@ -4,6 +4,23 @@
 
 從原本的生活行程與通勤路線，找出不影響下一個行程的探索機會，打卡、集章、日誌與分享自己的旅遊生活！
 
+## 產品圖像
+
+<table>
+  <tr>
+    <th>通勤節點</th>
+    <th>沿途體驗</th>
+    <th>探索徽章</th>
+  </tr>
+  <tr>
+    <td><img src="apps/web/assets/atlas/yingge-station.png" width="225" alt="NODE 地圖中的鶯歌車站插圖"></td>
+    <td><img src="apps/web/assets/activity-pottery_workshop_v1.webp" width="225" alt="NODE 探索活動中的陶藝體驗插圖"></td>
+    <td><img src="apps/web/assets/badge-0.png" width="225" alt="NODE 探索徽章素材"></td>
+  </tr>
+</table>
+
+上圖是專案內的實際素材。[介面設計參考](docs/prototypes/pic)可另行查看，並非目前版本的操作截圖。
+
 ## 執行
 
 ```bash
