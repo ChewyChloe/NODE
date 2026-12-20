@@ -14,3 +14,9 @@ test('Taoyuan activities come first; New Taipei ones stay, after them', ()=>{
     assert.equal(merged.retrievedAt,live.retrievedAt);
     assert.equal(merged.items[2].sourceURL,snapshot.sourceURL);
 });
+
+test('activity distance names the nearest NODE station and stays null without coordinates', async () => {
+    const {nearestStationText} = await import('../src/core/activity-radar.js');
+    assert.match(nearestStationText({lat:24.9533,lon:121.2262}),/^中壢車站直線約 \d+ 公尺$/);
+    assert.equal(nearestStationText({lat:null,lon:null}),null);
+});

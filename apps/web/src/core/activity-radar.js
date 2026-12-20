@@ -6,7 +6,7 @@ import {advisoryCopy,advisoryFor} from './place-intelligence.js';
 import {loadActivities,loadPlaceData} from '../repository.js';
 import {node,field,action,formFor,card,photoData,capsuleField,sheetRow,moreFields} from '../local/ui.js';
 import {PlaceThumbnail,VerificationBadge,Sheet,glyph,linkRow,pills,pageTop} from './place-ui.js';
-import {localDay,newId} from '../local/domain.js';
+import {localDay,newId,stations} from '../local/domain.js';
 import {addReviewedEvents} from './calendar-import.js';
 import {aiPanel,aiRequest,runAi} from './ai.js';
 
@@ -26,6 +26,16 @@ const activityArt=item=>/陶|泥塑/.test(item.title)
     : item.category==='市集'?'assets/activity-local_market_v1.webp':'assets/activity-urban_street_v1.webp';
 const statusText={open:'來源時段涵蓋目前時間',upcoming:'尚未開始',unknown:'時段未確認'};
 
+/** Straight-line distance from an activity's provider coordinates to the nearest NODE station, or null. */
+export function nearestStationText(item){
+    if(!Number.isFinite(item?.lat)||!Number.isFinite(item?.lon))return null;
+    const rad=Math.PI/180;
+    const near=stations.map(row=>{
+        const a=Math.sin((item.lat-row.lat)*rad/2)**2+Math.cos(item.lat*rad)*Math.cos(row.lat*rad)*Math.sin((item.lon-row.lon)*rad/2)**2;
+        return {row,m:6371000*2*Math.asin(Math.sqrt(Math.min(a,1)))};
+    }).sort((a,b)=>a.m-b.m)[0];
+    return near.row.name+'直線約 '+(near.m<1000?Math.round(near.m/10)*10+' 公尺':(near.m/1000).toFixed(1)+' 公里');
+}
 /** Facts an activity card may show: only what the source says, the rest named as not provided. */
 export function activityFacts(item){
     const time=item.startTime&&item.endTime?item.startTime+'–'+item.endTime:null;
@@ -34,7 +44,9 @@ export function activityFacts(item){
         {icon:'pin',label:'地點',value:item.venue||null,pending:'場館待核對'},
         {icon:'cal',label:'日期',value:item.start&&item.end?(item.start===item.end?item.start:item.start+' — '+item.end):null,pending:'日期待確認'},
         {icon:'clock',label:'時間',value:time,pending:'時段待確認'},
-        {icon:'bag',label:'費用',value:price,pending:'費用未提供'}
+        {icon:'bag',label:'費用',value:price,pending:'費用未提供'},
+        {icon:'walk',label:'離車站',value:nearestStationText(item),pending:'活動座標未提供'},
+        {icon:'task',label:'預約',value:item.reservation?'需預約（見活動網站）':null,pending:'是否需預約未提供'}
     ].map(fact=>({...fact,confirmed:Boolean(fact.value),text:fact.value??fact.pending}));
 }
 
@@ -115,7 +127,7 @@ export function activityFilters(parent,ctx,items,feed,{filterButton}={}){
         if(item.category)node('p',item.category,body,'place-chip');
         const facts=node('dl',null,body,'place-detail-facts');
         const rows=[...activityFacts(item),
-            {icon:'task',label:'預約',value:item.reservation&&item.reservation!=='未知'?item.reservation:null,pending:'來源未提供'},
+            {icon:'task',label:'預約',value:String(item.reservation??'').startsWith('https://')?'需預約（見活動網站）':item.reservation&&item.reservation!=='未知'?item.reservation:null,pending:'來源未提供'},
             {icon:'user',label:'參與方式',value:item.attendance&&item.attendance!=='未知'?item.attendance:null,pending:'來源未提供'}];
         for(const fact of rows){
             const block=node('div',null,facts,'place-detail-fact'+(fact.value?'':' is-pending'));

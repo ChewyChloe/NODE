@@ -30,9 +30,19 @@ export function normalizeActivity(row) {
     const town = text(postal.Town, 20) ?? '';
     const street = text(postal.StreetAddress, 100) ?? '';
     const website = text(row.WebsiteUrl ?? row.WebsiteURL, 500);
+    const lat = Number(row.PositionLat), lon = Number(row.PositionLon);
+    const located = Number.isFinite(lat) && Number.isFinite(lon) && lat > 21 && lat < 26.5 && lon > 119 && lon < 123;
+    const reservation = (Array.isArray(row.ReservationURLs) ? row.ReservationURLs : [])
+        .map(entry => text(typeof entry === 'string' ? entry : entry?.URL ?? entry?.Url, 500)).find(url => url?.startsWith('https://')) ?? null;
+    const fee = text(row.FeeInfo, 160);
+    const organizer = (Array.isArray(row.Organizations) ? row.Organizations : [])
+        .map(entry => text(typeof entry === 'string' ? entry : entry?.Name, 60)).find(Boolean) ?? null;
+    // Price: the provider's fee text when given, 免費 only when flagged free, otherwise unknown (null).
     return {id: 'tour-' + id.toLowerCase(), title, start, end, status: STATUS[row.EventStatus] ?? 'unknown',
         region: 'taoyuan', venue: street || town || null, sourceAddress: (town + street) || null, placeId: null,
-        category: '地方活動', price: String(row.IsAccessibleForFree) === '1' ? '免費' : null,
+        lat: located ? lat : null, lon: located ? lon : null,
+        category: '地方活動', price: fee ?? (String(row.IsAccessibleForFree) === '1' ? '免費' : null),
+        reservation, organizer, registrationDeadline: null,
         originalSource: website && website.startsWith('https://') ? website : SOURCE_URL,
         sourceUpdated: text(row.UpdateTime, 40)};
 }

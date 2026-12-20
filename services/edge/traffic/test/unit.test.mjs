@@ -66,7 +66,20 @@ test('missing credentials and unsafe paths are refused before any request', asyn
     await assert.rejects(client.get('/api/basic/rail', 10), {reason: 'needs-credentials'});
     await assert.rejects(client.get('/api/other', 10), {reason: 'invalid-request'});
     await assert.rejects(client.get('/api/basic/a b', 10), {reason: 'invalid-request'});
+    await assert.rejects(client.get('/api/tourism/other', 10), {reason: 'invalid-request'});
     assert.equal(calls, 0);
+});
+
+test('the tourism OData activity path passes the path check and reaches the provider', async () => {
+    const seen = [];
+    const client = new TDXClient(async url => {
+        seen.push(url);
+        return url.includes('/token') ? {access_token: 't', expires_in: 3600} : {value: []};
+    }, {sleep: async () => {}, credentials: () => ['id', 'secret']});
+    const {ACTIVITY_PATH} = await import('../activities.mjs');
+    const [payload] = await client.get(ACTIVITY_PATH, 60);
+    assert.deepEqual(payload, {value: []});
+    assert.ok(seen.some(url => url.includes('/api/tourism/service/odata/V2/Tourism/Event')));
     assert.throws(() => new TDXClient(async () => ({}), {budget: 0}), RangeError);
 });
 

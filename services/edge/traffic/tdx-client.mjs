@@ -1,6 +1,7 @@
 // TDX client with a per-isolate request budget. Only sanitized errors leave this module.
 export const BASE = 'https://tdx.transportdata.tw';
 const TOKEN_PATH = '/auth/realms/TDXConnect/protocol/openid-connect/token';
+export const ALLOWED_PREFIXES = ['/api/basic/', '/api/tourism/service/odata/'];
 
 export class ProviderFailure extends Error {
     constructor(reason, http = null) {
@@ -135,7 +136,8 @@ export class TDXClient {
     }
 
     async load(path, ttl) {
-        if (typeof path !== 'string' || !path.startsWith('/api/basic/') ||
+        // Only TDX data APIs: the basic transport tree and the tourism OData service (activities).
+        if (typeof path !== 'string' || !ALLOWED_PREFIXES.some(prefix => path.startsWith(prefix)) ||
             [...path].some(char => char.charCodeAt(0) < 33 || char.charCodeAt(0) > 126)) {
             throw new ProviderFailure('invalid-request');
         }

@@ -40,3 +40,17 @@ test('without TDX secrets the worker still answers weather and names the missing
     assert.equal(activities.status, 503);
     assert.deepEqual(await activities.json(), {error: 'traffic-not-configured'});
 });
+
+test('activity keeps provider fee text, coordinates and reservation link, and leaves unknowns null', () => {
+    const row = normalizeActivity({EventID: 'B', EventName: '市集', StartDateTime: '2026-12-01T09:00:00+08:00', EndDateTime: '2026-12-30T17:00:00+08:00',
+        PostalAddress: {City: '桃園市', Town: '中壢區'}, PositionLat: 24.95, PositionLon: 121.22, FeeInfo: '每人 100 元',
+        IsAccessibleForFree: '0', ReservationURLs: [{URL: 'https://example.org/book'}], Organizations: [{Name: '中壢區公所'}]});
+    assert.equal(row.price, '每人 100 元');
+    assert.deepEqual([row.lat, row.lon], [24.95, 121.22]);
+    assert.equal(row.reservation, 'https://example.org/book');
+    assert.equal(row.organizer, '中壢區公所');
+    assert.equal(row.registrationDeadline, null);
+    const bare = normalizeActivity({EventID: 'C', EventName: 'x', StartDateTime: '2026-12-01', EndDateTime: '2026-12-02', IsAccessibleForFree: '0', PositionLat: 0, PositionLon: 0});
+    assert.equal(bare.price, null);
+    assert.equal(bare.lat, null);
+});
