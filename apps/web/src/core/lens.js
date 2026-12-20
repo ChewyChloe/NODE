@@ -125,8 +125,8 @@ export function lens(parent,ctx){
         resultHost.replaceChildren();
         if(!result.baseline){
             const box=node('section',null,resultHost,'lens-notice');box.setAttribute('role','status');
-            const title=node('strong',null,box);title.innerHTML=glyph('info');title.append(result.status==='unknown'?'目前交通資訊尚不完整':'這個時間窗不可行');
-            node('p',result.status==='unknown'?(handoff?'交通資料缺漏或過期，可稍後再確認交通連結。':''):result.reason,box);
+            const title=node('strong',null,box);title.innerHTML=glyph('info');title.append(result.status==='unknown'?'還算不出空檔':'這段時間不夠');
+            node('p',result.status==='unknown'?(handoff?'班表或即時資料暫時查不到，稍後再試一次。':''):result.reason,box);
             return;
         }
         if(result.source==='scheduled')node('p',(result.estimatedTransfer?'官方鐵路與公車班表・站間車程推估・另留 5 分鐘接駁緩衝':(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・表定時間，不是即時到站時間'),resultHost,'node-note');

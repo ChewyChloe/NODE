@@ -18,5 +18,7 @@ export function privacyView(parent){
     const credits=card(parent,'素材授權','字型與地圖來源','cream');
     node('p','NODE 圓體衍生自 jf open 粉圓，漢字部分源自 Kosugi Maru。',credits);
     node('a','粉圓字型授權（OFL 1.1）',credits,'node-text').href='assets/huninn-OFL.txt';
+    node('p','大標題字型 NODE Display 為饅頭黑體（Mantou Sans）的子集，衍生自 Dela Gothic One。',credits);
+    node('a','饅頭黑體字型授權（OFL 1.1）',credits,'node-text').href='assets/mantou-sans-OFL.txt';
     node('a','Apache 2.0 授權',credits,'node-text').href='assets/Apache-2.0.txt';
 }

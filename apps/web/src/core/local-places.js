@@ -377,9 +377,10 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             const crowd=crowdInformation(point.crowdEvidence);
             node('p','人潮：'+(crowd.message??'有來源資料可供核對'),body,'node-note');
         }
-        const stay=node('section',null,body,'place-sheet-section');
-        node('h4','探索停留規劃',stay);
+        // Sections without content are left out instead of each saying it is empty.
         if(point.id==='ceramics'){
+            const stay=node('section',null,body,'place-sheet-section');
+            node('h4','探索停留規劃',stay);
             const duration=field(stay,'想停留多久','stay',{options:[15,30,60,90].map(n=>[String(n),n+' 分鐘']),value:preferences.stay??'30'});
             duration.addEventListener('change',()=>{preferences.stay=duration.value;});
             const check=decorate(action(stay,'檢查可行探索',()=>{
@@ -391,11 +392,10 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             },'node-text lime'),'walk');
             check.disabled=advisory.blocks;
             if(advisory.blocks)node('p','此地今天有公告異動，暫停檢查。',stay,'node-note');
-        }else node('p','這個地點還沒有納入行程核對，暫時無法估算可停留的時間。',stay,'node-note');
+        }
         const stories=(data.knowledge??[]).filter(row=>row.place===point.id);
-        const history=node('section',null,body,'place-sheet-section');
-        node('h4','歷史與故事',history);
-        if(!stories.length)node('p','還沒有收錄這裡的歷史資料。',history,'node-note');
+        const history=stories.length?node('section',null,body,'place-sheet-section'):null;
+        if(history)node('h4','歷史與故事',history);
         for(const story of stories){
             const row=node('div',null,history,'place-story');
             node('strong',(story.year?story.year+'・':'')+story.name,row);

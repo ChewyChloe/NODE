@@ -102,3 +102,19 @@ test('passport line stops match the rail list in order',async()=>{
     const rail=[...data.rail].sort((a,b)=>a.order-b.order).map(row=>[row.id,row.name.replace(/車站$/,'')]);
     assert.deepEqual(lineStops,rail);
 });
+
+test('distance text reads in metres or kilometres', async () => {
+    const {distanceText,distanceMeters} = await import('../src/local/domain.js');
+    assert.equal(distanceText(64),'約 60 公尺');
+    assert.equal(distanceText(2430),'約 2.4 公里');
+    const here={coords:{latitude:24.9899,longitude:121.3154}};
+    assert.ok(distanceMeters(here,{lat:24.9899,lon:121.3154})<1);
+});
+
+test('commute arrival becomes one weekly event per commute day', async () => {
+    const {commuteEvents} = await import('../src/core/welcome.js');
+    const rows=commuteEvents('國立中央大學','10:00',[1,5],'2026-12-20');
+    assert.deepEqual(rows.map(row=>row.date),['2026-12-21','2026-12-25']);
+    assert.ok(rows.every(row=>row.repeat==='weekly'&&row.time==='10:00'&&row.location==='國立中央大學'));
+    assert.ok(validateData({...empty(),events:rows.map((row,i)=>({id:'e'+i,...row}))}));
+});

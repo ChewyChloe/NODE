@@ -26,5 +26,12 @@ test('weather still shows when TDX is not configured', ()=>{
     const text=conditionText({weather,rail:{status:'not-configured'}},now);
     assert.equal(text.weather.label,'22°C 多雲');
     assert.equal(text.rail.label,'待確認');
-    assert.match(text.rail.detail,/TDX/);
+    assert.match(text.rail.detail,/還沒接上/);
+});
+
+test('rail detail reads as plain language with the board time', ()=>{
+    const body={name:'桃園車站',rail:{status:'ok',trains:3,delayed:1,cancelled:0,maxDelayMinutes:6,sourceUpdated:now-60000}};
+    const text=conditionText(body,now);
+    assert.equal(text.rail.label,'誤點 6 分');
+    assert.match(text.rail.detail,/^桃園車站接下來 3 班列車，1 班誤點，最多 6 分鐘（\d\d:\d\d 臺鐵即時看板）$/);
 });

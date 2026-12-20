@@ -18,23 +18,25 @@ function sky(code,rainMm){
 
 /** 把 worker 回應轉成兩顆按鈕的文字與說明。純函式，方便測試。 */
 export function conditionText(body,now){
-    const out={weather:{label:PENDING,detail:'天氣暫無可用的即時資料。'},rail:{label:PENDING,detail:'交通即時資料暫時無法取得。'}};
+    const out={weather:{label:PENDING,detail:'暫時讀不到天氣資料。'},rail:{label:PENDING,detail:'暫時讀不到即時交通資料。'}};
     const w=body?.weather;
     const observed=Date.parse((w?.observationTime??'')+(w?.observationTime?.length===16?':00':'')+'+08:00');
     if(w?.status==='ok'&&Number.isFinite(w.temperature)&&Number.isFinite(observed)&&now-observed>=-900000&&now-observed<WEATHER_MAX_AGE){
         const kind=sky(w.weatherCode,w.precipitation);
         out.weather={label:Math.round(w.temperature)+'°C'+(kind?' '+kind:''),
-            detail:'Open-Meteo 模型資料，'+clock.format(observed)+' 觀測。'};
+            detail:'現在 '+Math.round(w.temperature)+'°C'+(kind?' '+kind:'')+'（'+clock.format(observed)+' 的資料，來源 Open-Meteo）'};
     }
     const r=body?.rail;
     const name=body?.name??'車站';
     if(r?.status==='ok'&&Number.isFinite(r.sourceUpdated)&&now-r.sourceUpdated>=-60000&&now-r.sourceUpdated<RAIL_MAX_AGE&&
         [r.trains,r.delayed,r.cancelled,r.maxDelayMinutes].every(Number.isInteger)){
         const label=r.cancelled>0?'有班次停駛':r.delayed>0?'誤點 '+r.maxDelayMinutes+' 分':r.trains>0?'準點':'無即將到站';
-        out.rail={label,detail:name+'即時看板（TDX）：'+r.trains+' 班列車'+(r.delayed?'，'+r.delayed+' 班誤點':'')+
-            (r.cancelled?'，'+r.cancelled+' 班停駛':'')+'，'+clock.format(r.sourceUpdated)+' 更新。'};
-    }else if(r?.status==='stale')out.rail.detail=name+'即時看板資料已過期。';
-    else if(r?.status==='not-configured')out.rail.detail='交通即時資料尚未設定（伺服器缺 TDX 金鑰）。';
+        const summary=r.trains===0?'看板上目前沒有即將進站的列車':
+            '接下來 '+r.trains+' 班列車'+(r.cancelled?'，'+r.cancelled+' 班停駛':'')+(r.delayed?'，'+r.delayed+' 班誤點，最多 '+r.maxDelayMinutes+' 分鐘':'')+
+            (!r.cancelled&&!r.delayed?'都準點':'');
+        out.rail={label,detail:name+summary+'（'+clock.format(r.sourceUpdated)+' 臺鐵即時看板）'};
+    }else if(r?.status==='stale')out.rail.detail=name+'的即時看板資料太舊了，先不顯示。';
+    else if(r?.status==='not-configured')out.rail.detail='即時交通資料還沒接上。';
     return out;
 }
 
@@ -42,7 +44,7 @@ let last=null;
 /** 點按鈕時顯示的說明。 */
 export function conditionsMessage(){
     const text=last??conditionText(null,Date.now());
-    return '天氣：'+text.weather.detail+'\n交通：'+text.rail.detail+'\n搭車前仍請以台鐵官方公告為準。';
+    return text.weather.detail+'\n'+text.rail.detail+'\n搭車前請以臺鐵官方公告為準。';
 }
 
 /** 填入首頁兩顆按鈕；失敗就保持「待確認」。 */

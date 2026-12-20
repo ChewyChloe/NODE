@@ -10,7 +10,7 @@ import {loadPlaceData} from '../repository.js';
 import {statePanel} from '../core/state-panel.js';
 import {loadTaoyuanStories} from '../core/taoyuan.js';
 import {missionProgress} from '../core/taoyuan-missions.js';
-import {STATION_STAMPS,stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,checkPosition,newId} from './domain.js';
+import {STATION_STAMPS,stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,checkPosition,distanceMeters,distanceText,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
 import {pageTop,pills,glyph,linkRow,PlaceThumbnail,loadScenes,artworkResolver} from '../core/place-ui.js';
 
@@ -180,6 +180,8 @@ export function checkin(parent,ctx) {
         placesForCheckin=catalog.places.filter(row=>row.trust==='verified-static');
         updateSpots();
         if(spotsMatch(linked?.placeId))spot.value=linked.placeId;
+        else if(mode==='place'&&spotsMatch(ctx.ui.checkPlace))spot.value=ctx.ui.checkPlace;
+        if(mode==='place'&&ctx.ui.autoVerify&&ctx.current().profile.geo&&spot.value){ctx.ui.autoVerify=false;verify.click();}
     }).catch(()=>{});
     choose.addEventListener('change',()=>{ctx.ui.checkStation=choose.value;updateSpots();drawStation();});
     const geoAllowed=Boolean(ctx.data.profile.geo);
@@ -215,9 +217,12 @@ export function checkin(parent,ctx) {
         readDevicePosition(position=>{
             verify.disabled=false;
             if(!msg.isConnected || !ctx.current().profile.geo)return;
-            const status=checkPosition(position,point??stationById(id),Date.now(),point?70:180);
+            const target=point??stationById(id),radius=point?70:180;
+            const status=checkPosition(position,target,Date.now(),radius);
             if(status!=='verified') {
-                report({accuracy:'定位精確度不足，請移到開闊處再試。',distance:'位置超出選定地點範圍。',invalid:'定位資料無效或逾時。'}[status]);return;
+                const far='你離'+(target?.name??'這裡')+distanceText(distanceMeters(position,target))+'，要在 '+radius+' 公尺內才能打卡'+
+                    (position.coords.accuracy>=20?'（目前定位誤差約 '+Math.round(position.coords.accuracy)+' 公尺）':'')+'。';
+                report({accuracy:'定位誤差約 '+Math.round(position.coords.accuracy||0)+' 公尺，太大了，請移到開闊處再試。',distance:far,invalid:'讀不到有效的位置，請再試一次。'}[status]);return;
             }
             const entry={...newVisit(id),place:point?.id??'',role:ctx.current().profile.role};
             const duplicate=v=>v.station===id&&v.place===entry.place&&v.date===entry.date&&v.origin==='device';
@@ -239,7 +244,7 @@ export function checkin(parent,ctx) {
         },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
     });
     verify.className='node-primary is-dark checkin-verify';verify.insertAdjacentHTML('afterbegin',glyph('pin'));
-    if(ctx.ui.autoVerify&&geoAllowed){ctx.ui.autoVerify=false;queueMicrotask(()=>verify.click());}
+    if(ctx.ui.autoVerify&&geoAllowed&&mode!=='place'){ctx.ui.autoVerify=false;queueMicrotask(()=>verify.click());}
     const demo=node('section',null,parent,'checkin-practice');
     node('h3','練習模式（不計入紀錄）',demo);
     const practice=linkRow(demo,'進入練習模式','可模擬打卡流程，熟悉操作方式。',()=>{

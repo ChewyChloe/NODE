@@ -580,7 +580,7 @@
 .quest-sub { font-size:.8rem;color:var(--text-muted);font-weight:700; }
 .quest-body .quest-bar { height:8px;margin-top:2px; }
 .quest-num { font-weight:900;font-size:.95rem;white-space:nowrap; }
-.quest-item.is-locked .quest-num { font-size:.8rem;color:#8a8398; }
+.quest-item.is-locked .quest-num { font-size:.8rem;color:#5f586e; }
 .quest-tag { padding:3px 10px;border-radius:999px;background:#ece4ee;font-size:.76rem;font-weight:800;white-space:nowrap; }
 .quest-item.is-done .quest-tag { background:var(--lime); }
 .quest-empty { padding:14px 0;color:var(--text-muted);font-weight:700; }
@@ -776,7 +776,8 @@
 .home-month-stations { display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:flex-end; }
 .home-month-empty { color:var(--text-muted);font-weight:700;font-size:.85rem; }
 .home-quick h3 { margin:14px 2px 8px;font-size:1.05rem;font-weight:900; }
-.home-quick-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px; }
+.home-quick-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+.home-quick-grid button { grid-auto-flow:column;justify-content:center;min-height:64px!important;font-size:.95rem!important; }
 .home-quick-grid button { display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;padding:8px 4px;border:1px solid #efe6ef;border-radius:20px;background:#fffaf4;color:var(--ink);font-weight:900;font-size:.82rem;cursor:pointer;line-height:1.25; }
 #app[data-page=home] .screen { padding-bottom:16px; }
 .guard-buddy .node-speech,.guard-buddy [data-companion-name] { display:none !important; }
@@ -1223,7 +1224,7 @@
 .cmap-stop i { width:22px;height:22px;border-radius:50%;border:4px solid #211947;background:#fff;box-sizing:border-box; }
 .cmap-stop span { padding:3px 10px;border-radius:12px;background:#fffaf4;font-size:15px;font-weight:900;white-space:nowrap;box-shadow:0 1px 3px #21194722; }
 .cmap-stop.is-on i { border-color:#ff4f9a; }
-.cmap-stop.is-on span { background:#ff69b4;color:#fff; }
+.cmap-stop.is-on span { background:#d1257a;color:#fff; }
 .cmap-me { position:absolute;z-index:3;width:46px;height:54px;transform:translate(-50%,-62px);pointer-events:none;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff); }
 #app .cmap-me svg { width:100%;height:100%; }
 .cmap-pin { position:absolute;z-index:2;display:grid;place-items:center;width:52px;height:52px;padding:0;border:3px solid #fff;border-radius:50%;background:var(--tone);color:#fff;transform:translate(-50%,-100%);box-shadow:0 3px 8px #21194733;cursor:pointer; }
@@ -1321,7 +1322,7 @@
 #app[data-page=home] .home-month-count > strong { font-size:clamp(1.9rem,9vw,2.4rem);line-height:1.05; }
 #app[data-page=home] .home-month-count > strong small { font-size:1rem;font-weight:900; }
 #app[data-page=home] .home-month-stations { display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:6px;max-width:none;margin-top:8px; }
-.home-month-dot { display:grid;place-items:center;flex:none;width:clamp(32px,10vw,40px);height:clamp(32px,10vw,40px);padding:0;border:2px dashed #b9acd9;border-radius:50%;background:#f4effd;color:#8a80a8;font:inherit;font-size:.72rem;font-weight:900;cursor:pointer; }
+.home-month-dot { display:grid;place-items:center;flex:none;width:clamp(32px,10vw,40px);height:clamp(32px,10vw,40px);padding:0;border:2px dashed #b9acd9;border-radius:50%;background:#f4effd;color:#5b5275;font:inherit;font-size:.72rem;font-weight:900;cursor:pointer; }
 .home-month-dot.is-done { border:2px solid var(--ink);color:var(--ink); }
 .home-month-dot.is-done.is-taoyuan { background:#ffd3cc; }
 .home-month-dot.is-done.is-neili { background:#d3ead8; }
@@ -1346,7 +1347,9 @@
 #app .passport-band h2 { font-size:1.25rem;font-weight:900; }
 
 /* Rows shown but not opened yet. */
-.node-row.is-readonly { cursor:default;opacity:.62; }
+.node-row.is-readonly { cursor:default; }
+.node-row.is-readonly .node-row-title,.node-row.is-readonly .node-row-sub { color:#6b6480; }
+.row-soon { flex:none;margin-left:auto;padding:3px 10px;border-radius:999px;background:#efeaf6;color:#4a4560;font-size:13px;font-weight:700;white-space:nowrap; }
 .node-row.is-readonly:active { background:#fffaf5; }
 
 /* 附近探索 bottom links: one size for all four. */
@@ -1414,3 +1417,18 @@
 .explore-feature-theme { display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.9em; }
 /* 護照沿線紀錄：「新增常用路線」唯讀，不可點。 */
 #app .route-add-readonly:disabled { cursor:default;opacity:.55;pointer-events:none; }
+/* 320–360px：主標縮小，不壓到右側角色 */
+@media (max-width:360px){
+#app[data-page=home] .greeting.home-hero h2 { max-width:58%;font-size:1.28rem; }
+}
+.home-month-empty { text-wrap:balance; }
+/* 通勤日一列七個，不讓「六」掉到第二行 */
+.welcome-week { display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px!important; }
+.welcome-week > legend { grid-column:1/-1; }
+.welcome-week .node-field { justify-self:center;justify-content:center;width:min(100%,44px);height:auto;aspect-ratio:1;min-height:0!important;padding:0!important;border-radius:50%!important;font-size:.95rem;text-align:center; }
+.welcome-week .node-field input { position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer; }
+.welcome-more { margin:4px 0;border-top:1px solid #eadff0;padding-top:10px; }
+.welcome-more > summary { min-height:44px;display:flex;align-items:center;font-weight:800;color:#484565;cursor:pointer; }
+.welcome-more[open] > summary { margin-bottom:10px; }
+.welcome-more > * + * { margin-top:12px; }
+.node-checks.welcome-week .node-field { justify-content:center!important; }

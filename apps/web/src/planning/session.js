@@ -29,7 +29,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
     let state = 'idle';
     let previousResult;
     let calculation = 0;
-    let stationTab = 'stations', placeKind = '', placeData = null, busOpen = false, busStops = null;
+    let stationTab = 'stations', placeKind = '', placeStation = '', placeData = null, busOpen = false, busStops = null;
     const init = document.body.hasAttribute('data-planning') ? withStateTimeout(signal=>nodeApi('/api/corridors', {cache:'no-store',signal})).then(async response => {
         if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return;
         corridors = await response.json();
@@ -43,7 +43,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         // Without the planning service the form still lists the corridor's stations; results stay 待確認.
         if(!list||id)return;
         corridors=list;id=Object.keys(list)[0];
-        if(location.hash==='#plan')onChange();
+        if(location.hash.startsWith('#plan'))onChange();
     }).catch(()=>{});
     const react = detail => window.dispatchEvent(new CustomEvent('node:companion',{detail}));
     function go(route) {
@@ -95,7 +95,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
     function form(host) {
         if (!current()) {
             if(!document.body.hasAttribute('data-planning')){
-                const note=status(host,'即時交通來源目前未連線（不是網路問題）。以下只提供示意行程，不能用來實際搭車。');
+                const note=status(host,'目前連不上行程服務，下面只是示意，不能用來搭車。');
                 note.classList.add('plan-demo-warning');
                 const links=el('p',null,host);links.className='plan-official-links';
                 for(const [text,href] of [['臺鐵官方網站','https://www.railway.gov.tw/'],['高鐵官方網站','https://www.thsrc.com.tw/']]){
@@ -110,7 +110,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             return;
         }
         if(!document.body.hasAttribute('data-planning')){
-            const note=status(host,'即時交通來源目前未連線，計算結果會顯示「待確認」，不能用來實際搭車。');
+            const note=status(host,'目前連不上行程服務，算出來的結果會標「待確認」，不能用來搭車。');
             note.classList.add('plan-demo-warning');
             const links=el('p',null,host);links.className='plan-official-links';
             for(const [text,href] of [['臺鐵官方網站','https://www.railway.gov.tw/'],['高鐵官方網站','https://www.thsrc.com.tw/']]){
@@ -138,7 +138,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             control.value = initial;
             return control;
         }
-        const corridor = field('驗證路廊','corridor',Object.entries(corridors).map(([k,v])=>[k,v.name]),id);
+        const corridor = field('路線','corridor',Object.entries(corridors).map(([k,v])=>[k,v.name]),id);
         const preferred = preferences();
         const calendarPlan=preferred.calendarPlan;
         const match = text => stationMatch(current(),text);
@@ -149,8 +149,8 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             trip?.destination??match(preferred.destination)??current().defaults.destination);
         destination.required=true;
         const today = daily.format(new Date());
-        field('出發時間（臺灣時間）','depart',null,calendarPlan?.depart ?? trip?.depart ?? `${today}T10:00`);
-        field('最晚抵達（臺灣時間）','arrive',null,calendarPlan?.arrive ?? trip?.arrive ?? `${today}T13:00`);
+        field('出發時間','depart',null,calendarPlan?.depart ?? trip?.depart ?? `${today}T10:00`);
+        field('幾點前要到','arrive',null,calendarPlan?.arrive ?? trip?.arrive ?? `${today}T13:00`);
         field('轉乘多留時間','buffer',[['0','0 分鐘'],['5','5 分鐘'],['10','10 分鐘'],['15','15 分鐘'],['20','20 分鐘']],trip?.buffer ?? String(preferred.buffer ?? 5));
         const railName=id==='thsr-ncu'?'高鐵':'臺鐵';
         field('交通方式','mode',[['rail,bus',railName+'、公車與步行'],['rail',railName+'與步行'],['bus','公車與步行'],['rail,bus,bike',railName+'、公車或 YouBike'],['bus,bike','公車或 YouBike']],trip?.mode ?? 'rail,bus');
@@ -177,7 +177,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             event.preventDefault();
             const values = Object.fromEntries(new FormData(form));
             if (values.origin===values.destination || values.depart>=values.arrive) {
-                error.textContent = '起訖點須不同，且最晚抵達須晚於出發。';
+                error.textContent = '出發和抵達的地方要不同，而且要到的時間要晚於出發時間。';
                 return;
             }
             if(!calendarPlanCurrent(calendarPlan,preferred.events??[])||
@@ -256,7 +256,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         calculate(true,original);
     });
     function sample(host) {
-        const control = button(host,'執行示意驗證（不代表即時班次）',() => {
+        const control = button(host,'看示意範例（虛構班表）',() => {
             const day = '2026-11-30', at = clock => Date.parse(`${day}T${clock}:00+08:00`);
             result = planTrip({origin:'taipei',destination:'ncu',departAt:at('10:00'),now:at('10:00'),
                 arriveBy:at('13:00'),bufferSeconds:300,modes:['rail','bus'],preferredPlace:'ceramics'},sampleScenario(day));
@@ -487,7 +487,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             const more=el('span','沿途 12 站',row);more.className='station-bus-toggle';
             row.setAttribute('aria-expanded',String(busOpen));
             row.addEventListener('click',()=>{busOpen=!busOpen;onChange();});
-        } else row.addEventListener('click',()=>{stop=node;onChange();});
+        } else row.addEventListener('click',()=>{stop=node;placeStation=node.id;stationTab='places';onChange();});
         return row;
     }
     // Bus stops between 中壢 and 中央大學. Order and addresses are from the city's stop table; stories are unverified.
@@ -534,7 +534,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         for(const [key,text] of [['stations','車站'],['places','附近景點']]){
             const tab=el('button',text,tabs);tab.type='button';tab.setAttribute('role','tab');
             tab.setAttribute('aria-selected',String(stationTab===key));
-            tab.addEventListener('click',()=>{stationTab=key;onChange();});
+            tab.addEventListener('click',()=>{stationTab=key;if(key==='places')placeStation='';onChange();});
         }
         const nodes=current()?.nodes ?? [];
         const main=MAIN_STATIONS.map(key=>nodes.find(node=>node.id===key)).filter(Boolean);
@@ -557,7 +557,12 @@ export function mountPlanning(onChange, preferences = () => ({})) {
                 el('p','正在載入附近景點…',host).className='plan-state';
                 loadPlaceData().then(data=>{placeData=data;onChange();}).catch(()=>{});
             } else {
-                const rows=placeData.places.filter(row=>stations.includes(row.station)&&row.art);
+                const rows=placeData.places.filter(row=>(placeStation?row.station===placeStation:stations.includes(row.station))&&row.art);
+                if(placeStation){
+                    const scope=el('div',null,host);scope.className='station-scope';
+                    el('strong',shortName(nodes.find(node=>node.id===placeStation)?.name ?? '')+'站附近',scope);
+                    button(scope,'看全部車站',()=>{placeStation='';onChange();}).className='node-text';
+                }
                 const chips=el('div',null,host);chips.className='station-kinds';
                 for(const [key,text] of PLACE_KINDS){
                     const chip=el('button',text,chips);chip.type='button';chip.setAttribute('aria-pressed',String(placeKind===key));
@@ -726,8 +731,8 @@ export function mountPlanning(onChange, preferences = () => ({})) {
                 bus.append(tools);
             }
             stationList(host,geo);
-            if (stop) {
-                el('p',`${stop.name} · ${stop.lat.toFixed(5)}, ${stop.lon.toFixed(5)} · 即時班次待確認`,host);
+            if (stop && stationTab==='stations') {
+                el('p',stop.name+'・即時班次待確認',host).className='station-picked';
                 mapsLink(host,'查詢站點位置',stop,'search');
                 mapsLink(host,'從目前位置前往',stop,'walking');
             }

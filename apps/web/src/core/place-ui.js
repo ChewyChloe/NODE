@@ -183,18 +183,22 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
     const title=node('h2',point.name,body,'place-sheet-title');title.id=dialog.id+'-title';
     dialog.setAttribute('aria-labelledby',title.id);
     const facts=node('dl',null,body,'place-detail-facts');
+    // Known facts get their own row; everything still unconfirmed shares one quiet row instead of a grey row each.
+    const pending=[];
     const hours=point.hours?String(point.hours).split(/[；，](?=假日 |每月|辦事處|假日與)/u):null;
-    factBlock(facts,'clock','營業時間',hours??['營業時間待確認'],!hours);
+    if(hours)factBlock(facts,'clock','營業時間',hours);else pending.push('營業時間');
     if(point.id.startsWith('tour-restaurant_'))restaurantPrice(factBlock(facts,'bag','門票與價位',[]),point.id);
     else{
         const lines=point.admission?[point.admission.label,...(point.admission.note?[point.admission.note]:[]),'官網核對 '+point.admission.checked]
             :point.price===0?['免費']:null;
-        factBlock(facts,'bag','門票與價位',lines??['價位未確認'],!lines);
+        if(lines)factBlock(facts,'bag','門票與價位',lines);else pending.push('價位');
     }
     const walk=point.walking;
-    factBlock(facts,'walk','步行距離與時間',walk?[walk.meters+' 公尺・約 '+Math.ceil(walk.seconds/60)+' 分','路線核對 '+walk.checkedOn]:['步行尚未驗證'],!walk);
+    if(walk)factBlock(facts,'walk','步行距離與時間',[walk.meters+' 公尺・約 '+Math.ceil(walk.seconds/60)+' 分','路線核對 '+walk.checkedOn]);
+    else pending.push('步行距離');
+    if(pending.length)factBlock(facts,'clock','尚待查證',[pending.join('、')+'還沒有官方資料，出發前請先向場館確認'],true);
     const intro=placeIntro(point);
-    node('p',intro??'這裡還沒有地方介紹，可以先看上方的營業與交通資訊。',body,intro?'place-sheet-intro':'node-note');
+    if(intro)node('p',intro,body,'place-sheet-intro');
     if(point.approach)node('p',point.approach,body,'node-note');
     sections?.(body,dialog);
 
@@ -212,7 +216,7 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
     const dock=node('div',null,dialog,'place-sheet-dock');
     BookmarkButton(dock,ctx,point,{before,cls:'place-dock-save'});
     if(point.station){
-        const go=action(dock,'',()=>{before?.();ctx.ui.placeSheet=null;ctx.ui.checkStation=point.station;ctx.ui.checkMode='place';dialog.close();ctx.go('local-checkin');},'place-dock-checkin');
+        const go=action(dock,'',()=>{before?.();ctx.ui.placeSheet=null;ctx.ui.checkStation=point.station;ctx.ui.checkMode='place';ctx.ui.checkPlace=point.id;ctx.ui.checkMessage=null;ctx.ui.autoVerify=Boolean(ctx.data.profile.geo);dialog.close();ctx.go('local-checkin');},'place-dock-checkin');
         go.innerHTML='<span>我到了，打卡</span><span class="dot-arrow">'+icon('arrow')+'</span>';
     }
     dialog.addEventListener('close',()=>{if(ctx.ui.placeSheet===point.id)ctx.ui.placeSheet=null;});
@@ -287,7 +291,8 @@ export function linkRow(parent,title,sub,run,cls=''){
     const text=node('span',null,button,'node-row-text');
     node('span',title,text,'node-row-title');
     if(sub)node('span',sub,text,'node-row-sub');
-    if(!run){button.disabled=true;button.classList.add('is-readonly');return button;}
+    // Not open yet: say so in words, so a grey row is never the only hint.
+    if(!run){button.disabled=true;button.classList.add('is-readonly');node('span','尚未開放',button,'row-soon');return button;}
     button.insertAdjacentHTML('beforeend',glyph('chevron'));
     return button;
 }

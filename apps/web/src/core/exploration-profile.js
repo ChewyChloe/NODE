@@ -89,6 +89,7 @@ export function routeRecords(parent,ctx){
         // 唯讀：只顯示，不能點。
         const add=action(parent,'新增常用路線',()=>{},'node-text route-add-readonly');
         add.disabled=true;
+        node('span','尚未開放',add,'row-soon');
         return;
     }
     const panel=node('div',null,parent,'passport-route-records');

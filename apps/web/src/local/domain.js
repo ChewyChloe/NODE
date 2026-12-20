@@ -68,11 +68,19 @@ export function checkPosition(position,station,now=Date.now(),radius=180) {
         Math.abs(latitude)>90 || Math.abs(longitude)>180 || accuracy<=0 ||
         position.timestamp>now+5000 || now-position.timestamp>120000) return 'invalid';
     if (accuracy>60) return 'accuracy';
+    return distanceMeters(position,station)+accuracy<=radius ? 'verified' : 'distance';
+}
+/** Great-circle distance in metres between a device position and a station or place. */
+export function distanceMeters(position,point) {
+    const {latitude,longitude} = position?.coords ?? {};
     const rad = Math.PI/180;
-    const a = Math.sin((latitude-station.lat)*rad/2)**2 +
-        Math.cos(latitude*rad)*Math.cos(station.lat*rad)*Math.sin((longitude-station.lon)*rad/2)**2;
-    const distance = 6371000*2*Math.asin(Math.sqrt(Math.min(a,1)));
-    return distance+accuracy<=radius ? 'verified' : 'distance';
+    const a = Math.sin((latitude-point.lat)*rad/2)**2 +
+        Math.cos(latitude*rad)*Math.cos(point.lat*rad)*Math.sin((longitude-point.lon)*rad/2)**2;
+    return 6371000*2*Math.asin(Math.sqrt(Math.min(a,1)));
+}
+/** Plain-language distance: metres under 1 km, otherwise kilometres with one decimal. */
+export function distanceText(metres) {
+    return metres<1000 ? '約 '+Math.round(metres/10)*10+' 公尺' : '約 '+(metres/1000).toFixed(1)+' 公里';
 }
 export function collection(visits) {
     return new Set(visits.filter(v=>v.origin==='device' && v.kind==='visit').map(v=>v.station));

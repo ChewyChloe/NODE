@@ -129,7 +129,7 @@ img[src*="/taoyuan/prints/"]{object-fit:contain!important;object-position:center
 #app .station-line-row.is-bus::after{left:26px;top:-26px;bottom:50%;width:25px;background:none;border-left:2px dashed var(--line);border-bottom:2px dashed var(--line);border-bottom-left-radius:12px;box-sizing:border-box;margin-bottom:-1px}
 #app .station-line-row.is-bus .station-line-bus{width:55px;height:auto;max-width:none}
 #app .station-line-row.is-bus strong{font-size:16.5px;font-weight:800;letter-spacing:.02em}
-#app .station-bus-toggle{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--line)}
+#app .station-bus-toggle{margin-left:auto;flex:none;white-space:nowrap;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--line)}
 #app .station-bus-toggle::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #app .station-line-row[aria-expanded=true] .station-bus-toggle::after{transform:rotate(-135deg);margin-top:3px}
 #app .station-bus-stops{position:relative;margin:0 0 4px;padding-left:44px;color:var(--line)}
@@ -167,6 +167,9 @@ img[src*="/taoyuan/prints/"]{object-fit:contain!important;object-position:center
 #app .station-map-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 #app .station-kinds{display:flex;border:1.5px solid var(--s-ink);border-radius:10px;overflow:hidden;margin:10px 0 4px}
 #app .station-kinds button{all:unset;cursor:pointer;flex:1;text-align:center;min-height:40px;line-height:40px;font-size:14px;font-weight:700;color:var(--s-ink)}
+#app .station-scope{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 2px}
+#app .station-scope strong{font-size:18px;color:var(--s-ink)}
+#app .station-scope .node-text{min-height:44px}
 #app .station-kinds button+button{border-left:1.5px solid var(--s-ink)}
 #app .station-kinds button[aria-pressed=true]{background:var(--s-ink);color:#fff}
 #app .station-places{list-style:none;margin:0;padding:0}
@@ -182,3 +185,10 @@ img[src*="/taoyuan/prints/"]{object-fit:contain!important;object-position:center
 #app .station-places svg.is-filled path{fill:currentColor}
 #app .station-places-empty{padding:16px 0;color:var(--s-mute)}
 #app .station-bus-plain{cursor:default;padding-right:37px}
+
+/* 饅頭黑體子集（NODE Display）筆畫很粗，筆畫多的字（壢、鶯）在 30px 以下會糊掉，
+   所以只用在固定文案的大標和數字，站名、地名等會變動的文字維持圓體 */
+:root{--font-display:"NODE Display",Round,system-ui,sans-serif}
+.home-hero h2,
+.home-next>strong,
+.home-month-count strong>span{font-family:var(--font-display);font-weight:400;letter-spacing:.01em}

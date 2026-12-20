@@ -29,9 +29,9 @@ export function today(parent,ctx,recommendHome){
         if(upcoming){ui.calendarPlan=calendarPlanFor(upcoming,data.profile);go('plan');return;}
         go(!data.profile.welcomeSeen&&!data.events.length&&!data.profile.origin?'core-welcome':'plan');
     });
-    const quickRoutes={places:'core-local-places',camera:'core-camera',group:'core-group',favorites:'local-favorites'};
+    const quickRoutes={places:'core-local-places',favorites:'local-favorites'};
     for(const button of parent.querySelectorAll('.home-quick [data-home]'))button.addEventListener('click',()=>go(quickRoutes[button.dataset.home]));
-    parent.querySelector('[data-home=neili]').addEventListener('click',()=>{ui.placeStation='neili';go('map');});
+    parent.querySelector('[data-home=neili]').addEventListener('click',()=>{ui.storyId='neili-village';go('local-culture');});
     if(upcoming){
         const {next,freeMinutes}=upcoming;
         tile.querySelector('[data-design-object=next-calendar-event]').textContent=next.time+'　'+next.title;
@@ -40,8 +40,9 @@ export function today(parent,ctx,recommendHome){
         sub.textContent='';
         const meta=node('span',null,sub,'p3-schedule-meta');
         node('span',[next.occurrence===day?'今天':next.occurrence.slice(5).replace('-','/'),next.location].filter(Boolean).join('・'),meta);
-        const gap=node('span',freeMinutes===null?'空檔待確認':'計算空檔中…',meta);
-        if(freeMinutes!==null){
+        const later=next.occurrence!==day;
+        const gap=node('span',later?'當天會幫你算空檔':freeMinutes===null?'空檔待確認':'計算空檔中…',meta);
+        if(freeMinutes!==null&&!later){
             if(!recommendHome||ui.demoWorkspace||!navigator.onLine)gap.textContent='空檔待確認';
             else recommendHome(upcoming).then(current=>{
                 const result=current?.result;
@@ -63,5 +64,5 @@ export function today(parent,ctx,recommendHome){
         chip.addEventListener('click',()=>{ui.placeStation=id;go('map');});
     }
     const left=Object.keys(NAMES).length-done.length;
-    parent.querySelector('.home-month-empty').textContent=!done.length?'記得到站打卡～':left?'再 '+left+' 站就集滿':'這個月三站都到過了';
+    parent.querySelector('.home-month-empty').textContent=!done.length?'記得到站打卡～':left?'再 '+left+' 站就集滿':'三站都去過了';
 }
