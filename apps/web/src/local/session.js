@@ -408,8 +408,8 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             }
             const more=node('div',null,section,'passport-links');
             node('h3','更多紀錄',more);
-            for(const [key,sub] of [['local-story','用自己的紀錄做限時動態'],['local-history','依時間回看每次打卡與手動紀錄'],['local-checkin','在站點附近以裝置定位取得印章'],['core-stats','依月份與年度回顧自己的探索紀錄'],['local-memory','寫下地方心得，目前只有自己看得到']])
-                linkRow(more,sections[key][0],sub,()=>go(key));
+            for(const key of ['local-story','local-history','local-checkin','core-stats','local-memory'])
+                linkRow(more,sections[key][0],'',()=>go(key));
         } else {
             exploreMagazine(section,ctx);
 

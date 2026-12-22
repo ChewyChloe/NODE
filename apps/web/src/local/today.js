@@ -20,7 +20,7 @@ export function stationCheckins(visits){
 export function today(parent,ctx,recommendHome){
     const {data,ui,go}=ctx;
     const day=localDay();
-    parent.querySelector('.greeting p').textContent=day+'（'+weekday.format(new Date())+'）';
+    parent.querySelector('.greeting p').textContent=Number(day.slice(5,7))+'月'+Number(day.slice(8))+'日 '+weekday.format(new Date());
     if(!ctx.ui?.demoWorkspace)fillConditions(parent,'taoyuan');
     const upcoming=calendarWindow(data);
     const tile=parent.querySelector('.home-next');

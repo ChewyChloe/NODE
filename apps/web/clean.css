@@ -103,3 +103,41 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 /* Supporting text on a coloured block stays dark enough to read. */
 #app :is(.home-month,.explore-quest,.poster,.node-card.lime,.node-card.purple,.pill,.quest-summary,.settings-identity,.passport-band.stamps,.passport-band.badges,.stats-tile,.trip-hero)
     :is(small,p,span,.node-note,.home-month-empty) { color:#2b2950 !important; }
+
+/* 今天: next trip first, then two status tiles, month progress, one feature */
+#app[data-page=home] .greeting.home-hero { min-height:148px !important; padding:4px 0 0 !important; margin:0 !important; display:flex; flex-direction:column; justify-content:center; }
+#app[data-page=home] .greeting.home-hero p { margin:0 0 8px !important; font-size:14px !important; color:#6a657a !important; }
+#app[data-page=home] .greeting.home-hero h2 { font-size:32px !important; line-height:1.2 !important; max-width:56% !important; }
+#app[data-page=home] .home-hero-bg { right:0 !important; width:42% !important; height:100% !important; border-radius:999px 999px 28px 28px !important; background:var(--c-blue) !important; }
+#app[data-page=home] :is(.home-skyline,.home-cloud) { display:none !important; }
+#app[data-page=home] .greeting.home-hero .art { right:0 !important; width:42% !important; }
+#app[data-page=home] .home-next { min-height:0 !important; padding:22px !important; gap:4px !important; }
+#app[data-page=home] .home-next-head b { font-weight:400 !important; font-size:13px; color:#6a657a; }
+#app[data-page=home] .home-next-icon { display:none !important; }
+#app[data-page=home] .home-next > strong { font-size:28px !important; line-height:1.25 !important; }
+#app[data-page=home] .home-next-cta { justify-self:stretch !important; justify-content:center; width:100%; min-height:52px !important; margin-top:16px !important; background:var(--ink) !important; color:#fff !important; font-size:16px !important; }
+#app[data-page=home] .conditions { display:grid !important; grid-template-columns:1fr 1fr; gap:12px; margin:0 !important; }
+#app[data-page=home] .conditions .pill { min-height:84px !important; padding:16px 18px !important; border-radius:var(--r-card) !important; background:var(--block) !important; justify-content:flex-start; gap:12px; }
+#app[data-page=home] .conditions .pill b { font-size:17px !important; }
+#app[data-page=home] .home-month { min-height:0 !important; padding:20px 22px !important; display:grid !important; grid-template-columns:1fr auto !important; align-items:center; column-gap:12px; }
+#app[data-page=home] .home-month-stations { margin:0 !important; }
+#app[data-page=home] .home-month-empty { grid-column:1/-1; margin:10px 0 0 !important; }
+#app[data-page=home] .home-month-art { display:none; }
+#app[data-page=home] .home-month-count > strong { font-size:40px !important; }
+#app[data-page=home] .home-quick-grid button { min-height:60px; }
+
+/* Section links are quiet; one dark button per screen is enough */
+#app .explore-more { background:none !important; color:var(--ink) !important; padding:0 !important; min-width:0; }
+/* A run of rows reads as one list */
+#app .passport-links { background:var(--block); border-radius:var(--r-card); padding:6px 18px; margin-top:var(--stack); }
+#app .passport-links > h3 { display:none; }
+#app .passport-links .node-row { margin:0 !important; padding:16px 0 !important; min-height:56px; border-radius:0 !important; background:none !important; border-top:1px solid #f0eef0 !important; }
+#app .passport-links .node-row:first-of-type { border-top:0 !important; }
+#app[data-page=home] .conditions .pill > svg { flex:none; width:40px !important; height:40px !important; padding:8px; border-radius:50%; background:var(--c-blue); }
+#app[data-page=home] .conditions .pill.lime > svg { background:var(--c-lime); }
+#app[data-page=home] .conditions .pill :is(small,b) { white-space:nowrap; }
+@media (max-width:360px) {
+    #app[data-page=home] .conditions .pill { padding:14px 12px !important; gap:8px; }
+    #app[data-page=home] .conditions .pill > svg { width:32px !important; height:32px !important; padding:6px; }
+    #app[data-page=home] .conditions .pill b { font-size:15px !important; }
+}
