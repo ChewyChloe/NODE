@@ -17,6 +17,12 @@ test('TRA takes the dearest adult one-way fare across train types', () => {
     assert.equal(traFare({}, '1000', '1070'), null);
 });
 
+test('TRA prices the shorter way round the island, not the 2018 dollar loop', () => {
+    const row = (TrainType, Direction, price) => ({OriginStationID: '1000', DestinationStationID: '1100', TrainType, Direction, Fares: fares([[1, 1, price]])});
+    const payload = {ODFares: [row(11, '順行', 2018), row(6, '順行', 1301), row(11, '逆行', 132), row(6, '逆行', 85)]};
+    assert.equal(traFare(payload, '1000', '1100').price, 132);
+});
+
 test('THSR uses the standard reserved adult fare and refuses ambiguity', () => {
     const row = (Fares) => ({OriginStationID: '0990', DestinationStationID: '1040', Fares});
     assert.equal(thsrFare([row(fares([[1, 1, 160, 1], [1, 1, 305, 2], [1, 1, 155, 3]]))], '0990', '1040').price, 160);

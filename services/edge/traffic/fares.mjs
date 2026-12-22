@@ -24,9 +24,15 @@ export function adultPrices(fares, cabin) {
 export function traFare(payload, from, to) {
     const rows = payload?.ODFares;
     if (!Array.isArray(rows)) return null;
-    const prices = rows.filter(row => row?.OriginStation?.StationID === from && row?.DestinationStation?.StationID === to)
-        .flatMap(row => adultPrices(row.Fares));
-    return prices.length ? {price: Math.max(...prices), basis: 'TRA 成人單程，依最高車種'} : null;
+    // The table prices both ways round the island (順行 and 逆行); passengers pay the shorter one for their train type.
+    const byType = new Map();
+    for (const row of rows) {
+        if ((row?.OriginStationID ?? row?.OriginStation?.StationID) !== from ||
+            (row?.DestinationStationID ?? row?.DestinationStation?.StationID) !== to) continue;
+        const prices = adultPrices(row.Fares);
+        if (prices.length) byType.set(row.TrainType, Math.min(byType.get(row.TrainType) ?? Infinity, Math.max(...prices)));
+    }
+    return byType.size ? {price: Math.max(...byType.values()), basis: 'TRA 成人單程，依最高車種'} : null;
 }
 
 /** THSR: adult one-way standard reserved seat. */

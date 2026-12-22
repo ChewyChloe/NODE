@@ -369,6 +369,9 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             status(note,result.estimatedTransfer
                 ? '官方鐵路與公車班表・站間車程推估，另留 '+minutes(result.transportMarginSeconds)+' 分鐘接駁緩衝。'
                 : (result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・即時到站待確認。');
+            if(result.estimatedBoarding)status(host,'132、133 是環線，經過中央大學的時間是推估，請提早到站牌等車。');
+            if(result.lastService)status(host,'這條路線當天最後一班：'+time(result.lastService.depart)+' '+
+                (result.lastService.mode==='bus'?result.lastService.providerId+' 公車':result.lastService.providerId+' 次列車')+'。出發前請再核對。');
         }
         if(!fixture&&result.source!=='scheduled'&&evidence?.railSection)
             status(host,(id==='thsr-ncu'?'高鐵':'臺鐵')+'區段有 '+evidence.railSection.trains+' 班已核對時刻，完整接駁證據不足，全程抵達時間待確認。');

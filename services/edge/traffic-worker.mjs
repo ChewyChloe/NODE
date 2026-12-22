@@ -2,7 +2,7 @@
 import {KEYLESS_PATHS, TRAFFIC_PATHS, trafficResponse} from './traffic/handler.mjs';
 import {jsonTransport, Memo, publicSources, tdxFromEnv} from './traffic/providers.mjs';
 import timetables from '../planning/data/timetables.json' with {type: 'json'};
-import {withSnapshot} from './traffic/snapshot.mjs';
+import {withSnapshot, withWalkSnapshot} from './traffic/snapshot.mjs';
 import {AI_PATHS, aiResponse} from './ai/handler.mjs';
 import {PRICE_PATH, priceResponse} from './places/price.mjs';
 import {FACTS_PATH, factsResponse} from './places/facts.mjs';
@@ -21,8 +21,9 @@ function services(env) {
         env.NODE_TDX_MINUTE_BUDGET, env.NODE_DISABLE_PUBLIC_WEATHER].join('\u0000');
     if (shared?.signature !== signature) {
         const transport = jsonTransport();
-        shared = {signature, tdx: withSnapshot(tdxFromEnv(env, transport), timetables),
-            ...publicSources({transport, memo: new Memo(), weatherDisabled: env.NODE_DISABLE_PUBLIC_WEATHER === '1'})};
+        const sources = publicSources({transport, memo: new Memo(), weatherDisabled: env.NODE_DISABLE_PUBLIC_WEATHER === '1'});
+        shared = {signature, tdx: withSnapshot(tdxFromEnv(env, transport), timetables), ...sources,
+            walk: withWalkSnapshot(sources.walk, timetables)};
     }
     return shared;
 }

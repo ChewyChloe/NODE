@@ -27,7 +27,11 @@ def adult_prices(fares, cabin=None):
 
 
 def _station(row, key):
-    value = row.get(key) if isinstance(row, dict) else None
+    if not isinstance(row, dict):
+        return None
+    if key + 'ID' in row:
+        return row[key + 'ID']
+    value = row.get(key)
     return value.get('StationID') if isinstance(value, dict) else None
 
 
@@ -35,9 +39,15 @@ def tra_fare(payload, start, end):
     rows = payload.get('ODFares') if isinstance(payload, dict) else None
     if not isinstance(rows, list):
         return None
-    prices = [price for row in rows if _station(row, 'OriginStation') == start and _station(row, 'DestinationStation') == end
-              for price in adult_prices(row.get('Fares'))]
-    return {'price': max(prices), 'basis': 'TRA 成人單程，依最高車種'} if prices else None
+    # The table prices both ways round the island; passengers pay the shorter one for their train type.
+    by_type = {}
+    for row in rows:
+        if _station(row, 'OriginStation') != start or _station(row, 'DestinationStation') != end:
+            continue
+        prices = adult_prices(row.get('Fares'))
+        if prices:
+            by_type[row.get('TrainType')] = min(by_type.get(row.get('TrainType'), max(prices)), max(prices))
+    return {'price': max(by_type.values()), 'basis': 'TRA 成人單程，依最高車種'} if by_type else None
 
 
 def thsr_fare(payload, start, end):

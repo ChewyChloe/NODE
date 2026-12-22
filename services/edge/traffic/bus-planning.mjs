@@ -4,7 +4,7 @@ import {BUS, busFilter, busVehicleWindow} from './traffic.mjs';
 import {SchemaError, WEEKDAY_NAMES, clockSeconds, dayStart, isInt, req, taipeiParts} from './time.mjs';
 import holidays from '../../planning/data/holidays.json' with {type: 'json'};
 
-const HOLIDAYS = new Set(holidays.weekdaysOff);
+export const HOLIDAYS = new Set(holidays.weekdaysOff);
 // Official timetables: cached 50 min and valid 60 min, so a cached answer always has at least 10 min left.
 // Live changes never come from here; they come from the live board and ETA feeds.
 const DAILY_TTL = 3000;
@@ -12,7 +12,7 @@ const SCHEDULE_VALID_MS = 3600000;
 
 export const TRANSPORT_MARGIN_SECONDS = 300;
 export const TRAVEL_MAX_AGE = 86400000;
-export const WALK_MAX_AGE = 7 * 86400000;
+export const WALK_MAX_AGE = 15 * 86400000; // fixed foot legs; outlives the 14-day timetable snapshot
 
 const identity = row => JSON.stringify([req(row, 'RouteUID'), req(row, 'SubRouteUID'), req(row, 'Direction')]);
 const fresh = (now, stamp, limit) => now - stamp >= 0 && now - stamp < limit;

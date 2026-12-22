@@ -1,0 +1,19 @@
+{
+  "source": "TDX Bus v2 Stop／Schedule／S2STravelTime",
+  "checkedOn": "2026-12-22",
+  "note": "132、133 是環線（Direction 0），從中央大學警衛室上車後會繞行校園再回中壢；172、173 的 Direction 0 由警衛室發車。",
+  "taipei-ncu": {
+    "station": "zhongli",
+    "routes": [
+      {"routeId": "TAO133", "subRouteId": "TAO133", "direction": 0, "name": "133", "first": {"id": "TAO5642", "stopId": "5642"}, "board": {"stopId": "270", "name": "中央大學警衛室"}, "alight": {"id": "TAO1215", "stopId": "1215", "name": "中壢客運中壢總站", "lat": 24.953365, "lon": 121.224161}},
+      {"routeId": "TAO3220", "subRouteId": "TAO3220", "direction": 0, "name": "132", "first": {"id": "TAO2548", "stopId": "2548"}, "board": {"stopId": "270", "name": "中央大學警衛室"}, "alight": {"id": "TAO2549", "stopId": "2549", "name": "中壢公車站", "lat": 24.954324, "lon": 121.2239371}}
+    ]
+  },
+  "thsr-ncu": {
+    "station": "thsr-taoyuan",
+    "routes": [
+      {"routeId": "TAO1730", "subRouteId": "TAO1730", "direction": 0, "name": "173", "first": {"id": "TAO8362", "stopId": "8362"}, "board": {"stopId": "8362", "name": "中央大學警衛室"}, "alight": {"id": "TAO9677", "stopId": "9677", "name": "高鐵桃園站", "lat": 25.012749, "lon": 121.213987}},
+      {"routeId": "TAO3221", "subRouteId": "TAO3221", "direction": 0, "name": "172", "first": {"id": "TAO5773", "stopId": "5773"}, "board": {"stopId": "5773", "name": "中央大學警衛室"}, "alight": {"id": "TAO9677", "stopId": "9677", "name": "高鐵桃園站", "lat": 25.012749, "lon": 121.213987}}
+    ]
+  }
+}

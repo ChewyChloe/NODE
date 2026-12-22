@@ -13,7 +13,7 @@ SCHEDULE_VALID_MS=3600000
 
 TRANSPORT_MARGIN_SECONDS = 300
 TRAVEL_MAX_AGE = 86400000
-WALK_MAX_AGE = 7*86400000
+WALK_MAX_AGE = 15*86400000  # fixed foot legs; outlives the 14-day timetable snapshot
 
 
 def instant(value):

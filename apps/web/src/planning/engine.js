@@ -95,7 +95,7 @@ export function planTrip(request, evidence) {
     const source = evidence?.source ?? 'unavailable';
     const transportMarginSeconds = source==='scheduled' && finite(evidence.transportMarginSeconds)
         ? Math.max(0,evidence.transportMarginSeconds) : 0;
-    const result = {source,mode:'BROWSE_ONLY',transportMarginSeconds,estimatedTransfer:Boolean(evidence?.estimatedTransfer),provider:evidence?.provider,asOf:evidence?.asOf ?? null, validUntil:evidence?.validUntil ?? null, baseline:null,recommendations:[]};
+    const result = {source,mode:'BROWSE_ONLY',transportMarginSeconds,estimatedTransfer:Boolean(evidence?.estimatedTransfer),estimatedBoarding:Boolean(evidence?.estimatedBoarding),provider:evidence?.provider,asOf:evidence?.asOf ?? null, validUntil:evidence?.validUntil ?? null, baseline:null,recommendations:[]};
     if (!validate(request,evidence)) return {...result,status:'unknown',reason:'交通或時刻資料缺漏／過期'};
     const cutoff = arriveBy - (bufferSeconds + transportMarginSeconds) * second;
     const start = Math.max(departAt,now);
@@ -114,6 +114,9 @@ export function planTrip(request, evidence) {
     if(directLegs.some(leg=>leg.mode==='bike'))result.validUntil=Math.min(result.validUntil,...directLegs.filter(leg=>leg.mode==='bike').map(leg=>leg.validUntil));
     result.baseline = {depart:start,arrival:direct.time,durationSeconds:(direct.time-start)/second,legs:directLegs,metrics};
     // Latest time to leave the origin and still arrive before the cutoff (buffer included), from the same verified edges.
+    // Last departure of the service day that still reaches the destination, whatever the deadline.
+    const lastService=search(edges.filter(edge=>edge.mode!=='bike'),destination,Infinity,true).get(origin)?.legs.find(leg=>transitModes.has(leg.mode));
+    result.lastService=lastService?{depart:lastService.depart,mode:lastService.mode,providerId:lastService.providerId??null}:null;
     const latest=returnSearch.get(origin)?.time;
     result.latestDepart=Number.isFinite(latest)&&latest>=start?latest:start;
     if(directLegs.some(leg=>leg.mode==='bike')){

@@ -31,18 +31,37 @@ function instant(value,params=''){
     return at;
 }
 function recurrence(raw,value,start){
-    if(!raw)return {repeat:'none',until:''};
+    if(!raw)return [{offset:0,repeat:'none',until:''}];
     const rules=Object.fromEntries(raw.split(';').map(s=>s.split('=')));
-    if(!['DAILY','WEEKLY'].includes(rules.FREQ)||Object.keys(rules).some(key=>!['FREQ','UNTIL','COUNT','INTERVAL'].includes(key))||
+    if(!['DAILY','WEEKLY'].includes(rules.FREQ)||Object.keys(rules).some(key=>!['FREQ','UNTIL','COUNT','INTERVAL','WKST','BYDAY'].includes(key))||(rules.BYDAY&&rules.FREQ!=='WEEKLY')||
         (rules.INTERVAL&&rules.INTERVAL!=='1')||(rules.COUNT&&rules.UNTIL))throw new Error('這組重複或例外規則須手動確認');
     if(zoneOf(value.params)&&!['Asia/Taipei','UTC','Etc/UTC'].includes(zoneOf(value.params)))throw new Error('跨時區重複與夏令時間須手動核對');
     const repeat=rules.FREQ==='DAILY'?'daily':'weekly';
     const count=rules.COUNT?Number(rules.COUNT):null;
     if(count!==null&&(!Number.isInteger(count)||count<1||count>1000))throw new Error('重複次數無效');
-    const until=rules.UNTIL?localDay(instant(rules.UNTIL,rules.UNTIL.endsWith('Z')?'':value.params)):
-        count===null?'':localDay(start+(count-1)*(repeat==='weekly'?7:1)*1440*minute);
-    if(until&&until<localDay(start))throw new Error('重複截止早於第一筆行程');
-    return {repeat,until};
+    const last=rules.UNTIL?localDay(instant(rules.UNTIL,rules.UNTIL.endsWith('Z')?'':value.params)):'';
+    if(last&&last<localDay(start))throw new Error('重複截止早於第一筆行程');
+    if(repeat==='daily')return [{offset:0,repeat,until:count===null?last:localDay(start+(count-1)*dayMs)}];
+    // 每週一、三、五這類規則拆成每個星期各一筆，與 app 內的每週重複一致。
+    const first=weekdayOf(localDay(start));
+    const names=['SU','MO','TU','WE','TH','FR','SA'];
+    const days=rules.BYDAY?rules.BYDAY.split(',').map(name=>names.indexOf(name)):[first];
+    if(days.includes(-1)||new Set(days).size!==days.length||!days.includes(first))throw new Error('這組重複規則須手動確認');
+    if(rules.BYDAY&&value.value.endsWith('Z')&&new Date(start).getUTCDay()!==first)throw new Error('跨日的時區重複須手動確認');
+    const offsets=days.map(day=>(day-first+7)%7).sort((a,b)=>a-b);
+    return offsets.flatMap((offset,index)=>{
+        if(count===null)return last&&shift(localDay(start),offset)>last?[]:[{offset,repeat,until:last}];
+        const times=Math.floor((count-index-1)/offsets.length)+1;
+        return count>index?[{offset,repeat,until:shift(localDay(start),offset+(times-1)*7)}]:[];
+    });
+}
+const weekdayOf=day=>new Date(day+'T12:00:00Z').getUTCDay();
+function durationMs(value){
+    const parts=/^P(?:(\d{1,3})W|(?:(\d{1,3})D)?(?:T(?:(\d{1,3})H)?(?:(\d{1,4})M)?(?:(\d{1,5})S)?)?)$/.exec(value);
+    const [,w=0,d=0,h=0,m=0,sec=0]=parts??[];
+    const total=((((+w*7+ +d)*24+ +h)*60+ +m)*60+ +sec)*1000;
+    if(!parts||!total)throw new Error('行程長度格式無法判讀，請手動核對');
+    return total;
 }
 export function parseICS(text){
     if(typeof text!=='string'||text.length>1_000_000||!/^BEGIN:VCALENDAR\s*$/m.test(text))throw new Error('請選擇 1 MB 內的有效 ICS');
@@ -76,22 +95,27 @@ export function parseICS(text){
             const allDay=!p.DTSTART.value.includes('T');
             const start=instant(p.DTSTART.value,p.DTSTART.params);
             let end=p.DTEND?instant(p.DTEND.value,p.DTEND.params||p.DTSTART.params):null;
+            if(!end&&p.DURATION)end=start+durationMs(p.DURATION.value);
             if(allDay&&!end)end=start+dayMs;
-            if(p.DURATION&&!p.DTEND)throw new Error('此筆以 DURATION 定義結束時間，請手動核對');
             if(end!==null&&end<=start)throw new Error('結束時間須晚於開始');
             const title=decode(p.SUMMARY?.value??'').trim();
             if(!title)throw new Error('缺少行程名稱');
             const baseKey=p.UID?.value??'';
-            const repeat=recurrence(p.RRULE?.value,p.DTSTART,start);
+            const repeats=recurrence(p.RRULE?.value,p.DTSTART,start);
             const skipped=[...(p.EXDATE??[]),...(p['RECURRENCE-ID']?[]:exceptions.get(baseKey)??[])].flatMap(row=>
                 row.value.split(',').map(value=>localDay(instant(value,row.params||p.DTSTART.params))));
             const identity=p['RECURRENCE-ID']?baseKey+'@'+p['RECURRENCE-ID'].value:baseKey;
             const date=localDay(start);
             const endDate=end===null?null:localDay(end);
-            events.push({title:title.slice(0,200),date,time:clock.format(start),endTime:end===null?'':clock.format(end),
-                location:decode(p.LOCATION?.value??'').trim().slice(0,200),importKey:identity.slice(0,300),...repeat,
-                ...(allDay?{allDay:true}:{}),...(endDate&&endDate!==date?{endDate}:{}),
-                ...(skipped.length?{excludeDates:[...new Set(skipped)]} : {})});
+            for(const {offset,...repeat} of repeats){
+                const on=shift(date,offset);
+                const skips=[...new Set(skipped)].filter(day=>repeat.repeat!=='weekly'||weekdayOf(day)===weekdayOf(on));
+                events.push({title:title.slice(0,200),date:on,time:clock.format(start),endTime:end===null?'':clock.format(end),
+                    location:decode(p.LOCATION?.value??'').trim().slice(0,200),
+                    importKey:identity.slice(0,290)+(identity&&offset?'#'+weekdayOf(on):''),...repeat,
+                    ...(allDay?{allDay:true}:{}),...(endDate&&endDate!==date?{endDate:shift(endDate,offset)}:{}),
+                    ...(skips.length?{excludeDates:skips}:{})});
+            }
         }catch(e){warnings.push('第 '+(index+1)+' 筆：'+e.message);}
     });
     return {events,warnings};

@@ -7,6 +7,10 @@ const THSR = /^\/api\/basic\/v2\/Rail\/THSR\/DailyTimetable\/TrainDate\/(\d{4}-\
 const SCHEDULE = /^\/api\/basic\/v2\/Bus\/Schedule\/City\/Taoyuan\?/;
 const TRAVEL = /^\/api\/basic\/v2\/Bus\/S2STravelTime\/City\/Taoyuan\/(\w+)$/;
 
+const TRA_FARE = /^\/api\/basic\/v3\/Rail\/TRA\/ODFare\/(\w+)\/to\/(\w+)\?/;
+const THSR_FARE = /^\/api\/basic\/v2\/Rail\/THSR\/ODFare\/(\w+)\/to\/(\w+)\?/;
+const BUS_FARE = /^\/api\/basic\/v2\/Bus\/RouteFare\/City\/Taoyuan\?/;
+
 const stopTimes = stops => stops.map(([StopSequence, StationID, ArrivalTime, DepartureTime]) =>
     ({StopSequence, StationID, ArrivalTime, DepartureTime, SuspendedFlag: 0}));
 const trainsOn = (book, day) => book?.days?.[day]?.map(index => book.trains[index]);
@@ -34,7 +38,32 @@ export function snapshotPayload(snapshot, path) {
         const rows = snapshot.bus.travel.filter(row => row.RouteUID === 'TAO' + match[1]);
         return rows.length ? rows : null;
     }
+    match = TRA_FARE.exec(path);
+    if (match) {
+        const price = snapshot.fares?.tra[match[1] + '>' + match[2]];
+        return price ? {ODFares: [{OriginStationID: match[1], DestinationStationID: match[2],
+            Fares: [{FareClass: 1, TicketType: 1, Price: price}]}]} : null;
+    }
+    match = THSR_FARE.exec(path);
+    if (match) return snapshot.fares?.thsr[match[1] + '>' + match[2]] ?? null;
+    if (BUS_FARE.test(path)) {
+        const id = /RouteID eq '(\w+)'/.exec(decodeURIComponent(path.replace(/\+/g, ' ')))?.[1];
+        const rows = snapshot.fares?.bus.filter(row => row.RouteID === id);
+        return rows?.length ? rows : null;
+    }
     return null;
+}
+
+/** Fixed foot legs from the snapshot; anything else asks the live router (about one request a second). */
+export function withWalkSnapshot(walk, snapshot, now = () => Date.now()) {
+    const key = (a, b) => [a.lat, a.lon, b.lat, b.lon].join();
+    const known = new Map((snapshot?.walks ?? []).map(row => [row.at.join(), row]));
+    return async (a, b) => {
+        const row = known.get(key(a, b));
+        if (!row || !(now() - snapshot.fetchedAt >= 0 && now() - snapshot.fetchedAt < SNAPSHOT_MAX_AGE)) return walk(a, b);
+        return {status: 'ok', mode: 'walk', from: a.id, to: b.id, seconds: row.seconds, meters: row.meters, geometry: row.geometry,
+            source: 'FOSSGIS / OpenStreetMap', retrievedAt: snapshot.fetchedAt};
+    };
 }
 
 /** Wraps a TDX client. get() resolves [payload, retrievedAt, validUntil?]; the third item marks a snapshot answer. */

@@ -4,7 +4,9 @@ import busTransfer from '../../planning/data/taoyuan-transfer.json' with {type: 
 import thsrTransfer from '../../planning/data/thsr-transfer.json' with {type: 'json'};
 import bikeRoutes from '../../planning/data/bike-transfers.json' with {type: 'json'};
 import busProfiles from '../../planning/data/bus-travel-profiles.json' with {type: 'json'};
+import returnTransfer from '../../planning/data/return-transfer.json' with {type: 'json'};
 import {bikeConnection} from './bike.mjs';
+import {returnConnection} from './return-bus.mjs';
 import {WALK_MAX_AGE, addObservedBusConnections, scheduledConnection} from './bus-planning.mjs';
 import {applyRailLive} from './guardian.mjs';
 import {railStatus} from './station-status.mjs';
@@ -18,7 +20,7 @@ export const TRAFFIC_PATHS = new Set(['/api/corridors', '/api/corridor-evidence'
 export const KEYLESS_PATHS = new Set(['/api/station-status']);
 // 首頁可查的車站（桃園第一階段）。
 const STATUS_STATIONS = ['taoyuan', 'neili', 'zhongli'];
-export const DATA = {corridors, busTransfer, thsrTransfer, bikeRoutes, busProfiles};
+export const DATA = {corridors, busTransfer, thsrTransfer, bikeRoutes, busProfiles, returnTransfer};
 
 async function currentTransferWalks(walk, transfer, station, now) {
     const places = new Map((transfer.stopPositions ?? []).map(node => [node.id, node]));
@@ -108,14 +110,16 @@ export async function trafficResponse(url, deps, data = DATA) {
     if (!Object.hasOwn(nodes, origin) || !Object.hasOwn(nodes, destination) || origin === destination) {
         return [400, {error: 'invalid corridor stations'}];
     }
+    const returning = origin === 'ncu' ? data.returnTransfer?.[corridorId] : null;
     let timetable;
     let scheduled;
     if (!(today <= day && day <= addDays(today, 28))) [timetable, scheduled] = [{status: 'outside-date-window'}, null];
     else if (overview) [timetable, scheduled] = [{status: 'not-requested'}, null];
     else {
         // Show the rail section even when the final connection is not evidenced.
+        const first = returning?.station ?? origin;
         const last = nodes[destination].kind === 'rail' ? destination : (corridor.railTransfer ?? 'zhongli');
-        [timetable, scheduled] = origin !== last ? await railEvidence(tdx, corridor, day, origin, last) : [{status: 'missing-transfer'}, null];
+        [timetable, scheduled] = first !== last ? await railEvidence(tdx, corridor, day, first, last) : [{status: 'missing-transfer'}, null];
     }
     let usable = scheduled && scheduled.coverage.destination === destination ? scheduled : null;
     let transfer = corridorId === 'thsr-ncu' ? data.thsrTransfer : data.busTransfer;
@@ -128,6 +132,16 @@ export async function trafficResponse(url, deps, data = DATA) {
     if (scheduled && !usable && destination === 'ncu') {
         transfer = await currentTransferWalks(walk, transfer, nodes[scheduled.coverage.destination], now());
         [usable, busSchedule] = await scheduledConnection(tdx, transfer, data.busProfiles, scheduled, day, now());
+    }
+    if (returning && nodes[destination].kind === 'rail' && !overview) {
+        const checked = now();
+        const rail = destination === returning.station ? {source: 'scheduled', coverage: {origin: destination, destination}, serviceDate: day,
+            asOf: checked, validUntil: checked + 3600000, edges: [], places: [], complete: true} : scheduled;
+        usable = null;
+        if (rail && timetable.status !== 'outside-date-window') {
+            [usable, busSchedule] = await returnConnection(tdx, walk, returning, nodes[returning.station], rail, day);
+            transfer = {...transfer, routes: returning.routes};
+        }
     }
     const walks = [];
     for (const [a, b] of corridor.walkPairs) walks.push(await walk(nodes[a], nodes[b]));
