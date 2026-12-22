@@ -1,6 +1,5 @@
 import {stations,localDay} from './domain.js';
 import {node,action,field,download,sheetRow} from './ui.js';
-import {linkRow} from '../core/place-ui.js';
 import {svg as uiIcon} from '../share/story-editor.js';
 import {buildCard,applyEdits,drawLayers,loadImages,layerBox,TEMPLATES,KIND_TITLES} from '../share/card-layers.js';
 
@@ -127,7 +126,6 @@ export function share(parent,ctx){
         }catch{status.textContent='儲存未完成';}
     },'share-studio-save');
     save.innerHTML=uiIcon('save')+'<span>儲存</span>';save.setAttribute('aria-label','儲存 PNG');
-    linkRow(parent,'製作 IG 限動：我的探索路徑','',()=>ctx.go('local-story'),'share-story-link');
 
     function current(){return applyEdits(card.layers,state.edits,state.added);}
     function edit(id,patch){state.edits[id]={...(state.edits[id]??{}),...patch};const added=state.added.find(l=>l.id===id);if(added)Object.assign(added,patch);}

@@ -72,7 +72,7 @@ export const PLANNABLE=new Set(['ceramics','tour-attraction_376430000a_001423','
 let stationTraffic;
 const people=count=>count>=10000?(count/10000).toFixed(1).replace('.0','')+' 萬人次':(Math.round(count/100)*100).toLocaleString('zh-TW')+' 人次';
 function taoyuanDirectory(parent,controls,style='node-text'){
-    const sheet=corridorSheet(parent,controls,'taoyuan-directory','全桃園景點、公園與餐廳','map','全桃園景點、公園與餐廳',style);
+    const sheet=corridorSheet(parent,controls,'taoyuan-directory','全桃園景點、公園與餐廳','map','全桃園景點',style);
     let loaded=false;
     sheet.addEventListener('toggle',async()=>{
         if(!sheet.open||loaded)return;
@@ -291,7 +291,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
     details.setAttribute('aria-live','polite');
     const notice=node('div',null,detailSheet??parent,'place-notice');
     const moreLinks=embedded?null:node('div',null,parent,'place-more-links');
-    const summary=labels?decorate(action(labels,'',()=>panel.showModal(),'map-summary'),'filter'):null;
+    const summary=labels?decorate(action(labels,'',()=>panel.showModal(),'map-summary is-filter-summary'),'filter'):null;
     if(embedded)action(panel,'套用篩選',()=>{draw();const point=stops.find(row=>row.id===station.value);if(point)map.focus(point);panel.close();},'node-action');
     const routeSheet=corridorSheet(parent,labels??moreLinks,'map-corridor-route','沿線站序','train','沿線站序',embedded?'map-summary':'place-link');
     taoyuanDirectory(parent,labels??moreLinks,embedded?'node-text':'place-link');

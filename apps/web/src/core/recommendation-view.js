@@ -58,11 +58,13 @@ export function recommendationPage(parent,ctx){
             currentContext.setSubtitle(tierSummary(ui));refresh();
         });
     }
-    action(controls,'從可行方案隨機挑選',()=>{
+    // Shown only once there is something to pick from; a button that can do nothing is not offered.
+    const shuffle=action(controls,'從可行方案隨機挑選',()=>{
         ui.random=Math.random();
         if(ui.last&&!ui.recent.includes(ui.last))ui.recent=[...ui.recent.slice(-2),ui.last];
         refresh();
     });
+    shuffle.hidden=true;
     const output=node('div',null,parent,'core-results');output.setAttribute('aria-live','polite');
     let catalog;
     function refresh(){
@@ -80,6 +82,7 @@ export function recommendationPage(parent,ctx){
         });
         output.replaceChildren();
         ui.last=outcome.ranked[0]?.id??null;
+        shuffle.hidden=outcome.ranked.length<2;
         if(!outcome.ranked.length)card(output,'暫無可行探索',outcome.reason,'cream');
         for(const item of outcome.ranked){
             const tile=card(output,item.title,item.reasons.join('・'),'cream rec-card');

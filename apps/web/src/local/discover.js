@@ -642,8 +642,6 @@ export function journal(parent,ctx) {
         action(tile,'編輯日誌',()=>{ctx.ui.editEntry=entry.id;ctx.redraw();});
         action(tile,'刪除日誌',()=>ctx.remove(d=>{d.entries=d.entries.filter(e=>e.id!==entry.id);d.profile.bookPages=d.profile.bookPages?.filter(id=>id!==entry.id);},'日誌已刪除，也已從繪本移除'),'node-text');
     }
-    const wall=linkRow(parent,'地方留言牆','',()=>{ctx.ui.memoryPlace=null;ctx.go('local-memory');},'journal-memory-link');
-    wall.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('chat')+'</span>');
 }
 
 export function memoryWall(parent,ctx){

@@ -1,5 +1,11 @@
 import {card,node} from './ui.js';
 
+// Licence texts open in a new tab, so the installed app keeps its own screen and its 返回.
+function licence(host,label,href){
+    const link=node('a',label+' ↗',host,'node-text');
+    link.href=href;link.target='_blank';link.rel='noopener';
+    return link;
+}
 export function privacyView(parent){
     const privacy=card(parent,'隱私權政策','臺灣測試版資料說明','cream');
     node('p','行事曆、收藏、打卡、照片和繪本保存在目前的瀏覽器或 App。不登入也能使用全部本機功能。',privacy);
@@ -20,8 +26,8 @@ export function privacyView(parent){
     link.href='#local-backup';
     const credits=card(parent,'素材授權','字型與地圖來源','cream');
     node('p','NODE 圓體衍生自 jf open 粉圓，漢字部分源自 Kosugi Maru。',credits);
-    node('a','粉圓字型授權（OFL 1.1）',credits,'node-text').href='assets/huninn-OFL.txt';
+    licence(credits,'粉圓字型授權（OFL 1.1）','assets/huninn-OFL.txt');
     node('p','大標題字型 NODE Display 為饅頭黑體（Mantou Sans）的子集，衍生自 Dela Gothic One。',credits);
-    node('a','饅頭黑體字型授權（OFL 1.1）',credits,'node-text').href='assets/mantou-sans-OFL.txt';
-    node('a','Apache 2.0 授權',credits,'node-text').href='assets/Apache-2.0.txt';
+    licence(credits,'饅頭黑體字型授權（OFL 1.1）','assets/mantou-sans-OFL.txt');
+    licence(credits,'Apache 2.0 授權','assets/Apache-2.0.txt');
 }

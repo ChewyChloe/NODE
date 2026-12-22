@@ -456,3 +456,10 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 /* 時光機: tighter rows. */
 #app .time-item .time-body { gap:4px; }
 #app .time-item .time-meta { margin-top:2px; }
+/* Map: under the station card, two doors only. The saved count is the 收藏 switch; the filter is the yellow button. */
+#app .map-labels > .corridor-saved, #app .map-labels > .is-filter-summary { display:none !important; }
+#app .map-labels { display:grid !important;grid-template-columns:1fr 1fr;gap:12px; }
+#app .map-labels > * { margin:0 !important;min-width:0;justify-content:center; }
+/* 護照: three things to do, across the full width. */
+#app .passport-tools { display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px; }
+#app .welcome-week .node-field:has(input:checked) { background:#111 !important;color:#fff !important; }

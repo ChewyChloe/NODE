@@ -88,9 +88,6 @@ export function culture(parent,ctx) {
     }).catch(()=>{loading.textContent='桃園地方故事暫時讀不到';});
 }
 function storyLinks(parent,ctx){
-    const next=node('div',null,parent,'story-next');
-    const time=action(next,'',()=>ctx.go('local-time'),'story-next-lime');time.innerHTML=glyph('clock')+'<span>時光機</span>';
-    const ride=action(next,'',()=>{ctx.ui.guide={index:1,sim:false,reverse:false};ctx.go('core-window');},'story-next-dark');ride.innerHTML=glyph('window')+'<span>車窗導覽</span>';
     if(ctx.ui.storyId!=='yingge')linkRow(parent,'沿線其他故事','鶯歌陶瓷（新北市鶯歌區）',()=>{ctx.ui.storyId='yingge';ctx.redraw();});
     else linkRow(parent,'回到桃園故事','桃園・內壢・中壢',()=>{ctx.ui.storyId=null;ctx.redraw();});
 }
@@ -251,9 +248,6 @@ export function timeMachine(parent,ctx) {
     });
     field(form,'我已核對來源與使用權','rightsChecked',{type:'checkbox',required:true});
     finish();
-    const more=node('section',null,parent,'time-section time-links');
-    linkRow(more,'地方故事','桃園軌道願景館、中平路故事館等',()=>{ctx.ui.storyId=null;ctx.go('local-culture');});
-    linkRow(more,'車窗導覽','沿途聽故事',()=>{ctx.ui.guide={index:1,sim:false,reverse:false};ctx.go('core-window');});
 }
 export function community(parent,ctx) {
     const enabled=ctx.data.profile.community;
