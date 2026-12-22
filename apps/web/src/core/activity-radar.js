@@ -4,11 +4,11 @@ import {eventTime,localEncounters,normalizeActivities} from './local-intelligenc
 import {calendarWindow} from './calendar-import.js';
 import {advisoryCopy,advisoryFor} from './place-intelligence.js';
 import {loadActivities,loadPlaceData} from '../repository.js';
-import {node,field,action,formFor,card,photoData,capsuleField,sheetRow,moreFields} from '../local/ui.js';
-import {PlaceThumbnail,VerificationBadge,Sheet,glyph,linkRow,pills,pageTop} from './place-ui.js';
-import {localDay,newId,stations} from '../local/domain.js';
+import {node,field,action,formFor,card,capsuleField,sheetRow,moreFields} from '../local/ui.js';
+import {PlaceThumbnail,VerificationBadge,Sheet,glyph,linkRow,pills} from './place-ui.js';
+import {localDay,stations} from '../local/domain.js';
 import {addReviewedEvents} from './calendar-import.js';
-import {aiPanel,aiRequest,runAi} from './ai.js';
+import {noticeReport} from './notice-report.js';
 
 export function filterActivities(items,filter,today,nowTime){
     const date=filter.date||today;
@@ -169,6 +169,7 @@ export function activityFilters(parent,ctx,items,feed,{filterButton}={}){
         field(form,'確認日期','date',{type:'date',required:true,value:item.start.replaceAll('/','-')});
         field(form,'確認開始時間','time',{type:'time',required:true,value:item.startTime??''});
         field(form,'確認結束時間','endTime',{type:'time',value:item.endTime??''});finish();
+        noticeReport(body,ctx,{id:item.id,name:item.title,kind:'activity'});
         const source=node('section',null,body,'place-sheet-source');
         node('h4','資料來源',source);
         node('p',(feed.sources?.find(row=>row.sourceURL&&item.source?.startsWith?.(row.sourceURL))?.source??'文化部活動資料')+(item.checkedAt?'・資料更新 '+item.checkedAt.slice(0,10):''),source);
@@ -226,126 +227,4 @@ export function activityFilters(parent,ctx,items,feed,{filterButton}={}){
         if(again&&!detail)openDetail(again);
     }
     draw();
-}
-const draftTypes=['冷門景點','地方故事','商家公告','活動海報','營業資訊修正','主題探索路線','探索心得'];
-export function draftSignals(copy){
-    return [
-        ['臨時公休',/臨時公休|暫停營業|店休/],['營業異動',/調整營業|營業時間變更/],
-        ['活動取消',/取消/],['活動延期',/延期|改期/],['額滿',/額滿|已滿/],
-        ['預約限制',/預約|限報名/],['分店差異',/分店|門市限定/]
-    ].filter(([,pattern])=>pattern.test(copy)).map(([name])=>name);
-}
-export function announcementDrafts(parent,ctx){
-    const {button:add}=pageTop(parent,ctx,'地方公告草稿',{action:{icon:'plus',label:'新增公告草稿',run:()=>{}}});
-    node('p','草稿只存本機，請自行核對原文',parent,'page-lead');
-    const sheet=Sheet(parent,ctx,{key:'announce-new',title:'新增公告草稿'});
-    add.addEventListener('click',sheet.open);
-    const {form,finish}=formFor(sheet.body,'儲存公告草稿',async values=>{
-        const from=values.get('appliesFrom'),through=values.get('appliesThrough');
-        if(from&&through&&through<from)throw new Error('適用迄日不可早於起日');
-        const photo=await photoData(values.get('photo'));
-        const target=values.get('target')||'';
-        const [targetKind,targetId]=target.split(':');
-        ctx.change(data=>{
-            data.announcementDrafts.push({id:newId(),title:values.get('title').trim(),
-                text:values.get('copy').trim(),source:values.get('source').trim(),confirmed:false,date:values.get('date'),
-                appliesFrom:values.get('appliesFrom'),appliesThrough:values.get('appliesThrough'),targetId:targetId??'',targetKind:targetKind||'',
-                place:values.get('place').trim(),type:values.get('type'),visibility:'private',review:'draft',photo:photo??''});
-            ctx.ui.announcementText='';
-        },'公告草稿已儲存');
-        ctx.ui.pageSheet=null;sheet.dialog.close();
-    });
-    field(form,'公告名稱','title',{required:true});const copy=field(form,'公告原文','copy',{type:'textarea',required:true,max:3000,value:ctx.ui.announcementText??''});
-    field(form,'草稿類型','type',{options:draftTypes.map(value=>[value,value]),value:'商家公告'});
-    field(form,'來源發布日期','date',{type:'date',required:true,value:localDay()});
-    const detail=moreFields(form,'地點、適用日期與來源');
-    field(detail,'地點或分店名稱（保留原文）','place');
-    const target=field(detail,'對應地點或活動','target',{options:[['','尚未核對']]});
-    Promise.allSettled([loadPlaceData(),loadActivities()]).then(([places,events])=>{
-        if(!target.isConnected)return;
-        if(places.status==='fulfilled')for(const place of places.value.places)node('option',place.name,target).value='place:'+place.id;
-        if(events.status==='fulfilled')for(const event of events.value.items)node('option',event.title,target).value='activity:'+event.id;
-    });
-    field(detail,'適用起日','appliesFrom',{type:'date'});
-    field(detail,'適用迄日','appliesThrough',{type:'date'});
-    field(detail,'來源網址（選填）','source',{type:'url'});
-    const image=field(form,'公告照片（選填）','photo',{type:'file'});
-    const feedback=node('p',null,form,'node-note');
-    feedback.setAttribute('role','status');
-    const ocr=action(form,'從公告照片擷取文字',async()=>{
-        if(!image.files?.[0]){feedback.textContent='請先選公告照片';return;}
-        ocr.disabled=true;
-        try{
-            const {readPicture}=await import('./ocr.js');
-            const result=await readPicture(image.files[0],'text',message=>{feedback.textContent=message;});
-            if(!result.text){feedback.textContent='沒讀到文字，請手動輸入';return;}
-            copy.value=[copy.value,result.text].filter(Boolean).join('\n').slice(0,3000);
-            feedback.textContent='已放入草稿，請核對日期、分店與異動';
-        }catch(error){feedback.textContent=error.message;}
-        finally{ocr.disabled=false;}
-    },'node-text');
-    const noticeKinds={'temporary-closure':'臨時公休','special-hours':'特殊營業時間','early-close':'提早打烊','sold-out':'售罄',
-        'private-event':'包場','fully-booked':'額滿','reservation-required':'須預約','moved':'搬遷','permanently-closed':'歇業',
-        'reopening':'重新開幕','cancelled':'取消','postponed':'延期','resumed':'恢復營業或照常舉行','none':'未找到臨時異動'};
-    aiPanel(form,'AI 公告判讀',tools=>{
-        const result=node('div',null,tools.parentElement,'node-ai-result');result.setAttribute('aria-live','polite');
-        const read=action(tools,'AI 判讀公告',()=>runAi(read,feedback,async()=>{
-            const file=image.files?.[0];
-            if(!copy.value.trim()&&!file)throw new Error('請先貼上公告原文或選照片');
-            const picture=file?await photoData(file):null;
-            const published=form.elements.date.value||null;
-            const answer=await aiRequest('/api/ai/notice',{text:copy.value.trim(),image:picture,published});
-            if(!result.isConnected)return;
-            result.replaceChildren();
-            node('p','AI 判讀（草稿）：'+noticeKinds[answer.kind],result,'node-ai-heading');
-            const dates=[answer.appliesFrom,answer.appliesThrough].filter(Boolean);
-            node('p','適用日期：'+(dates.length?[...new Set(dates)].join(' ～ '):'公告未寫明'),result,'node-note');
-            if(answer.branch)node('p','分店：'+answer.branch,result,'node-note');
-            if(answer.hoursText)node('p','時間異動（原文）：'+answer.hoursText,result,'node-note');
-            for(const quote of answer.quotes)node('blockquote',quote,result);
-            node('p',{quoted:'依據：引文可在原文找到',unsupported:'AI 的依據找不到原文，請勿採用','image-only':'依據：只來自照片，請對照照片'}[answer.evidence]+
-                '・查詢 '+new Date(answer.checkedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}),result,'node-note');
-            if(answer.kind==='none')node('p','公告沒寫到異動，不代表保證營業',result,'node-note');
-            if(answer.evidence!=='unsupported'){
-                if(answer.appliesFrom&&!form.elements.appliesFrom.value)form.elements.appliesFrom.value=answer.appliesFrom;
-                if(answer.appliesThrough&&!form.elements.appliesThrough.value)form.elements.appliesThrough.value=answer.appliesThrough;
-            }
-            feedback.textContent='AI 判讀完成；儲存後須「確認已核對原文」才影響推薦';
-        }));
-    });
-    node('p','僅存本機',form,'node-note');
-    finish();
-    if(!ctx.data.announcementDrafts.length){
-        const empty=node('div',null,parent,'place-empty');
-        node('strong','還沒有公告草稿',empty);
-        action(empty,'新增公告草稿',sheet.open,'place-pill');
-    }
-    const list=node('div',null,parent,'notice-list');
-    for(const item of ctx.data.announcementDrafts){
-        const tile=node('article',null,list,'notice-card');
-        const head=node('div',null,tile,'notice-head');
-        node('strong',item.title,head);
-        node('span',item.confirmed?'已核對':'未核對',head,'notice-state'+(item.confirmed?' is-done':''));
-        node('p',[item.type,item.date,item.place].filter(Boolean).join('・')+'・僅本人可見',tile,'notice-meta');
-        node('p',item.text,tile,'notice-text');
-        const signals=draftSignals(item.text);
-        if(signals.length)node('p','可能涉及：'+signals.join('、')+'・需逐項核對',tile,'node-note');
-        if(item.appliesFrom||item.appliesThrough)node('p','適用期間：'+(item.appliesFrom||'起日未知')+' ～ '+(item.appliesThrough||'迄日未知'),tile,'node-note');
-        if(item.appliesThrough&&item.appliesThrough<localDay())node('p','適用期間已過',tile,'node-note');
-        if(item.place&&ctx.data.announcementDrafts.some(other=>other.id!==item.id&&other.place===item.place&&other.text!==item.text))
-            node('p','同地點另有不同公告，請比對原文',tile,'node-note');
-        if(item.photo){const photo=node('img',null,tile,'node-journal-photo');photo.src=item.photo;photo.alt='本機草稿附圖';}
-        if(item.targetId){
-            const advice=advisoryFor(ctx.data.announcementDrafts,{id:item.targetId,kind:item.targetKind,day:localDay()});
-            node('p',advisoryCopy[advice.status],tile,'node-note');
-        }
-        const actions=node('div',null,tile,'notice-actions');
-        if(!item.confirmed)action(actions,'確認已核對原文',()=>ctx.change(d=>{
-            const draft=d.announcementDrafts.find(x=>x.id===item.id);
-            draft.confirmed=true;
-            draft.reviewedAt=new Date().toISOString();
-        },'已記錄人工核對'),'notice-primary');
-        if(item.source){const link=node('a','公告來源 ↗',actions,'notice-chip');link.href=item.source;link.target='_blank';link.rel='noopener noreferrer';}
-        action(actions,'刪除',()=>ctx.remove(d=>{d.announcementDrafts=d.announcementDrafts.filter(x=>x.id!==item.id);},'草稿已刪除'),'notice-chip is-danger');
-    }
 }

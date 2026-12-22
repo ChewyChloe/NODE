@@ -13,7 +13,7 @@ import {appInstall} from '../core/pwa.js';
 import {groupPlan} from '../core/group-plan.js';
 import {groupOnline} from '../core/group-online-view.js';
 import {explorationAtlas,routeRecords} from '../core/exploration-profile.js';
-import {announcementDrafts} from '../core/activity-radar.js';
+import {noticeList} from '../core/notice-report.js';
 import {reminderCenter} from '../core/reminders.js';
 import {recommendationPage} from '../core/recommendation-view.js';
 import {calendarImport} from '../core/calendar-view.js';
@@ -76,7 +76,6 @@ const sections = {
     'local-journal':['日誌與繪本','寫下日誌，選幾頁收進你的私人繪本',journal],
     'local-share':['分享紀念卡','',share],
     'local-story':['分享探索卡','',storyEditor],
-    'local-announcement':['地方公告草稿','自行核對原文與來源',announcementDrafts],
     'local-activities':['沿線活動','今天的路上，有什麼新鮮事？',activities],
     'local-culture':['地方故事','',culture],
     'local-time':['城市時光機','',timeMachine],
@@ -331,7 +330,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         if(areaTab)parent.classList.add('page-area-tab');
         else parent.classList.add('page-own-top');
         // These pages draw their own top inside the builder (one action beside the title).
-        if(['local-story','local-favorites','local-activities','local-time','local-tasks','core-window','core-recommend','local-announcement'].includes(page)){
+        if(['local-story','local-favorites','local-activities','local-time','local-tasks','core-window','core-recommend'].includes(page)){
             alert(parent);build(parent,ctx);return;}
         if(!areaTab)parent.classList.add('page-compact');
         const art={'core-journeys':'plan-settings-art','core-lens':'corridor-railway','core-lens-active':'plan-route-art'}[page]??'';
@@ -344,7 +343,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         // Screens that now hold what used to be separate pages: each part keeps its own heading.
         const parts={'local-commute':[['',commute],['提醒',reminderCenter]],'local-history':[['回顧',statsPage],['版圖',explorationAtlas],['探索紀錄',history]],
             'local-settings':[['旅伴與大頭貼',companionChoice],['個人設定',personalSettings]],
-            'local-backup':[['本機資料',backups],['安裝與離線',appInstall]]}[page];
+            'local-backup':[['本機資料',backups],['安裝與離線',appInstall],...(data.announcementDrafts.length?[['公休回報',(host,c)=>noticeList(host,c,c.data.announcementDrafts)]]:[])]}[page];
         if(parts){
             for(const [heading,draw] of parts){
                 const part=node('section',null,parent,'hub-part');

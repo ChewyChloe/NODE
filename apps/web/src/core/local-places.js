@@ -2,6 +2,7 @@ import {activeCommunity,communityFeed} from './community-data.js';
 import {crowdInformation,eventTime,matchVenue,normalizeActivities,placeStatus} from './local-intelligence.js';
 import {advisoryCopy,advisoryFor} from './place-intelligence.js';
 import {filterActivities} from './activity-radar.js';
+import {noticeReport} from './notice-report.js';
 import {localDay} from '../local/domain.js';
 import {recordLookup} from './data-gaps.js';
 import {openingStatus} from './opening-hours.js';
@@ -465,6 +466,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             node('strong',(story.year?story.year+'・':'')+story.name,row);
             node('p',story.summary,row);
         }
+        noticeReport(body,ctx,{id:point.id,name:point.name,kind:'place'});
         const go=(route,setup)=>()=>{remember();ctx.ui.placeSheet=null;setup?.();ctx.go(route);};
         const rows=node('div',null,body,'place-sheet-links');
         const row=(label,sub,run)=>{
@@ -621,6 +623,8 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             node('p',sourceLine,notice);
         }
         const reopen=ctx.ui.placeSheet&&matches.find(point=>point.id===ctx.ui.placeSheet);
+        // The list goes back up first, so the place the person was reading stays on top of it.
+        if(reopen&&ctx.ui.mapDetailsOpen)openMapDetails();
         if(reopen&&!detail)openDetail(reopen,selected);
     }
     for(const control of [station,type,walk,free,open,indoor,quiet])control.addEventListener('change',draw);

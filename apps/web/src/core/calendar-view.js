@@ -87,11 +87,6 @@ export function calendarImport(parent,ctx){
             if(!draft){notice.textContent='讀不出明確的日期與時間，請逐列填寫';return;}
             state.rows.push(draft);ctx.redraw();
         },'node-text');
-        action(parent,'帶入公告草稿',()=>{
-            if(!text.value.trim()){notice.textContent='請先輸入或辨識文字';return;}
-            ctx.ui.announcementText=text.value.trim().slice(0,3000);
-            ctx.go('local-announcement');
-        },'node-text');
         const ocrMode=field(parent,'圖片文字版型','ocrMode',{options:[['text','海報或公告'],['table','課表'],['sparse','站牌或零散文字']],value:'text'});
         const readButton=action(parent,'從圖片辨識文字',async()=>{
             const current=++revision;

@@ -18,10 +18,10 @@ export const HUBS=[
 export const tabOffered=(tab,current)=>!tab[2]||tab[0]===current||(tab[2]==='trip'&&Boolean(globalThis.nodePlanningContext));
 /** Old pages whose content now lives inside another screen. */
 export const MOVED={'core-local-places':'map','core-reminders':'local-commute','core-stats':'local-history','local-avatar':'local-settings',
-    'local-companion':'local-settings','core-install':'local-backup','core-welcome':'local-commute','core-atlas':'local-history','local-checkin':'passport'};
+    'local-companion':'local-settings','core-install':'local-backup','core-welcome':'local-commute','core-atlas':'local-history','local-checkin':'passport','local-announcement':'local-backup'};
 /** A step that belongs to one switch: it keeps that switch lit and goes back to it. */
 export const STEP_OF={'local-calendar-import':'local-calendar','core-group-local':'core-group','local-community-detail':'local-community',
-    'local-announcement':'local-activities','local-privacy':'user','core-gaps':'local-backup','core-companion':'user','core-demo':'home'};
+    'local-privacy':'user','core-gaps':'local-backup','core-companion':'user','core-demo':'home'};
 
 export const resolveRoute=route=>MOVED[route]??route;
 
