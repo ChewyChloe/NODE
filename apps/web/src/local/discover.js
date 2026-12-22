@@ -12,6 +12,7 @@ import {loadTaoyuanStories} from '../core/taoyuan.js';
 import {missionProgress} from '../core/taoyuan-missions.js';
 import {STATION_STAMPS,stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,impossibleMove,checkPosition,distanceMeters,distanceText,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
+import {newlyEarned} from '../core/badge-seen.js';
 import {pageTop,pills,glyph,linkRow,PlaceThumbnail,loadScenes,artworkResolver} from '../core/place-ui.js';
 
 const stationOptions=stations.map(s=>[s.id,s.name]);
@@ -331,17 +332,29 @@ function taoyuanMissions(parent,ctx,compact=false){
     loadPlaceData().then(catalog=>{
         if(!grid.isConnected)return;
         const rows=missionProgress(ctx.data,catalog);
+        // The stamp plays once per badge on this device; sample workspaces never mark anything as seen.
+        const fresh=ctx.ui.demoWorkspace?{badges:new Set(),steps:new Set()}:newlyEarned(rows);
+        let order=0;
         head.textContent='桃園探索徽章（'+rows.filter(row=>row.complete).length+' / '+rows.length+'）';
         for(const row of rows){
             const card=action(grid,'',()=>{if(row.story){ctx.ui.storyId=row.story;ctx.go('local-culture');}},'ty-badge'+(row.complete?' is-done':row.pending?' is-pending':''));
             card.setAttribute('aria-label',row.title+'：'+(row.complete?'已取得 '+row.date:row.pending?'資料待補':'未取得。'+row.steps.map(step=>step.label+(step.done?'（已完成）':'')).join('、')));
-            const img=node('img',null,card);img.src=row.badge;img.alt='';img.loading='lazy';
+            const medal=node('span',null,card,'ty-medal');
+            const img=node('img',null,medal);img.src=row.badge;img.alt='';img.loading='lazy';
+            if(fresh.badges.has(row.id)){
+                card.classList.add('is-stamping');card.style.setProperty('--stamp-delay',(order++*180)+'ms');
+                const ghost=node('img',null,null,'ty-medal-ghost');ghost.src=row.badge;ghost.alt='';medal.prepend(ghost);
+                node('i',null,medal,'ty-medal-ring');
+                const burst=node('span',null,medal,'ty-medal-burst');
+                for(let ray=0;ray<12;ray++)node('i',null,burst).style.setProperty('--a',ray*30+'deg');
+            }
             node('strong',row.title,card);
-            node('small',row.complete?'已取得・'+row.date:row.pending?'資料待補':row.place,card);
+            node('small',row.complete?(row.date?Number(row.date.slice(5,7))+'/'+Number(row.date.slice(8,10))+' 取得':'已取得'):row.pending?'資料待補':row.place,card);
             if(!compact&&!row.pending){
                 const steps=node('span',null,card,'ty-badge-steps');
                 for(const step of row.steps){
                     const dot=node('i',null,steps,step.done?'is-done':'');dot.innerHTML=glyph(step.icon);dot.title=step.label;
+                    if(fresh.steps.has(row.id+':'+row.steps.indexOf(step)))dot.classList.add('is-new');
                 }
             }
         }

@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {newlyEarned} from '../src/core/badge-seen.js';
+
+const memory=()=>{const map=new Map();return {getItem:key=>map.get(key)??null,setItem:(key,value)=>map.set(key,value)};};
+const row=(id,complete,...steps)=>({id,complete,steps:steps.map(done=>({done}))});
+let clock=1e6;
+const look=(rows,storage)=>newlyEarned(rows,storage,clock+=10000);
+
+test('a badge and its steps are new once, then never again',()=>{
+    const storage=memory();
+    assert.deepEqual([...look([row('a',false,false,false)],storage).badges],[]);
+    const first=look([row('a',false,true,false)],storage);
+    assert.deepEqual([[...first.badges],[...first.steps]],[[],['a:0']]);
+    const second=look([row('a',true,true,true),row('b',false,false)],storage);
+    assert.deepEqual([[...second.badges],[...second.steps]],[['a'],['a:1']]);
+    const again=look([row('a',true,true,true),row('b',false,false)],storage);
+    assert.equal(again.badges.size+again.steps.size,0);
+});
+test('a badge that is lost and earned again plays again; broken or missing storage never replays',()=>{
+    const storage=memory();
+    look([row('a',true,true)],storage);
+    look([row('a',false,false)],storage);
+    assert.deepEqual([...look([row('a',true,true)],storage).badges],['a']);
+    storage.setItem('node.badges.seen.v1','{');
+    assert.deepEqual([...look([row('a',true,true)],storage).badges],['a']);
+    assert.equal(look([row('a',true,true)],null).badges.size,0);
+});
+test('a second draw within a few seconds still counts the badge as new, a later one does not',()=>{
+    const storage=memory(),rows=[row('z',true,true)];
+    assert.deepEqual([...newlyEarned(rows,storage,5e6).badges],['z']);
+    assert.deepEqual([...newlyEarned(rows,storage,5e6+800).badges],['z']);
+    assert.equal(newlyEarned(rows,storage,5e6+9000).badges.size,0);
+});

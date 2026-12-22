@@ -335,3 +335,27 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 .ty-legend { display:flex; flex-wrap:wrap; gap:6px 14px; margin:0 2px 12px; padding:0; list-style:none; font-size:12px; color:#6a657a; }
 .ty-legend li { display:inline-flex; align-items:center; gap:5px; }
 .ty-legend svg { width:14px; height:14px; color:#111; }
+
+/* Earning a badge: it drops like a stamp, rays and a ring at impact, then its step icons pop. Plays once. */
+.ty-medal { position:relative; display:block; width:72px; height:72px; }
+.ty-medal img { display:block; }
+.ty-medal-ghost { position:absolute; inset:0; filter:grayscale(1) opacity(.45) !important; }
+.ty-medal-ring { position:absolute; inset:-4px; border-radius:50%; border:3px solid #ffe500; opacity:0; pointer-events:none; }
+.ty-medal-burst { position:absolute; inset:0; pointer-events:none; }
+.ty-medal-burst i { position:absolute; left:50%; top:50%; width:3px; height:12px; margin:-6px 0 0 -1.5px; border-radius:2px; background:#ffe500; opacity:0; transform:rotate(var(--a)) translateY(-44px); }
+.ty-badge.is-stamping { animation:ty-thud .34s calc(var(--stamp-delay,0ms) + .26s) both; }
+.ty-badge.is-stamping .ty-medal > img:not(.ty-medal-ghost) { position:relative; animation:ty-stamp .62s cubic-bezier(.2,.9,.3,1) var(--stamp-delay,0ms) both; }
+.ty-badge.is-stamping .ty-medal-ghost { animation:ty-fade .2s calc(var(--stamp-delay,0ms) + .22s) both; }
+.ty-badge.is-stamping .ty-medal-burst i { animation:ty-ray .5s calc(var(--stamp-delay,0ms) + .26s) ease-out both; }
+.ty-badge.is-stamping .ty-medal-ring { animation:ty-ring .55s calc(var(--stamp-delay,0ms) + .26s) ease-out both; }
+.ty-badge-steps i.is-new { animation:ty-pop .32s calc(var(--stamp-delay,0ms) + .5s) both; }
+@keyframes ty-stamp { 0% { opacity:0; transform:translateY(-46px) scale(2.1) rotate(-14deg); } 42% { opacity:1; transform:translateY(0) scale(.9) rotate(-3deg); } 62% { transform:scale(1.07) rotate(1deg); } 100% { opacity:1; transform:none; } }
+@keyframes ty-ray { 0% { opacity:1; transform:rotate(var(--a)) translateY(-36px) scaleY(.4); } 100% { opacity:0; transform:rotate(var(--a)) translateY(-62px) scaleY(1); } }
+@keyframes ty-ring { 0% { opacity:.9; transform:scale(.7); } 100% { opacity:0; transform:scale(1.45); } }
+@keyframes ty-thud { 30% { transform:translateY(4px); } }
+@keyframes ty-pop { 0% { transform:scale(.6); } 60% { transform:scale(1.2); } }
+@keyframes ty-fade { to { opacity:0; } }
+@media (prefers-reduced-motion:reduce) {
+    .ty-badge.is-stamping, .ty-badge.is-stamping .ty-medal > img, .ty-badge-steps i.is-new { animation:none !important; }
+    .ty-medal-ghost, .ty-medal-ring, .ty-medal-burst { display:none; }
+}
