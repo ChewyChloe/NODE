@@ -150,7 +150,11 @@ export function lens(parent,ctx){
         }
         const plan=selected??result.baseline;
         const budget=timeBudget(plan.legs,state.buffer+(result.transportMarginSeconds??0)/60,result.arriveBy);
-        const panel=card(resultHost,selected?'探索方案時間分配':'直接前往時間分配',(result.source==='scheduled'?'班表計畫抵達 ':'預計抵達 ')+clock(plan.arrival)+(selected?'・最晚離開 '+clock(selected.leaveBy):''),'lime');
+        const panel=card(resultHost,selected?'探索方案':'直接前往',null,'lime');
+        const figures=node('ul',null,panel,'trip-stats');
+        for(const [name,value,caption] of [['flag',clock(plan.arrival),result.source==='scheduled'?'表定抵達':'預計抵達'],...(selected?[['clock',clock(selected.leaveBy),'最晚離開']]:[])]){
+            const item=node('li',null,figures);item.innerHTML=glyph(name);node('b',value,item);node('small',caption,item);
+        }
         const bar=node('div',null,panel,'core-budget');
         const total=Object.values(budget).reduce((sum,n)=>sum+n,0);
         const terms=node('dl',null,panel,'core-key');
@@ -193,14 +197,13 @@ export function lensRoute(parent,ctx){
     const state=ctx.ui.lens;
     const result=state?lensResult(state,window.nodePlanningContext):{recommendations:[],reason:'請先從時間透鏡選擇探索方案'};
     const option=result.recommendations.find(item=>item.id===state?.selected)??result.recommendations[0];
-    node('p',option?(state.demo?'示意班表・不代表實際交通':'依最近一次行程規劃'):'尚未取得完整交通證據',parent,'page-lead');
+    if(option&&state.demo)node('p','示意班表・不代表實際交通',parent,'page-lead');
     if(!option){
         const art=node('div',null,parent,'route-empty-art');art.setAttribute('aria-hidden','true');
         art.innerHTML=glyph('train')+'<i></i><i></i><i></i>'+glyph('pin');
-        node('h3','目前沒有可用探索方案',parent,'route-empty-title');
+        node('h3','沒有探索方案',parent,'route-empty-title');
         node('p',result.reason??'尚未取得完整交通證據',parent,'node-note');
         const next=node('section',null,parent,'route-next');
-        node('h3','你可以先…',next);
         linkRow(next,'調整時間或出發／到達地','',()=>ctx.go('plan')).insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('pencil')+'</span>');
         linkRow(next,'重新檢查交通資訊','',()=>ctx.go('core-lens')).insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('refresh')+'</span>');
         return;
@@ -223,7 +226,6 @@ export function lensActive(parent,ctx,drawBuddy){
             {icon:'clock',label:'安全緩衝',value:Number.isFinite(state?.buffer??ctx.data.profile.buffer)?(state?.buffer??ctx.data.profile.buffer)+' 分':null},
             {icon:'train',label:'建議出發時間',value:null}
         ]);
-        node('p','取得班表後才會顯示建議出發時間',parent,'node-note');
         const buddy=node('section',null,parent,'guard-buddy');
         const holder=node('div',null,buddy,'guard-buddy-art');
         drawBuddy?.(holder);

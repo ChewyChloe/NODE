@@ -5,7 +5,7 @@ import {currentWeather} from '../core/context-evidence.js';
 import {advisoryFor} from '../core/place-intelligence.js';
 import {icon} from '../icons.js';
 import {statePanel,withStateTimeout} from '../core/state-panel.js';
-import {planAsset,planHeading,planTimeline} from './presentation.js';
+import {planAsset,planHeading,planTimeline,span} from './presentation.js';
 import {planTrip} from './engine.js';
 import {newId,localDay} from '../local/domain.js';
 import {sampleScenario} from './scenario.js';
@@ -410,28 +410,29 @@ export function mountPlanning(onChange, preferences = () => ({})) {
 
         const body=el('div',null,card);
         body.className='plan-result-card-body';
-        const overview=el('dl',null,body);
-        overview.className='design-itinerary-summary';
-        for(const [name,value] of [['出發時間',time(option.legs[0]?.depart)],['抵達時間',time(option.arrival)],
-            ...(!direct?[['可探索時間',minutes(option.visitSeconds)+' 分鐘'],['最晚離開',time(option.leaveBy)]]:[])]){
-            const pair=el('div',null,overview);
-            el('dt',name,pair);
-            el('dd',value,pair);
-        }
+        const first=option.legs[0];
+        const total=first?minutes((option.arrival-first.depart)/1000):0;
+        // Times as figures: depart → arrive with the length between, then one tile per number.
+        const times=el('div',null,body);
+        times.className='trip-times';
+        times.setAttribute('aria-label','出發 '+time(first?.depart)+'，'+(result.source==='scheduled'?'班表計畫':'預計')+'抵達 '+time(option.arrival)+'，全程 '+span(total));
+        el('strong',time(first?.depart),times);
+        el('span',span(total),times).className='trip-times-length';
+        el('strong',time(option.arrival),times);
+        el('small',result.source==='scheduled'?'表定':'預計',times);
+        const stats=el('ul',null,body);
+        stats.className='trip-stats';
+        const stat=(name,value,caption)=>{const item=el('li',null,stats);item.innerHTML=icon(name);el('b',value,item);el('small',caption,item);};
+        if(!direct){stat('pin',span(minutes(option.visitSeconds)),'可探索');stat('alight',time(option.leaveBy),'最晚離開');}
         if(option.metrics){
-            const {walkMeters,waitSeconds,transfers}=option.metrics;
-            const stats=el('ul',null,body);
-            stats.className='plan-result-metrics';
-            for(const [name,copy] of [['clock','候車 '+minutes(waitSeconds)+' 分'],['train','轉乘 '+transfers+' 次'],
-                ['walk','步行 '+(walkMeters===null?'待確認':walkMeters+' 公尺')]]){
-                const item=el('li',null,stats);
-                item.innerHTML=icon(name);
-                el('span',copy,item);
-            }
+            const {walkMeters,waitSeconds,transfers,fare}=option.metrics;
+            stat('clock',span(minutes(waitSeconds)),'候車');
+            stat('swap',transfers+' 次','轉乘');
+            stat('walk',walkMeters===null?'待確認':walkMeters+' m','步行');
+            stat('bag',fare===null?'待確認':fare+' 元','車資');
         }
         const steps=el('ol',null,body);
         steps.className='plan-result-steps';
-        const first=option.legs[0];
         function step(name,copy,when,kind){
             const row=el('li',null,steps);
             row.dataset.kind=kind;
@@ -449,19 +450,12 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             else if(leg.mode==='walk')step('walk','步行至 '+to,minutes((leg.arrive-leg.depart)/1000)+' 分','walk');
             else step(['bus','bike'].includes(leg.mode)?leg.mode:'train',to+' 抵達',time(leg.arrive),'transit');
         }
-        const arrival=el('p',null,body);
-        arrival.className='plan-result-arrival';
-        arrival.innerHTML=icon('flag');
-        const total=first?minutes((option.arrival-first.depart)/1000):0;
-        el('span',(result.source==='scheduled'?'班表計畫抵達 ':'原行程預計抵達 ')+time(option.arrival)+'｜全程約 '+total+' 分鐘',arrival);
         const hints=[];
-        if(!direct&&option.leaveBy)hints.push('最晚離開 '+time(option.leaveBy));
-        if(!direct&&option.risk==='elevated')hints.push('緩衝外餘裕較小或含延誤');
-        if(option.legs.some(leg=>leg.mode==='bike'))hints.push('YouBike 車位可能變動，到站前請再確認');
-        if(option.openState==='scheduled')hints.push('依例行開放時間，當日公告待核對');
-        if(result.estimatedTransfer)hints.push('出發及接駁前請重新核對班次');
-        if(option.metrics)hints.push('交通費 '+(option.metrics.fare===null?'待確認':option.metrics.fare+' 元'));
-        if(hints.length)el('p',hints.join('・'),body).className='plan-result-hints';
+        if(!direct&&option.risk==='elevated')hints.push('時間較趕');
+        if(option.legs.some(leg=>leg.mode==='bike'))hints.push('YouBike 車位到站前再確認');
+        if(option.openState==='scheduled')hints.push('開放時間待核對');
+        if(result.estimatedTransfer)hints.push('出發前重查班次');
+        if(hints.length){const flags=el('ul',null,body);flags.className='trip-flags';for(const text of hints)el('li',text,flags);}
 
         const actions=el('div',null,body);
         actions.className='plan-result-actions';
