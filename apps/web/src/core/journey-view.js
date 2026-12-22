@@ -67,29 +67,8 @@ export function journeys(parent,ctx){
         },'已保存交通候選'));
     }
     const shown=latest.filter(row=>tabOf(row.status)===tab);
-    const section=node('section',null,parent,'journey-form');
-    node('h3','新增行程',section);
-    const {form,finish}=formFor(section,'儲存行程',async values=>{
-        const event=eventFor(ctx.data,calendar?.eventId);
-        const row=newJourney({
-            id:newId(),origin:values.get('origin').trim(),destination:values.get('destination').trim(),
-            depart:Date.parse(values.get('depart')+'+08:00'),deadline:Date.parse(values.get('deadline')+'+08:00'),
-            buffer:Number(values.get('buffer')),eventId:event?.id??null,eventVersion:eventFingerprint(event),
-            stationId:places.find(item=>item.id===values.get('place'))?.station??null,placeId:values.get('place')||null
-        });
-        ctx.ui.journeyId=row.id;
-        await ctx.change(data=>data.journeys.push(row),'行程草稿已保存');
-    });
-    stationInput(field(form,'出發地','origin',{required:true,value:calendar?.origin??ctx.data.profile.origin}));
-    stationInput(field(form,'目的地','destination',{required:true,value:calendar?.destination??ctx.ui.journeyDestination??ctx.data.profile.destination}));
-    ctx.ui.journeyDestination=null;
-    field(form,'出發時間（臺灣）','depart',{type:'datetime-local',required:true,value:calendar?.depart??localDay()+'T10:00'});
-    field(form,'抵達期限（臺灣）','deadline',{type:'datetime-local',required:true,value:calendar?.arrive??localDay()+'T13:00'});
-    const extra=moreFields(form,'更多設定');
-    field(extra,'轉乘多留時間','buffer',{options:[0,5,10,15,20].map(n=>[n,n+' 分鐘']),value:ctx.data.profile.buffer});
-    field(extra,'想停留的地方','place',{options:[['','尚未選擇'],...places.map(item=>[item.id,item.name])]});
-    finish();
-    form.classList.add('journey-steps');
+    // One form for trips, on 排行程; a saved result lands in this list.
+    action(parent,'排新行程',()=>ctx.go('plan'),'node-action journey-new');
     const list=node('section',null,parent,'journey-list');
     node('h3',{draft:'我的行程草稿',active:'規劃中的行程',done:'已完成的行程'}[tab],list);
     if(!shown.length)node('p',{draft:'還沒有草稿',active:'沒有規劃中的行程',done:'沒有已完成的行程'}[tab],list,'node-note');

@@ -3,8 +3,8 @@
  * Every old address still opens; it lands on the screen that now holds its content.
  */
 export const HUBS=[
-    {id:'map',main:'map',tabs:[['map','地圖'],['local-favorites','收藏'],['core-atlas','版圖']]},
-    {id:'explore',main:'explore',tabs:[['explore','精選'],['local-activities','活動'],['core-recommend','推薦']]},
+    {id:'map',main:'map',tabs:[['map','地圖'],['local-favorites','收藏']]},
+    {id:'explore',main:'explore',tabs:[['explore','精選'],['local-activities','活動'],['core-recommend','推薦','trip']]},
     {id:'passport',main:'passport',tabs:[['passport','護照'],['local-passport','印章'],['local-tasks','任務'],['local-history','紀錄'],['core-city','小城市']]},
     {id:'user',main:'user',tabs:[['user','我的'],['local-settings','設定'],['local-account','帳號'],['local-backup','資料']]},
     {id:'trip',title:'行程',owner:'home',tabs:[['plan','排行程'],['core-journeys','我的行程'],['local-calendar','行事曆'],['local-commute','通勤提醒']]},
@@ -14,12 +14,14 @@ export const HUBS=[
     {id:'journal',title:'日誌',owner:'passport',tabs:[['local-journal','日誌'],['local-memory','留言牆']]},
     {id:'share',title:'分享',owner:'passport',tabs:[['local-story','探索卡'],['local-share','紀念卡'],['core-camera','相機']]}
 ];
+/** A switch with a third entry is offered only when it has something to show: 'trip' needs a computed trip. */
+export const tabOffered=(tab,current)=>!tab[2]||tab[0]===current||(tab[2]==='trip'&&Boolean(globalThis.nodePlanningContext));
 /** Old pages whose content now lives inside another screen. */
 export const MOVED={'core-local-places':'map','core-reminders':'local-commute','core-stats':'local-history','local-avatar':'local-settings',
-    'local-companion':'local-settings','core-install':'local-backup','core-gaps':'local-backup','core-welcome':'local-commute'};
+    'local-companion':'local-settings','core-install':'local-backup','core-welcome':'local-commute','core-atlas':'local-history','local-checkin':'passport'};
 /** A step that belongs to one switch: it keeps that switch lit and goes back to it. */
 export const STEP_OF={'local-calendar-import':'local-calendar','core-group-local':'core-group','local-community-detail':'local-community',
-    'local-announcement':'local-activities','local-checkin':'passport','local-privacy':'user','core-companion':'user','core-demo':'home'};
+    'local-announcement':'local-activities','local-privacy':'user','core-gaps':'local-backup','core-companion':'user','core-demo':'home'};
 
 export const resolveRoute=route=>MOVED[route]??route;
 

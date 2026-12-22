@@ -35,3 +35,19 @@ test('moved pages and steps point at real switches, and the bottom bar lights th
     assert.equal(areaOf('core-window'),'explore');
     assert.equal(areaOf('local-favorites'),'map');
 });
+test('a switch that needs a computed trip is offered only with one, or when it is the page being shown',async()=>{
+    const {tabOffered}=await import('../src/core/hubs.js');
+    const tab=HUBS.find(hub=>hub.id==='explore').tabs.find(([key])=>key==='core-recommend');
+    delete globalThis.nodePlanningContext;
+    assert.equal(tabOffered(tab,'explore'),false);
+    assert.equal(tabOffered(tab,'core-recommend'),true);
+    globalThis.nodePlanningContext={trip:{}};
+    assert.equal(tabOffered(tab,'explore'),true);
+    delete globalThis.nodePlanningContext;
+    assert.equal(tabOffered(['map','地圖'],'explore'),true);
+});
+test('打卡 and 版圖 are no longer pages of their own',()=>{
+    assert.equal(resolveRoute('local-checkin'),'passport');
+    assert.equal(resolveRoute('core-atlas'),'local-history');
+    assert.deepEqual(HUBS.find(hub=>hub.id==='map').tabs.map(([key])=>key),['map','local-favorites']);
+});

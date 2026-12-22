@@ -95,6 +95,15 @@ export function lens(parent,ctx){
         const button=action(tab,label,()=>{state.demo=demo;state.input=null;state.now=null;state.active=null;state.disruption=null;state.resumeStation=null;ctx.redraw();});
         button.setAttribute('aria-pressed',String(demo===state.demo));
     }
+    // Trips are entered in one place, 行程 › 排行程. Without a computed trip there is nothing here to adjust.
+    if(!state.demo&&!handoff&&!ctx.ui.demoWorkspace){
+        const box=node('section',null,parent,'lens-notice');box.setAttribute('role','status');
+        const title=node('strong',null,box);title.innerHTML=glyph('info');title.append('先排一個行程');
+        node('p','算出行程後，可以在這裡調整時間，看空檔能去哪。',box);
+        action(parent,'排行程',()=>ctx.go('plan'),'node-action');
+        linkRow(parent,'看示意路線範圍','虛構班表',()=>{state.demo=true;ctx.redraw();});
+        return;
+    }
     let transitValue,exploreValue,windowValue,transitBox,exploreBox;
     StatusTiles(parent,[
         {icon:'train',label:'交通規劃',value:null,live:true,ref:(v,b)=>{transitValue=v;transitBox=b;}},

@@ -25,10 +25,12 @@ HTMLDialogElement.prototype.showModal=function(...args){
 };
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
+let pendingSheet=null;
 const mode = () => {
  const asked=location.hash.slice(1),key=resolveRoute(asked);
  // An old address lands on the screen that now holds its content.
  if(key!==asked)history.replaceState(history.state,'','#'+key);
+ if(asked==='local-checkin')pendingSheet='checkin';
  return routes.includes(key)||planningRoutes.includes(key)||localRoutes.includes(key)?key:'home';
 };
 const show = (title, message) => {
@@ -83,7 +85,10 @@ function render() {
     planning.render(host,page);
     if(['plan-active','plan-replan'].includes(page))drawCompanion(host,local.data,local.mood,local.greet);
  }
- else local.enhance(host,page,planning.recommendHome);
+ else{
+    if(pendingSheet){local.sheet(pendingSheet);pendingSheet=null;}
+    local.enhance(host,page,planning.recommendHome);
+ }
  if(routes.includes(page))areaStrip(host,page);
  updateCompanions();
  for(const button of app.querySelectorAll('[data-action=profile]')){
@@ -112,11 +117,13 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden)app.querySelectorAll('[data-companion-image][data-motion]').forEach(image=>image.removeAttribute('data-motion'));
 });
 function go(page) {
+ // 打卡 lives in a sheet on the passport; leaving a page closes whatever sheet it had open.
+ if(resolveRoute(page)!==mode()||page==='local-checkin')local.sheet(page==='local-checkin'?'checkin':null);
  page=resolveRoute(page);
  if(mode()===page) render();
  else {history.pushState({nodeFrom:mode()},'', '#'+page);render();window.scrollTo(0,0);}
 }
-window.addEventListener('hashchange', () => { takeInvite();render(); window.scrollTo(0,0); });
+window.addEventListener('hashchange', () => { takeInvite();local.sheet(null);render(); window.scrollTo(0,0); });
 
 window.addEventListener('node:resume',()=>{
     if(!['core-camera','local-backup'].includes(mode()))render();

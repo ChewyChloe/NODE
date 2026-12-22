@@ -314,7 +314,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
         corridorSheet(parent,routeActions,'corridor-map','地理地圖','map','開啟地圖','place-link');
     if(embedded){
         parent.insertBefore(mapPanel,preview);
-        action(routeActions,'探索版圖',()=>ctx.go('core-atlas'),'node-text lime');
+        action(routeActions,'探索版圖',()=>ctx.go('local-history'),'node-text lime');
     }
     const savedIds=new Set(ctx.data.favorites.map(row=>row.place));
     const visitedIds=new Set(ctx.data.visits.filter(row=>row.origin==='device'&&row.kind==='visit').map(row=>row.place));

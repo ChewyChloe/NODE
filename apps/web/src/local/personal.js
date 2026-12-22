@@ -33,21 +33,14 @@ export function drawCompanion(parent, data, mood, onTap, label='和旅伴互動'
 export function personalSettings(parent,ctx) {
     const p=ctx.data.profile;
     const {form,finish}=formFor(parent,'儲存設定',async values=>{
-        const avatar=await photoData(values.get('avatar'));
+        // The companion and the picture are chosen once, in the part above this form.
         await ctx.change(d=>{d.profile={...d.profile,
-            name:values.get('name').trim(),avatar:avatar??(values.has('removeAvatar')?'':p.avatar),role:values.get('role'),
+            name:values.get('name').trim(),
             interests:values.getAll('interest'),origin:values.get('origin').trim(),destination:values.get('destination').trim(),
             goal:values.get('goal').trim(),early:Number(values.get('early')),buffer:Number(values.get('buffer')),notices:values.has('notices'),geo:values.has('geo'),community:values.has('community')
         };},'設定已儲存');
     });
-    const identity=node('div',null,form,'settings-identity');
-    if(p.avatar){const img=node('img',null,identity,'node-avatar');img.alt='本機頭像';img.src=p.avatar;}
-    else drawCompanion(identity,ctx.data,ctx.mood,()=>ctx.go('local-avatar'),'更換大頭貼');
-    const copy=node('div',null,identity);
-    node('strong',p.name||'我的節點',copy);
-    node('p',roleNames[p.role],copy,'node-note');
     field(form,'暱稱','name',{value:p.name,max:30});
-    field(form,'旅伴','role',{options:Object.entries(roleNames),value:p.role});
     const group=node('fieldset',null,form,'node-checks');
     node('legend','探索興趣',group);
     for (const interest of interests) {
@@ -60,9 +53,6 @@ export function personalSettings(parent,ctx) {
     field(trip,'提前抵達偏好','early',{options:earlyOptions(),value:String(p.early??0)});
     field(trip,'轉乘多留時間（分鐘）','buffer',{value:String(p.buffer),options:opts(['0','5','10','15','20'])});
     field(trip,'個人探索目標','goal',{value:p.goal??'',max:90});
-    const look=moreFields(form,'頭像照片');
-    field(look,'更換頭像','avatar',{type:'file'});
-    if(p.avatar)field(look,'移除本機頭像','removeAvatar',{type:'checkbox'});
     field(form,'應用程式內通知','notices',{type:'checkbox',value:p.notices});
     field(form,'允許主動按鈕取得定位','geo',{type:'checkbox',value:p.geo});
     field(form,'顯示順路公益入口','community',{type:'checkbox',value:p.community});

@@ -36,7 +36,7 @@ import {culture,timeMachine,community,communityDetail,activities} from './source
 import {node,action,card} from './ui.js';
 import {today} from './today.js';
 import {freshOf,playStamp} from '../core/badge-seen.js';
-import {pageTop,glyph,linkRow,PlaceThumbnail,BookmarkButton} from '../core/place-ui.js';
+import {pageTop,glyph,linkRow,PlaceThumbnail,BookmarkButton,Sheet} from '../core/place-ui.js';
 import {loadTaoyuanStories,featuredStories,storyArt} from '../core/taoyuan.js';
 import {hubOf,areaOf} from '../core/hubs.js';
 
@@ -52,7 +52,7 @@ const sections = {
     'core-atlas':['個人探索版圖','',explorationAtlas],
     'core-reminders':['行程提醒中心','',reminderCenter],
     'core-recommend':['個人化探索','',recommendationPage],
-    'core-lens':['時間透鏡','',lens],
+    'core-lens':['調整時間','',lens],
     'core-lens-route':['探索路線','',lensRoute],
     'core-lens-active':['行程守護','',lensActive],
     'core-window':['車窗導覽','一站一站聽地方故事',windowPlayer],
@@ -87,6 +87,14 @@ const sections = {
 };
 export const localRoutes = Object.keys(sections);
 
+/** One place to choose the companion: the picture, the role, and what you have done together. */
+function companionChoice(parent,ctx){
+    avatarSettings(parent,ctx);
+    const role=ctx.data.profile.role,met=ctx.data.profile.companionMet?.[role];
+    const visits=ctx.data.visits.filter(row=>row.role===role&&row.origin==='device'&&row.kind==='visit').length;
+    const line=[met?'相遇日 '+met:'',visits?'一起打卡 '+visits+' 次':''].filter(Boolean).join('・');
+    if(line)node('p',roleNames[role]+'・'+line,parent,'node-note');
+}
 function companionPage(parent,ctx) {
     const role=ctx.data.profile.role;
     const hero=card(parent,roleNames[role],null,'cream');
@@ -334,9 +342,9 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         if(design)parent.dataset.design=design;
         alert(parent);
         // Screens that now hold what used to be separate pages: each part keeps its own heading.
-        const parts={'local-commute':[['',commute],['提醒',reminderCenter]],'local-history':[['回顧',statsPage],['探索紀錄',history]],
-            'local-settings':[['大頭貼',avatarSettings],['個人設定',personalSettings],['我的旅伴',companionPage]],
-            'local-backup':[['本機資料',backups],['安裝與離線',appInstall],['補資料清單',dataGaps]]}[page];
+        const parts={'local-commute':[['',commute],['提醒',reminderCenter]],'local-history':[['回顧',statsPage],['版圖',explorationAtlas],['探索紀錄',history]],
+            'local-settings':[['旅伴與大頭貼',companionChoice],['個人設定',personalSettings]],
+            'local-backup':[['本機資料',backups],['安裝與離線',appInstall]]}[page];
         if(parts){
             for(const [heading,draw] of parts){
                 const part=node('section',null,parent,'hub-part');
@@ -376,7 +384,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 }
                 return box;
             };
-            group('行程',[['plan','cal','排行程、行事曆、通勤與提醒','行程'],['core-lens','clock','看今天的空檔能去哪','今天的空檔']]);
+            group('行程',[['plan','cal','排行程、行事曆、通勤與提醒','行程']]);
             const saved=group('收藏',[['local-favorites','bookmark','收藏的地方、清單與站點']]);
             if(data.stationBookmarks.length){
                 const ids=[...data.stationBookmarks];
@@ -404,8 +412,12 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             routeRecords(parent.querySelector('.records'),ctx);
             const tiles=node('div',null,section,'passport-tools');
             // Three things to do from the passport; stamps, tasks, records and the city are the switches above.
-            for(const [icon,label,route] of [['pin','打卡','local-checkin'],['book','日誌','local-journal'],['share','分享','local-story']]){
-                const tile=action(tiles,'',()=>go(route),'passport-tool');tile.innerHTML=glyph(icon)+'<span>'+label+'</span>';
+            // 打卡 is a sheet over the passport, not a page: open it, stamp, and the passport behind it updates.
+            const check=Sheet(section,ctx,{key:'checkin',title:'打卡'});
+            check.dialog.classList.add('checkin-sheet');
+            checkin(check.body,ctx);
+            for(const [icon,label,run] of [['pin','打卡',check.open],['book','日誌',()=>go('local-journal')],['share','分享',()=>go('local-story')]]){
+                const tile=action(tiles,'',run,'passport-tool');tile.innerHTML=glyph(icon)+'<span>'+label+'</span>';
             }
         } else {
             exploreMagazine(section,ctx);
@@ -417,6 +429,8 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         get ready(){return ready;},
         get mood(){return ctx.mood;},
         selectStation(id){ui.placeStation=id;},
+        /** Which sheet the next page should open with; null closes any that was left open. */
+        sheet(key){ui.pageSheet=key;},
         openPlace(station,id){ui.placeStation=station;ui.focusPlace=id;go('map');},
         bookmark:(host,place)=>BookmarkButton(host,ctx,place),
         get calendarPlan(){return ui.calendarPlan;},

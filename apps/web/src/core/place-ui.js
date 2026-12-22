@@ -8,7 +8,7 @@ import {nodeApi} from './api.js';
 import {recordLookup} from './data-gaps.js';
 import {unsave} from '../local/favorites-data.js';
 import {placeFacts,placeIntro,placeMeta,savePlace,sourceName} from './place-facts.js';
-import {hubOf} from './hubs.js';
+import {hubOf,tabOffered} from './hubs.js';
 
 const PATHS={
     back:'M15 5l-7 7 7 7',share:'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',city:'M3 21h18M5 21V11h5v10M10 21V5h7v16M17 21v-7h3v7M13 9h1M13 13h1',lock:'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',chat:'M4 5h16v11H9l-5 4z',photo:'M4 5h16v14H4zM4 15l5-5 5 5 3-3 3 3M15 9h.01',filter:'M4 5h16l-6 8v6l-4-2v-4z',move:'M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',rotate:'M20 12a8 8 0 1 1-3-6.2M20 4v5h-5',plus:'M12 5v14M5 12h14',sliders:'M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6',
@@ -245,7 +245,7 @@ function hubStrip(host,hub,current){
     const strip=node('div',null,host,'hub-strip');
     strip.setAttribute('role','navigation');
     strip.setAttribute('aria-label',(hub.title??hub.tabs[0][1])+'的分頁');
-    for(const [route,label] of hub.tabs){
+    for(const [route,label] of hub.tabs.filter(tab=>tabOffered(tab,current))){
         const tab=action(strip,label,()=>{if(route!==current||location.hash.slice(1)!==route)location.replace('#'+route);},'hub-tab');
         if(route===current){tab.setAttribute('aria-current','page');queueMicrotask(()=>revealInRow(strip,tab));}
     }

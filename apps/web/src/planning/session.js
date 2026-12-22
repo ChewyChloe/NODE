@@ -665,7 +665,6 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             const controls=el('section',null,host);
             controls.className='plan-settings-content';
             form(controls);
-            button(controls,'開啟時間透鏡',()=>go('core-lens')).classList.add('plan-lens-link');
             sample(controls);
             planAsset(host,'hills-settings','plan-hills');
             return;
