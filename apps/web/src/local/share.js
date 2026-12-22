@@ -38,7 +38,7 @@ export function share(parent,ctx){
     const preview=node('div',null,studio,'share-preview');
     const canvas=node('canvas',null,preview,'node-share-canvas');
     canvas.setAttribute('role','img');canvas.style.touchAction='none';
-    const hint=node('p','點選文字、照片或貼紙後可直接拖動位置。',studio,'share-studio-status');
+    const hint=node('p','點選後可拖動',studio,'share-studio-status');
     const status=node('p',null,studio,'share-studio-status');status.setAttribute('role','status');
     const toolRow=node('div',null,studio,'share-studio-tools');
     const sheets=node('div',null,parent,'share-studio-sheets');
@@ -55,7 +55,7 @@ export function share(parent,ctx){
 
     // ---- 照片 sheet: every photo slot can take the user's own picture.
     const photo=sheetRow(sheets,'照片',{key:'share-photo'});photo.row.hidden=true;
-    node('p','把你的照片加成一個獨立圖層，可拖動位置。照片只存在這台裝置，只有輸出的圖片會包含它。',photo,'node-note');
+    node('p','照片只存在這台裝置',photo,'node-note');
     const photoList=node('div',null,photo,'card-slot-list');
     const addPhoto=node('div',null,photo,'card-add-row');
     const addPick=node('label',null,addPhoto,'node-chip card-file');
@@ -88,7 +88,7 @@ export function share(parent,ctx){
     },'node-chip');
     // ---- 文字 sheet
     const words=sheetRow(sheets,'文字',{key:'share-words'});words.row.hidden=true;
-    node('p','卡片上的文字都是獨立圖層，可以改寫、隱藏或新增。自動文字只來自你的紀錄。',words,'node-note');
+    node('p','文字可以改寫、隱藏或新增',words,'node-note');
     const textList=node('div',null,words,'card-slot-list');
     action(words,'新增一段文字',()=>{
         const id='add-text-'+Date.now().toString(36);

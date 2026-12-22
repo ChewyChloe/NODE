@@ -113,7 +113,7 @@ export function calendarImport(parent,ctx){
             }catch(error){if(current===revision)notice.textContent=error.message;}
             finally{readButton.disabled=false;}
         },'node-text');
-        node('p','圖片只在這台裝置上辨識，不會上傳。第一次使用約需下載 6 MB。',parent,'node-note');
+        node('p','圖片不會上傳・首次需下載 6 MB',parent,'node-note');
         aiPanel(parent,'AI 活動海報解析',tools=>{
             const read=action(tools,'AI 讀取海報',()=>runAi(read,notice,async()=>{
                 const result=await aiRequest('/api/ai/poster',{image:state.image,today:localDay()});
@@ -135,7 +135,7 @@ export function calendarImport(parent,ctx){
     const lines=field(weekly,'課程','timetable',{type:'textarea',value:state.timetable??'',max:4000});
     const keep=()=>Object.assign(state,{school:school.value,timetableFrom:from.value,timetableUntil:until.value,timetable:lines.value});
     for(const input of [school,from,until,lines])input.addEventListener('input',keep);
-    node('p','國定假日、停課與補課不會自動扣除，請對照校曆，在「我的行事曆」刪除或調整那幾堂。',weekly,'node-note');
+    node('p','假日、停課與補課不會自動扣除',weekly,'node-note');
     const weeklyNote=node('p',null,weekly,'node-note');weeklyNote.setAttribute('role','status');
     action(weekly,'建立每週課程',()=>{
         keep();

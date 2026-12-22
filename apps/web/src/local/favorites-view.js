@@ -47,7 +47,6 @@ function drawTop(host,ctx){
     node('h2','我的收藏',top);
     const add=action(top,'',()=>host.querySelector('.fav-new-list')?.click(),'fav-new');add.setAttribute('aria-label','建立新清單');
     add.innerHTML=svg('plus')+'<span>新清單</span>';
-    node('p','把想去的地方，留給下一趟旅程。',host,'fav-sub');
     return top;
 }
 
@@ -97,7 +96,7 @@ function render(host,ctx,catalog,artworkFor){
     }
     const shown=visibleRows(rows,ui,stations.map(row=>row.id));
     const list=node('ul',null,host,'fav-items is-'+ui.layout);
-    if(!rows.length)empty(host,'還沒有收藏的地方','在探索或地圖看到喜歡的地方，按書籤就會出現在這裡。',()=>openBrowse(),'找地方收藏');
+    if(!rows.length)empty(host,'還沒有收藏的地方','按書籤收藏喜歡的地方',()=>openBrowse(),'找地方收藏');
     else if(!shown.length)empty(host,ui.status==='visited'?'還沒有標記去過的地方':ui.status==='wish'?'還沒有想去的地方':'沒有符合條件的地方',
         '換個分類或篩選條件看看。',()=>{ui.status='all';ui.type='';ctx.redraw();},'顯示全部');
     for(const row of shown){
@@ -187,7 +186,7 @@ function itemMenu(body,ctx,row,saveStatus,goDetail){
         const chip=action(status,label,()=>{if(row.status!==id)saveStatus(row.id,id,'已改為「'+label+'」');},'fav-chip');
         chip.setAttribute('aria-pressed',String(row.status===id));
     }
-    node('p','「去過」是自己的記錄，不算定位打卡，不會得到地方章。',body,'node-note');
+    node('p','「去過」不算打卡，沒有地方章',body,'node-note');
     node('h4','加入清單',body);
     const lists=node('div',null,body,'fav-chips');
     if(!ctx.data.lists.length)node('p','還沒有清單，可以先建立一個。',lists,'node-note');

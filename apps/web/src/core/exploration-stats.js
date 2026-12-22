@@ -69,7 +69,7 @@ export function statsPage(parent,ctx){
         if(sum)for(const [,count,tone] of parts)if(count)node('i',null,bar,'is-'+tone).style.flexGrow=String(count);
         const legend=node('ul',null,kinds,'stats-legend');
         for(const [label,count,tone] of parts){const item=node('li',null,legend,'is-'+tone);node('span',label,item);node('b',' '+count,item);}
-        if(!sum)node('p','這段期間還沒有探索紀錄，可以先到站點打卡。',kinds,'node-note');
+        if(!sum)node('p','這段期間沒有紀錄',kinds,'node-note');
         const more=node('details',null,content,'stats-more');
         node('summary','更多明細',more);
         const details=node('dl',null,more,'stats-details');
@@ -78,7 +78,7 @@ export function statsPage(parent,ctx){
             ['公益參與（自述）',stats.community+' 筆'],['探索時長','待確認'],
             ['只經過的自述站點',stats.passOnly.map(id=>stations.find(s=>s.id===id)?.name??id).join('、')||'沒有']
         ]){node('dt',label,details);node('dd',value,details);}
-        node('p','僅本機個人紀錄，手動補記不計入探索站點。',more,'node-note');
+        node('p','手動補記不計入',more,'node-note');
         const share=linkRow(content,'分享紀念卡','把探索紀錄製作成紀念卡',()=>{ctx.ui.shareTheme='month';ctx.go('local-share');},'stats-share');
         share.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('photo')+'</span>');
     }

@@ -88,7 +88,7 @@ export function commute(parent,ctx) {
     });
     finish();
     if(row)action(parent,'取消編輯',()=>{ctx.ui.editRoute=null;ctx.redraw();},'node-text');
-    if(!ctx.data.routes.length)card(parent,'還沒有常用路線','可以新增多條路線，依星期安排。');
+    if(!ctx.data.routes.length)card(parent,'還沒有常用路線');
     for(const item of ctx.data.routes){
         const panel=card(parent,item.origin+' → '+item.destination,'每週 '+item.days.map(d=>days[d]).join('、')+' · '+item.time,'purple');
         action(panel,'編輯',()=>{ctx.ui.editRoute=item.id;ctx.redraw();});
@@ -162,7 +162,7 @@ export function calendar(parent,ctx) {
     finish();
     const visible=rows.filter(e=>!ctx.ui.calendarDate||e.occurrence===ctx.ui.calendarDate);
     if(ctx.ui.calendarDate)action(parent,'顯示整月',()=>{ctx.ui.calendarDate=null;ctx.redraw();},'node-text');
-    if(!visible.length)card(parent,'這段期間沒有行程','可選日期新增，或連接 Google 行事曆。');
+    if(!visible.length)card(parent,'這段期間沒有行程');
     for(const e of visible.slice(0,60)){
         const panel=card(parent,e.title,e.occurrence+' · '+(e.allDay?'全天':e.time)+(e.endDate?' · 跨日至 '+e.endDate:'')+(e.repeat==='none'?'':' · 重複行程'),'purple');
         if(isGoogleEvent(e)){node('p','來自 Google 行事曆，請在 Google 修改。',panel,'node-note');continue;}
@@ -173,7 +173,7 @@ export function calendar(parent,ctx) {
 }
 export function backups(parent,ctx) {
     if(ctx.ui.demoWorkspace){node('p','請先離開示意工作區，再管理正式備份。',parent);return;}
-    card(parent,'這台裝置的備份','JSON 包含本地個人資料與照片。請存放在自己的裝置。','purple');
+    card(parent,'這台裝置的備份','含個人資料與照片，請自行保管','purple');
     const capacity=node('p',null,parent,'node-note');
     ctx.repo.estimate().then(estimate=>{
         if(!estimate||!Number.isFinite(estimate.usage)||!Number.isFinite(estimate.quota))return;
@@ -206,7 +206,7 @@ export function backups(parent,ctx) {
         });
         action(preview,'取消匯入',()=>{ctx.ui.backupPreview=null;ctx.redraw();},'node-text');
     }
-    const clear=card(parent,'清除本機工作區','清除後可由先前備份還原。這台裝置會停止同步，帳號裡的紀錄不受影響。');
+    const clear=card(parent,'清除本機工作區','可由備份還原，帳號裡的紀錄不受影響');
     if(ctx.ui.confirmClear) {
         action(clear,'確認清除',async()=>{ctx.ui.confirmClear=false;ctx.sync.forget();await ctx.google.leave();try{ctx.set(await ctx.repo.clear(),'本機工作區已清除');clearLookups();}
             catch(error){ctx.showError(error.message);}});

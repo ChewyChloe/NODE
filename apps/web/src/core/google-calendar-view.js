@@ -20,7 +20,7 @@ export function googleCalendarCard(parent,ctx){
     const small=text=>node('p',text,box,'node-note');
     const refresh=async()=>{clear();note('正在讀取行事曆…','status');await google.refresh();if(box.isConnected)draw(true);};
     const connect=label=>{
-        small('只讀取你主要行事曆未來 60 天的行程，不會修改 Google 行事曆。行程只存在這台裝置，不會存到 NODE 的資料庫。');
+        small('只讀取未來 60 天，不會修改 Google 行事曆。行程只存在這台裝置');
         action(box,label,()=>{location.href='/api/auth/google/calendar';});
     };
     function draw(connected){

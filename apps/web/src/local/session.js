@@ -93,7 +93,7 @@ function companionPage(parent,ctx) {
     const met=ctx.data.profile.companionMet?.[role];
     if(met)node('p','相遇日 '+met,hero);
     const visits=ctx.data.visits.filter(row=>row.role===role&&row.origin==='device'&&row.kind==='visit');
-    const memories=card(parent,'旅程回憶',visits.length?'一起打卡 '+visits.length+' 次':'完成景點打卡後，這裡會留下你們的探索紀錄。','cream');
+    const memories=card(parent,'旅程回憶',visits.length?'一起打卡 '+visits.length+' 次':'打卡後會留下紀錄','cream');
     action(memories,'查看小城市與配件',()=>ctx.go('core-city'),'node-text');
     action(parent,'換一位旅伴',()=>ctx.go('local-settings'));
 }
@@ -344,19 +344,9 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         }
         // Secondary pages share one compact bar: back, title, nothing repeated from the brand header.
         parent.classList.add('page-own-top','page-compact');
-        const [lead,art]={
-            'core-journeys':['','plan-settings-art'],
-            'core-lens':['設定可出發的時間窗，檢查交通與探索選項。','corridor-railway'],
-            'core-lens-active':['追蹤行程狀態，提醒重要時間與緩衝。','plan-route-art'],
-            'local-memory':['記下在地觀察、心得與想法。',''],
-            'local-journal':['用文字或照片，記錄旅程的發現與故事。',''],
-            'core-city':['蒐集建築與場景，打造屬於你的旅遊小城市。',''],
-            'core-stats':['回顧這段期間的探索與紀錄。',''],
-            'core-atlas':['把走過的地方連成自己的路。','']
-        }[page]??[subtitle,''];
-        // Mockups 4-6 to 4-10 show a large in-page title with a lead line under the brand header.
-        const bigHead=['local-memory','local-journal','core-city','core-stats','core-atlas'].includes(page);
-        pageTop(parent,ctx,title,{fallback:sectionOwner(page),lead,art,inline:bigHead?false:undefined});
+        // One page top everywhere: back, a large title, and nothing explaining the page under it.
+        const art={'core-journeys':'plan-settings-art','core-lens':'corridor-railway','core-lens-active':'plan-route-art'}[page]??'';
+        pageTop(parent,ctx,title,{fallback:sectionOwner(page),lead:page==='core-demo'?subtitle:'',art});
         const design={'core-welcome':'setup','local-settings':'setup','local-commute':'setup','core-lens':'journey','core-lens-route':'journey',
             'core-lens-active':'journey','core-journeys':'journey','core-group':'explore','core-group-local':'explore','local-calendar':'calendar',
             'local-calendar-import':'calendar','core-city':'city','local-companion':'city'}[page];

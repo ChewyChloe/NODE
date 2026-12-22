@@ -222,11 +222,11 @@ export function lensActive(parent,ctx,drawBuddy){
             {icon:'clock',label:'安全緩衝',value:Number.isFinite(state?.buffer??ctx.data.profile.buffer)?(state?.buffer??ctx.data.profile.buffer)+' 分':null},
             {icon:'train',label:'建議出發時間',value:null}
         ]);
-        node('p','安全緩衝來自你的個人設定；建議出發時間只會在取得可核對的班表後顯示。',parent,'node-note');
+        node('p','取得班表後才會顯示建議出發時間',parent,'node-note');
         const buddy=node('section',null,parent,'guard-buddy');
         const holder=node('div',null,buddy,'guard-buddy-art');
         drawBuddy?.(holder);
-        node('p','下一步：前往時間透鏡，檢查可用的探索與交通選項。',buddy,'guard-bubble');
+        node('p','到時間透鏡檢查選項',buddy,'guard-bubble');
         const go=action(parent,'',()=>ctx.go('core-lens'),'node-primary');
         go.innerHTML=glyph('clock')+'<span>前往時間透鏡</span>'+glyph('chevron');
         return;

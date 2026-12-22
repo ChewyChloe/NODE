@@ -40,15 +40,15 @@ export const officialSessions=day=>'https://www.sc.blood.org.tw/xcevent?'+new UR
  * Returns {fits:true|false|null, text}; null means the published data cannot answer.
  */
 export function donationFit(site,window,reserve,holiday=false){
-    if(!Number.isFinite(window?.freeFrom)||!Number.isFinite(window?.deadline))return {fits:null,text:'設定下一個行程後，就能比對空檔'};
+    if(!Number.isFinite(window?.freeFrom)||!Number.isFinite(window?.deadline))return {fits:null,text:'設定下一個行程後，就能比對空檔',needsPlan:true};
     if(holiday)return {fits:null,text:'國定假日是否作業請先電話確認'};
-    if(!site.weekly)return {fits:null,text:'公開資料沒有註明星期，請先電話確認今天是否作業'};
+    if(!site.weekly)return {fits:null,text:'星期未註明，先電話確認'};
     const dayStart=Date.parse(new Date(window.freeFrom).toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})+'T00:00:00+08:00');
     const slots=site.weekly[(new Date(dayStart+12*3600000).getUTCDay()+6)%7];
     if(!slots.length)return {fits:false,text:'今天不作業'};
     const room=Math.max(...slots.map(([start,end])=>Math.min(window.deadline,dayStart+end*minute)-Math.max(window.freeFrom,dayStart+start*minute)));
     const left=Math.floor(room/minute);
-    return left>=reserve?{fits:true,text:'作業時間內有 '+left+' 分鐘空檔，還要再扣掉來回交通'}:
+    return left>=reserve?{fits:true,text:'有 '+left+' 分鐘空檔（未扣交通）'}:
         {fits:false,text:left>0?'空檔只有 '+left+' 分鐘，不夠預留的 '+reserve+' 分鐘':'空檔不在作業時間內'};
 }
 export const donationState=(site,now,holiday)=>openingStatus(site,now,holiday);

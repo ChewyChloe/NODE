@@ -92,7 +92,7 @@ export function journeys(parent,ctx){
     form.classList.add('journey-steps');
     const list=node('section',null,parent,'journey-list');
     node('h3',{draft:'我的行程草稿',active:'規劃中的行程',done:'已完成的行程'}[tab],list);
-    if(!shown.length)node('p',{draft:'還沒有草稿。填好上方四個欄位就能保存第一個行程。',active:'沒有規劃中的行程。在時間透鏡保存交通候選後會出現在這裡。',done:'完成或取消的行程會留在這裡。'}[tab],list,'node-note');
+    if(!shown.length)node('p',{draft:'還沒有草稿',active:'沒有規劃中的行程',done:'完成或取消的行程會留在這裡。'}[tab],list,'node-note');
     for(const row of shown){
         const item=linkRow(list,row.origin+' → '+row.destination+(row.status==='draft'?'（草稿）':''),journeyLabels[row.status]+'・期限 '+format.format(row.deadline),()=>{ctx.ui.journeyId=row.id;ctx.redraw();},'journey-row');
         item.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('pin')+'</span>');

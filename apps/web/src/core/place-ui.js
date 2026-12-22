@@ -243,7 +243,7 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
 export function pageTop(parent,ctx,title,{fallback='explore',action:right,lead,art,inline:forceInline}={}){
     const goBack=()=>{if(window.history.state?.nodeFrom)window.history.back();else ctx.go(fallback);};
     const brand=parent.closest('#app')?.querySelector(':scope > header');
-    const inline=(forceInline??['passport','user'].includes(fallback))&&brand;
+    const inline=forceInline===true&&brand;
     const top=node('header',null,parent,'place-top page-head'+(inline?' is-inline':'')+(art?' has-art':''));
     if(inline){
         brand.classList.add('has-page-title');

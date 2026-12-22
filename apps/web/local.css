@@ -1503,9 +1503,41 @@ input.picker-value { position:absolute!important;width:1px!important;height:1px!
 .account-sync { display:flex;flex-wrap:wrap;gap:.6rem;align-items:center; }
 .account-sync > :is(h3,p) { flex-basis:100%;margin:0; }
 .account-sync > button { margin:0; }
+/* One look for headings that only receive focus so a page change is announced. */
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus { outline:none; }
+.node-card > :last-child,.node-card > .gap-tools:last-child { margin-bottom:0; }
+.node-action.is-wide { display:flex;width:100%;margin:12px 0 0;min-height:48px;font-size:1rem; }
+.switch-row { display:flex;align-items:center;justify-content:space-between;gap:12px; }
+.switch-row .node-action { margin:0;min-width:84px; }
+.switch-row .node-action[aria-pressed=true] { background:var(--lime);color:var(--ink); }
 /* Trips with friends */
-.group-online h3 { margin-top:22px; }
-.group-online .node-card h3 { margin-top:0; }
-.group-online :is(.node-card,.group-trip) > :is(.node-action,.node-text) { margin:8px 12px 0 0; }
-.group-online .group-shared { font-weight:700; }
-.group-online .node-card .node-form { margin-top:12px; }
+.group-online h3,.donation-sites h3 { margin:22px 2px 8px;font-size:1.05rem; }
+.trip-hero { padding:20px; }
+.trip-hero h3 { margin:2px 0 0;font-size:1.25rem; }
+.trip-hero p { margin:0; }
+.trip-date { font-size:.85rem;font-weight:700;opacity:.75; }
+.trip-when { margin-top:14px !important;font-size:2.1rem;font-weight:900;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums; }
+.group-shared { margin-top:4px !important;font-size:.9rem;font-weight:700; }
+.trip-list { padding:4px 16px;margin-block:0 12px; }
+.trip-row { display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;border:0;border-top:1px solid #ece2ee;background:none;color:var(--ink);font:inherit;text-align:start; }
+.trip-row:first-child { border-top:0; }
+.trip-row.is-button { cursor:pointer; }
+.trip-row > svg { flex:none;width:18px;height:18px;color:#7a7391; }
+.trip-row.is-add { color:#4a3fa0;font-weight:800; }
+.trip-row.is-add > svg { color:inherit; }
+.trip-face { flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--purple);font-weight:900; }
+.trip-face.is-me { background:var(--lime); }
+.trip-row-text { flex:1;min-width:0;display:grid;gap:1px; }
+.trip-row-text strong { font-weight:800;overflow-wrap:anywhere; }
+.trip-row-text small { font-size:.82rem;color:var(--text-muted);overflow-wrap:anywhere; }
+.trip-time { flex:none;font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums; }
+.trip-vote { flex:none;min-width:64px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:800;font-size:.9rem;cursor:pointer; }
+.trip-vote[aria-pressed=true] { background:var(--ink);color:#fff; }
+.trip-row.is-top strong { color:#3a2f8f; }
+.trip-small { min-height:44px;padding:0 6px;border:0;background:none;color:var(--text-muted);font:inherit;font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-flex;align-items:center; }
+.trip-small.is-danger { color:var(--feedback-error); }
+.trip-more { display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:14px; }
+.trip-empty { margin:28px 0 8px;text-align:center;color:var(--text-muted);font-weight:700; }
+.group-online .node-card .node-form { margin-top:12px;box-shadow:none;padding:0;background:none; }
+.trip-row > a.node-text { flex:none;margin:0;min-width:52px; }
+.donation-sites .trip-list { margin-top:12px; }

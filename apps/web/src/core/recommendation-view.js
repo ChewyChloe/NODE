@@ -39,7 +39,6 @@ export function recommendationPage(parent,ctx){
     const saved=profile.recommendation??{};
     const ui=ctx.ui.recommendation??={novelty:saved.novelty??50,demo:false,skip:[],recent:[],random:null};
     pageTop(parent,ctx,'個人化探索');
-    node('p','依你的偏好，從核對過的可行方案裡挑地方。',parent,'page-lead');
     const tools=node('div',null,parent,'core-segments rec-tools');
     action(tools,ui.demo?'返回交通資料模式':'使用示意路線範圍',()=>{
         ui.demo=!ui.demo;ui.skip=[];ui.recent=[];ui.random=null;ctx.redraw();

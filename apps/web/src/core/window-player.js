@@ -61,7 +61,6 @@ function initialState(ctx){
 
 export function windowPlayer(parent,ctx){
     pageTop(parent,ctx,'車窗導覽');
-    node('p','一站一站聽地方故事～',parent,'page-lead');
     const state=initialState(ctx);
     const root=node('section',null,parent,'ride-player');
     const loading=node('p','正在讀取沿線站點…',root,'node-note');

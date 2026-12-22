@@ -13,8 +13,8 @@ function loginResult(){
 }
 
 function signedOut(parent,ctx){
-    const box=card(parent,'用 Google 登入','不登入也能使用全部本機功能。登入後可以把紀錄同步到其他裝置。','purple');
-    node('p','NODE 只取得 Google 提供的帳號識別碼和名稱，不會取得電子郵件或密碼。',box,'node-note');
+    const box=card(parent,'用 Google 登入','登入後可以把紀錄同步到其他裝置','purple');
+    node('p','只取得帳號識別碼和名稱，不含信箱和密碼',box,'node-note');
     action(box,'使用 Google 登入',()=>{location.href='/api/auth/google/start';});
 }
 
@@ -43,7 +43,7 @@ function syncCard(parent,ctx,user){
             return;
         }
         note('已開啟自動同步。上次同步：'+clock.format(sync.state.at)).setAttribute('role','status');
-        node('p','有變更時會自動上傳；打開或回到 NODE 時，會自動取得其他裝置的紀錄。',box,'node-note');
+        node('p','有變更時自動同步',box,'node-note');
         action(box,'立即同步',()=>run());
         action(box,'停止同步，保留雲端紀錄',()=>sync.forget(),'node-text');
         action(box,'停止同步並刪除雲端紀錄',async()=>{

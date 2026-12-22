@@ -84,7 +84,7 @@ function taoyuanDirectory(parent,controls,style='node-text'){
             const catalog=await response.json();
             const listings=await fetch('assets/data/taoyuan-listings.json').then(row=>row.ok?row.json():null).catch(()=>null);
             const districts=Object.keys(catalog.districts);
-            const attractionNote=catalog.places.length+' 個景點。開放狀態依市府公布的例行時間推算，出發前請再確認。';
+            const attractionNote=catalog.places.length+' 個景點・開放時間為例行時間';
             const kind=listings?field(sheet,'種類','listingKind',{options:[['','景點'],['food','客家餐廳'],['parks','埤塘公園'],['playgrounds','特色遊戲場']],value:''}):null;
             status.textContent=attractionNote;
             const filter=field(sheet,'行政區','district',{options:districts.map(name=>[name,name]),value:districts[0]});
@@ -97,7 +97,7 @@ function taoyuanDirectory(parent,controls,style='node-text'){
             const listing=node('p',null,sheet,'node-note');
             const drawListing=list=>{
                 const near=list.items.filter(item=>item.district===filter.value);
-                status.textContent=kind.value==='food'?'市府認證名單，沒有提供營業時間，出發前請先查地圖確認。':'市府工務局的'+(kind.value==='parks'?'埤塘公園':'特色遊戲場')+'；開放時間未提供。';
+                status.textContent=kind.value==='food'?'市府認證名單，未提供營業時間':'市府工務局的'+(kind.value==='parks'?'埤塘公園':'特色遊戲場')+'；開放時間未提供。';
                 count.textContent=near.length?'這一區有 '+near.length+' 個':'這一區沒有收錄，可換到'+[...new Set(list.items.map(item=>item.district))].join('、')+'。';
                 for(const item of near){
                     const row=node('li',null,rows),text=node('div',null,row,'taoyuan-place-text');
@@ -446,7 +446,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             node('h4','探索停留規劃',stay);
             const duration=field(stay,'想停留多久','stay',{options:[15,30,60,90].map(n=>[String(n),n+' 分鐘']),value:preferences.stay??'30'});
             duration.addEventListener('change',()=>{preferences.stay=duration.value;});
-            node('p','官方沒有公布建議停留時間，請依自己的步調選擇。',stay,'node-note');
+            node('p','官方未公布建議停留時間',stay,'node-note');
             const check=decorate(action(stay,'檢查可行探索',()=>{
                 remember();
                 ctx.ui.placeSheet=null;

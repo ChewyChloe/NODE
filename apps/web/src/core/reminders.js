@@ -41,7 +41,7 @@ export function reminderCenter(parent,ctx){
     const plan=ctx.ui.lens?.demo?ctx.ui.lens.active:null;
     const now=Date.now();
     const live=remindersFor(ctx.data,{now}).slice(0,12);
-    if(!live.length)card(pane,'沒有即將到來的本機提醒','新增行事曆事件或通勤時間即可在這裡查看。','purple');
+    if(!live.length)card(pane,'沒有即將到來的本機提醒','新增行程或通勤時間後會出現','purple');
     for(const item of live){
         const tile=card(pane,item.title,new Date(item.at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}),'cream');
         node('p',null,tile,'node-note').dataset.countdown=String(item.at);

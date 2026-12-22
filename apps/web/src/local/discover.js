@@ -60,7 +60,7 @@ export function passportPanel(parent,ctx) {
         node('h4','桃園地方印章',local);
         const localGrid=node('div',null,local,'node-stamps');
         const grid=node('div',null,body,'node-stamps');
-        if(!placesEarned.size)node('p','還沒有景點章。在景點附近用裝置定位打卡就會出現；手動補記不會產生印章。',body,'node-note');
+        if(!placesEarned.size)node('p','還沒有景點章',body,'node-note');
         Promise.all([loadPlaceData(),loadTaoyuanStories()]).then(([catalog,taoyuan])=>{
             if(!grid.isConnected)return;
             for(const story of taoyuan.stories){
@@ -117,7 +117,7 @@ export function passportPanel(parent,ctx) {
             node('span',null,locked,'memorial-art').innerHTML=glyph('lock');
             const copy=node('div',null,locked,'memorial-copy');
             node('strong','待解鎖',copy);
-            node('p',corridor?'在景點附近用裝置定位打卡，即可取得景點紀念章。':'臺北、鶯歌、中壢都以裝置定位打卡後，可取得路廊探索紀念章。',copy);
+            node('p',corridor?'在景點附近打卡即可取得':'臺北、鶯歌、中壢都以裝置定位打卡後，可取得路廊探索紀念章。',copy);
             count(earned);
         }).catch(()=>node('p','紀念章資料暫時無法載入。',list,'node-note'));
     }
@@ -189,8 +189,8 @@ export function checkin(parent,ctx) {
     const geoHead=node('div',null,geo,'checkin-geo-head');
     const geoTitle=node('strong',null,geoHead);geoTitle.innerHTML=glyph('pin');geoTitle.append('定位狀態');
     node('span',geoAllowed?'已允許':'待定位',geoHead,'checkin-tag'+(geoAllowed?' is-on':''));
-    node('p',geoAllowed?'按下打卡時會讀取一次位置，需在站點 180 公尺內（景點 70 公尺），並計入裝置回報的誤差。'
-        :'需開啟定位權限，並在站點 180 公尺內才能完成打卡。定位只存在這台裝置，可隨時在個人設定關閉。',geo);
+    node('p',geoAllowed?'需在站點 180 公尺內（景點 70 公尺）'
+        :'需在站點 180 公尺內。定位只存在這台裝置',geo);
     const saved=ctx.ui.checkMessage;
     const msg=node('p',saved?.text??(geoAllowed?'定位需在站點 180 公尺內，並計入裝置回報的誤差。':null),controls,saved?.error?'node-error':'node-note');
     msg.setAttribute('role','status');
@@ -348,7 +348,7 @@ export function tasks(parent,ctx) {
     node('h3',null,summary,'quest-title').innerHTML=glyph('flag')+'<span>任務進度</span>';
     node('p','已完成：'+done.length+' / '+rules.length,summary,'quest-count');
     const bar=node('progress',null,summary,'quest-bar');bar.max=rules.length;bar.value=done.length;bar.setAttribute('aria-label','任務完成進度');
-    node('p','每月任務在每月 1 日重算，一次限定的任務完成後保留。',summary,'node-note');
+    node('p','每月任務 1 日重算',summary,'node-note');
     if(ctx.data.profile.goal)node('p','我的目標：'+ctx.data.profile.goal,summary,'quest-goal');
     taoyuanMissions(parent,ctx);
     const open=rules.filter(rule=>!rule.complete);
@@ -370,7 +370,7 @@ export function tasks(parent,ctx) {
     }
     node('h3','已完成（'+done.length+'）',parent,'quest-heading');
     const finished=node('ul',null,parent,'quest-list is-done-list');
-    if(!done.length)node('li','還沒有完成的任務，先從一次打卡開始。',finished,'quest-empty');
+    if(!done.length)node('li','還沒有完成的任務',finished,'quest-empty');
     for(const rule of done){
         const item=node('li',null,finished,'quest-item is-done');
         node('span',null,item,'quest-mark').innerHTML=icon('check');
@@ -441,7 +441,7 @@ export function tasks(parent,ctx) {
             const body=node('div',null,item,'quest-body');node('strong',rule.reward,body);node('span',rule.label,body,'quest-sub');
         }
     }
-    const next=linkRow(parent,'下一步','持續探索更多站點與景點，解鎖新的任務。',()=>{ctx.ui.placeStation='yingge';ctx.go('core-local-places');},'quest-next');
+    const next=linkRow(parent,'下一步','探索更多地點可解鎖新任務',()=>{ctx.ui.placeStation='yingge';ctx.go('core-local-places');},'quest-next');
     next.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('flag')+'</span>');
 }
 
@@ -478,7 +478,7 @@ export function journal(parent,ctx) {
         tile.querySelector('strong').textContent=title;tile.querySelector('small').textContent=text;
     }
     const pick=ctx.ui.shelf??'none';
-    if(pick==='book'&&!included.length)card(parent,'繪本還是空的','寫日誌時勾選「同時加入繪本」，那一頁就會收進來。','cream');
+    if(pick==='book'&&!included.length)card(parent,'繪本還是空的','寫日誌時勾選「同時加入繪本」就會收進來','cream');
     if(pick==='book'&&included.length){
         const preview=card(parent,'繪本預覽',included.length+' 頁','cream');
         const index=Math.min(ctx.ui.bookIndex??0,included.length-1),entry=included[index];
