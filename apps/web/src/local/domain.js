@@ -113,6 +113,15 @@ export function taskProgress(records,month) {
         return {...rule, progress:Math.min(rule.target,progress),unlocked,complete:unlocked&&progress>=rule.target};
     });
 }
+/** Faster than the high-speed rail since the last device check-in: the position is more likely wrong or simulated. */
+export function impossibleMove(visits,station,now=Date.now()) {
+    const last=visits.filter(row=>row.origin==='device'&&Date.parse(row.at)<=now).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0];
+    const from=last&&stationById(last.station),to=stationById(station);
+    if(!from||!to||from.id===to.id)return false;
+    const meters=distanceMeters({coords:{latitude:from.lat,longitude:from.lon}},to);
+    return meters>3000&&meters/Math.max(1,(now-Date.parse(last.at))/1000)>300/3.6;
+}
+
 export function newVisit(station,origin='device',now=Date.now()) {
     if(!stationById(station) || !['device','demo'].includes(origin)) throw new Error('打卡資料無效');
     return {id:newId(), station, place:'', kind:'visit', date:localDay(now), at:new Date(now).toISOString(), origin};

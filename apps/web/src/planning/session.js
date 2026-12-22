@@ -1,5 +1,5 @@
 import {enhancePicker} from '../local/picker.js';
-import {nodeApi} from '../core/api.js';
+import {nodeApi,settleClock} from '../core/api.js';
 import {calendarPlanCurrent,withinCalendarPlan} from './handoff.js';
 import {currentWeather} from '../core/context-evidence.js';
 import {advisoryFor} from '../core/place-intelligence.js';
@@ -59,7 +59,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         return nodeApi('/api/corridor-evidence?' + new URLSearchParams({id:key,date:day,...options}),
             {signal:pending.signal,cache:'no-store'}).then(async response => {
             if (!response.ok) throw new Error('API');
-            const received = await response.json();
+            const received = settleClock(await response.json());
             if (controller !== pending) return null;
             evidence = received;
             if(received.weather?.status==='ok'&&received.weather.precipitation>0)react('rain');
@@ -369,9 +369,10 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             status(note,result.estimatedTransfer
                 ? '官方鐵路與公車班表・站間車程推估，另留 '+minutes(result.transportMarginSeconds)+' 分鐘接駁緩衝。'
                 : (result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・即時到站待確認。');
-            if(result.estimatedBoarding)status(host,'132、133 是環線，經過中央大學的時間是推估，請提早到站牌等車。');
-            if(result.lastService)status(host,'這條路線當天最後一班：'+time(result.lastService.depart)+' '+
-                (result.lastService.mode==='bus'?result.lastService.providerId+' 公車':result.lastService.providerId+' 次列車')+'。出發前請再核對。');
+            const last=result.lastService;
+            const notes=[last&&'當天最後一班：'+(last.mode==='bus'?last.providerId+' 公車':last.providerId+' 次列車')+' '+time(last.depart)+'。',
+                result.estimatedBoarding&&'132、133 經過中央大學的時間是推估，請提早到站牌等車。'].filter(Boolean);
+            if(notes.length)status(host,notes.join(''));
         }
         if(!fixture&&result.source!=='scheduled'&&evidence?.railSection)
             status(host,(id==='thsr-ncu'?'高鐵':'臺鐵')+'區段有 '+evidence.railSection.trains+' 班已核對時刻，完整接駁證據不足，全程抵達時間待確認。');
@@ -521,6 +522,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             const body=el('div',null,detail);body.className='station-bus-story';
             el('p',item.story,body);
             if(item.nearby)el('p','周邊：'+item.nearby,body);
+            if(item.check)el('p',(item.check.status==='partial'?'部分已核對':'待查證')+'：'+item.check.note+'（'+item.check.on.replaceAll('-','/')+' 查核）',body).className='station-bus-refs';
             if(item.sources.length){
                 const refs=el('p',null,body);refs.className='station-bus-refs';
                 refs.append(document.createTextNode('參考：'));
@@ -803,7 +805,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             homeLookup={key,at:started,pending:withStateTimeout(async signal=>{
                 const params=new URLSearchParams({id:'taipei-ncu',date:window.next.occurrence,origin,destination});
                 const response=await nodeApi('/api/corridor-evidence?'+params,{signal,cache:'no-store'});
-                return response.ok?response.json():null;
+                return response.ok?settleClock(await response.json()):null;
             }).catch(()=>null)};
         }
         const loaded=await homeLookup.pending;

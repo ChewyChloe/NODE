@@ -1,4 +1,4 @@
-import {nodeApi} from './api.js';
+import {nodeApi,settleClock} from './api.js';
 import {currentWeather} from './context-evidence.js';
 import {journeyDecision,journeyReminders} from '../planning/guardian.js';
 import {advisoryFor} from './place-intelligence.js';
@@ -90,7 +90,7 @@ export function guardianPanel(parent,ctx,journey,event) {
         try{
             const response=await nodeApi('/api/corridor-evidence?'+new URLSearchParams(query),{signal:controller.signal,cache:'no-store'});
             if(!response.ok)throw new Error();
-            const value=await response.json();
+            const value=settleClock(await response.json());
             if(panel.isConnected&&version===token)loaded=value;
         }catch{if(version===token)loaded=null;}
         finally{

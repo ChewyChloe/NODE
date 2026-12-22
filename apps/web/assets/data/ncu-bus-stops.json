@@ -37,7 +37,12 @@
     "https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%A3%A2%E7%AC%AC%E4%B8%80%E5%85%AC%E6%9C%89%E9%9B%B6%E5%94%AE%E5%B8%82%E5%A0%B4",
     "https://vip.udn.com/newmedia/2021/cities/Taoyuan/zhongli-clock"
    ],
-   "district": "中壢區"
+   "district": "中壢區",
+   "check": {
+    "status": "partial",
+    "on": "2026-12-22",
+    "note": "1927 年的時計台與「大時鐘」地標，已與國家文化記憶庫核對；1905 年創立與中壢三寶的說法待查證。"
+   }
   },
   {
    "order": 3,
@@ -53,7 +58,12 @@
     "https://blog.udn.com/stonejung/131463779",
     "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=163588"
    ],
-   "district": "中壢區"
+   "district": "中壢區",
+   "check": {
+    "status": "pending",
+    "on": "2026-12-22",
+    "note": "主要依據為部落格，尚未找到官方記載。"
+   }
   },
   {
    "order": 4,
@@ -68,7 +78,12 @@
    "sources": [
     "https://www.tyctdf.org.tw/media/%E4%B8%80%E5%BC%B5%E5%9C%B0%E5%9C%96%E8%B5%B0%E8%AE%80%E6%A1%83%E5%9C%92%E9%9B%99%E5%9F%8E%E3%80%804%E6%A2%9D%E6%95%A3%E6%AD%A5%E8%B7%AF%E7%B7%9A104%E5%A0%B4%E5%B0%8E%E8%A6%BD%E9%82%80%E6%97%85/"
    ],
-   "district": "平鎮區"
+   "district": "平鎮區",
+   "check": {
+    "status": "pending",
+    "on": "2026-12-22",
+    "note": "尚未與學校或市府的沿革核對。"
+   }
   },
   {
    "order": 5,
@@ -86,7 +101,12 @@
     "https://tw.news.yahoo.com/-092908551.html",
     "https://km4821511.pixnet.net/blog/posts/11403468943"
    ],
-   "district": "中壢區"
+   "district": "中壢區",
+   "check": {
+    "status": "pending",
+    "on": "2026-12-22",
+    "note": "引用平鎮區公所與報導，尚未逐句核對。"
+   }
   },
   {
    "order": 6,
@@ -101,7 +121,12 @@
    "sources": [
     "https://www.facebook.com/groups/1251508029092820/posts/1365608771016078/"
    ],
-   "district": "中壢區"
+   "district": "中壢區",
+   "check": {
+    "status": "pending",
+    "on": "2026-12-22",
+    "note": "來源為社群貼文，尚未找到官方記載。"
+   }
   },
   {
    "order": 7,
@@ -116,7 +141,12 @@
    "sources": [
     "https://mida0928.pixnet.net/blog/posts/17323418625"
    ],
-   "district": "中壢區"
+   "district": "中壢區",
+   "check": {
+    "status": "pending",
+    "on": "2026-12-22",
+    "note": "來源為部落格，尚未找到官方記載。"
+   }
   },
   {
    "order": 8,
@@ -146,7 +176,12 @@
     "https://hch.hakka.gov.tw/reportdetail.asp?MenuID=11&SubID=29&ArID=2653&pageNums=2",
     "http://www.hunhsin.com.tw/page8.php?id=112"
    ],
-   "district": "中壢區"
+   "district": "中壢區",
+   "check": {
+    "status": "pending",
+    "on": "2026-12-22",
+    "note": "引用中央大學客家學院與客委會資料，尚未逐句核對。"
+   }
   },
   {
    "order": 10,
@@ -175,7 +210,12 @@
     "https://hch.hakka.gov.tw/reportdetail.asp?MenuID=11&SubID=29&ArID=2653&pageNums=2",
     "https://reading.udn.com/read/story/7009/8291103"
    ],
-   "district": "中壢區"
+   "district": "中壢區",
+   "check": {
+    "status": "pending",
+    "on": "2026-12-22",
+    "note": "引用客委會資料與報導，尚未逐句核對；不是專指這座土地公廟的歷史。"
+   }
   },
   {
    "order": 12,
@@ -190,7 +230,12 @@
    "sources": [
     "https://yunbus.tw/lite/route.php?id=TAO133"
    ],
-   "district": "中壢區"
+   "district": "中壢區",
+   "check": {
+    "status": "pending",
+    "on": "2026-12-22",
+    "note": "目前的來源只有站牌資訊，年代尚未與學校沿革核對。"
+   }
   }
  ]
 }

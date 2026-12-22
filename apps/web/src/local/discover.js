@@ -10,7 +10,7 @@ import {loadPlaceData} from '../repository.js';
 import {statePanel} from '../core/state-panel.js';
 import {loadTaoyuanStories} from '../core/taoyuan.js';
 import {missionProgress} from '../core/taoyuan-missions.js';
-import {STATION_STAMPS,stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,checkPosition,distanceMeters,distanceText,newId} from './domain.js';
+import {STATION_STAMPS,stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,impossibleMove,checkPosition,distanceMeters,distanceText,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
 import {pageTop,pills,glyph,linkRow,PlaceThumbnail,loadScenes,artworkResolver} from '../core/place-ui.js';
 
@@ -223,6 +223,9 @@ export function checkin(parent,ctx) {
                 const far='你離'+(target?.name??'這裡')+distanceText(distanceMeters(position,target))+'，要在 '+radius+' 公尺內才能打卡'+
                     (position.coords.accuracy>=20?'（目前定位誤差約 '+Math.round(position.coords.accuracy)+' 公尺）':'')+'。';
                 report({accuracy:'定位誤差約 '+Math.round(position.coords.accuracy||0)+' 公尺，太大了，請移到開闊處再試。',distance:far,invalid:'讀不到有效的位置，請再試一次。'}[status]);return;
+            }
+            if(impossibleMove(ctx.current().visits,id)){
+                report('和上一次打卡的地點離太遠，時間對不上，這次不列入護照。請稍後再試，或到探索紀錄手動補記。');return;
             }
             const entry={...newVisit(id),place:point?.id??'',role:ctx.current().profile.role};
             const duplicate=v=>v.station===id&&v.place===entry.place&&v.date===entry.date&&v.origin==='device';
