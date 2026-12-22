@@ -8,6 +8,7 @@ export const SLIDE_DONE=.85;
 /**
  * Slide from left to right to confirm. Also a real button: Enter, Space and assistive clicks run it at once,
  * and for a finger that cannot drag, a first tap shows how and a second tap runs it.
+ * If `run` leaves the button disabled (still working), the knob waits at the end until `button.reset()`.
  */
 export function SlideButton(parent,label,run,cls=''){
     const button=action(parent,'',null,('slide-button '+cls).trim());
@@ -20,13 +21,14 @@ export function SlideButton(parent,label,run,cls=''){
     const room=()=>button.clientWidth-knob.offsetWidth-12;
     const finish=()=>{
         if(done)return;
-        done=true;clearTimeout(hint);
+        done=true;clearTimeout(hint);text.textContent=label;
         button.classList.remove('is-dragging','is-hinting');button.classList.add('is-done');paint(1);
         // Long enough to see the knob land, then on to the check-in.
-        setTimeout(()=>{run();if(button.isConnected){done=false;button.classList.remove('is-done');paint(0);}},220);
+        setTimeout(()=>{run();if(!button.disabled)button.reset();},220);
     };
+    button.reset=()=>{button.disabled=false;done=false;button.classList.remove('is-done');paint(0);};
     button.addEventListener('pointerdown',event=>{
-        if(done||!event.isPrimary||event.button!==0)return;
+        if(done||button.disabled||!event.isPrimary||event.button!==0)return;
         start=event.clientX;dragged=false;button.setPointerCapture(event.pointerId);
     });
     button.addEventListener('pointermove',event=>{

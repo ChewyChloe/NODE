@@ -87,3 +87,6 @@
 
 景點詳情底部的「我到了，打卡」改為由左滑到右（`src/core/slide-button.js`）。滑過 85% 才算，未滿放手彈回；點一下顯示提示、再點一下可直接執行；Enter 可執行。
 WebKit、Chromium（390 與 320 寬）與 Chromium 觸控事件（含手指上下偏移 18px）：Passed。真實 iPhone 手感、VoiceOver：Not Run。
+
+打卡面板的「允許定位並打卡」也改為滑動；取得定位期間滑鈕停在右端，失敗後彈回。成功、距離太遠、定位被拒三種結果在 WebKit 與 Chromium 各跑一次：Passed（WebKit 的模擬定位時間戳多乘 1000，測試端校正；App 未改）。
+震動：使用者要求先取消，程式未保留。

@@ -13,6 +13,7 @@ import {missionProgress} from '../core/taoyuan-missions.js';
 import {STATION_STAMPS,stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,impossibleMove,checkPosition,distanceMeters,distanceText,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
 import {newlyEarned,freshOf,playStamp,playFlip} from '../core/badge-seen.js';
+import {SlideButton} from '../core/slide-button.js';
 import {pageTop,pills,glyph,linkRow,PlaceThumbnail,loadScenes,artworkResolver} from '../core/place-ui.js';
 
 const stationOptions=stations.map(s=>[s.id,s.name]);
@@ -222,10 +223,10 @@ export function checkin(parent,ctx) {
         msg.textContent=text;msg.className=error?'node-error':'node-note';
         ctx.ui.checkMessage={text,error};
     }
-    const verify=action(controls,geoAllowed?'定位並打卡':'允許定位並打卡',()=>{
+    const verify=SlideButton(controls,geoAllowed?'滑動打卡':'允許定位，滑動打卡',()=>{
         if(ctx.ui.checkMode==='place'&&!spot.value){report('請先選景點');return;}
         if(!ctx.current().profile.geo){
-            // The tap itself is the consent: store it, then continue straight into the location request.
+            // The slide itself is the consent, as its label says: store it, then continue straight into the location request.
             ctx.ui.checkMessage=null;ctx.ui.autoVerify=true;
             ctx.change(data=>{data.profile.geo=true;},'已允許打卡時定位');
             return;
@@ -239,7 +240,7 @@ export function checkin(parent,ctx) {
         verify.disabled=true;
         report('正在取得位置…',false);
         readDevicePosition(position=>{
-            verify.disabled=false;
+            verify.reset();
             if(!msg.isConnected || !ctx.current().profile.geo)return;
             const target=point??stationById(id),radius=point?70:180;
             const status=checkPosition(position,target,Date.now(),radius);
@@ -266,11 +267,10 @@ export function checkin(parent,ctx) {
                 ctx.ui.checkinJourney=null;
             },'定位打卡成功','stamp');
         },error=>{
-            verify.disabled=false;
+            verify.reset();
             report(error.code===1?'定位被拒，請到設定允許':error.code===3?'定位逾時，請再試一次':'目前無法取得定位');
         },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
-    });
-    verify.className='node-primary is-dark checkin-verify';verify.insertAdjacentHTML('afterbegin',glyph('pin'));
+    },'checkin-verify');
     if(ctx.ui.autoVerify&&geoAllowed&&mode!=='place'){ctx.ui.autoVerify=false;queueMicrotask(()=>verify.click());}
     const demo=node('section',null,parent,'checkin-practice');
     node('h3','練習模式（不計入紀錄）',demo);

@@ -485,3 +485,8 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 #app .slide-button.is-hinting .slide-knob { animation:slide-hint .7s ease-in-out 2; }
 @keyframes slide-hint { 50% { transform:translateX(8px); } }
 @media (prefers-reduced-motion:reduce) { #app :is(.slide-knob,.slide-fill) { transition:none; } #app .slide-button.is-hinting .slide-knob { animation:none; } }
+#app .checkin-verify { width:100%;margin-top:12px;opacity:1; }
+#app .slide-button:disabled { cursor:progress;opacity:1; }
+#app .slide-button:disabled .slide-knob { animation:slide-wait 1s ease-in-out infinite; }
+@keyframes slide-wait { 50% { transform:scale(.82); } }
+@media (prefers-reduced-motion:reduce) { #app .slide-button:disabled .slide-knob { animation:none; } }
