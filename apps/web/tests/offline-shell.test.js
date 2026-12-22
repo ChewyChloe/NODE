@@ -35,3 +35,19 @@ test('data files named in the source are available offline', ()=>{
         for(const match of read(path).matchAll(/["'`]\.?\/?(assets\/data\/[\w-]+\.json)/g))used.add(match[1]);
     assert.deepEqual([...used].filter(path=>!shell.has(path)),[]);
 });
+
+test('the stored page is never a redirected response, because browsers refuse those offline',async()=>{
+    const {runInNewContext}=await import('node:vm');
+    const handlers={},saved=new Map(),waits=[];
+    const key=target=>String(target.url??target);
+    const redirected=()=>Object.defineProperty(new Response('page',{headers:{'Content-Type':'text/html'}}),'redirected',{value:true});
+    const cache={addAll:async list=>{for(const item of list)saved.set(key(item),redirected());},match:async target=>saved.get(key(target)),put:async(target,value)=>saved.set(key(target),value)};
+    runInNewContext(read('sw.js'),{URL,Request,Response,caches:{open:async()=>cache},
+        self:{registration:{scope:'https://node.test/'},addEventListener:(name,run)=>{handlers[name]=run;}}});
+    handlers.install({waitUntil:work=>waits.push(work)});
+    await Promise.all(waits);
+    const page=saved.get('https://node.test/index.html');
+    assert.equal(page.redirected,false);
+    assert.equal(await page.text(),'page');
+    assert.equal(page.headers.get('Content-Type'),'text/html');
+});

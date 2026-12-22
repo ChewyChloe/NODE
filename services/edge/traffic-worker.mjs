@@ -5,14 +5,10 @@ import timetables from '../planning/data/timetables.json' with {type: 'json'};
 import {withSnapshot, withWalkSnapshot} from './traffic/snapshot.mjs';
 import {AI_PATHS, aiResponse} from './ai/handler.mjs';
 import {PRICE_PATH, priceResponse} from './places/price.mjs';
+import {accountResponse, isAccountPath} from './account/handler.mjs';
 import {FACTS_PATH, factsResponse} from './places/facts.mjs';
 
 const noStore = {'Cache-Control': 'no-store'};
-// Services that only exist on the full planning server answer "not configured" here.
-const OFFLINE_SERVICES = {
-    '/api/account/session': {available: false, user: null}
-};
-
 let shared = null;
 
 /** Per-isolate clients, rebuilt when the secrets change. */
@@ -78,9 +74,13 @@ export default {
             const [status, body] = await aiResponse(request, env, url);
             return json(body, status);
         }
-        if (Object.hasOwn(OFFLINE_SERVICES, url.pathname)) {
-            if (request.method !== 'GET') return json({error: 'not configured'}, 503);
-            return json(OFFLINE_SERVICES[url.pathname]);
+        if (isAccountPath(url.pathname)) {
+            try {
+                return await accountResponse(request, env, url);
+            } catch (error) {
+                console.error('account service failed', error?.message);
+                return json({error: 'account-unavailable'}, 502);
+            }
         }
         if (url.pathname.startsWith('/api/')) return json({error: 'not found'}, 404);
 

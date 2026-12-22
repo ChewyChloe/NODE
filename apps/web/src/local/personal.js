@@ -204,9 +204,9 @@ export function backups(parent,ctx) {
         });
         action(preview,'取消匯入',()=>{ctx.ui.backupPreview=null;ctx.redraw();},'node-text');
     }
-    const clear=card(parent,'清除本機工作區','清除後可由先前備份還原。');
+    const clear=card(parent,'清除本機工作區','清除後可由先前備份還原。這台裝置會停止同步，帳號裡的紀錄不受影響。');
     if(ctx.ui.confirmClear) {
-        action(clear,'確認清除',async()=>{ctx.ui.confirmClear=false;try{ctx.set(await ctx.repo.clear(),'本機工作區已清除');clearLookups();}
+        action(clear,'確認清除',async()=>{ctx.ui.confirmClear=false;ctx.sync.forget();try{ctx.set(await ctx.repo.clear(),'本機工作區已清除');clearLookups();}
             catch(error){ctx.showError(error.message);}});
         action(clear,'取消',()=>{ctx.ui.confirmClear=false;ctx.redraw();},'node-text');
     } else action(clear,'清除資料',()=>{ctx.ui.confirmClear=true;ctx.redraw();},'node-text');

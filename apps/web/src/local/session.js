@@ -1,6 +1,7 @@
 import {dataGaps} from '../core/data-gaps.js';
 import {privacyView} from './privacy-view.js';
 import {accountView} from './account-view.js';
+import {createSync} from './sync.js';
 import {demoWorkspace,persistDemo} from '../core/demo-workspace.js';
 import {journeys,refreshJourneys} from '../core/journey-view.js';
 import {welcome} from '../core/welcome.js';
@@ -55,7 +56,7 @@ const sections = {
     'core-companion':['和旅伴聊聊','',companionConversation],
     'local-avatar':['更換大頭貼','',avatarSettings],
     'local-privacy':['隱私與使用條款','',privacyView],
-    'local-account':['登入','',accountView],
+    'local-account':['帳號與同步','',accountView],
     'local-settings':['個人設定','',personalSettings],
     'local-commute':['常用通勤','',commute],
     'local-calendar-import':['匯入行事曆','',calendarImport],
@@ -190,11 +191,19 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         needsRecovery=Boolean(error?.includes('無法讀取'));
         ready=true;
     });
+    // Replacing the workspace waits for edits in progress, like every other change.
+    const sync=createSync({storage,current:()=>data,
+        blocked:()=>!ready||needsRecovery||Boolean(ui.demoWorkspace),
+        replace:next=>{
+            const operation=pending.then(async()=>{ctx.set(await repo.save(next,{replace:true}),'已同步帳號裡的紀錄');});
+            pending=operation.catch(()=>{});
+            return operation;
+        }});
     let notice=null,noticeRoute='',mood='idle',timer;
     // Every new message gets a sequence number so a redraw does not replay an old toast.
     let messageSeq=0,shownSeq=0,undoSnapshot=null;
     const ctx={
-        ui,repo,go,redraw,current:()=>data,storage,
+        ui,repo,sync,go,redraw,current:()=>data,storage,
         get data(){return data;},
         get mood(){return {state:mood,copy:moods[mood]};},
         showError(message){error=message;messageSeq++;undoSnapshot=null;redraw();},
@@ -228,6 +237,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 const draft=structuredClone(data);
                 try {change(draft);refreshJourneys(draft);data=await repo.save(draft);}
                 catch(e){notice=null;error=e.message;messageSeq++;undoSnapshot=null;redraw();return false;}
+                sync.schedule();
                 error=null;notice=message;noticeRoute=route;undoSnapshot=null;
                 if(message)messageSeq++;
                 if(event)ctx.react(event,false);
@@ -257,6 +267,8 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
     window.addEventListener('offline',()=>{
         if(ready&&!needsRecovery&&refreshJourneys(structuredClone(data)))ctx.change(d=>refreshJourneys(d),'已撤回離線交通預估');
     });
+    initialize.then(()=>sync.start());
+    window.addEventListener('online',()=>{if(ready)sync.start();});
     window.addEventListener('node:companion',event=>ctx.react(event.detail));
     let toastTimer;
     function toastHost(){
@@ -387,7 +399,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                     action(list,'清除站點收藏',()=>ctx.change(d=>{d.stationBookmarks=[];},'已清除站點收藏'),'node-text');
                 }).catch(()=>{if(list.isConnected)node('p','站點名稱暫時無法載入',list,'node-note');});
             }
-            group('帳號與設定',[['local-account','users','帳號登入，需連上安全伺服器'],['local-settings','sliders','頭像、暱稱、興趣與預設路線'],['core-install','external','加到主畫面與通知測試']]);
+            group('帳號與設定',[['local-account','users','用 Google 登入，在其他裝置同步紀錄'],['local-settings','sliders','頭像、暱稱、興趣與預設路線'],['core-install','external','加到主畫面與通知測試']]);
             group('資料與隱私',[['local-backup','folder','備份與還原這台裝置的資料'],['core-gaps','task','哪些景點還缺營業時間、費用等資料'],['local-privacy','shield','隱私說明與使用條款']]);
         } else if(page==='passport'){
             routeRecords(parent.querySelector('.records'),ctx);

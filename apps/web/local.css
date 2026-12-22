@@ -1483,3 +1483,8 @@ input.picker-value { position:absolute!important;width:1px!important;height:1px!
 .plan-field-control > .picker-button { padding:0 16px 0 60px;font-size:1rem; }
 .taoyuan-place-text > p:not([class]) { margin:4px 0 0;font-size:.86rem;font-weight:500;line-height:1.55; }
 .corridor-sheet > .node-field:first-of-type { margin-top:12px; }
+
+/* 帳號與同步：按鈕之間留出固定間距。 */
+.account-sync { display:flex;flex-wrap:wrap;gap:.6rem;align-items:center; }
+.account-sync > :is(h3,p) { flex-basis:100%;margin:0; }
+.account-sync > button { margin:0; }

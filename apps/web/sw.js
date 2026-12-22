@@ -1,5 +1,5 @@
 // Bump the cache version when changing the precached application shell.
-const VERSION="node-shell-20261222-103";
+const VERSION="node-shell-20261222-104";
 const SHELL=[
   "index.html",
   "manifest.webmanifest",
@@ -10,6 +10,7 @@ const SHELL=[
   "assets/corridor-railway.png",
   "assets/corridor-campus.png",
   "assets/characters/green_explorer/exploring.png",
+  "assets/characters/green_explorer/happy.png",
   "local.css",
   "state-panel.css",
   "tokens.css",
@@ -28,6 +29,7 @@ const SHELL=[
   "src/core/journey-view.js",
   "src/core/journey-memory.js",
   "src/local/database.js",
+  "src/local/sync.js",
   "src/core/demo-workspace.js",
   "src/core/place-intelligence.js",
   "src/planning/journey.js",
@@ -317,9 +319,14 @@ const SHELL=[
 
 const scope=new URL(self.registration.scope);
 const appPaths=new Set(SHELL.map(path=>new URL(path,scope).pathname));
-self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>
-    cache.addAll(SHELL.map(path=>new Request(new URL(path,scope),{cache:'reload'})))
-)));
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+    const cache=await caches.open(VERSION);
+    await cache.addAll(SHELL.map(path=>new Request(new URL(path,scope),{cache:'reload'})));
+    // The production host redirects index.html to "/". Browsers refuse a redirected response for a page load, so store a plain copy.
+    const index=new URL('index.html',scope);
+    const page=await cache.match(index);
+    if(page.redirected)await cache.put(index,new Response(await page.blob(),{headers:page.headers}));
+})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
     for(const key of await caches.keys())if(key.startsWith('node-shell-')&&key!==VERSION)await caches.delete(key);
     await self.clients.claim();
