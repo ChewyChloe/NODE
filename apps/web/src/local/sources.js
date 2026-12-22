@@ -1,3 +1,5 @@
+import {DONATION_SITES,DONATION_SOURCE,donationFit} from '../core/donation-sites.js';
+import {WEEKDAY_HOLIDAYS} from '../core/holidays.js';
 import {calendarWindow} from '../core/calendar-import.js';
 import {historicalPair} from '../core/history-source.js';
 import {activeCommunity,communityFeed} from '../core/community-data.js';
@@ -14,6 +16,7 @@ import {newId,localDay} from './domain.js';
 const operator='https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951';
 function link(parent,label,url) {
     const a=node('a',label,parent,'node-text');a.href=url;
+    return a;
 }
 export function culture(parent,ctx) {
     // Taoyuan first (phase one: 桃園、內壢、中壢). Illustrations are separate images; all text is live text with its source.
@@ -244,7 +247,7 @@ export function community(parent,ctx) {
     const enabled=ctx.data.profile.community;
     const events=activeCommunity(communityFeed,{optedIn:enabled,demo:Boolean(ctx.ui.demoWorkspace),
         stationIds:window.nodePlanningContext?.stationIds??[],window:calendarWindow(ctx.data)});
-    const tile=card(parent,'順路公益地圖層',enabled?'圖層已開啟・'+events.length+' 筆已核實活動':'目前關閉','lime');
+    const tile=card(parent,'順路公益地圖層',enabled?(events.length?'圖層已開啟・'+events.length+' 筆已核實活動':'已開啟，會用你的空檔比對固定捐血點'):'目前關閉','lime');
     const toggle=action(tile,enabled?'關閉公益推薦':'開啟公益推薦',()=>ctx.change(d=>{d.profile.community=!enabled;},'公益偏好已儲存'));
     toggle.setAttribute('aria-pressed',String(enabled));
     if(enabled){
@@ -259,11 +262,38 @@ export function community(parent,ctx) {
             link(details,'核對官方場次',event.source);
         }
         map.setAttribute('role','status');
-        action(parent,'公益活動詳情',()=>ctx.go('local-community-detail'),'node-text');
-        link(parent,'官方捐血地點與巡迴查詢','https://www.blood.org.tw/xcevent');
+        map.hidden=!pins.length;
+        fixedDonationSites(parent,ctx);
+        link(parent,'捐血車與巡迴場次請查官方網站','https://www.blood.org.tw/xcevent');
     }
     link(parent,'台灣血液基金會官方活動資訊','https://www.blood.org.tw/xcevent');
     link(parent,'衛福部志願服務資訊網','https://vol.mohw.gov.tw/vol2/');
+}
+/** Voluntary: shown only after opting in, compares time only and never judges eligibility. */
+function fixedDonationSites(parent,ctx){
+    const section=node('section',null,parent,'donation-sites');
+    node('h3','桃園固定捐血點',section);
+    node('p','捐血是自願的。能不能捐由現場專業人員評估，這裡只比對時間。預留時間請包含排隊、健康評估、捐血和休息，不要壓縮休息。',section,'node-note');
+    const upcoming=calendarWindow(ctx.data);
+    const now=Date.now(),holiday=WEEKDAY_HOLIDAYS.has(localDay(now));
+    const today=upcoming&&localDay(upcoming.deadline)===localDay(now)?upcoming:null;
+    const reserve=ctx.ui.donationReserve??='90';
+    const pick=field(section,'我想預留多久','reserve',{options:['60','90','120'].map(value=>[value,value+' 分鐘']),value:reserve});
+    const list=node('div',null,section);
+    const draw=()=>{
+        list.replaceChildren();
+        for(const site of DONATION_SITES){
+            const fit=donationFit(site,today,Number(pick.value),holiday);
+            const box=card(list,site.name,site.district+'・'+site.hours,fit.fits?'lime':'cream');
+            const text=node('p',fit.text,box);text.className='donation-fit';
+            const row=node('div',null,box,'gap-tools');
+            link(row,'電話 '+site.phone,'tel:'+site.phone.replaceAll('-',''));
+            link(row,'在地圖查看','https://www.google.com/maps/search/?'+new URLSearchParams({api:'1',query:site.address}));
+        }
+    };
+    pick.addEventListener('change',()=>{ctx.ui.donationReserve=pick.value;draw();});
+    draw();
+    link(section,'資料來源：'+DONATION_SOURCE.name+'（查核 '+DONATION_SOURCE.checkedOn+'）',DONATION_SOURCE.url);
 }
 export function communityDetail(parent) {
     card(parent,'目前沒有已核實的捐血場次','請先查官方日期、地點及資格說明。規劃時保留排隊、現場健康評估、捐血和專業人員建議的休息時間。是否符合資格由專業人員判定。','purple');
