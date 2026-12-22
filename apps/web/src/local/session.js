@@ -269,6 +269,11 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
     });
     initialize.then(()=>sync.start());
     window.addEventListener('online',()=>{if(ready)sync.start();});
+    // Coming back to the app picks up what other devices saved, unless something is being filled in here.
+    document.addEventListener('visibilitychange',()=>{
+        const busy=document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select')||location.hash==='#core-camera';
+        if(!document.hidden&&ready&&!busy)sync.start();
+    });
     window.addEventListener('node:companion',event=>ctx.react(event.detail));
     let toastTimer;
     function toastHost(){

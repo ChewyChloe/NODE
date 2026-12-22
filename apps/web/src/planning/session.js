@@ -823,13 +823,5 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         if(weather)evidence.weatherByStation={...evidence.weatherByStation,[station]:weather};
         return {weather,result:{...planTrip(request,evidence),arriveBy:request.arriveBy}};
     }
-    function enhance(host,page){
-        if(page!=='home'||!available||!navigator.onLine||evidence?.weather?.status!=='ok')return;
-        const w=evidence.weather;
-        const age=Date.now()-Date.parse(w.observationTime+'+08:00');
-        if(!Number.isFinite(age)||age< -900000||age>2700000)return;
-        const conditions=host.querySelector('.conditions');
-        conditions.children[0].textContent=label(current().defaults.weather)+' '+w.temperature+'°C · '+w.observationTime.replace('T',' ');
-    }
-    return {render,enhance,recommendHome};
+    return {render,recommendHome};
 }

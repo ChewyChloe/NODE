@@ -69,7 +69,7 @@ function render() {
     planning.render(host,page);
     if(['plan-active','plan-replan'].includes(page))drawCompanion(host,local.data,local.mood,local.greet);
  }
- else { planning.enhance(host,page); local.enhance(host,page,planning.recommendHome); }
+ else local.enhance(host,page,planning.recommendHome);
  updateCompanions();
  for(const button of app.querySelectorAll('[data-action=profile]')){
     button.append(profileAvatar(local.data.profile,button.classList.contains('profile-avatar-large')));

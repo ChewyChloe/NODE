@@ -41,7 +41,8 @@ function syncCard(parent,ctx,user){
             action(box,'開始同步',()=>run());
             return;
         }
-        note('已開啟同步。上次同步：'+clock.format(sync.state.at)).setAttribute('role','status');
+        note('已開啟自動同步。上次同步：'+clock.format(sync.state.at)).setAttribute('role','status');
+        node('p','有變更時會自動上傳；打開或回到 NODE 時，會自動取得其他裝置的紀錄。',box,'node-note');
         action(box,'立即同步',()=>run());
         action(box,'停止同步，保留雲端紀錄',()=>sync.forget(),'node-text');
         action(box,'停止同步並刪除雲端紀錄',async()=>{
