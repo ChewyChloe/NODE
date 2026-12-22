@@ -1,4 +1,4 @@
-import {DONATION_SITES,DONATION_SOURCE,donationFit} from '../core/donation-sites.js';
+import {DONATION_SITES,DONATION_SOURCE,donationFit,donationState,loadDonationSites,officialSessions} from '../core/donation-sites.js';
 import {WEEKDAY_HOLIDAYS} from '../core/holidays.js';
 import {calendarWindow} from '../core/calendar-import.js';
 import {historicalPair} from '../core/history-source.js';
@@ -263,8 +263,10 @@ export function community(parent,ctx) {
         }
         map.setAttribute('role','status');
         map.hidden=!pins.length;
+        const cars=card(parent,'捐血車與巡迴場次','場次由捐血中心公布，隨時可能更改。打開後在「縣市區域」選桃園市，就能看到當天的時間和地點。','cream');
+        const days=node('div',null,cars,'gap-tools');
+        for(const [label,ahead] of [['查今天的場次',0],['查明天的場次',1]])link(days,label,officialSessions(localDay(Date.now()+ahead*86400000)));
         fixedDonationSites(parent,ctx);
-        link(parent,'捐血車與巡迴場次請查官方網站','https://www.blood.org.tw/xcevent');
     }
     link(parent,'台灣血液基金會官方活動資訊','https://www.blood.org.tw/xcevent');
     link(parent,'衛福部志願服務資訊網','https://vol.mohw.gov.tw/vol2/');
@@ -280,11 +282,14 @@ function fixedDonationSites(parent,ctx){
     const reserve=ctx.ui.donationReserve??='90';
     const pick=field(section,'我想預留多久','reserve',{options:['60','90','120'].map(value=>[value,value+' 分鐘']),value:reserve});
     const list=node('div',null,section);
+    let sites=DONATION_SITES;
     const draw=()=>{
         list.replaceChildren();
-        for(const site of DONATION_SITES){
+        for(const site of sites){
             const fit=donationFit(site,today,Number(pick.value),holiday);
             const box=card(list,site.name,site.district+'・'+site.hours,fit.fits?'lime':'cream');
+            const state=donationState(site,Date.now(),holiday);
+            if(site.weekly)node('p',state.text,box);
             const text=node('p',fit.text,box);text.className='donation-fit';
             const row=node('div',null,box,'gap-tools');
             link(row,'電話 '+site.phone,'tel:'+site.phone.replaceAll('-',''));
@@ -293,7 +298,14 @@ function fixedDonationSites(parent,ctx){
     };
     pick.addEventListener('change',()=>{ctx.ui.donationReserve=pick.value;draw();});
     draw();
-    link(section,'資料來源：'+DONATION_SOURCE.name+'（查核 '+DONATION_SOURCE.checkedOn+'）',DONATION_SOURCE.url);
+    link(section,'資料來源：'+DONATION_SOURCE.name,DONATION_SOURCE.url);
+    const fresh=node('p','正在取得桃園市政府的最新名單…',section,'node-note');fresh.setAttribute('role','status');
+    loadDonationSites().then(live=>{
+        if(!fresh.isConnected)return;
+        if(live){sites=live.sites;draw();}
+        fresh.textContent=live?'名單於 '+new Date(live.retrievedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' 從市府開放資料讀取。市府大約每年更新一次，出發前請先打電話確認。':
+            '暫時連不上市府開放資料，顯示的是 '+DONATION_SOURCE.checkedOn+' 查核的名單。';
+    });
 }
 export function communityDetail(parent) {
     card(parent,'目前沒有已核實的捐血場次','請先查官方日期、地點及資格說明。規劃時保留排隊、現場健康評估、捐血和專業人員建議的休息時間。是否符合資格由專業人員判定。','purple');

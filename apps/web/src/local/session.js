@@ -11,6 +11,7 @@ import {statsPage} from '../core/exploration-stats.js';
 import {localPlaces} from '../core/local-places.js';
 import {appInstall} from '../core/pwa.js';
 import {groupPlan} from '../core/group-plan.js';
+import {groupOnline} from '../core/group-online-view.js';
 import {explorationAtlas,routeRecords} from '../core/exploration-profile.js';
 import {announcementDrafts} from '../core/activity-radar.js';
 import {reminderCenter} from '../core/reminders.js';
@@ -44,7 +45,8 @@ const sections = {
     'core-stats':['探索回顧','',statsPage],
     'core-local-places':['附近探索','',localPlaces],
     'core-install':['安裝與離線','',appInstall],
-    'core-group':['和朋友一起探索','',groupPlan],
+    'core-group':['和朋友一起探索','',groupOnline],
+    'core-group-local':['在這支手機試排','',groupPlan],
     'core-atlas':['個人探索版圖','',explorationAtlas],
     'core-reminders':['行程提醒中心','',reminderCenter],
     'core-recommend':['個人化探索','',recommendationPage],
@@ -168,8 +170,7 @@ function exploreMagazine(section,ctx){
             if(item.venue)meta.lastElementChild.lastElementChild.textContent=item.venue;
         });
     }).catch(()=>{if(events.isConnected)node('p','活動資料暫時無法載入。',events,'explore-empty');});
-    // 唯讀：只顯示，不能點（linkRow 沒給動作時會停用並拿掉箭頭）。
-    const group=linkRow(section,'和朋友一起探索','建立共遊計畫，邀朋友一起決定',null,'explore-group');
+    const group=linkRow(section,'和朋友一起探索','傳連結給朋友，一起排時間、選地點',()=>ctx.go('core-group'),'explore-group');
     group.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('users')+'</span>');
 
     head('其他探索工具');
@@ -357,7 +358,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
         const bigHead=['local-memory','local-journal','core-city','core-stats','core-atlas'].includes(page);
         pageTop(parent,ctx,title,{fallback:sectionOwner(page),lead,art,inline:bigHead?false:undefined});
         const design={'core-welcome':'setup','local-settings':'setup','local-commute':'setup','core-lens':'journey','core-lens-route':'journey',
-            'core-lens-active':'journey','core-journeys':'journey','core-group':'explore','local-calendar':'calendar',
+            'core-lens-active':'journey','core-journeys':'journey','core-group':'explore','core-group-local':'explore','local-calendar':'calendar',
             'local-calendar-import':'calendar','core-city':'city','local-companion':'city'}[page];
         if(design)parent.dataset.design=design;
         alert(parent);
@@ -461,7 +462,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
 export function sectionOwner(page){
     if(['core-local-places','core-atlas'].includes(page))return 'map';
     if(['core-demo','core-journeys','core-welcome','core-lens','core-lens-route','core-lens-active','core-companion'].includes(page))return 'home';
-    if(['core-recommend','local-activities','local-culture','local-time','core-window','core-group','core-camera','local-community','local-community-detail','local-announcement'].includes(page))return 'explore';
+    if(['core-recommend','local-activities','local-culture','local-time','core-window','core-group','core-group-local','core-camera','local-community','local-community-detail','local-announcement'].includes(page))return 'explore';
     if(['local-history','local-checkin','local-tasks','local-story','local-share','local-passport','local-memory','local-journal','core-city','core-stats'].includes(page))return 'passport';
     return 'user';
 }

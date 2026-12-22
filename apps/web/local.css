@@ -1503,3 +1503,9 @@ input.picker-value { position:absolute!important;width:1px!important;height:1px!
 .account-sync { display:flex;flex-wrap:wrap;gap:.6rem;align-items:center; }
 .account-sync > :is(h3,p) { flex-basis:100%;margin:0; }
 .account-sync > button { margin:0; }
+/* Trips with friends */
+.group-online h3 { margin-top:22px; }
+.group-online .node-card h3 { margin-top:0; }
+.group-online :is(.node-card,.group-trip) > :is(.node-action,.node-text) { margin:8px 12px 0 0; }
+.group-online .group-shared { font-weight:700; }
+.group-online .node-card .node-form { margin-top:12px; }

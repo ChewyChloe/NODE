@@ -6,7 +6,8 @@ export function memoryD1() {
     const statement = (sql, args = []) => ({
         bind: (...values) => statement(sql, values),
         run: async () => ({meta: {changes: Number(db.prepare(sql).run(...args).changes)}}),
-        first: async () => db.prepare(sql).get(...args) ?? null
+        first: async () => db.prepare(sql).get(...args) ?? null,
+        all: async () => ({results: db.prepare(sql).all(...args)})
     });
     return {prepare: sql => statement(sql), batch: async list => { const out = []; for (const item of list) out.push(await item.run()); return out; }};
 }

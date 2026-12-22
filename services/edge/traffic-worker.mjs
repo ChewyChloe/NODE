@@ -7,6 +7,8 @@ import {AI_PATHS, aiResponse} from './ai/handler.mjs';
 import {PRICE_PATH, priceResponse} from './places/price.mjs';
 import {accountResponse, isAccountPath} from './account/handler.mjs';
 import {FACTS_PATH, factsResponse} from './places/facts.mjs';
+import {DONATION_PATH, donationResponse} from './places/donation.mjs';
+import {groupResponse, isGroupPath} from './groups/handler.mjs';
 
 const noStore = {'Cache-Control': 'no-store'};
 let shared = null;
@@ -69,6 +71,18 @@ export default {
         if (url.pathname === FACTS_PATH) {
             const [status, body] = await factsResponse(request, env, url);
             return json(body, status);
+        }
+        if (url.pathname === DONATION_PATH) {
+            const [status, body] = await donationResponse(request);
+            return json(body, status);
+        }
+        if (isGroupPath(url.pathname)) {
+            try {
+                return await groupResponse(request, env, url);
+            } catch (error) {
+                console.error('group service failed', error?.message);
+                return json({error: 'groups-unavailable'}, 502);
+            }
         }
         if (AI_PATHS.has(url.pathname)) {
             const [status, body] = await aiResponse(request, env, url);

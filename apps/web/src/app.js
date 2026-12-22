@@ -1,5 +1,6 @@
 import {calendarPlanCurrent} from './planning/handoff.js';
 import {registerPwa} from './core/pwa.js';
+import {takeInvite} from './core/group-online.js';
 import {profileAvatar} from './local/avatar.js';
 import {statePanel} from './core/state-panel.js';
 import {drawCompanion} from './local/personal.js';
@@ -12,6 +13,7 @@ import {conditionsMessage} from './core/home-conditions.js';
 import {explore} from './explore.js';
 import {passport} from './passport.js';
 import {profile} from './profile.js';
+takeInvite();
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
 const mode = () => {
@@ -100,7 +102,7 @@ function go(page) {
  if(mode()===page) render();
  else {history.pushState({nodeFrom:mode()},'', '#'+page);render();window.scrollTo(0,0);}
 }
-window.addEventListener('hashchange', () => { render(); window.scrollTo(0,0); });
+window.addEventListener('hashchange', () => { takeInvite();render(); window.scrollTo(0,0); });
 
 window.addEventListener('node:resume',()=>{
     if(!['core-camera','local-backup'].includes(mode()))render();
