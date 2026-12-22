@@ -4,7 +4,7 @@ import {glyph} from './place-ui.js';
 // Illustrated corridor map: a schematic of the rail stations, not a geographic map.
 // Only stations and places that exist in the verified catalog are drawn; nothing is inferred.
 const STEP=82,PAD=64,H=300;
-const PIN=[[-78,-74],[4,-96],[86,-70],[44,86]];
+const PIN=[[-78,-66],[4,-96],[86,-70],[44,86]];
 const TONES=[
     [/博物館|文化資產|古蹟|鐵道文化/,'city','#9a83ea'],
     [/工藝|陶/,'vase','#f07ab0'],

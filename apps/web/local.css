@@ -168,7 +168,7 @@
 
 
 .node-avatar-current {text-align:center;margin:0 auto 1rem}
-.node-avatar-current .profile-avatar-image {width:96px;height:96px;margin-inline:auto;background:#daf68b}
+.node-avatar-current .profile-avatar-image {width:96px;height:96px;margin-inline:auto;background:var(--avatar-bg)}
 .node-avatar-settings h3 {margin-block:1rem .5rem}
 .node-avatar-options {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.42rem}
 .node-avatar-option {display:grid;justify-items:center;align-content:start;gap:.2rem;padding:.3rem .15rem .4rem;border:1px solid #b6a3da;border-radius:.75rem;background:#f4eaff;font-size:.75rem;text-align:center;color:inherit}
@@ -706,7 +706,7 @@
 .page-head .page-lead { margin:2px 0 0;line-height:1.5; }
 .page-head.is-inline { min-height:0;padding:0; }
 .page-head.is-inline.has-art { min-height:0;padding:0; }
-#app > header.has-page-title h1 { font-size:clamp(1.25rem,6vw,1.6rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0; }
+#app > header.has-page-title h1 { white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0; }
 #app > header.has-page-title > svg,#app > header.has-page-title > .logo { flex:none; }
 .visually-hidden { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap; }
 .page-compact { padding-top:0; }
@@ -1227,8 +1227,9 @@
 .cmap-stop.is-on span { background:#d1257a;color:#fff; }
 .cmap-me { position:absolute;z-index:3;width:46px;height:54px;transform:translate(-50%,-62px);pointer-events:none;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff); }
 #app .cmap-me svg { width:100%;height:100%; }
-.cmap-pin { position:absolute;z-index:2;display:grid;place-items:center;width:52px;height:52px;padding:0;border:3px solid #fff;border-radius:50%;background:var(--tone);color:#fff;transform:translate(-50%,-100%);box-shadow:0 3px 8px #21194733;cursor:pointer; }
-.cmap-pin::after { content:'';position:absolute;left:50%;bottom:-11px;width:14px;height:14px;background:var(--tone);border-right:3px solid #fff;border-bottom:3px solid #fff;transform:translateX(-50%) rotate(45deg);border-radius:0 0 4px 0; }
+/* The drop shape is one outline (a square with one sharp corner, turned 45 degrees), so the white border never cuts between circle and tip. */
+.cmap-pin { position:absolute;z-index:2;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;background:none;color:#fff;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 4px #21194740);cursor:pointer; }
+.cmap-pin::before { content:'';position:absolute;inset:0;box-sizing:border-box;border:3px solid #fff;border-radius:50% 50% 6px 50%;background:var(--tone);transform:rotate(45deg); }
 .cmap-pin.is-below { transform:translate(-50%,0); }
 #app .cmap-pin svg { position:relative;z-index:1;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round; }
 .cmap-buddy { position:absolute;right:-8px;bottom:-14px;width:96px;pointer-events:none; }

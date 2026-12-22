@@ -247,7 +247,6 @@
 .map-preview-art {width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px;background:#f8dce7}
 
 #app .screen.local-activities {padding:0 12px calc(var(--journal-nav) + env(safe-area-inset-bottom))}
-#app[data-page="local-activities"] > header h1 {font-size:clamp(21px,7cqw,32px)}
 .activity-intro {color:#5d5870;margin:0 0 12px}
 
 

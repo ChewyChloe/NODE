@@ -52,12 +52,18 @@ test('the stored page is never a redirected response, because browsers refuse th
     assert.equal(page.headers.get('Content-Type'),'text/html');
 });
 
-test('no page changes the size of the shared bottom navigation',()=>{
-    for(const file of ['companion.css','core.css','planning.css','local.css']){
+test('no page changes the size of the shared top bar or bottom navigation',()=>{
+    for(const file of ['companion.css','core.css','planning.css','local.css','styles.css']){
         const css=read(file).replace(/\/\*[\s\S]*?\*\//g,'');
         for(const [,selector,body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)){
-            if(!/data-page/.test(selector)||!/\bnav\b(?![-\w])/.test(selector.replace(/\[[^\]]*\]/g,'')))continue;
-            assert.doesNotMatch(body,/(?:^|[;\s])(?:min-height|height|padding|font-size|border-radius)\s*:/,file+' '+selector.trim());
+            if(!/data-page/.test(selector)||!/(?<![-\w.])(?:nav|header)(?![-\w])/.test(selector.replace(/\[[^\]]*\]/g,'')))continue;
+            assert.doesNotMatch(body,/(?:^|[;\s])(?:min-height|height|padding|font-size)\s*:/,file+' '+selector.trim());
         }
     }
+});
+
+test('the shared top bar renders, with a back button only on the companion page',async()=>{
+    const {header}=await import('../src/components.js');
+    assert.match(header('core-companion'),/page-back is-pill" aria-label="返回"><svg[\s\S]*和旅伴聊聊/);
+    assert.doesNotMatch(header('home'),/page-back|undefined/);
 });

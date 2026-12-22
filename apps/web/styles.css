@@ -630,11 +630,6 @@ dialog::backdrop {
 nav {
     padding-bottom:max(2cqw,env(safe-area-inset-bottom))}
 /* Layout checkpoints measured from the 941 × 1672 design references. */
-#app[data-page="home"] header,#app[data-page="passport"] header {
-    padding-bottom:0}
-#app[data-page="explore"] header {
-    padding-top:1.8cqw;
-    padding-bottom:1.15cqw}
 #app[data-page="home"] .screen {
     padding-inline:2.55cqw}
 .greeting {
@@ -828,7 +823,7 @@ nav .icon, .round .icon, .bubble .icon, .stat-icon .icon {
 .explore .poster-copy h2 {font-size:7.5cqw;white-space:nowrap}
 .explore .poster-copy .dark {margin-top:.8cqw}
 
-.profile-avatar-button {position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:50%;clip-path:circle(50%);background:#daf68b}
+.profile-avatar-button {position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:50%;clip-path:circle(50%);background:var(--avatar-bg)}
 .profile-avatar-large {width:min(24cqw,116px);margin:0 auto 2cqw}
 .profile-avatar-image {display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;object-position:center;border-radius:50%}
 .profile-avatar-button .profile-avatar-image {position:absolute;inset:0}

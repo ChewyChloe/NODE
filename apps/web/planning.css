@@ -15,22 +15,6 @@
 #app:is([data-page="plan"],[data-page="plan-route"]) {
     background: #faf3f1;
 }
-#app:is([data-page="plan"],[data-page="plan-route"]) header {
-    gap: 2cqw;
-    padding: 3.6cqw 4.7cqw 4.5cqw 7.4cqw;
-}
-#app:is([data-page="plan"],[data-page="plan-route"]) header .logo {
-    width: 8.8cqw;
-}
-#app:is([data-page="plan"],[data-page="plan-route"]) header h1 {
-    position: relative;
-    font-size: 9.6cqw;
-}
-#app:is([data-page="plan"],[data-page="plan-route"]) header .round {
-    width: 12.1cqw;
-    height: 12.1cqw;
-    font-size: 5.2cqw;
-}
 .plan-screen:is(.plan,.plan-route) {
     position: relative;
     padding: 1.4cqw 0 0;
@@ -363,14 +347,11 @@
 
 /* Planning results keep the brand header and navigation interactive over the route artwork. */
 #app:is([data-page="plan-results"],[data-page="plan-replan"]) > header {
-    align-items:flex-start;
-    min-height:clamp(84px,22cqw,112px);
-    padding-top:3cqw;
     background:#dceeff url(./assets/scenes/assets/railway/urban_rail_v2.png) center 54% / cover no-repeat;
 }
 #app:is([data-page="plan-results"],[data-page="plan-replan"]) > header h1 {
-    padding:.22em .3em;
-    border-radius:.65em;
+    box-shadow:0 0 0 .3em #fffaf3;
+    border-radius:.2em;
     background:#fffaf3;
 }
 .plan-screen.plan-results-layout {

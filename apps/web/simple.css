@@ -3,9 +3,11 @@
  --s-yellow:#ffe28a;--s-ty:#ffd3cc;--s-nl:#d3ead8;--s-zl:#d4e4fb;--s-radius:28px}
 #app{background:var(--s-bg)}
 /* 頂列 */
-#app>header{padding:12px 16px 8px;gap:10px}
+/* 每一頁共用同一條頂列（高 64px，標題 22px）；只有放不下的長標題會縮小字級 */
+#app>header{box-sizing:border-box;min-height:64px;padding:12px 16px 8px;gap:10px}
 #app>header h1{font-size:22px;letter-spacing:0;text-shadow:none}
 #app>header .round{width:44px;height:44px;background:var(--s-card);box-shadow:none}
+#app>header .profile-avatar-button{background:var(--avatar-bg)}
 /* 底部導覽：四項，選中只加深字色和一個點。每一頁共用這組尺寸（高 68px），各頁不另外改高度、字級或圖示。 */
 #app>nav{grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-radius:24px 24px 0 0;background:var(--s-card);box-shadow:0 -1px 0 var(--s-line);padding:6px 10px max(8px,env(safe-area-inset-bottom))}
 #app>nav a{background:none!important;color:var(--s-mute);font-weight:400;font-size:12px;min-height:54px;gap:3px;position:relative;padding-bottom:9px}
