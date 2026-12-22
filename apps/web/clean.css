@@ -374,3 +374,19 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 /* On the yellow badge band the rays and ring are black so they show */
 #app .passport-band.badges .ty-medal-burst i { background:#111; }
 #app .passport-band.badges .ty-medal-ring { border-color:#111; }
+
+/* Task badges flip once when earned: grey side, the month on the back, then the star */
+.passport-mark { perspective:500px; }
+.passport-mark-icon.is-flipping { position:relative; animation:mark-flip 1.15s cubic-bezier(.45,0,.2,1) var(--stamp-delay,0ms) both; }
+.passport-mark-icon.is-flipping::before, .passport-mark-icon.is-flipping::after { content:''; position:absolute; inset:0; border-radius:50%; display:grid; place-items:center; opacity:0; }
+.passport-mark-icon.is-flipping::before { background:#f0f0f0; animation:mark-front 1.15s linear var(--stamp-delay,0ms) both; }
+.passport-mark-icon.is-flipping::after { content:attr(data-flip); background:#ffe500; color:#111; font-size:13px; font-weight:700; transform:rotateY(180deg); animation:mark-back 1.15s linear var(--stamp-delay,0ms) both; }
+.passport-mark-icon.is-flipping svg { animation:mark-star 1.15s linear var(--stamp-delay,0ms) both; }
+@keyframes mark-flip { 0% { transform:rotateY(0); } 30%,58% { transform:rotateY(180deg); } 100% { transform:rotateY(360deg); } }
+@keyframes mark-front { 0%,14% { opacity:1; } 15%,100% { opacity:0; } }
+@keyframes mark-back { 0%,14% { opacity:0; } 15%,63% { opacity:1; } 64%,100% { opacity:0; } }
+@keyframes mark-star { 0%,63% { opacity:0; } 64%,100% { opacity:1; } }
+@media (prefers-reduced-motion:reduce) {
+    .passport-mark-icon.is-flipping, .passport-mark-icon.is-flipping svg { animation:none !important; }
+    .passport-mark-icon.is-flipping::before, .passport-mark-icon.is-flipping::after { display:none; }
+}

@@ -48,3 +48,9 @@ test('place stamps and memorial marks each have their own list',()=>{
     assert.equal(freshOf('places',['story:rail-vision'],storage,2e7+40000).size,0);
     assert.equal(freshOf('memorials',['corridor'],storage,2e7+60000).size,0);
 });
+test('a monthly task badge earned again is new again, because its id carries the count',()=>{
+    const storage=memory();
+    assert.deepEqual([...freshOf('tasks',['district:1'],storage,3e7)],['district:1']);
+    assert.equal(freshOf('tasks',['district:1'],storage,3e7+20000).size,0);
+    assert.deepEqual([...freshOf('tasks',['district:2'],storage,3e7+40000)],['district:2']);
+});

@@ -3,7 +3,7 @@
 const KEY='node.badges.seen.v1';
 const store=()=>{try{return globalThis.localStorage;}catch{return null;}};
 
-const GROUPS=['badges','steps','stamps','medals','places','memorials'];
+const GROUPS=['badges','steps','stamps','medals','places','memorials','tasks'];
 function read(storage){
     let value=null;
     try{value=JSON.parse(storage?.getItem(KEY)??'null');}catch{/* treated as nothing seen */}
@@ -40,4 +40,11 @@ export function playStamp(target,order=0){
     const burst=document.createElement('span');burst.className='ty-medal-burst';burst.setAttribute('aria-hidden','true');
     for(let ray=0;ray<12;ray++){const line=document.createElement('i');line.style.setProperty('--a',ray*30+'deg');burst.append(line);}
     target.append(ring,burst);
+}
+
+/** Task badges have no picture of their own, so a newly earned one flips: grey, the month it was earned, then the star. */
+export function playFlip(icon,label,order=0){
+    icon.classList.add('is-flipping');
+    icon.dataset.flip=label;
+    icon.style.setProperty('--stamp-delay',order*180+'ms');
 }

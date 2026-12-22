@@ -12,7 +12,7 @@ import {loadTaoyuanStories} from '../core/taoyuan.js';
 import {missionProgress} from '../core/taoyuan-missions.js';
 import {STATION_STAMPS,stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,impossibleMove,checkPosition,distanceMeters,distanceText,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
-import {newlyEarned,freshOf,playStamp} from '../core/badge-seen.js';
+import {newlyEarned,freshOf,playStamp,playFlip} from '../core/badge-seen.js';
 import {pageTop,pills,glyph,linkRow,PlaceThumbnail,loadScenes,artworkResolver} from '../core/place-ui.js';
 
 const stationOptions=stations.map(s=>[s.id,s.name]);
@@ -95,9 +95,17 @@ export function passportPanel(parent,ctx) {
         taoyuanMissions(body,ctx,true);
         node('h3','任務徽章（'+new Set(badges.map(b=>b.reward)).size+'/'+taskRules.length+'）',body);
         const list=node('div',null,body,'passport-marks');
+        const taskRows=[];
         for(const rule of taskRules){
             const got=badges.filter(b=>b.reward===rule.reward);
-            mark(list,rule.reward,got.length?(rule.period==='monthly'?'已取得 '+got.length+' 次 · 最近 '+got.at(-1).earnedMonth:'已取得 · 一次限定'):'未取得 · '+rule.label+(rule.period==='monthly'?'（每月）':''),got.length>0);
+            const row=mark(list,rule.reward,got.length?(rule.period==='monthly'?'已取得 '+got.length+' 次 · 最近 '+got.at(-1).earnedMonth:'已取得 · 一次限定'):'未取得 · '+rule.label+(rule.period==='monthly'?'（每月）':''),got.length>0);
+            if(got.length)taskRows.push([rule.id+':'+got.length,row,got.at(-1).earnedMonth]);
+        }
+        // A monthly badge earned again counts as new: its id carries how many times it has been earned.
+        if(!ctx.ui.demoWorkspace){
+            const fresh=freshOf('tasks',taskRows.map(([id])=>id));
+            let order=0;
+            for(const [id,row,month] of taskRows)if(fresh.has(id))playFlip(row.querySelector('.passport-mark-icon'),month?Number(month.slice(5,7))+'月':'取得',order++);
         }
         ctx.badgeCollection?.(body,'passport');
     }
