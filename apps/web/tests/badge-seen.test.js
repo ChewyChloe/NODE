@@ -41,3 +41,10 @@ test('station stamps and passport badges are tracked apart from mission badges',
     assert.equal(newlyEarned([],storage,9e6+80000).badges.size,0);
     assert.equal(freshOf('stamps',['taoyuan','neili'],storage,9e6+100000).size,0);
 });
+test('place stamps and memorial marks each have their own list',()=>{
+    const storage=memory();
+    assert.deepEqual([...freshOf('places',['story:rail-vision'],storage,2e7)],['story:rail-vision']);
+    assert.deepEqual([...freshOf('memorials',['corridor'],storage,2e7+20000)],['corridor']);
+    assert.equal(freshOf('places',['story:rail-vision'],storage,2e7+40000).size,0);
+    assert.equal(freshOf('memorials',['corridor'],storage,2e7+60000).size,0);
+});

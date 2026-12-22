@@ -66,6 +66,7 @@ export function passportPanel(parent,ctx) {
         if(!placesEarned.size)node('p','還沒有景點章',body,'node-note');
         Promise.all([loadPlaceData(),loadTaoyuanStories()]).then(([catalog,taoyuan])=>{
             if(!grid.isConnected)return;
+            const earnedTiles=[];
             for(const story of taoyuan.stories){
                 // 內壢庄 has no single site: its stamp comes from the device check-in at 內壢車站.
                 const visit=story.placeId?placesEarned.get(story.placeId):
@@ -76,6 +77,7 @@ export function passportPanel(parent,ctx) {
                 else node('strong',null,tile,'node-stamp-art').innerHTML=glyph('lock');
                 node('span',story.name,tile);
                 node('small',visit?visit.date:story.status==='verified'?'未解鎖':'資料待補',tile);
+                if(visit)earnedTiles.push(['story:'+story.id,tile]);
             }
             for(const [id,visit] of placesEarned){
                 if(taoyuan.stories.some(story=>story.placeId===id))continue;
@@ -85,7 +87,9 @@ export function passportPanel(parent,ctx) {
                 node('strong',null,tile,'node-stamp-art').innerHTML=glyph('pin');
                 node('span',place.name,tile);
                 node('small',visit.date,tile);
+                earnedTiles.push(['place:'+id,tile]);
             }
+            stampNew('places',earnedTiles,ctx);
         }).catch(()=>node('p','景點暫時無法載入',body,'node-note'));
     } else {
         taoyuanMissions(body,ctx,true);
@@ -107,15 +111,17 @@ export function passportPanel(parent,ctx) {
         Promise.all([loadPlaceData(),loadScenes().then(artworkResolver)]).then(([catalog,resolve])=>{
             if(!list.isConnected)return;
             let earned=0;
+            const earnedRows=[];
             const corridor=corridorMark(ctx.data,catalog.rail.filter(row=>stationById(row.id)));
-            if(corridor){earned++;memorial(list,{art:{src:'assets/corridor-railway.png',kind:'illustration'},title:'路廊探索紀念章',date:corridor.date,text:corridor.count+' 站都有定位打卡'});}
+            if(corridor){earned++;earnedRows.push(['corridor',memorial(list,{art:{src:'assets/corridor-railway.png',kind:'illustration'},title:'路廊探索紀念章',date:corridor.date,text:corridor.count+' 站都有定位打卡'})]);}
             for(const [id,visit] of placesEarned){
                 const place=catalog.places.find(row=>row.id===id&&row.station===visit.station);
                 if(!place)continue;
                 earned++;
-                memorial(list,{art:resolve(place),title:place.name,date:visit.date,text:place.summary});
+                earnedRows.push(['place:'+id,memorial(list,{art:resolve(place),title:place.name,date:visit.date,text:place.summary})]);
             }
-            for(const item of marks){earned++;memorial(list,{art:null,title:item.title,date:item.date,text:'活動時段有場館定位紀錄',source:item.source});}
+            for(const item of marks){earned++;earnedRows.push(['mark:'+item.title+':'+item.date,memorial(list,{art:null,title:item.title,date:item.date,text:'活動時段有場館定位紀錄',source:item.source})]);}
+            stampNew('memorials',earnedRows,ctx);
             const locked=node('article',null,list,'memorial is-locked');
             node('span',null,locked,'memorial-art').innerHTML=glyph('lock');
             const copy=node('div',null,locked,'memorial-copy');
@@ -125,6 +131,13 @@ export function passportPanel(parent,ctx) {
         }).catch(()=>node('p','紀念章暫時無法載入',list,'node-note'));
     }
 }
+/** Plays the one-time stamp on the entries of a group that this device has not shown as earned before. */
+function stampNew(group,entries,ctx){
+    if(ctx.ui.demoWorkspace)return;
+    const fresh=freshOf(group,entries.map(([id])=>id));
+    let order=0;
+    for(const [id,el] of entries)if(fresh.has(id))playStamp(el,order++);
+}
 function memorial(parent,{art,title,date,text,source}){
     const row=node('article',null,parent,'memorial');
     PlaceThumbnail(row,art,{cls:'memorial-art'});
@@ -133,7 +146,7 @@ function memorial(parent,{art,title,date,text,source}){
     node('small',date+' 取得',copy);
     if(text)node('p',text,copy);
     if(/^https:\/\//.test(source??'')){const link=node('a','活動來源',copy,'node-text');link.href=source;link.target='_blank';link.rel='noopener noreferrer';}
-    return row;
+    return row.querySelector('.memorial-art')??row;
 }
 function mark(parent,title,sub,got){
     const row=node('article',null,parent,'passport-mark'+(got?'':' is-locked'));

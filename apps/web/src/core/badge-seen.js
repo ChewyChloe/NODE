@@ -3,7 +3,7 @@
 const KEY='node.badges.seen.v1';
 const store=()=>{try{return globalThis.localStorage;}catch{return null;}};
 
-const GROUPS=['badges','steps','stamps','medals'];
+const GROUPS=['badges','steps','stamps','medals','places','memorials'];
 function read(storage){
     let value=null;
     try{value=JSON.parse(storage?.getItem(KEY)??'null');}catch{/* treated as nothing seen */}
