@@ -90,7 +90,8 @@ export function corridorIllustration(host,{rail,places,onStation,onPlace}){
             pin.setAttribute('aria-label',place.name+'・'+place.type);
             pin.title=place.name;
         });
-        const target=current.x-scroll.clientWidth/2;
+        const zoom=Number(getComputedStyle(canvas).zoom)||1; // shorter phones draw the map smaller
+        const target=current.x*zoom-scroll.clientWidth/2;
         scroll.scrollTo?.({left:Math.max(0,target),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     }
     return {element:card,select};

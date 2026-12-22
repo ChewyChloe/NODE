@@ -1252,6 +1252,20 @@
 #app .map-drawer-btn { min-height:44px;border:0;background:#f3edf9;font-size:14px; }
 #app .corridor-page > .map-labels { margin:12px 14px 0;flex-wrap:wrap; }
 @media (min-height:700px){#app .map-preview{position:static}}
+/* The whole 去探索 button must show above the bottom navigation when the page opens, so the card gives up height on shorter phones. */
+#app .cmap { height:320px; }
+#app .map-preview { margin-top:10px; }
+#app .map-drawer-top { grid-template-columns:96px minmax(0,1fr) 44px; }
+.map-drawer-go { min-height:52px;margin-top:12px;font-size:20px; }
+@media (max-height:830px){
+  #app .cmap { height:290px; }
+  .cmap-canvas { zoom:.86;margin-top:28px; }
+  #app .map-drawer-top { grid-template-columns:72px minmax(0,1fr) 44px; }
+  #app .map-drawer-copy h3 { font-size:24px; }
+  #app .map-preview { display:flex;flex-direction:column;padding:12px; }
+  .map-preview .map-drawer-chips,.map-preview .map-drawer-actions { order:1; }
+  .map-drawer-go { margin-top:10px; }
+}
 
 /* 探索 page, reference order. */
 .explore-chips { display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px 0 12px;padding:2px 2px 4px; }
