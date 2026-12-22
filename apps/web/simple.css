@@ -1,6 +1,6 @@
 /* 簡潔版：一頁一件主要的事。白色大圓角卡、黑色主按鈕配黃色圓箭頭、淡色分區。 */
 :root{--s-bg:#f6f2ee;--s-card:#fff;--s-ink:#1e1e26;--s-mute:#625d66;--s-line:#e9e2dc;
- --s-yellow:#ffe28a;--s-ty:#ffd3cc;--s-nl:#d3ead8;--s-zl:#d4e4fb;--s-radius:28px}
+ --s-yellow:#ffe28a;--s-ty:#f2f2f2;--s-nl:#d3ead8;--s-zl:#efefef;--s-radius:28px}
 #app{background:var(--s-bg)}
 /* 頂列 */
 /* 每一頁共用同一條頂列（高 64px，標題 22px）；只有放不下的長標題會縮小字級 */
@@ -83,7 +83,7 @@ img[src*="/taoyuan/prints/"]{object-fit:contain!important;object-position:center
 
 
 /* Explore poster: lighter pink */
-#app[data-page=explore] .poster{background:#FDADBB}
+#app[data-page=explore] .poster{background:#ffe500}
 /* Each place picture sits on its own palette colour */
 #app .place-thumb:has(> img[src*="/taoyuan/prints/"]),#app .story-art:has(> img[src*="/taoyuan/prints/"]){background:var(--tone,#ECDED0)!important}
 #app .place-thumb > img[src*="/taoyuan/prints/"]{background:transparent!important;inset:8%!important;width:84%!important;height:84%!important}
@@ -97,7 +97,7 @@ img[src*="/taoyuan/prints/"]{object-fit:contain!important;object-position:center
 /* 2 護照 */
 #app .passport-top .stats{background:#fff!important}
 #app .passport-band.records{background:#ECDED0!important}
-#app .passport-band.stamps{background:#FFCCCC!important}
+#app .passport-band.stamps{background:#f2f2f2!important}
 #app .passport-band.badges{background:#BBD6B0!important}
 #app :is(.stamp,.badge-slot).locked{background:#ffffffb3!important}
 #app .passport-tool{background:#fff!important}
@@ -114,7 +114,7 @@ img[src*="/taoyuan/prints/"]{object-fit:contain!important;object-position:center
 #app .station-tabs button{all:unset;cursor:pointer;min-height:44px;font-size:16px;font-weight:700;color:var(--s-mute);border-bottom:3px solid transparent;margin-bottom:-1.5px}
 #app .station-tabs button[aria-selected=true]{color:var(--s-ink);border-color:var(--s-ink)}
 #app .station-tabs button:focus-visible,#app .station-line-row:focus-visible,#app .station-place:focus-visible{outline:2px solid var(--s-ink);outline-offset:2px}
-#app .station-line{--line:#1f4fa2;--rule:#c5d0de;position:relative;display:grid;padding:0;isolation:isolate}
+#app .station-line{--line:#606060;--rule:#d9d9d9;position:relative;display:grid;padding:0;isolation:isolate}
 #app .station-line-row{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:92px minmax(0,160px) 1fr;align-items:center;min-height:74px;padding:0 15px 0 55px;cursor:pointer;color:var(--line)}
 #app .station-line-row:has(+ .station-line-row:not(.is-bus)){background:linear-gradient(var(--rule),var(--rule)) 55px 100%/calc(100% - 64px) 1px no-repeat}
 #app .station-line-row::before{content:"";position:absolute;left:16px;top:50%;width:22px;height:22px;margin-top:-11px;box-sizing:border-box;border:4px solid var(--line);border-radius:50%;background:#ffffff;z-index:1}
@@ -155,14 +155,14 @@ img[src*="/taoyuan/prints/"]{object-fit:contain!important;object-position:center
 #app .station-bus-end{min-height:60px;display:flex;align-items:center;padding-left:60px}
 #app .station-bus-end::before{background:var(--line)!important}
 #app .station-bus-end strong{font-size:15px;font-weight:800}
-#app .station-more{margin-top:10px;border:2px solid #1f4fa2;border-radius:12px;background:#ffffff}
-#app .station-more summary{list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 20px;font-size:17px;font-weight:800;color:#1f4fa2;cursor:pointer}
+#app .station-more{margin-top:10px;border:2px solid #606060;border-radius:12px;background:#ffffff}
+#app .station-more summary{list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 20px;font-size:17px;font-weight:800;color:#606060;cursor:pointer}
 #app .station-more summary::-webkit-details-marker{display:none}
-#app .station-more summary::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid #1f4fa2;border-width:0 2.6px 2.6px 0;border-radius:1px;transform:rotate(45deg)}
+#app .station-more summary::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid #606060;border-width:0 2.6px 2.6px 0;border-radius:1px;transform:rotate(45deg)}
 #app .station-more[open] summary::after{transform:rotate(-135deg);margin-top:5px}
-#app .station-more summary:focus-visible{outline:2px solid #1f4fa2;outline-offset:3px;border-radius:10px}
-#app .station-heading button{background:#fff!important;color:#1f4fa2!important;box-shadow:inset 0 0 0 2px #1f4fa2!important;border-radius:12px!important;min-height:40px;padding:0 14px!important;font-weight:800}
-#app .station-heading button svg,#app .station-heading button .icon{color:#1f4fa2;stroke:currentColor}
+#app .station-more summary:focus-visible{outline:2px solid #606060;outline-offset:3px;border-radius:10px}
+#app .station-heading button{background:#fff!important;color:#606060!important;box-shadow:inset 0 0 0 2px #606060!important;border-radius:12px!important;min-height:40px;padding:0 14px!important;font-weight:800}
+#app .station-heading button svg,#app .station-heading button .icon{color:#606060;stroke:currentColor}
 #app .station-more-list{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}
 #app .station-more-list button{min-height:40px;background:#fff!important;color:var(--s-ink)!important;box-shadow:inset 0 0 0 1.5px #e4ddd6}
 #app .station-map-link{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:44px;margin-left:auto;font-size:14px;font-weight:700;color:var(--s-ink)}

@@ -2,12 +2,12 @@
 .plan-screen h2{margin:12px 0}
 .plan-screen form,.plan-screen label{display:grid;gap:.35rem}
 .plan-screen form{gap:.75rem}
-.plan-screen input,.plan-screen select{font:inherit;color:var(--ink);min-height:44px;border:1px solid #8c78b8;border-radius:12px;background:#ffffff;padding:.35rem}
+.plan-screen input,.plan-screen select{font:inherit;color:var(--ink);min-height:44px;border:1px solid #989898;border-radius:12px;background:#ffffff;padding:.35rem}
 .plan-screen button {font-size:.94rem;min-height:44px;margin:.25rem .25rem .25rem 0}
 .plan-screen .plan-state,.plan-screen article{background:var(--purple);padding:.75rem;border-radius:15px;margin:.65rem 0}
 .plan-screen .geo-board{display:block;width:100%;background:var(--purple);border-radius:16px;margin-bottom:.65rem}
 .plan-screen p{line-height:1.5;margin:.45rem 0}
-.plan-screen a{color:#30328a}
+.plan-screen a{color:#5d5d5d}
 
 
 
@@ -46,7 +46,7 @@
     margin: 0 0 0 1.65cqw;
     padding: .27em 1.03em;
     font-size: clamp(15px,4.5cqw,22px);
-    background: #252747;
+    background: #111111;
 }
 .plan-back span { font-size: 1.45em; line-height: .75; }
 .plan-hero-art {
@@ -87,7 +87,7 @@
     min-height: max(44px,13.3cqw);
     border-radius: 12cqw;
     background: #ffffff;
-    box-shadow: 0 2px 6px #25204219;
+    box-shadow: 0 2px 6px #11111119;
 }
 .plan-field-icon {
     position: absolute;
@@ -140,7 +140,7 @@
     pointer-events: none;
 }
 .plan-field-control:focus-within {
-    outline: 2px solid #7d8deb;
+    outline: 2px solid #b4b4b4;
     outline-offset: 0;
 }
 .plan-field-control [type=datetime-local] {
@@ -148,9 +148,9 @@
 }
 .plan-field-control input:focus,.plan-field-control select:focus { outline: none; }
 .plan-field[data-field="arrive"] .plan-field-control {
-    border: 1.6px solid #a0a7ef;
+    border: 1.6px solid #c8c8c8;
 }
-.plan-field[data-field="arrive"] .plan-field-icon { background: #e5edff; }
+.plan-field[data-field="arrive"] .plan-field-icon { background: #f7f7f7; }
 .plan-screen .plan-submit,.plan-screen .plan-demo {
     display: flex;
     justify-content: center;
@@ -167,13 +167,13 @@
     min-height: max(48px,14.4cqw);
     font-size: clamp(19px,5.8cqw,28px);
     margin-top: 4cqw;
-    background: #252747;
+    background: #111111;
 }
 .plan-screen .plan-submit span { font-size: 1.3em; line-height: .8; }
 .plan-screen form [role="alert"]:empty { display: none; }
 .plan-screen .plan-demo {
     min-height: max(44px,11.6cqw);
-    background: #e1d6fa;
+    background: #f0f0f0;
     color: var(--ink);
     font-size: clamp(14px,4.1cqw,20px);
     margin-block: 4cqw 0;
@@ -201,7 +201,7 @@
     bottom: 11cqw;
     left: -5.6cqw;
     width: 2px;
-    background: #6786cb;
+    background: #999999;
 }
 .plan-step { position: relative; }
 .plan-step::before,.plan-step:first-child::after {
@@ -213,29 +213,29 @@
     aspect-ratio: 1;
     transform: translate(-50%,-50%);
     border-radius: 50%;
-    border: 2px solid #6786cb;
+    border: 2px solid #999999;
     box-sizing: border-box;
     background: #ffffff;
     z-index: 1;
 }
 .plan-step:first-child::after { top: 3.8cqw; width: 3cqw; }
-.plan-step[data-mode="visit"]::before { border-color: #f764af; }
+.plan-step[data-mode="visit"]::before { border-color: #111111; }
 .plan-step[data-mode="visit"]::after {
     content: '';
     position: absolute;
     inset: 0 auto 0 -5.6cqw;
     width: 2px;
-    background: #f764af;
+    background: #111111;
 }
 .plan-step .plan-step-card {
     border-radius: 7cqw;
     background: #ffffff;
-    box-shadow: 0 2px 6px #25204222;
+    box-shadow: 0 2px 6px #11111122;
     overflow: hidden;
 }
 .plan-step:first-child[data-mode="walk"] .plan-step-card { background: #fff0bf; }
 .plan-step[data-mode="rail"] + .plan-step[data-mode="walk"] .plan-step-card { background: #fff0bf; }
-.plan-step[data-mode="visit"] .plan-step-card { background: #ffdced; }
+.plan-step[data-mode="visit"] .plan-step-card { background: #f2f2f2; }
 .plan-step .plan-step-head {
     position: relative;
     display: grid;
@@ -280,7 +280,7 @@
     margin: 5.2cqw 5.2cqw 0 6cqw;
     padding: 1cqw 3cqw 1cqw 22cqw;
     border-radius: 7cqw;
-    background: #e1d6fa;
+    background: #f0f0f0;
     font-size: clamp(13px,4.1cqw,20px);
     font-weight: 800;
     overflow: hidden;
@@ -319,14 +319,14 @@
 .station-detail .icon {width:1.25em;height:1.25em;flex:none;vertical-align:middle}
 .station-transfer-intro {padding:.7rem .8rem;background:#ffffff;border-radius:19px}
 .station-transfer-intro h3,.station-bus-card h3 {margin:0;font-size:clamp(1rem,4.85cqw,1.45rem)}
-.station-transfer-intro h3 .icon,.station-bus-card h3 .icon {margin-right:.4rem;padding:.23rem;width:1.8em;height:1.8em;border-radius:9px;background:#d7c3fa}
-.station-transfer-intro h3 .icon {background:#e5f7ae}
+.station-transfer-intro h3 .icon,.station-bus-card h3 .icon {margin-right:.4rem;padding:.23rem;width:1.8em;height:1.8em;border-radius:9px;background:#e6e6e6}
+.station-transfer-intro h3 .icon {background:#ffe500}
 .station-transfer-intro p {font-size:.78rem;margin:.25rem 0 0}
 .station-detail .station-bus-card {display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,34%);
-    gap:.28rem .45rem;background:#e9ddfa;margin:.62rem 0;padding:.7rem;border-radius:19px}
+    gap:.28rem .45rem;background:#f3f3f3;margin:.62rem 0;padding:.7rem;border-radius:19px}
 .station-bus-card h3,.station-bus-card > p:not(.station-eta),.station-bus-card small {grid-column:1;overflow-wrap:anywhere}
 .station-bus-card > p {font-size:.78rem;margin:0}
-.station-bus-card small {justify-self:start;background:#d9c6f6;border-radius:18px;padding:.16rem .45rem}
+.station-bus-card small {justify-self:start;background:#e6e6e6;border-radius:18px;padding:.16rem .45rem}
 .station-bus-art {grid-column:2;grid-row:1/span 3;width:100%;height:62px;object-fit:contain;align-self:center}
 .station-bus-card .station-refresh {grid-column:2;grid-row:4;display:flex;align-items:center;justify-content:center;
     gap:.2rem;background:#ffffff;color:var(--ink);font-size:.73rem;padding:.25rem .36rem;margin:0}
@@ -338,7 +338,7 @@
 @media(max-width:340px){.station-bus-card .station-refresh {grid-column:1/-1;grid-row:5;justify-self:start}.station-eta {grid-column:1/-1}}
 .station-bus-card h3 {display:flex;flex-wrap:wrap;align-items:center;gap:.2rem}
 .station-bus-card h3 .icon {margin:0 .2rem 0 0}
-.station-direction {font-size:.72rem;color:#4d4369}
+.station-direction {font-size:.72rem;color:#565656}
 .station-bus-card .station-refresh {border-radius:99px}
 @media(min-width:350px){
     .station-key-stops {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -347,7 +347,7 @@
 
 /* Planning results keep the brand header and navigation interactive over the route artwork. */
 #app:is([data-page="plan-results"],[data-page="plan-replan"]) > header {
-    background:#dceeff url(./assets/scenes/assets/railway/urban_rail_v2.png) center 54% / cover no-repeat;
+    background:#f5f5f5 url(./assets/scenes/assets/railway/urban_rail_v2.png) center 54% / cover no-repeat;
 }
 #app:is([data-page="plan-results"],[data-page="plan-replan"]) > header h1 {
     box-shadow:0 0 0 .3em #fffaf3;
@@ -375,15 +375,15 @@
     border:3px solid transparent;
     border-radius:22px;
     background:#ffffff;
-    box-shadow:0 2px 5px #25173922;
+    box-shadow:0 2px 5px #11111122;
     color:var(--ink);
     line-height:1.15;
     font-size:clamp(11px,3cqw,15px);
     font-weight:900;
 }
-.plan-result-links button:nth-child(2) { background:#eee7fb; }
-.plan-result-links button:nth-child(3) { background:#edf5df; }
-.plan-result-links button .icon { color:#694aa7; }
+.plan-result-links button:nth-child(2) { background:#f7f7f7; }
+.plan-result-links button:nth-child(3) { background:#f2f2f2; }
+.plan-result-links button .icon { color:#787878; }
 .plan-result-heading {
     display:flex;
     flex-wrap:wrap;
@@ -400,7 +400,7 @@
     max-width:100%;
     padding:6px 10px;
     border-radius:20px;
-    background:#ece4fa;
+    background:#f7f7f7;
     font-size:.76rem;
 }
 .plan-result-note {
@@ -410,13 +410,13 @@
     margin-bottom:12px;
 }
 .plan-result-note img { width:19%; max-width:78px; height:auto; }
-.plan-result-note .plan-state { flex:1; margin:0; background:#ece4fa; }
+.plan-result-note .plan-state { flex:1; margin:0; background:#f7f7f7; }
 .plan-results-layout .plan-result-card {
     overflow:hidden;
     padding:0;
     border-radius:22px;
     background:#ffffff;
-    box-shadow:0 2px 9px #25173918;
+    box-shadow:0 2px 9px #11111118;
     margin:14px 0;
 }
 .plan-result-cover {
@@ -426,12 +426,12 @@
     padding:16px;
     color:white;
     background:#385b48 linear-gradient(0deg,#122a2cf2,transparent);
-    background-image:linear-gradient(0deg,#112631f2,transparent 95%),url(./assets/scenes/assets/culture/pottery_workshop_v1.png);
+    background-image:linear-gradient(0deg,#212121f2,transparent 95%),url(./assets/scenes/assets/culture/pottery_workshop_v1.png);
     background-size:cover;
     background-position:center 48%;
 }
 .plan-result-cover[data-cover="rail"] {
-    background-image:linear-gradient(0deg,#102637ed,transparent 95%),url(./assets/scenes/assets/railway/urban_rail_v2.png);
+    background-image:linear-gradient(0deg,#242424ed,transparent 95%),url(./assets/scenes/assets/railway/urban_rail_v2.png);
     background-position:center 56%;
 }
 .plan-result-cover h3 { display:flex; gap:7px; align-items:center; margin:0; font-size:clamp(18px,4.9cqw,25px); }
@@ -443,7 +443,7 @@
     margin:0 0 10px;
     padding:0;
     border-radius:18px;
-    background:#f3edee;
+    background:#f0f0f0;
     list-style:none;
     font-size:clamp(11px,3cqw,14px);
 }
@@ -455,7 +455,7 @@
     padding:7px 3px;
     text-align:center;
 }
-.plan-result-metrics li + li { border-inline-start:1px solid #e2d8ea; }
+.plan-result-metrics li + li { border-inline-start:1px solid #e9e9e9; }
 .plan-result-steps { padding:0; margin:0; list-style:none; }
 .plan-result-steps li {
     position:relative;
@@ -471,7 +471,7 @@
     content:"";
     position:absolute;
     inset:50% auto -50% 18px;
-    border-inline-start:2px solid #ded1f1;
+    border-inline-start:2px solid #e9e9e9;
 }
 .plan-result-marker {
     z-index:0;
@@ -480,12 +480,12 @@
     border-radius:50%;
     width:26px;
     height:26px;
-    color:#513784;
-    background:#ede5fa;
+    color:#5e5e5e;
+    background:#f7f7f7;
 }
-.plan-result-steps [data-kind="start"] .plan-result-marker { color:white; background:#61469c; }
-.plan-result-steps [data-kind="visit"] { background:#efe6fa; border-radius:16px; }
-.plan-result-steps [data-kind="walk"] { color:#514963; }
+.plan-result-steps [data-kind="start"] .plan-result-marker { color:white; background:#717171; }
+.plan-result-steps [data-kind="visit"] { background:#f7f7f7; border-radius:16px; }
+.plan-result-steps [data-kind="walk"] { color:#565656; }
 .plan-result-time { white-space:nowrap; font-variant-numeric:tabular-nums; }
 .plan-result-card .plan-result-arrival {
     display:flex;
@@ -494,10 +494,10 @@
     border-radius:16px;
     padding:8px;
     margin:9px 0 0;
-    background:#eef6de;
+    background:#f2f2f2;
     font-weight:900;
 }
-.plan-result-hints { font-size:.75rem; color:#57486f; }
+.plan-result-hints { font-size:.75rem; color:#5c5c5c; }
 .plan-result-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
 .plan-result-actions button {
     display:flex;
@@ -507,34 +507,34 @@
     flex:1 1 130px;
     margin:0;
     padding:6px;
-    border:1px solid #594092;
+    border:1px solid #696969;
     border-radius:24px;
-    background:#594092;
+    background:#696969;
     color:white;
     font-size:.8rem;
 }
-.plan-result-actions button + button { background:#ffffff; color:#483476; }
+.plan-result-actions button + button { background:#ffffff; color:#555555; }
 
 .design-itinerary-summary {margin:.65rem 0;display:grid}
-.design-itinerary-summary div {display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.42rem .2rem;border-bottom:1px solid #eadfe7}
-.design-itinerary-summary dt {color:#514b64;font-weight:600}
+.design-itinerary-summary div {display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.42rem .2rem;border-bottom:1px solid #e4e4e4}
+.design-itinerary-summary dt {color:#585858;font-weight:600}
 .design-itinerary-summary dd {margin:0;text-align:end;font-weight:800}
 .design-itinerary-summary div:last-child {border-bottom:0}
 .plan-results-layout .plan-result-heading {margin-block-end:.55rem}
 .plan-results-layout .plan-result-links {margin-block-end:1rem}
-.plan-replan .plan-result-heading {background:#f9e1e9;border-radius:18px;padding:.6rem .75rem}
+.plan-replan .plan-result-heading {background:#f2f2f2;border-radius:18px;padding:.6rem .75rem}
 
 .plan-settings-content > :is(.plan-state,button) {margin-inline:clamp(12px,4cqw,20px)}
 
 /* Demo results must never read as confirmed trips. */
-.plan-demo-warning { background:#ffe7a8;color:var(--ink,#171935);border-radius:12px;padding:.55rem .75rem;font-weight:700; }
+.plan-demo-warning { background:#ffe7a8;color:var(--ink,#111111);border-radius:12px;padding:.55rem .75rem;font-weight:700; }
 .plan-result-card[data-demo] { position:relative;outline:3px dashed #f4a300;outline-offset:-3px; }
-.plan-demo-tag { margin:0;padding:.35rem .75rem;background:#f4a300;color:#171935;font-weight:800;font-size:.85rem;border-radius:12px 12px 0 0; }
+.plan-demo-tag { margin:0;padding:.35rem .75rem;background:#f4a300;color:#111111;font-weight:800;font-size:.85rem;border-radius:12px 12px 0 0; }
 .plan-result-card[data-demo] .plan-result-time,
 .plan-result-card[data-demo] .design-itinerary-summary dd { font-style:italic;opacity:.72; }
 .plan-result-card[data-demo] .design-itinerary-summary dd::before,
 .plan-result-card[data-demo] .plan-result-time::before { content:'示意 '; font-size:.75em; }
 .plan-official-links { display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.4rem 0 1rem; }
-.plan-official-links a { min-height:44px;display:inline-flex;align-items:center;font-weight:800;color:#3b2a86; }
+.plan-official-links a { min-height:44px;display:inline-flex;align-items:center;font-weight:800;color:#585858; }
 .plan-screen .plan-official-links,.plan-screen .plan-demo-warning { margin-inline:5.1cqw 3.8cqw; }
-.plan-settings-content > .plan-lens-link { display:flex;justify-content:center;width:calc(100% - 8.9cqw);min-height:48px;margin:10px 3.8cqw 0 5.1cqw;border-radius:999px;background:#ffffff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #d9cdf6;font-weight:900; }
+.plan-settings-content > .plan-lens-link { display:flex;justify-content:center;width:calc(100% - 8.9cqw);min-height:48px;margin:10px 3.8cqw 0 5.1cqw;border-radius:999px;background:#ffffff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #e9e9e9;font-weight:900; }

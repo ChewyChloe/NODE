@@ -32,7 +32,7 @@ button {
     background:none;
     padding:0}
 :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible {
-    outline:3px solid #2a52bd;
+    outline:3px solid #747474;
     outline-offset:-2px}
 .icon {
     width:1.2em;
@@ -62,7 +62,7 @@ header h1 {
     line-height:1}
 header .bell {margin-left:auto}
 header .profile {margin-left:1.9cqw}
-.round {height:10.5cqw;width:10.5cqw;border-radius:50%;display:grid;place-items:center;flex:none;font-size:4.8cqw;background:#ffffff;box-shadow:0 2px 6px #25173912}
+.round {height:10.5cqw;width:10.5cqw;border-radius:50%;display:grid;place-items:center;flex:none;font-size:4.8cqw;background:#ffffff;box-shadow:0 2px 6px #11111112}
 .screen {
     padding:0 var(--gutter) 2cqw;
     font-size:3.6cqw}
@@ -74,7 +74,7 @@ header .profile {margin-left:1.9cqw}
 .lime {
     background:var(--lime)!important}
 .rose {
-    background:#ffa8d5}
+    background:#ffe500}
 .yellow {
     background:#ffe252}
 .dark {
@@ -86,7 +86,7 @@ header .profile {margin-left:1.9cqw}
     padding:.65em 1.25em;
     line-height:1.1}
 .dark:hover {
-    background:#34345e}
+    background:#494949}
 .greeting {
     position:relative;
     height:39cqw;
@@ -167,7 +167,7 @@ header .profile {margin-left:1.9cqw}
 .poster p {
     font-size:3.15cqw;
     font-weight:900;
-    color:#57475e;
+    color:#525252;
     margin:1cqw 0 1.5cqw;
     line-height:1.35}
 
@@ -187,7 +187,7 @@ header .profile {margin-left:1.9cqw}
     position:absolute;
     display:grid;
     place-items:center;
-    background:#dcd0fa;
+    background:#ededed;
     width:8cqw;
     height:8cqw;
     border-radius:50%;
@@ -197,18 +197,18 @@ header .profile {margin-left:1.9cqw}
 progress {
     appearance:none;
     border:0;
-    background:#d2c3f5;
+    background:#e4e4e4;
     border-radius:99px;
     overflow:hidden;
     height:4cqw;
     width:66%}
 progress::-webkit-progress-bar {
-    background:#d2c3f5}
+    background:#e4e4e4}
 progress::-webkit-progress-value {
-    background:#79d542;
+    background:#ffe500;
     border-radius:50px}
 progress::-moz-progress-bar {
-    background:#79d542}
+    background:#ffe500}
 nav {
     position:sticky;
     bottom:0;
@@ -220,7 +220,7 @@ nav {
     border-radius:8cqw;
     padding:2cqw;
     gap:.65cqw;
-    box-shadow:0 0 10px #20133113}
+    box-shadow:0 0 10px #22222213}
 nav a {
     display:grid;
     justify-items:center;
@@ -271,9 +271,9 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     border-radius:100px;
     flex:auto;
     background:#ffffff;
-    box-shadow:0 1px 4px #21133a14}
+    box-shadow:0 1px 4px #11111114}
 .category button {
-    background:#e3d7fa;
+    background:#f0f0f0;
     font-size:3.1cqw;
     min-height:8.8cqw;
     box-shadow:none}
@@ -305,13 +305,13 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     width:5.3cqw;
     height:5.3cqw;
     background:white;
-    border:1.05cqw solid #ff51a5}
+    border:1.05cqw solid #111111}
 .station b {
     background:#ffffff;
     border-radius:100px;
     padding:.25cqw 2cqw;
     font-size:3.75cqw;
-    box-shadow:0 2px 4px #29204815}
+    box-shadow:0 2px 4px #11111115}
 .station .logo {
     position:absolute;
     width:9.4cqw;
@@ -325,7 +325,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     place-items:center;
     border:.58cqw solid transparent;
     background:var(--marker);
-    box-shadow:0 3px 4px #67518224;
+    box-shadow:0 3px 4px #6a6a6a24;
     color:white;
     font-size:5.7cqw}
 .marker .icon {
@@ -336,7 +336,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
 .thumbnail {
     height:26.6cqw;
     border-radius:var(--card-radius);
-    background:#ff72b6;
+    background:#ffe500;
     overflow:hidden}
 .thumbnail .art {
     width:111%;
@@ -349,7 +349,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     position:absolute;
     right:.4cqw;
     top:0;
-    background:#ebe2fa;
+    background:#f6f6f6;
     box-shadow:none}
 
 .section-head {
@@ -402,7 +402,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
 .passport-intro {
     font-size:3.15cqw;
     font-weight:900;
-    color:#5b5c77;
+    color:#696969;
     margin:0 2.6cqw 1.7cqw}
 .passport-top {
     height:53cqw;
@@ -422,10 +422,10 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
 .book {
     position:absolute;
     inset:9% 2% 5% 12%;
-    background:#1268de;
+    background:#787878;
     border-radius:4.2cqw 4.5cqw 4cqw 3cqw;
     transform:rotate(-4deg);
-    box-shadow:-2.1cqw .8cqw #1045ae,inset 0 -1.4cqw #b7a9f2,0 1cqw #1c4cbb;
+    box-shadow:-2.1cqw .8cqw #5f5f5f,inset 0 -1.4cqw #d5d5d5,0 1cqw #6b6b6b;
     color:#fff;
     text-align:center;
     padding:3cqw 1.5cqw}
@@ -456,7 +456,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     background:#ffffff;
     border-radius:5cqw;
     padding:1.1cqw 3cqw;
-    box-shadow:0 3px 12px #23142608}
+    box-shadow:0 3px 12px #1d1d1d08}
 .stats button {
     display:flex;
     align-items:center;
@@ -467,7 +467,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     font-weight:900;
     padding:1.9cqw 0}
 .stats button+button {
-    border-top:.35cqw solid #d8c8f8}
+    border-top:.35cqw solid #e8e8e8}
 .stat-icon {
     width:9.7cqw;
     height:9.7cqw;
@@ -488,7 +488,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     margin:1.65cqw 0;
     overflow:hidden}
 .records {
-    background:#e7ddfa}
+    background:#f3f3f3}
 .records>.art {
     position:absolute;
     width:45%;
@@ -509,7 +509,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     left:8%;
     right:8%;
     height:.8cqw;
-    background:#4d85fb;
+    background:#a4a4a4;
     z-index:-1}
 .record-line button {
     display:grid;
@@ -522,19 +522,19 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     height:6.1cqw;
     background:#fff;
     border-radius:50%;
-    border:.6cqw solid #4d85fb;
+    border:.6cqw solid #a4a4a4;
     outline:.3cqw solid white;
     font-style:normal;
     display:grid;
     place-items:center}
 .record-line .visited i {
-    background:#f85aac;
-    border-color:#f85aac;
+    background:#111111;
+    border-color:#111111;
     color:white}
 .stamps {
-    background:#fae2e8}
+    background:#f2f2f2}
 .badges {
-    background:#ebf3d2}
+    background:#ffe500}
 .four {
     display:grid;
     grid-template-columns:repeat(4,1fr);
@@ -544,12 +544,12 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     height:17cqw;
     border:.7cqw dashed transparent;
     border-radius:1.9cqw;
-    background:#ff78bb;
+    background:#ffe500;
     position:relative;
     overflow:hidden;
     isolation:isolate}
 .stamp:nth-child(2) {
-    background:#b2a1f9}
+    background:#d5d5d5}
 .stamp:not(.locked) {
     display: grid;
     grid-template-rows: minmax(0,1fr) auto;
@@ -571,9 +571,9 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     line-height: 1.25;
 }
 .stamp.locked,.badge-3 {
-    color:#b5a5ed;
+    color:#c9c9c9;
     border:.5cqw solid transparent;
-    background:#f5edf5;
+    background:#f1f1f1;
     font-size:9cqw;
     font-weight:900}
 .badges .four {
@@ -585,13 +585,13 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     border:.8cqw solid transparent;
     background:#ffe400;
     overflow:hidden;
-    box-shadow:0 2px 3px #241a290e}
+    box-shadow:0 2px 3px #2222220e}
 .badge-1 {
-    background:#b6f14a}
+    background:#ffe500}
 .badge-2 {
-    background:#f77bb8}
+    background:#ffe500}
 .badge-3 {
-    background:#f8f0f4;
+    background:#f2f2f2;
     border:.5cqw solid transparent;
     font-size:7cqw}
 .profile-page {
@@ -611,19 +611,19 @@ dialog {
     border-radius:1.25rem;
     background:#ffffff;
     color:var(--ink);
-    box-shadow:0 12px 40px #12163233}
+    box-shadow:0 12px 40px #11111133}
 dialog p {
     margin:.6rem 0 1.25rem}
 dialog .dark {
     font-size:1rem}
 dialog::backdrop {
-    background:#13163855}
+    background:#11111155}
 /* 桌機也顯示手機介面：App 固定手機寬度置中，兩側留底色。 */
 @media(min-width:550px) {
     body {
-    background:#efe8f1}
+    background:#f4f4f4}
     #app {
-    box-shadow:0 10px 55px #311e2c24}
+    box-shadow:0 10px 55px #28282824}
 }
 #app {
     overflow:clip}
@@ -650,7 +650,7 @@ nav {
     height:10.7cqw}
 .conditions .weather {
     min-width:35.3cqw;
-    background:#cfc0f9}
+    background:#e4e4e4}
 .poster.wide {
     margin-bottom:3cqw}
 .poster.wide .art {
@@ -733,7 +733,7 @@ nav {
 .state {
     margin:1rem;
     padding:.75rem;
-    background:#e2d7fa;
+    background:#f0f0f0;
     border-radius:16px}
 .state button {
     margin-left:.8rem;
@@ -766,7 +766,7 @@ nav {
 .stats button+button {
     margin-top:0}
 .record-line:before {
-    background:#5889fa}
+    background:#a9a9a9}
 .record-line:after {
     content:'';
     position:absolute;
@@ -774,7 +774,7 @@ nav {
     left:8%;
     width:42%;
     height:.8cqw;
-    background:#f75ca8;
+    background:#111111;
     z-index:-1}
 #results {
     padding:0 2cqw .75rem}
@@ -830,8 +830,8 @@ nav .icon, .round .icon, .bubble .icon, .stat-icon .icon {
 .profile-avatar-image[data-source=role] {object-fit:contain}
 
 .poster > .art {max-height:96%;object-fit:contain;object-position:right bottom}
-.poster {background:#ff83c2}
-.poster.wide {background:#ff8cc6}
+.poster {background:#ffe500}
+.poster.wide {background:#ffe500}
 
 .home .poster-copy > p, .poster.wide .poster-copy > p {color:var(--ink)}
 

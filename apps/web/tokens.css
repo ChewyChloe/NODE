@@ -1,12 +1,12 @@
 /* Shared palette, shape and spacing from the approved NODE screens. */
 :root {
-    --ink: #151739;
-    --purple: #e2d7fa;
-    --lime: #c8f773;
-    --avatar-bg: #daf68b; /* every profile picture sits on this circle */
-    --pink: #ff72b6;
+    --ink: #111111;
+    --purple: #f0f0f0;
+    --lime: #ffe500;
+    --avatar-bg: #ffe500; /* every profile picture sits on this circle */
+    --pink: #ffe500;
     --paper: #faf2ef;
-    --canvas: #ece3e9;
+    --canvas: #e8e8e8;
     --card-radius: 4.5cqw;
     --gutter: 2.2cqw;
     color-scheme: light;
@@ -16,12 +16,12 @@
 }
 
 :root {
-    --text-muted: #514b64;
+    --text-muted: #585858;
     --surface-raised: #fff9f4;
-    --surface-subtle: #f1e9ee;
-    --line-accessible: #8a779c;
-    --focus-ring: #5344ae;
-    --feedback-error: #913447;
+    --surface-subtle: #ededed;
+    --line-accessible: #8a8a8a;
+    --focus-ring: #797979;
+    --feedback-error: #111111;
     --feedback-attention: #79501f;
     --space-2: .5rem;
     --space-3: .75rem;

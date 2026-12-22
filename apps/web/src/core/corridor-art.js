@@ -6,16 +6,16 @@ import {glyph} from './place-ui.js';
 const STEP=82,PAD=64,H=300;
 const PIN=[[-78,-66],[4,-96],[86,-70],[44,86]];
 const TONES=[
-    [/博物館|文化資產|古蹟|鐵道文化/,'city','#9a83ea'],
-    [/工藝|陶/,'vase','#f07ab0'],
-    [/美術館|展覽/,'star','#5b8def'],
+    [/博物館|文化資產|古蹟|鐵道文化/,'city','#b6b6b6'],
+    [/工藝|陶/,'vase','#ffe500'],
+    [/美術館|展覽/,'star','#a5a5a5'],
     [/咖啡|甜品|餐飲|市集|商家/,'food','#f6a23b'],
-    [/公園|步道|校園|公共空間/,'walk','#7cc243'],
-    [/圖書館|書店/,'book','#5b8def']
+    [/公園|步道|校園|公共空間/,'walk','#ffe500'],
+    [/圖書館|書店/,'book','#a5a5a5']
 ];
 export function placeTone(type=''){
     const hit=TONES.find(([pattern])=>pattern.test(type));
-    return hit?{icon:hit[1],color:hit[2]}:{icon:'pin',color:'#9a83ea'};
+    return hit?{icon:hit[1],color:hit[2]}:{icon:'pin',color:'#b6b6b6'};
 }
 const ns='http://www.w3.org/2000/svg';
 function draw(svg,tag,attrs){
@@ -71,7 +71,7 @@ export function corridorIllustration(host,{rail,places,onStation,onPlace}){
         return {id:station.id,x,y,stop};
     });
     const me=node('span',null,canvas,'cmap-me');
-    me.innerHTML='<svg viewBox="0 0 61 72" aria-hidden="true"><path fill="#ff69b4" d="M30 2C10 2 3 14 3 28q0 14 24 40 4 4 8 0 23-25 23-40C58 12 47 2 30 2Z"/><ellipse fill="#fff" cx="30" cy="27" rx="15" ry="14"/><circle cx="24" cy="27" r="3.6" fill="#211947"/><circle cx="36" cy="27" r="3.6" fill="#211947"/></svg>';
+    me.innerHTML='<svg viewBox="0 0 61 72" aria-hidden="true"><path fill="#ffe500" d="M30 2C10 2 3 14 3 28q0 14 24 40 4 4 8 0 23-25 23-40C58 12 47 2 30 2Z"/><ellipse fill="#fff" cx="30" cy="27" rx="15" ry="14"/><circle cx="24" cy="27" r="3.6" fill="#111111"/><circle cx="36" cy="27" r="3.6" fill="#111111"/></svg>';
     const buddy=node('img',null,card,'cmap-buddy');buddy.src='assets/characters/yellow_cloud/happy.png';buddy.alt='';
     function select(id){
         const current=stops.find(row=>row.id===id)??stops[0];

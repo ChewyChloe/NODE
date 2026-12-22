@@ -1,8 +1,8 @@
 /* One visual system on top of every page: a single neutral ground, flat solid blocks in four colours,
    one radius, one gutter, one gap. No outlines, no shadows, no tints of tints. */
 :root {
-    --ground:#f6f5f3; --block:#ffffff;
-    --c-purple:#cfc0f9; --c-lime:#c8f773; --c-pink:#ff8cc6; --c-blue:#9db8ff;
+    --ground:#f5f5f4; --ink:#111111; --lime:#ffe500; --purple:#ececec; --pink:#ffe500; --avatar-bg:#ffe500; --block:#ffffff;
+    --c-purple:#ececec; --c-lime:#ffe500; --c-pink:#ffe500; --c-blue:#e6e6e6;
     --r-card:24px; --r-inner:16px; --page-gutter:20px; --stack:16px; --section:32px;
     --canvas:var(--ground); --paper:var(--ground); --surface-raised:#ffffff;
 }
@@ -50,10 +50,10 @@ html, body, #app { background:var(--ground) !important; }
 
 /* Controls: one dark button, one quiet button, one chip */
 #app .node-local > .node-text, #app .node-local > section > .node-text { background:var(--block); }
-#app .node-card:not(.lime):not(.purple) .node-text { background:#f1eff3; }
+#app .node-card:not(.lime):not(.purple) .node-text { background:#f7f7f7; }
 #app .explore-chip { background:var(--block) !important; border:0 !important; box-shadow:none !important; }
 #app .explore-chip:first-child { background:var(--c-lime) !important; }
-#app :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.picker-button) { border:1.5px solid #dcd8e2 !important; border-radius:14px !important; background:#fff !important; box-shadow:none !important; }
+#app :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.picker-button) { border:1.5px solid #e5e5e5 !important; border-radius:14px !important; background:#fff !important; box-shadow:none !important; }
 
 /* Quiet secondary text */
 #app :is(.node-row-sub,.trip-row-text small,.home-next-sub,.explore-feature-theme,.node-note) { font-weight:500 !important; color:#6a657a !important; }
@@ -78,7 +78,7 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
     .home-month-empty,.place-meta,.stats-note,figcaption), #app small * { color:#6a657a !important; font-size:13px !important; line-height:1.5; }
 #app .ty-badge small, #app .ty-badge-rule { font-size:12px !important; }
 #app .node-local p:not([class]) { font-size:15px; line-height:1.6; }
-#app :is(.node-field,legend,label) { font-size:14px; color:#4d4863; }
+#app :is(.node-field,legend,label) { font-size:14px; color:#565656; }
 #app .page-head h2 { font-size:28px !important; }
 #app nav a span { color:inherit; }
 
@@ -96,13 +96,13 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 #app .quest-empty { background:none !important; padding:8px 0 !important; color:#6a657a; }
 #app :is(.place-pill,.node-choice-option,.node-text):not([aria-pressed=true]):not(.is-active) { border:0 !important; }
 #app .place-pill:not([aria-pressed=true]) { background:var(--block) !important; }
-#app .node-form .node-choice-option:not([aria-pressed=true]), #app .node-card .place-pill:not([aria-pressed=true]) { background:#f1eff3 !important; }
-#app .node-file-display { border:0 !important; background:#f1eff3 !important; }
+#app .node-form .node-choice-option:not([aria-pressed=true]), #app .node-card .place-pill:not([aria-pressed=true]) { background:#f7f7f7 !important; }
+#app .node-file-display { border:0 !important; background:#f7f7f7 !important; }
 /* The display face is already black: never thicken it again. */
 #app .home-hero h2, #app .home-hero h2 *, #app .home-next > strong, #app .home-month-count strong > span { font-weight:400 !important; }
 /* Supporting text on a coloured block stays dark enough to read. */
 #app :is(.home-month,.explore-quest,.poster,.node-card.lime,.node-card.purple,.pill,.quest-summary,.settings-identity,.passport-band.stamps,.passport-band.badges,.stats-tile,.trip-hero)
-    :is(small,p,span,.node-note,.home-month-empty) { color:#2b2950 !important; }
+    :is(small,p,span,.node-note,.home-month-empty) { color:#111111 !important; }
 
 /* 今天: next trip first, then two status tiles, month progress, one feature */
 #app[data-page=home] .greeting.home-hero { min-height:148px !important; padding:4px 0 0 !important; margin:0 !important; display:flex; flex-direction:column; justify-content:center; }
@@ -141,3 +141,14 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
     #app[data-page=home] .conditions .pill > svg { width:32px !important; height:32px !important; padding:6px; }
     #app[data-page=home] .conditions .pill b { font-size:15px !important; }
 }
+
+/* Black, white and one yellow. Anything on yellow is black; a dark button is the only place for white text. */
+#app :is(.node-action,.dark,.home-next-cta,.trip-vote[aria-pressed=true],.place-pill[aria-pressed=true],.node-choice-option[aria-pressed=true]) { background:#111 !important; color:#fff !important; }
+#app .node-action.is-go, #app .station-go, #app .corridor-go { background:#111 !important; color:#fff !important; }
+#app :is(.explore-chip:first-child,.poster,.passport-band.badges,.quest-summary,.settings-identity,.memorial-total,.node-card.lime) { color:#111 !important; }
+#app :focus-visible { outline-color:#111 !important; }
+#app .node-action[aria-pressed=false] { background:transparent !important; color:#111 !important; }
+/* Small labels sitting on yellow read as black */
+#app [class*=lens] :is(small,span,p), #app .explore-chip:first-child * { color:#111 !important; }
+.stats-stack .is-pink, .stats-legend .is-pink::before { background:#111 !important; }
+#app .stats-tile.is-pink { background:var(--block) !important; }
