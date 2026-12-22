@@ -63,3 +63,43 @@ html, body, #app { background:var(--ground) !important; }
 #app .passport-band.records { overflow:hidden; }
 #app :is(.explore-tool,.explore-tools button,.explore-tools a) { background:var(--block) !important; border:0 !important; box-shadow:none !important; border-radius:var(--r-card) !important; }
 #app :is(.task-card,.badge-tile,.stamp-slot,.plan-card,.lens-card,.cal-grid,.story-facts,.place-card,.stats-tile) { box-shadow:none !important; }
+
+/* Type: the rounded face has one real weight, so everything is regular unless it is a title, a figure or
+   a primary action. Three sizes of supporting text, muted for the smallest. */
+#app *, dialog * { font-weight:400 !important; }
+#app :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,.dark,.explore-more,.node-row-title,.trip-when,.quest-num,.quest-count,
+    .home-next-cta,[aria-pressed=true],[aria-current],[aria-selected=true],.is-active,.page-back,.stat-value,.passport-tool,.explore-tool,
+    .place-card-title,.poster-copy > b),
+#app :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,.dark,.explore-more,.node-row-title,.trip-when,.quest-num,.quest-count,
+    .home-next-cta,[aria-pressed=true],[aria-current],[aria-selected=true],.is-active,.page-back,.stat-value,.passport-tool,.explore-tool,
+    .place-card-title,.poster-copy > b) :not(small),
+dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.node-row-title) { font-weight:700 !important; }
+#app :is(small,.node-row-sub,.quest-sub,.ty-badge-rule,.node-note,.record-stop,.explore-feature-theme,.explore-event-meta,.home-next-sub,
+    .home-month-empty,.place-meta,.stats-note,figcaption), #app small * { color:#6a657a !important; font-size:13px !important; line-height:1.5; }
+#app .ty-badge small, #app .ty-badge-rule { font-size:12px !important; }
+#app .node-local p:not([class]) { font-size:15px; line-height:1.6; }
+#app :is(.node-field,legend,label) { font-size:14px; color:#4d4863; }
+#app .page-head h2 { font-size:28px !important; }
+#app nav a span { color:inherit; }
+
+/* Older components brought into the same system */
+#app :is(.quest-summary,.settings-identity,.memorial-total,.stats-tile.is-lime) { background:var(--c-lime) !important; border:0 !important; border-radius:var(--r-card) !important; }
+#app .quest-summary { padding:20px !important; margin-bottom:var(--stack) !important; }
+#app .stats-tile.is-lavender { background:var(--c-purple) !important; }
+#app .stats-tile.is-pink { background:var(--c-pink) !important; }
+#app .stats-tile { border-radius:20px !important; border:0 !important; }
+#app :is(.ty-badge,.quest-list,.stats-picker,.stats-details,.place-card,.node-stamp,.memorial,.place-link,.place-round) { box-shadow:none !important; border:0 !important; background:var(--block) !important; }
+#app :is(.quest-list,.stats-details,.place-card,.memorial) { border-radius:var(--r-card) !important; }
+#app .place-card { padding:14px !important; margin-bottom:12px !important; }
+#app .ty-badge { border-radius:20px !important; }
+#app :is(.node-stamp,.memorial).is-locked { background:#ffffffa6 !important; }
+#app .quest-empty { background:none !important; padding:8px 0 !important; color:#6a657a; }
+#app :is(.place-pill,.node-choice-option,.node-text):not([aria-pressed=true]):not(.is-active) { border:0 !important; }
+#app .place-pill:not([aria-pressed=true]) { background:var(--block) !important; }
+#app .node-form .node-choice-option:not([aria-pressed=true]), #app .node-card .place-pill:not([aria-pressed=true]) { background:#f1eff3 !important; }
+#app .node-file-display { border:0 !important; background:#f1eff3 !important; }
+/* The display face is already black: never thicken it again. */
+#app .home-hero h2, #app .home-hero h2 *, #app .home-next > strong, #app .home-month-count strong > span { font-weight:400 !important; }
+/* Supporting text on a coloured block stays dark enough to read. */
+#app :is(.home-month,.explore-quest,.poster,.node-card.lime,.node-card.purple,.pill,.quest-summary,.settings-identity,.passport-band.stamps,.passport-band.badges,.stats-tile,.trip-hero)
+    :is(small,p,span,.node-note,.home-month-empty) { color:#2b2950 !important; }
