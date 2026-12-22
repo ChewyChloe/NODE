@@ -105,7 +105,7 @@ function mount(root,ctx,state,data){
     }
     const alive=()=>{if(root.isConnected)return true;stopTimers();listeners.abort();return false;};
     window.addEventListener('hashchange',()=>{stopTimers();listeners.abort();},{signal:listeners.signal});
-    window.addEventListener('node:guardian-alert',event=>{if(alive()&&event.detail?.priority>=3)warn('交通提醒・請以官方資訊為準');},{signal:listeners.signal});
+    window.addEventListener('node:guardian-alert',event=>{if(alive()&&event.detail?.priority>=3)warn('交通提醒');},{signal:listeners.signal});
 
     function story(stationId=route[state.index]?.id){
         const found=stationStory(data,stationId,stationId===route[state.index]?.id?state.place:null);
@@ -294,14 +294,14 @@ function mount(root,ctx,state,data){
         auto.setAttribute('aria-pressed',String(state.auto));
         iconButton(tools,'alight','下車',alight,'ride-tool ride-alight');
 
-        const status=node('p',state.note||(state.gps?'依定位切換站點'+(state.fix?'・'+state.fix:'')+'・到站以車廂廣播為準':'手動切換站點・到站以車廂廣播為準'),root,'node-note');
+        const status=node('p',state.note||(state.gps?'依定位切換站點'+(state.fix?'・'+state.fix:'')+'・到站請聽車廂廣播':'手動切換站點・到站請聽車廂廣播'),root,'node-note');
         status.setAttribute('role','status');
 
         if(current){
             const text=section(root,'導覽文字','ride-text');
             for(const paragraph of current.text.split('\n\n'))node('p',paragraph,text);
             const source=node('a','地方原始來源',text,'node-text');source.href=current.source;source.target='_blank';source.rel='noopener noreferrer';
-            if(state.rewrite?.station===station.id)node('p','AI 改寫，以原始來源為準',text,'node-note');
+            if(state.rewrite?.station===station.id)node('p','AI 改寫',text,'node-note');
             const saved=ctx.data.favorites.some(item=>item.place===current.place.id);
             action(text,saved?'已收藏地方':'收藏地方',()=>{if(!saved)ctx.change(d=>d.favorites.push({id:newId(),place:current.place.id,status:'wish'}),'地方已收藏');},'node-text');
             action(text,'城市時光機',()=>{silence();ctx.ui.historyPlace=current.place.id;ctx.ui.knowledgeId=null;ctx.go('local-time');},'node-text');

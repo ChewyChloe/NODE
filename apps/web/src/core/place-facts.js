@@ -34,7 +34,7 @@ export const sourceName=kind=>SOURCE_NAMES[kind]??'公開資料';
 export function sourceNotice(points){
     const names=[...new Set(points.map(point=>sourceName(point.sourceKind)))];
     if(!names.length)return '';
-    return names.join('、')+'收錄，開放與費用以現場公告為準';
+    return names.join('、');
 }
 
 /** Category pills for one station: 全部 plus the types found there, keeping a chosen type that has no match. */
@@ -49,9 +49,19 @@ export function savePlace(favorites,place){
     return favorites.some(row=>row.place===place)?favorites:[...favorites,{id:place,place,status:'wish'}];
 }
 
-/** Tourism records carry the source disclaimer as their summary; that is not an introduction to the place. */
-export const SOURCE_DISCLAIMER='觀光署公開資料收錄，開放與費用以現場公告為準';
+/**
+ * Sentences that only say "check with the venue" are dropped: the terms page says it once for the whole app.
+ * A clause that carries a fact (打卡以內壢車站為準) stays.
+ */
+const HEDGE=/(請以|仍以|以)[^，。；]*(公告|官方|館方|店家|主辦|現場)[^，。；]*為準|請核對[^，。；]*(館方|官方|公告)|公開資料收錄/;
+export function dropHedges(text){
+    return String(text??'').split(/(?<=[。；])/).map(sentence=>{
+        if(!HEDGE.test(sentence))return sentence;
+        // Keep the factual clauses of a mixed sentence; drop the whole sentence when nothing factual is left.
+        const kept=sentence.replace(/[。；]$/,'').split('，').filter(clause=>!HEDGE.test(clause));
+        return kept.length?kept.join('，')+'。':'';
+    }).join('').replace(/；$/,'。').trim();
+}
 export function placeIntro(point){
-    const text=String(point.summary??'').trim();
-    return text&&text!==SOURCE_DISCLAIMER?text:null;
+    return dropHedges(point.summary)||null;
 }

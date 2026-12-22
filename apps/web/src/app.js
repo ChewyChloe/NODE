@@ -16,6 +16,13 @@ import {explore} from './explore.js';
 import {passport} from './passport.js';
 import {profile} from './profile.js';
 takeInvite();
+// A sheet opens with focus on the sheet itself: its title is announced, and no button wears a focus box nobody asked for.
+const showModal=HTMLDialogElement.prototype.showModal;
+HTMLDialogElement.prototype.showModal=function(...args){
+    showModal.apply(this,args);
+    if(!this.hasAttribute('tabindex'))this.tabIndex=-1;
+    this.focus({preventScroll:true});
+};
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
 const mode = () => {

@@ -7,7 +7,7 @@ import {canUseArtwork} from './location-assets.js';
 import {nodeApi} from './api.js';
 import {recordLookup} from './data-gaps.js';
 import {unsave} from '../local/favorites-data.js';
-import {placeFacts,placeIntro,placeMeta,savePlace,sourceName,SOURCE_DISCLAIMER} from './place-facts.js';
+import {placeFacts,placeIntro,placeMeta,savePlace,sourceName} from './place-facts.js';
 import {hubOf} from './hubs.js';
 
 const PATHS={
@@ -207,7 +207,6 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
     const source=node('section',null,body,'place-sheet-source');
     node('h4','資料來源',source);
     node('p',sourceName(point.sourceKind)+(point.checkedOn?'・最後查核 '+point.checkedOn:'')+(point.sourceUpdated?'・來源更新 '+point.sourceUpdated.slice(0,10):''),source);
-    if(point.summary===SOURCE_DISCLAIMER)node('p',SOURCE_DISCLAIMER,source,'node-note');
     if(point.license)node('p',point.license,source,'node-note');
     if(point.source){
         const link=node('a','查看原始資料 ↗',source,'node-text');

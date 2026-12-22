@@ -6,7 +6,7 @@ const clock=value=>String(Math.floor(value/60)).padStart(2,'0')+':'+String(value
 
 /** {state:'open'|'later'|'closed'|'holiday'|'unknown', text} for a place at an instant. */
 export function openingStatus(place,now=Date.now(),holiday=false){
-    if(!place?.weekly)return {state:'unknown',text:place?.hours?'時間以原文為準':'開放時間未提供'};
+    if(!place?.weekly)return {state:'unknown',text:place?.hours?'時間見原文':'開放時間未提供'};
     const p=Object.fromEntries(parts.formatToParts(now).map(item=>[item.type,item.value]));
     const slots=place.weekly[DAYS.indexOf(p.weekday)];
     if(holiday)return {state:'holiday',text:'國定假日開放情形未確認'};

@@ -129,11 +129,15 @@ export function activityFilters(parent,ctx,items,feed,{filterButton}={}){
         const rows=[...activityFacts(item),
             {icon:'task',label:'預約',value:String(item.reservation??'').startsWith('https://')?'需預約（見活動網站）':item.reservation&&item.reservation!=='未知'?item.reservation:null,pending:'來源未提供'},
             {icon:'user',label:'參與方式',value:item.attendance&&item.attendance!=='未知'?item.attendance:null,pending:'來源未提供'}];
+        // What the source gives gets a row each; everything it leaves out is named once, in one line.
+        const missing=[];
         for(const fact of rows){
-            const block=node('div',null,facts,'place-detail-fact'+(fact.value?'':' is-pending'));
+            if(!fact.value){if(!missing.includes(fact.label))missing.push(fact.label);continue;}
+            const block=node('div',null,facts,'place-detail-fact');
             block.insertAdjacentHTML('afterbegin',icon(fact.icon));
-            const text=node('div',null,block);node('dt',fact.label,text);node('dd',fact.value??fact.pending,text);
+            const text=node('div',null,block);node('dt',fact.label,text);node('dd',fact.value,text);
         }
+        if(missing.length)node('p','來源未提供：'+missing.join('、'),body,'node-note activity-missing');
         const status=eventTime(item,Date.now()).state;
         node('p',statusText[status]??'需重新核對',body,'activity-status');
         if(item.admission)node('p','入場方式：'+({free:'免費入場',door:'現場購票',registration:'提前報名',reservation:'須預約',soldout:'額滿'})[item.admission],body,'node-note');
@@ -210,7 +214,8 @@ export function activityFilters(parent,ctx,items,feed,{filterButton}={}){
             bookmark(head,item);
             if(item.category)node('p',item.category,body,'place-chip');
             const facts=node('ul',null,body,'place-facts');
-            for(const fact of activityFacts(item).slice(0,3))VerificationBadge(facts,fact);
+            // The card shows what is known; what the source leaves out is listed in the detail, not repeated on every card.
+            for(const fact of activityFacts(item).slice(0,3).filter(row=>row.confirmed))VerificationBadge(facts,fact);
             const more=action(body,'',open,'place-card-more');
             more.innerHTML='<span>查看詳情</span>'+glyph('chevron');
             more.setAttribute('aria-label','查看「'+item.title+'」詳情');

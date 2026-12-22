@@ -1,7 +1,7 @@
 import {readDevicePosition} from './device-position.js';
 import {loadCorridorBoundary} from '../repository.js';
 import {icon} from '../icons.js';
-import {node,action,sheetRow} from '../local/ui.js';
+import {node,action,sheetRow,sheetHandle} from '../local/ui.js';
 
 const size=256;
 const origin={lat:24.996,lon:121.35};
@@ -48,10 +48,14 @@ export function placeMap(parent,{points,walks,boundary,onSelect,extraLayers=[],t
     const float=toolbar?node('div',null,map,'map-float-controls'):null;
     const layerSheet=toolbar?node('dialog',null,map,'corridor-sheet'):null;
     if(layerSheet){
-        layerSheet.setAttribute('aria-label','地圖圖層');
-        node('h3','地圖圖層',layerSheet);
+        // The same sheet as everywhere else: handle, title at the left, 關閉 at the right, then the choices.
+        layerSheet.classList.add('place-sheet','map-layer-sheet');
+        sheetHandle(layerSheet);
+        const head=node('div',null,layerSheet,'corridor-sheet-head place-sheet-head is-plain');
+        node('h3','地圖圖層',head).id='map-layer-title';
+        layerSheet.setAttribute('aria-labelledby','map-layer-title');
+        action(head,'關閉',()=>layerSheet.close(),'node-text');
         layerSheet.append(layers);
-        action(layerSheet,'關閉',()=>layerSheet.close(),'node-text');
         float.append(zoomIn,zoomOut);
         const toggle=action(float,'圖層',()=>layerSheet.showModal(),'map-float-button');
         toggle.innerHTML=icon('map');

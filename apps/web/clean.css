@@ -173,7 +173,7 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 #app .map-transport { gap:8px; }
 #app .map-transport .node-text { margin:0 !important; box-shadow:none !important; }
 #app .map-stage { margin:0 var(--page-gutter) !important; }
-#app .cmap { height:360px !important; border-radius:var(--r-card) !important; }
+#app .cmap { height:300px !important; border-radius:var(--r-card) !important; }
 #app .map-preview { margin:var(--stack) var(--page-gutter) 0 !important; padding:18px !important; border-radius:var(--r-card) !important; box-shadow:none !important; }
 #app .map-drawer-actions { gap:10px; }
 #app .map-drawer-btn { border-radius:999px !important; }
@@ -429,3 +429,30 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 #app .studio > .page-head .place-round { background:#2a2a2a;color:#fff; }
 #app .studio > .page-head .place-round { background:#2a2a2a !important;color:#fff !important; }
 #app .studio > .page-head .place-round svg { stroke:#fff; }
+#app dialog:focus, dialog:focus { outline:none !important; }
+
+/* Sheets: the title starts at the left edge, 關閉 stays at the right. */
+#app .corridor-sheet-head { justify-content:flex-start; }
+#app .corridor-sheet-head h3 { flex:1;min-width:0;text-align:left; }
+/* Place lists inside a sheet: rows with a hairline between them, not floating cards with air around each. */
+#app dialog .place-list { gap:0 !important; }
+#app dialog .place-list .place-card { margin:0 !important;padding:14px 0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important;border:0 !important;border-bottom:1px solid #ececec !important; }
+#app dialog .place-list .place-card:last-child { border-bottom:0 !important; }
+#app dialog .place-list .place-card-more { border-top:0 !important;margin-top:0 !important;min-height:44px; }
+/* 地圖圖層: choices breathe, and the chosen ones are plainly chosen. */
+#app .map-layer-sheet > :not(.node-sheet-handle):not(.corridor-sheet-head) { display:flex !important;flex-wrap:wrap;gap:10px 8px !important;padding:4px 0 8px;overflow:visible !important; }
+#app .map-layer-sheet > :not(.node-sheet-handle):not(.corridor-sheet-head) > button { min-height:44px;padding:0 16px;margin:0 !important;border:0 !important;border-radius:999px;background:#f1f1f0 !important;color:var(--ink) !important;box-shadow:none !important; }
+#app .map-layer-sheet > :not(.node-sheet-handle):not(.corridor-sheet-head) > button[aria-pressed=true] { background:var(--yellow,#ffe500) !important; }
+/* 活動卡: the whole card opens the detail; the row of words becomes one arrow. */
+#app .activity-card { position:relative; }
+#app .activity-card .place-card-more { position:absolute;right:6px;bottom:6px;width:44px;min-height:44px;height:44px;padding:0;margin:0 !important;border:0 !important;background:none !important;justify-content:center; }
+#app .activity-card .place-card-more span { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap; }
+#app .activity-card .place-facts { padding-right:36px; }
+/* 車窗導覽: the three lines about this stop read as one block. */
+#app .ride-player { gap:12px; }
+#app .ride-player :is(.ride-station,.ride-place,.ride-next) { margin:0 !important;padding:0 !important;min-height:0 !important; }
+#app .ride-player .ride-place { margin-top:-6px !important; }
+#app .ride-player .ride-next { margin-top:-6px !important;font-size:14px; }
+/* 時光機: tighter rows. */
+#app .time-item .time-body { gap:4px; }
+#app .time-item .time-meta { margin-top:2px; }

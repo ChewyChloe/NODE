@@ -547,7 +547,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             if(selected.kind==='rail')fact('路廊站序','第 '+selected.order+' 站');
             fact('出口',selected.exits?.join('、')??'未核對');
             fact('附近地方',atStation.length?atStation.length+' 處（含待核對資料）':'尚無資料');
-            node('p','即時班次與步行時間待確認，以營運單位公告為準',infoSheet.body,'node-note');
+            node('p','即時班次與步行時間待確認',infoSheet.body,'node-note');
             if(/^https:\/\//.test(selected.source??'')){
                 const src=node('a','站點資料來源',infoSheet.body,'node-text map-station-source');
                 src.href=selected.source;src.target='_blank';src.rel='noopener noreferrer';

@@ -9,6 +9,7 @@ import {loadPlaceData} from '../core/local-places.js';
 import {loadTaoyuanStories} from '../core/taoyuan.js';
 import {activityFilters} from '../core/activity-radar.js';
 import {heritage} from '../core/heritage.js';
+import {dropHedges} from '../core/place-facts.js';
 import {node,action,field,formFor,card,photoData,sheetRow} from './ui.js';
 import {pageTop,Sheet,glyph,linkRow,pills,BookmarkButton,placeTone} from '../core/place-ui.js';
 import {newId,localDay} from './domain.js';
@@ -43,7 +44,7 @@ export function culture(parent,ctx) {
         const img=node('img',null,art);img.src=story.art;img.alt='';img.decoding='async';
         if(story.status!=='verified'){
             node('p','資料待補',article,'story-pending');
-            node('p',story.statusNote,article,'story-body');
+            {const status=dropHedges(story.statusNote);if(status)node('p',status,article,'story-body');}
         }else{
             node('p',story.story,article,'story-body');
             const place=places.places.find(row=>row.id===story.placeId);
@@ -67,7 +68,7 @@ export function culture(parent,ctx) {
                 const list=node('ul',null,more);
                 for(const line of story.notice)node('li',line,list);
             }
-            node('p',story.statusNote,article,'node-note');
+            {const status=dropHedges(story.statusNote);if(status)node('p',status,article,'node-note');}
             if(story.source.urlNote)node('p',story.source.urlNote,article,'node-note');
             const done=(ctx.data.profile.storyReads??[]).includes(story.id);
             const read=action(article,done?'已讀完這篇故事':'讀完了',()=>ctx.change(d=>{
@@ -105,7 +106,7 @@ function yinggeStory(parent,ctx) {
     const art=node('figure',null,article,'story-art');
     const img=node('img',null,art);img.src='assets/pottery-poster-480.webp';img.srcset='assets/pottery-poster-480.webp 1x, assets/pottery-poster-720.webp 2x';img.alt='';
     node('p',entry.story,article,'story-body');
-    node('p','館方公告一般平日 09:30–17:00，假日 09:30–18:00。首週一及公告例外請以館方為準。',article,'story-body');
+    node('p','館方公告一般平日 09:30–17:00，假日 09:30–18:00。',article,'story-body');
     const source=node('a',null,article,'story-source');
     source.href=operator;source.target='_blank';source.rel='noopener noreferrer';
     source.innerHTML='<span><small>資料來源</small><strong>'+entry.building+'（官方參觀資訊）</strong></span>'+glyph('external');
@@ -175,11 +176,12 @@ export function timeMachine(parent,ctx) {
             node('span',item.year?String(item.year):'產業',row,'time-year');
             const body=node('div',null,row,'time-body');
             node('strong',item.name,body);
-            node('p',item.summary,body);
+            // The full line is shown once a place is chosen; the corridor view stays a list of years and names.
+            if(current&&item.summary)node('p',item.summary,body);
             const place=data.places.find(point=>point.id===item.place);
             const meta=node('div',null,body,'time-meta');
             if(place&&!current)action(meta,place.name,()=>{ctx.ui.historyPlace=place.id;ctx.redraw();},'time-chip');
-            const source=node('a','來源與查核 ↗',meta,'time-source');source.href=item.source;source.target='_blank';source.rel='noopener noreferrer';
+            const source=node('a','來源 ↗',meta,'time-source');source.href=item.source;source.target='_blank';source.rel='noopener noreferrer';
         }
         if(!items.length)node('p','這裡還沒有收錄歷史資料',timelineSection,'node-note');
     }).catch(()=>{loading.textContent='沿線歷史暫時讀不到';});
@@ -338,7 +340,7 @@ export function activities(parent,ctx) {
             link(row,'來源與授權 ↗',source.sourceURL);
         }
         const notice=node('div',null,parent,'place-notice');
-        node('p',(feed.sources??[feed]).map(row=>row.source).filter(Boolean).join('、')+'公開資料，時間與費用以主辦公告為準',notice);
+        node('p',(feed.sources??[feed]).map(row=>row.source).filter(Boolean).join('、')+'公開資料',notice);
         const explain=action(notice,'',sources.open,'place-notice-link');
         explain.innerHTML='<span>資料與查核說明</span>'+glyph('chevron');
     }).catch(()=>{

@@ -13,7 +13,7 @@ test('weekly hours follow Taipei weekdays, breaks and holidays', ()=>{
     assert.equal(openingStatus(museum,at('2026-12-22T16:30')).text,'今天已過開放時間');
     assert.deepEqual(openingStatus(museum,at('2026-12-24T12:30')),{state:'later',text:'今天 13:00 開放'});
     assert.equal(openingStatus(museum,at('2026-12-25T11:00'),true).state,'holiday');
-    assert.equal(openingStatus({hours:'依公告'},at('2026-12-22T11:00')).text,'時間以原文為準');
+    assert.equal(openingStatus({hours:'依公告'},at('2026-12-22T11:00')).text,'時間見原文');
     assert.equal(openingStatus({},at('2026-12-22T11:00')).state,'unknown');
 });
 

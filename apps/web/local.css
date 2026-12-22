@@ -859,7 +859,6 @@
 .story-next-dark { background:var(--ink);color:#fff; }
 #app .story-art { padding:0;overflow:hidden;background:#ffe500; }
 #app .story-art img { display:block;width:100% !important;height:100% !important;max-width:none;object-fit:cover;object-position:right center; }
-#app[data-page=local-culture] .page-head .page-title-row { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0); }
 
 /* Batch 3: map station drawer and larger markers */
 #app .node-map-viewport .node-geo-marker{min-width:40px;min-height:40px;font-size:15px;box-shadow:0 2px 0 rgba(33,25,71,.18)}

@@ -39,7 +39,7 @@ test('meta, distance and the shared source line',()=>{
     assert.equal(placeMeta({type:'公園'}),'公園');
     assert.equal(formatMeters(856),'856 公尺');
     assert.equal(formatMeters(1250),'1.3 公里');
-    assert.equal(sourceNotice([{sourceKind:'tourism-open-data'},{sourceKind:'tourism-open-data'}]),'觀光署公開資料收錄，開放與費用以現場公告為準');
+    assert.equal(sourceNotice([{sourceKind:'tourism-open-data'},{sourceKind:'tourism-open-data'}]),'觀光署公開資料');
     assert.equal(sourceNotice([]),'');
 });
 
@@ -53,4 +53,13 @@ test('saving keeps an existing 去過 row instead of resetting it',()=>{
     const rows=[{id:'a',place:'a',status:'visited'}];
     assert.equal(savePlace(rows,'a'),rows);
     assert.deepEqual(savePlace(rows,'b').at(-1),{id:'b',place:'b',status:'wish'});
+});
+
+test('sentences that only say "check with the venue" are dropped; clauses with a fact stay',async()=>{
+    const {dropHedges,placeIntro}=await import('../src/core/place-facts.js');
+    assert.equal(dropHedges('觀光署公開資料收錄，實際開放與費用請以場館或店家公告為準。'),'');
+    assert.equal(dropHedges('日治時期的倉庫。具體展出與參觀條件請核對館方。'),'日治時期的倉庫。');
+    assert.equal(dropHedges('官方資料已查核；開放時間為例行時段，當日公休與臨時異動仍以場館公告為準。'),'官方資料已查核；開放時間為例行時段。');
+    assert.equal(dropHedges('內壢庄沒有單一地點，打卡以內壢車站為準。'),'內壢庄沒有單一地點，打卡以內壢車站為準。');
+    assert.equal(placeIntro({summary:'觀光署公開資料收錄，實際開放與費用請以場館或店家公告為準。'}),null);
 });

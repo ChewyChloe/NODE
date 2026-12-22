@@ -44,7 +44,7 @@ let last=null;
 /** 點按鈕時顯示的說明。 */
 export function conditionsMessage(){
     const text=last??conditionText(null,Date.now());
-    return text.weather.detail+'\n'+text.rail.detail+'\n搭車前請以臺鐵官方公告為準。';
+    return text.weather.detail+'\n'+text.rail.detail;
 }
 
 /** 填入首頁兩顆按鈕；失敗就保持「待確認」。 */
