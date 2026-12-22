@@ -38,11 +38,7 @@
     position:fixed;z-index:6;
     bottom:0;inset-inline:0;
     width:min(100%,480px);margin:0 auto;
-    background:#fffaf4;
-    border-radius:28px 28px 0 0;
-    padding:6px 8px max(6px,env(safe-area-inset-bottom));
 }
-#app[data-page="core-companion"] > nav a {min-height:52px}
 #app[data-page="core-companion"] > .specimen {display:none}
 #app .screen.core-companion {
     display:flex;flex-direction:column;

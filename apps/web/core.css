@@ -211,9 +211,7 @@
 }
 #app:is([data-page="map"],[data-page="local-activities"]) > nav {
     position:fixed;z-index:6;bottom:0;inset-inline:0;width:min(100%,480px);margin:auto;
-    background:#fff9f2;border-radius:28px 28px 0 0;padding:6px 8px max(6px,env(safe-area-inset-bottom));
 }
-#app:is([data-page="map"],[data-page="local-activities"]) > nav a {min-height:51px}
 #app:is([data-page="map"],[data-page="local-activities"]) > .specimen {display:none}
 #app .screen.map.corridor-page {padding:0 0 calc(var(--journal-nav) + env(safe-area-inset-bottom))}
 .map-toolbar {padding:7px 12px 5px;display:grid;gap:7px;background:#fcf5ed}

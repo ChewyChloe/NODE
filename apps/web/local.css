@@ -896,7 +896,7 @@
 #app .map .node-map-viewport{height:clamp(280px,calc(100dvh - 470px),560px)}
 #app .map-preview{margin-top:-18px}
 }
-@media (min-height:700px){#app .map-preview{position:sticky;bottom:calc(63px + env(safe-area-inset-bottom,0px))}}
+@media (min-height:700px){#app .map-preview{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
 
 /* Batch 3b: passport, stamps and records */
 .passport-tools { margin-bottom:12px; }

@@ -51,3 +51,13 @@ test('the stored page is never a redirected response, because browsers refuse th
     assert.equal(await page.text(),'page');
     assert.equal(page.headers.get('Content-Type'),'text/html');
 });
+
+test('no page changes the size of the shared bottom navigation',()=>{
+    for(const file of ['companion.css','core.css','planning.css','local.css']){
+        const css=read(file).replace(/\/\*[\s\S]*?\*\//g,'');
+        for(const [,selector,body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)){
+            if(!/data-page/.test(selector)||!/\bnav\b(?![-\w])/.test(selector.replace(/\[[^\]]*\]/g,'')))continue;
+            assert.doesNotMatch(body,/(?:^|[;\s])(?:min-height|height|padding|font-size|border-radius)\s*:/,file+' '+selector.trim());
+        }
+    }
+});

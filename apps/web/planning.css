@@ -31,20 +31,6 @@
     height: 12.1cqw;
     font-size: 5.2cqw;
 }
-@media all{
-#app:is([data-page="plan"],[data-page="plan-route"]) nav {
-    margin: 0 1.5cqw;
-    padding: 3.2cqw 2cqw;
-    border-radius: 12cqw;
-}
-#app:is([data-page="plan"],[data-page="plan-route"]) nav .icon {
-    width: 7.1cqw;
-    height: 7.1cqw;
-}
-#app:is([data-page="plan"],[data-page="plan-route"]) nav a {
-    font-size: 3.8cqw;
-}
-}
 .plan-screen:is(.plan,.plan-route) {
     position: relative;
     padding: 1.4cqw 0 0;
