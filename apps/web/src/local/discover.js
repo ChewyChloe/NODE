@@ -12,7 +12,7 @@ import {loadTaoyuanStories} from '../core/taoyuan.js';
 import {missionProgress} from '../core/taoyuan-missions.js';
 import {STATION_STAMPS,stations,places,types,localDay,roleNames,stationById,placeById,taskProgress,taskRules,earnedBadges,collection,newVisit,impossibleMove,checkPosition,distanceMeters,distanceText,newId} from './domain.js';
 import {node,action,field,opts,formFor,card,photoData,sheetRow,moreFields,openSheet} from './ui.js';
-import {newlyEarned} from '../core/badge-seen.js';
+import {newlyEarned,freshOf,playStamp} from '../core/badge-seen.js';
 import {pageTop,pills,glyph,linkRow,PlaceThumbnail,loadScenes,artworkResolver} from '../core/place-ui.js';
 
 const stationOptions=stations.map(s=>[s.id,s.name]);
@@ -37,6 +37,7 @@ export function passportPanel(parent,ctx) {
     if(tab==='station'){
         node('h3','站點印章（'+collected.size+'/'+stations.length+'）',body);
         const grid=node('div',null,body,'node-stamps');
+        const freshStamps=ctx.ui.demoWorkspace?new Set():freshOf('stamps',[...collected]);let stampOrder=0;
         for (const station of stations) {
             const got=collected.has(station.id);
             const btn=action(grid,'',()=>{ctx.ui.stamp=ctx.ui.stamp===station.id?null:station.id;ctx.redraw();},'node-stamp'+(got?'':' is-locked'));
@@ -44,6 +45,7 @@ export function passportPanel(parent,ctx) {
             btn.setAttribute('aria-pressed',String(ctx.ui.stamp===station.id));
             const image=got&&STATION_STAMPS[station.id] ? picture(btn,(ctx.webRoot??'')+STATION_STAMPS[station.id]) : (()=>{const mark=node('strong',null,btn);mark.innerHTML=got?icon('check'):glyph('lock');return mark;})();
             image.className='node-stamp-art';
+            if(got&&freshStamps.has(station.id))playStamp(btn,stampOrder++);
             node('span',station.name.replace(/車站$/,''),btn);
         }
         const selected=stationById(ctx.ui.stamp);

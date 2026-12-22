@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {newlyEarned} from '../src/core/badge-seen.js';
+import {newlyEarned,freshOf} from '../src/core/badge-seen.js';
 
 const memory=()=>{const map=new Map();return {getItem:key=>map.get(key)??null,setItem:(key,value)=>map.set(key,value)};};
 const row=(id,complete,...steps)=>({id,complete,steps:steps.map(done=>({done}))});
@@ -31,4 +31,13 @@ test('a second draw within a few seconds still counts the badge as new, a later 
     assert.deepEqual([...newlyEarned(rows,storage,5e6).badges],['z']);
     assert.deepEqual([...newlyEarned(rows,storage,5e6+800).badges],['z']);
     assert.equal(newlyEarned(rows,storage,5e6+9000).badges.size,0);
+});
+test('station stamps and passport badges are tracked apart from mission badges',()=>{
+    const storage=memory();
+    assert.deepEqual([...freshOf('stamps',['taoyuan'],storage,9e6)],['taoyuan']);
+    assert.deepEqual([...freshOf('medals',['0'],storage,9e6+20000)],['0']);
+    assert.equal(freshOf('stamps',['taoyuan'],storage,9e6+40000).size,0);
+    assert.deepEqual([...freshOf('stamps',['taoyuan','neili'],storage,9e6+60000)],['neili']);
+    assert.equal(newlyEarned([],storage,9e6+80000).badges.size,0);
+    assert.equal(freshOf('stamps',['taoyuan','neili'],storage,9e6+100000).size,0);
 });

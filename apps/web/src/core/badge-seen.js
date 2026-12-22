@@ -3,29 +3,41 @@
 const KEY='node.badges.seen.v1';
 const store=()=>{try{return globalThis.localStorage;}catch{return null;}};
 
+const GROUPS=['badges','steps','stamps','medals'];
 function read(storage){
-    try{
-        const value=JSON.parse(storage?.getItem(KEY)??'null');
-        return {badges:Array.isArray(value?.badges)?value.badges:[],steps:Array.isArray(value?.steps)?value.steps:[]};
-    }catch{return {badges:[],steps:[]};}
+    let value=null;
+    try{value=JSON.parse(storage?.getItem(KEY)??'null');}catch{/* treated as nothing seen */}
+    return Object.fromEntries(GROUPS.map(group=>[group,Array.isArray(value?.[group])?value[group]:[]]));
 }
 // A page is often drawn twice in a row (launch, then data arriving). What was new a moment ago is still new for
 // the second draw, otherwise the stamp would be cut off before anyone saw it.
 const REPLAY=4000;
-let recent={at:0,badges:[],steps:[]};
+const recent=Object.fromEntries(GROUPS.map(group=>[group,{at:0,ids:[]}]));
 
-/** Returns what is newly earned since the last look, and remembers it. Without storage nothing is new, so nothing replays. */
-export function newlyEarned(rows,storage=store(),now=Date.now()){
-    if(!storage)return {badges:new Set(),steps:new Set()};
+/** The ids in one group that are earned now and were not shown before; remembers the current list. */
+export function freshOf(group,ids,storage=store(),now=Date.now()){
+    if(!storage)return new Set();
     const seen=read(storage);
-    const done=rows.filter(row=>row.complete).map(row=>row.id);
-    const steps=rows.flatMap(row=>row.steps.flatMap((step,index)=>step.done?[row.id+':'+index]:[]));
-    const again=now-recent.at<REPLAY?recent:{badges:[],steps:[]};
-    const fresh={badges:new Set([...done.filter(id=>!seen.badges.includes(id)),...again.badges.filter(id=>done.includes(id))]),
-        steps:new Set([...steps.filter(id=>!seen.steps.includes(id)),...again.steps.filter(id=>steps.includes(id))])};
-    if(fresh.badges.size||fresh.steps.size)recent={at:again===recent?recent.at:now,badges:[...fresh.badges],steps:[...fresh.steps]};
-    if(seen.badges.join()!==done.join()||seen.steps.join()!==steps.join()){
-        try{storage.setItem(KEY,JSON.stringify({badges:done,steps}));}catch{/* shown again next time */}
+    const again=now-recent[group].at<REPLAY?recent[group]:{at:now,ids:[]};
+    const fresh=new Set([...ids.filter(id=>!seen[group].includes(id)),...again.ids.filter(id=>ids.includes(id))]);
+    if(fresh.size)recent[group]={at:again.at,ids:[...fresh]};
+    if(seen[group].join()!==ids.join()){
+        try{storage.setItem(KEY,JSON.stringify({...seen,[group]:ids}));}catch{/* shown again next time */}
     }
     return fresh;
+}
+/** Mission badges and their steps that are newly earned since the last look. Without storage nothing is new. */
+export function newlyEarned(rows,storage=store(),now=Date.now()){
+    return {badges:freshOf('badges',rows.filter(row=>row.complete).map(row=>row.id),storage,now),
+        steps:freshOf('steps',rows.flatMap(row=>row.steps.flatMap((step,index)=>step.done?[row.id+':'+index]:[])),storage,now)};
+}
+
+/** Adds the one-time stamp to an element that holds a badge or stamp picture. */
+export function playStamp(target,order=0){
+    target.classList.add('is-stamping-in');
+    target.style.setProperty('--stamp-delay',order*180+'ms');
+    const ring=document.createElement('i');ring.className='ty-medal-ring';ring.setAttribute('aria-hidden','true');
+    const burst=document.createElement('span');burst.className='ty-medal-burst';burst.setAttribute('aria-hidden','true');
+    for(let ray=0;ray<12;ray++){const line=document.createElement('i');line.style.setProperty('--a',ray*30+'deg');burst.append(line);}
+    target.append(ring,burst);
 }

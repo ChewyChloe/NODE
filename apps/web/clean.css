@@ -359,3 +359,18 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
     .ty-badge.is-stamping, .ty-badge.is-stamping .ty-medal > img, .ty-badge-steps i.is-new { animation:none !important; }
     .ty-medal-ghost, .ty-medal-ring, .ty-medal-burst { display:none; }
 }
+
+/* The same stamp on the passport page (station stamps, badges) and on the stamp album */
+.is-stamping-in { position:relative; overflow:visible !important; animation:ty-thud .34s calc(var(--stamp-delay,0ms) + .26s) both; }
+.is-stamping-in > :is(img,picture,.art,.node-stamp-art) { animation:ty-stamp .62s cubic-bezier(.2,.9,.3,1) var(--stamp-delay,0ms) both; border-radius:inherit; }
+.is-stamping-in.badge-slot > img { border-radius:50%; }
+.is-stamping-in > .ty-medal-ring { inset:6%; border-radius:inherit; }
+.is-stamping-in.badge-slot > .ty-medal-ring { inset:-4px; border-radius:50%; }
+.is-stamping-in > .ty-medal-burst i { transform:rotate(var(--a)) translateY(-60px); animation:ty-ray-wide .5s calc(var(--stamp-delay,0ms) + .26s) ease-out both; }
+.is-stamping-in.badge-slot > .ty-medal-burst i { animation-name:ty-ray; }
+.is-stamping-in > .ty-medal-ring { animation:ty-ring .55s calc(var(--stamp-delay,0ms) + .26s) ease-out both; }
+@keyframes ty-ray-wide { 0% { opacity:1; transform:rotate(var(--a)) translateY(-54px) scaleY(.4); } 100% { opacity:0; transform:rotate(var(--a)) translateY(-84px) scaleY(1); } }
+@media (prefers-reduced-motion:reduce) { .is-stamping-in, .is-stamping-in > * { animation:none !important; } }
+/* On the yellow badge band the rays and ring are black so they show */
+#app .passport-band.badges .ty-medal-burst i { background:#111; }
+#app .passport-band.badges .ty-medal-ring { border-color:#111; }

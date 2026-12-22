@@ -35,6 +35,7 @@ import {share} from './share.js';
 import {culture,timeMachine,community,communityDetail,activities} from './sources.js';
 import {node,action,card} from './ui.js';
 import {today} from './today.js';
+import {freshOf,playStamp} from '../core/badge-seen.js';
 import {pageTop,glyph,linkRow,PlaceThumbnail,BookmarkButton} from '../core/place-ui.js';
 import {loadTaoyuanStories,featuredStories,storyArt} from '../core/taoyuan.js';
 
@@ -401,6 +402,13 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             group('帳號與設定',[['local-account','users','用 Google 登入，在其他裝置同步紀錄'],['local-settings','sliders','頭像、暱稱、興趣與預設路線'],['core-install','external','加到主畫面與通知測試']]);
             group('資料與隱私',[['local-backup','folder','備份與還原這台裝置的資料'],['core-gaps','task','哪些景點還缺營業時間、費用等資料'],['local-privacy','shield','隱私說明與使用條款']]);
         } else if(page==='passport'){
+            // Stamps and badges earned since the last look are stamped in once; sample workspaces are left alone.
+            if(!ui.demoWorkspace){
+                const stamps=freshOf('stamps',[...collection(data.visits)]),medals=freshOf('medals',earnedBadges(data.visits).map((row,index)=>String(index)));
+                let order=0;
+                for(const el of parent.querySelectorAll('.stamp:not(.locked)'))if(stamps.has(el.dataset.record))playStamp(el,order++);
+                for(const el of parent.querySelectorAll('.badge-slot:not(.locked)'))if(medals.has(el.dataset.badge))playStamp(el,order++);
+            }
             routeRecords(parent.querySelector('.records'),ctx);
             const tiles=node('div',null,section,'passport-tools');
             for(const [icon,label,route] of [['book','日誌','local-journal'],['share','分享','local-share'],['city','小城市','core-city'],['flag','任務','local-tasks']]){
