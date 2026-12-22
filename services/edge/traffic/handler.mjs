@@ -123,7 +123,7 @@ export async function trafficResponse(url, deps, data = DATA) {
     if (timetable.status === 'missing-transfer' && destination === 'ncu') {
         const checked = now();
         scheduled = {source: 'scheduled', provider: 'TDX Bus v2', coverage: {origin, destination: origin},
-            serviceDate: day, asOf: checked, validUntil: checked + 900000, edges: [], places: [], complete: true};
+            serviceDate: day, asOf: checked, validUntil: checked + 3600000, edges: [], places: [], complete: true};
     }
     if (scheduled && !usable && destination === 'ncu') {
         transfer = await currentTransferWalks(walk, transfer, nodes[scheduled.coverage.destination], now());

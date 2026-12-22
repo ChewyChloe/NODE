@@ -3,6 +3,8 @@ import {crowdInformation,eventTime,matchVenue,normalizeActivities,placeStatus} f
 import {advisoryCopy,advisoryFor} from './place-intelligence.js';
 import {filterActivities} from './activity-radar.js';
 import {localDay} from '../local/domain.js';
+import {openingStatus} from './opening-hours.js';
+import {WEEKDAY_HOLIDAYS} from './holidays.js';
 import {icon} from '../icons.js';
 import {statePanel} from './state-panel.js';
 import {eligibleActivities,loadActivities,loadPlaceData,validatePlaceData} from '../repository.js';
@@ -76,24 +78,49 @@ function taoyuanDirectory(parent,controls,style='node-text'){
             if(!response.ok)throw new Error('catalog');
             const catalog=await response.json();
             const districts=Object.keys(catalog.districts);
-            status.textContent='依行政區瀏覽。開放時間與交通請另行確認。';
+            status.textContent=catalog.places.length+' 個景點。開放狀態依市府公布的例行時間推算，出發前請再確認。';
             const filter=field(sheet,'行政區','district',{options:districts.map(name=>[name,name]),value:districts[0]});
+            const chips=node('div',null,sheet,'taoyuan-place-filters');chips.setAttribute('role','group');chips.setAttribute('aria-label','篩選條件');
+            const active=new Set();
+            const holiday=WEEKDAY_HOLIDAYS.has(localDay());
+            const tests={open:place=>['open','later'].includes(openingStatus(place,Date.now(),holiday).state),free:place=>place.free,accessible:place=>place.accessible};
+            const count=node('p',null,sheet,'node-note');count.setAttribute('aria-live','polite');
             const rows=node('ul',null,sheet,'taoyuan-place-list');
             const draw=()=>{
                 rows.replaceChildren();
-                for(const place of catalog.places.filter(item=>item.district===filter.value)){
+                const shown=catalog.places.filter(item=>item.district===filter.value&&[...active].every(key=>tests[key](item)));
+                count.textContent=shown.length?'符合 '+shown.length+' 個':'這一區沒有資料能確認符合條件的景點，可以換一區或取消篩選。';
+                for(const place of shown){
                     const row=node('li',null,rows);
                     const text=node('div',null,row,'taoyuan-place-text');
                     node('strong',place.name,text);
                     if(place.address)node('span',place.address,text);
+                    const state=openingStatus(place,Date.now(),holiday);
+                    const facts=node('p',null,text,'taoyuan-place-facts');
+                    node('span',state.text,facts,'is-'+state.state);
+                    node('span',place.free?'免費':place.ticket?'費用見說明':'費用未提供',facts);
+                    if(place.accessible)node('span','有無障礙空間',facts);
+                    if(place.hours||place.ticket||place.parking||place.phone){
+                        const more=node('details',null,text,'taoyuan-place-more');
+                        node('summary','開放時間與費用',more);
+                        for(const [label,value] of [['開放時間',place.hours],['費用',place.ticket],['停車',place.parking],['電話',place.phone],
+                            ['無障礙',place.accessible?'市府標示有無障礙空間':'未提供'],['資料日期',place.cityUpdated]])
+                            if(value)node('p',label+'：'+value,more);
+                        if(place.cityUrl)link(more,'桃園觀光導覽網',place.cityUrl);
+                    }
                     const query=new URLSearchParams({api:'1',query:place.lat+','+place.lon});
                     const map=link(row,'地圖 ↗','https://www.google.com/maps/search/?'+query);
                     map.className='taoyuan-place-map';
                     map.setAttribute('aria-label','在 Google 地圖查看'+place.name+'（另開視窗）');
                 }
             };
+            for(const [key,label] of [['open','今天有開'],['free','免費'],['accessible','無障礙空間']]){
+                const chip=action(chips,label,()=>{if(!active.delete(key))active.add(key);chip.setAttribute('aria-pressed',String(active.has(key)));draw();},'place-pill');
+                chip.setAttribute('aria-pressed','false');
+            }
             filter.addEventListener('change',draw);
             draw();
+            link(sheet,'桃園市政府觀光旅遊局開放資料',catalog.cityFeed.url);
             link(sheet,'觀光署開放資料來源',catalog.sourceURL);
         }catch{
             status.textContent='景點資料暫時無法讀取。';

@@ -135,8 +135,8 @@ const budget = (value, fallback) => {
 export function tdxFromEnv(env, transport = jsonTransport()) {
     return new TDXClient(transport, {
         budget: budget(env.NODE_TDX_HOURLY_BUDGET, 120),
-        perMinute: budget(env.NODE_TDX_MINUTE_BUDGET, 20),
-        maxBudget: 600, maxPerMinute: 60,
+        perMinute: budget(env.NODE_TDX_MINUTE_BUDGET, 5) /* the TDX key allows 5 calls a minute */,
+        maxBudget: 600, maxPerMinute: 60, spacing: 0.25,
         credentials: () => [env.TDX_CLIENT_ID, env.TDX_CLIENT_SECRET]
     });
 }

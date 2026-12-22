@@ -4,10 +4,11 @@ const TOKEN_PATH = '/auth/realms/TDXConnect/protocol/openid-connect/token';
 export const ALLOWED_PREFIXES = ['/api/basic/', '/api/tourism/service/odata/'];
 
 export class ProviderFailure extends Error {
-    constructor(reason, http = null) {
+    constructor(reason, http = null, retryAfter = null) {
         super(reason);
         this.reason = reason;
         this.http = http;
+        this.retryAfter = retryAfter;
     }
     status() {
         return {status: 'unavailable', reason: this.reason, http: this.http};
@@ -24,6 +25,12 @@ export class HttpError extends Error {
 }
 export class NetworkError extends Error {}
 
+/** Seconds to wait for a short 429 (missing or at most 3 s), else null. */
+export function shortWait(header) {
+    if (header === null || header === undefined || String(header).trim() === '') return 1;
+    const numeric = Number(header);
+    return Number.isFinite(numeric) && numeric >= 0 && numeric <= 3 ? Math.max(numeric, 0.5) : null;
+}
 export function retryDelay(header) {
     if (header !== null && header !== undefined && String(header).trim() !== '') {
         const numeric = Number(header);
@@ -37,7 +44,7 @@ export function retryDelay(header) {
 export class TDXClient {
     constructor(transport, {budget = 24, perMinute = 4, clock = () => performance.now() / 1000,
         sleep = seconds => new Promise(done => setTimeout(done, seconds * 1000)), credentials,
-        maxBudget = 60, maxPerMinute = 6} = {}) {
+        maxBudget = 60, maxPerMinute = 6, spacing = 0} = {}) {
         if (!(Number.isInteger(budget) && budget >= 1 && budget <= maxBudget &&
               Number.isInteger(perMinute) && perMinute >= 1 && perMinute <= maxPerMinute)) {
             throw new RangeError('invalid local TDX budget');
@@ -58,6 +65,9 @@ export class TDXClient {
         this.failures = 0;
         this.consecutive = 0;
         this.queue = Promise.resolve();
+        // Minimum seconds between provider calls, so a burst stays under TDX's per-second limit.
+        this.spacing = spacing;
+        this.last = -Infinity;
     }
 
     async request(path, headers = null, data = null) {
@@ -68,6 +78,9 @@ export class TDXClient {
             this.calls.filter(stamp => now - stamp < 60).length >= this.perMinute) {
             throw new ProviderFailure('local-budget');
         }
+        const gap = this.spacing - (now - this.last);
+        if (gap > 0) await this.sleep(gap);
+        this.last = this.clock();
         this.calls.push(now);
         this.attempts += 1;
         try {
@@ -78,13 +91,17 @@ export class TDXClient {
             this.failures += 1;
             if (error instanceof HttpError) {
                 const status = error.code;
+                let wait = null;
                 if (status === 429) {
-                    this.cooldown = now + retryDelay(error.retryAfter);
+                    // A short or missing Retry-After is TDX's per-second limit: pause briefly and let load() retry once.
+                    // Only a long Retry-After puts the whole client into cooldown.
+                    wait = shortWait(error.retryAfter);
+                    this.cooldown = now + (wait ?? retryDelay(error.retryAfter));
                     this.cooldownHttp = 429;
                 } else if (status >= 500) this.providerFailure(now);
                 const reason = {400: 'invalid-request', 401: 'authentication', 403: 'permission',
                     404: 'endpoint', 429: 'rate-limit'}[status] || 'provider';
-                throw new ProviderFailure(reason, status);
+                throw new ProviderFailure(reason, status, wait);
             }
             if (error instanceof NetworkError) {
                 this.providerFailure(now);
@@ -149,6 +166,10 @@ export class TDXClient {
                 payload = await this.request(path, {Authorization: 'Bearer ' + await this.accessToken()});
                 break;
             } catch (error) {
+                if (!attempt && error.reason === 'rate-limit' && error.retryAfter !== null) {
+                    await this.sleep(error.retryAfter + 0.05);
+                    continue;
+                }
                 if (attempt || !['authentication', 'provider', 'network'].includes(error.reason)) throw error;
                 if (error.reason === 'authentication') this.token = null;
                 else if (error.reason === 'provider' && (error.http || 0) < 500) throw error;

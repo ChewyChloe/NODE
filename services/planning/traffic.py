@@ -4,6 +4,9 @@ import re
 from zoneinfo import ZoneInfo
 
 from tdx_client import ProviderFailure
+# Official timetables: cached 50 min and valid 60 min (mirrors services/edge/traffic).
+DAILY_TTL=3000
+SCHEDULE_VALID_MS=3600000
 
 ZONE=ZoneInfo('Asia/Taipei')
 RAIL='/api/basic/v3/Rail/TRA/'
@@ -78,7 +81,7 @@ def normalize_rail(payload,day,stations,origin,destination,retrieved):
                     edges.append({'id':day+':'+train,'provider':'TDX TRA v3','providerId':train,
                         'from':first,'to':last,'mode':'rail','depart':int(begin.timestamp()*1000),'arrive':int(end.timestamp()*1000),
                         'status':'on-time','evidenceStatus':'SCHEDULED','retrievedAt':retrieved,'serviceDate':day,
-                        'validUntil':retrieved+900000,'sourceUpdated':payload.get('SrcUpdateTime') or payload.get('UpdateTime')})
+                        'validUntil':retrieved+SCHEDULE_VALID_MS,'sourceUpdated':payload.get('SrcUpdateTime') or payload.get('UpdateTime')})
         except (KeyError,ValueError,TypeError,AttributeError):
             rejected+=1
     report={'status':'verified-sample' if edges else 'empty','http':200,'sampleCount':len(rows),
@@ -108,7 +111,7 @@ def rail_evidence(client,corridor,day,origin,destination):
     path=('/api/basic/v2/Rail/THSR/DailyTimetable/TrainDate/'+day if high_speed
           else RAIL+f'DailyTrainTimetable/OD/Inclusive/{first}/to/{last}/{day}')
     try:
-        payload,retrieved=client.get(path,900)
+        payload,retrieved=client.get(path,DAILY_TTL)
         if high_speed:payload=thsr_schedule(payload,day)
         report,edges=normalize_rail(payload,day,{code:id for id,code in reverse.items() if code},origin,destination,retrieved)
     except ProviderFailure as error:
@@ -120,7 +123,7 @@ def rail_evidence(client,corridor,day,origin,destination):
         for edge in edges:edge['provider']=provider
         report['fields']=['TrainDate','DailyTrainInfo.TrainNo','StopTimes.StationID','StopTimes.StopSequence','StopTimes.ArrivalTime','StopTimes.DepartureTime']
     planned={'provider':provider,'source':'scheduled','serviceDate':day,'complete':True,'coverage':{'origin':origin,'destination':destination},
-             'asOf':retrieved,'validUntil':retrieved+900000,'edges':edges,'places':[]}
+             'asOf':retrieved,'validUntil':retrieved+SCHEDULE_VALID_MS,'edges':edges,'places':[]}
     # Empty/partial contract data does not establish that no service exists.
     return report,planned if edges else None
 

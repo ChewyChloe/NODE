@@ -2,6 +2,13 @@
 import {ProviderFailure} from './tdx-client.mjs';
 import {BUS, busFilter, busVehicleWindow} from './traffic.mjs';
 import {SchemaError, WEEKDAY_NAMES, clockSeconds, dayStart, isInt, req, taipeiParts} from './time.mjs';
+import holidays from '../../planning/data/holidays.json' with {type: 'json'};
+
+const HOLIDAYS = new Set(holidays.weekdaysOff);
+// Official timetables: cached 50 min and valid 60 min, so a cached answer always has at least 10 min left.
+// Live changes never come from here; they come from the live board and ETA feeds.
+const DAILY_TTL = 3000;
+const SCHEDULE_VALID_MS = 3600000;
 
 export const TRANSPORT_MARGIN_SECONDS = 300;
 export const TRAVEL_MAX_AGE = 86400000;
@@ -32,7 +39,9 @@ export function runSeconds(entries, fromId, toId, departure) {
 }
 
 /** The supplied route snapshot preserves provider StopID independently of StopUID. */
-export function buildBusEdges(transfer, schedule, profile, serviceDay, retrieved, now) {
+export function buildBusEdges(transfer, schedule, profile, serviceDay, retrieved, now, validUntil = retrieved + SCHEDULE_VALID_MS) {
+    // The provider's service days name weekdays only, so a weekday that is a national holiday has no confirmed timetable.
+    if (HOLIDAYS.has(serviceDay)) return [[], ['holiday-schedule-unconfirmed']];
     const startMs = dayStart(serviceDay);
     const weekday = WEEKDAY_NAMES[taipeiParts(startMs).weekday];
     const routes = new Map(transfer.routes.map(route => [JSON.stringify([route.routeId, route.subRouteId, route.direction]), route]));
@@ -50,7 +59,7 @@ export function buildBusEdges(transfer, schedule, profile, serviceDay, retrieved
             const selected = routes.get(key);
             if (!selected) continue;
             const model = travel.get(key);
-            if (!model || !fresh(now, req(model, 'retrievedAt'), TRAVEL_MAX_AGE)) {
+            if (!model || !(model.validUntil > now || fresh(now, req(model, 'retrievedAt'), TRAVEL_MAX_AGE))) {
                 reasons.push(selected.name + ':travel-time-stale-or-missing');
                 continue;
             }
@@ -96,7 +105,7 @@ export function buildBusEdges(transfer, schedule, profile, serviceDay, retrieved
                     providerId: selected.name, fromLabel: boarding.name, toLabel: stops[indexes[0]].name, depart: departure, arrive: cursor,
                     evidenceStatus: 'ESTIMATED', retrievedAt: retrieved,
                     sourceUpdated: row.UpdateTime ?? null, travelSourceUpdated: model.UpdateTime ?? null,
-                    validUntil: Math.min(retrieved + 900000, model.retrievedAt + TRAVEL_MAX_AGE, foot.retrievedAt + WALK_MAX_AGE)
+                    validUntil: Math.min(validUntil, model.validUntil ?? model.retrievedAt + TRAVEL_MAX_AGE, foot.retrievedAt + WALK_MAX_AGE)
                 });
             }
             if (routeEdges.length) {
@@ -127,14 +136,15 @@ export async function scheduledConnection(client, transfer, profiles, rail, day,
             const code = route.routeId;
             if (freshCodes.has(code)) continue;
             const routeId = profiles.find(row => row.RouteUID === code)?.RouteID ?? route.name;
-            const [updates, checked] = await client.get(BUS + 'S2STravelTime/City/Taoyuan/' + routeId, 3600);
+            const [updates, checked, usableUntil] = await client.get(BUS + 'S2STravelTime/City/Taoyuan/' + routeId, 3600);
             if (!Array.isArray(updates)) throw new SchemaError('invalid travel profiles');
-            freshProfiles.push(...updates.filter(row => row?.RouteUID === code).map(row => ({...row, retrievedAt: checked})));
+            freshProfiles.push(...updates.filter(row => row?.RouteUID === code).map(row => ({...row, retrievedAt: checked, ...(usableUntil ? {validUntil: usableUntil} : {})})));
         }
         let rows;
-        [rows, retrieved] = await client.get(path, 900);
+        let validUntil;
+        [rows, retrieved, validUntil] = await client.get(path, DAILY_TTL);
         if (!Array.isArray(rows)) throw new SchemaError('invalid bus schedule');
-        [edges, reasons] = buildBusEdges(transfer, rows, freshProfiles, day, retrieved, Math.max(now, retrieved));
+        [edges, reasons] = buildBusEdges(transfer, rows, freshProfiles, day, retrieved, Math.max(now, retrieved), validUntil);
     } catch (error) {
         if (error instanceof ProviderFailure) return [null, error.status()];
         if (error instanceof SchemaError || error instanceof TypeError) return [null, {status: 'unavailable', reason: 'schema'}];

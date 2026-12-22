@@ -304,3 +304,27 @@ test('Worker serves the corridor list once TDX secrets exist', async () => {
     assert.equal(response.status, 200);
     assert.deepEqual(Object.keys(await response.json()), ['taipei-ncu', 'thsr-ncu']);
 });
+
+test('a short 429 waits and retries once; a long Retry-After starts a cooldown', async () => {
+    let calls = 0;
+    let time = 0;
+    const waits = [];
+    const make = header => {
+        calls = 0; waits.length = 0;
+        return new TDXClient(async url => {
+            if (url.includes('/token')) return {access_token: 't', expires_in: 3600};
+            calls++;
+            if (calls === 1) throw new HttpError(429, header);
+            return {ok: true};
+        }, {credentials: () => ['id', 'secret'], sleep: async s => { waits.push(s); time += s; }, maxBudget: 60, budget: 20, perMinute: 6, clock: () => time});
+    };
+    const [payload] = await make('1').get('/api/basic/rail', 10);
+    assert.deepEqual(payload, {ok: true});
+    assert.equal(calls, 2);
+    assert.ok(waits.some(s => s >= 1));
+    const missing = make(null);
+    assert.deepEqual((await missing.get('/api/basic/rail', 10))[0], {ok: true});
+    const long = make('120');
+    await assert.rejects(long.get('/api/basic/rail', 10), {reason: 'rate-limit'});
+    await assert.rejects(long.get('/api/basic/other', 10), {reason: 'cooldown'});
+});

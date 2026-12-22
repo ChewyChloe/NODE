@@ -1,9 +1,15 @@
 """Conservative scheduled bus legs from official departures and adjacent-stop estimates."""
 from datetime import datetime
+import json
+from pathlib import Path
 from urllib.parse import urlencode
 
 from tdx_client import ProviderFailure
 from traffic import BUS, ZONE, _seconds
+# Official timetables: cached 50 min and valid 60 min (mirrors services/edge/traffic).
+HOLIDAYS=frozenset(json.loads((Path(__file__).parent/'data'/'holidays.json').read_text())['weekdaysOff'])
+DAILY_TTL=3000
+SCHEDULE_VALID_MS=3600000
 
 TRANSPORT_MARGIN_SECONDS = 300
 TRAVEL_MAX_AGE = 86400000
@@ -41,6 +47,9 @@ def run_seconds(entries, from_id, to_id, departure):
 
 def build_bus_edges(transfer, schedule, profile, service_day, retrieved, now):
     """The supplied route snapshot preserves provider StopID independently of StopUID."""
+    # Service days name weekdays only, so a weekday national holiday has no confirmed timetable.
+    if service_day in HOLIDAYS:
+        return [],['holiday-schedule-unconfirmed']
     start=datetime.fromisoformat(service_day+'T00:00:00+08:00')
     weekday=start.strftime('%A')
     start_ms=int(start.timestamp()*1000)
@@ -100,7 +109,7 @@ def build_bus_edges(transfer, schedule, profile, service_day, retrieved, now):
                         'providerId':selected['name'],'fromLabel':boarding['name'],'toLabel':stops[indexes[0]]['name'],'depart':departure,'arrive':cursor,
                         'evidenceStatus':'ESTIMATED','retrievedAt':retrieved,
                         'sourceUpdated':row.get('UpdateTime'), 'travelSourceUpdated':model.get('UpdateTime'),
-                        'validUntil':min(retrieved+900000,model['retrievedAt']+TRAVEL_MAX_AGE,foot['retrievedAt']+WALK_MAX_AGE)
+                        'validUntil':min(retrieved+SCHEDULE_VALID_MS,model['retrievedAt']+TRAVEL_MAX_AGE,foot['retrievedAt']+WALK_MAX_AGE)
                     })
             if route_edges:
                 walking={'from':foot['from'],'to':board_id,'mode':'walk','seconds':foot['seconds'],'meters':foot['meters'],
@@ -130,7 +139,7 @@ def scheduled_connection(client, transfer, profiles, rail, day, now):
             if not isinstance(updates,list):
                 raise ValueError('invalid travel profiles')
             fresh_profiles.extend({**row,'retrievedAt':checked} for row in updates if row.get('RouteUID')==code)
-        rows,retrieved=client.get(path,900)
+        rows,retrieved=client.get(path,DAILY_TTL)
         if not isinstance(rows,list):
             raise ValueError('invalid bus schedule')
         edges,reasons=build_bus_edges(transfer,rows,fresh_profiles,day,retrieved,max(now,retrieved))

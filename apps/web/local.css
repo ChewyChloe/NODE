@@ -1432,3 +1432,12 @@
 .welcome-more[open] > summary { margin-bottom:10px; }
 .welcome-more > * + * { margin-top:12px; }
 .node-checks.welcome-week .node-field { justify-content:center!important; }
+
+/* 全桃園景點：開放狀態與費用 */
+.taoyuan-place-filters { display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px; }
+.taoyuan-place-facts { display:flex;flex-wrap:wrap;gap:4px 6px;margin:6px 0 0; }
+.taoyuan-place-facts span { padding:2px 9px;border-radius:999px;background:#efeaf6;color:#4a4560;font-size:13px;font-weight:700; }
+.taoyuan-place-facts .is-open { background:#dff5b8;color:#2c4708; }
+.taoyuan-place-facts .is-closed { background:#fbe0ea;color:#7c1846; }
+.taoyuan-place-more > summary { display:flex;align-items:center;min-height:44px;font-weight:700;color:#4a4560;cursor:pointer; }
+.taoyuan-place-more p { margin:0 0 6px;white-space:pre-line;font-size:14px;line-height:1.6; }

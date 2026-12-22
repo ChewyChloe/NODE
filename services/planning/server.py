@@ -227,7 +227,7 @@ class Handler(SimpleHTTPRequestHandler):
             if timetable['status']=='missing-transfer' and destination=='ncu':
                 checked=int(datetime.now().timestamp()*1000)
                 scheduled={'source':'scheduled','provider':'TDX Bus v2','coverage':{'origin':origin,'destination':origin},
-                           'serviceDate':day,'asOf':checked,'validUntil':checked+900000,'edges':[],'places':[],'complete':True}
+                           'serviceDate':day,'asOf':checked,'validUntil':checked+3600000,'edges':[],'places':[],'complete':True}
             if scheduled and not usable and destination=='ncu':
                 checked=int(datetime.now().timestamp()*1000)
                 transfer=current_transfer_walks(transfer,nodes[scheduled['coverage']['destination']],checked)

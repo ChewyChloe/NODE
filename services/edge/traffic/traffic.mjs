@@ -1,6 +1,10 @@
 // Provider normalization. Scheduled rail evidence is isolated from real-time route feasibility.
 import {ProviderFailure} from './tdx-client.mjs';
 import {SchemaError, clockSeconds, dayStart, firstMax, firstMin, isInt, parseIso, req} from './time.mjs';
+// Official timetables: cached 50 min and valid 60 min, so a cached answer always has at least 10 min left.
+// Live changes never come from here; they come from the live board and ETA feeds.
+const DAILY_TTL = 3000;
+const SCHEDULE_VALID_MS = 3600000;
 
 export const RAIL = '/api/basic/v3/Rail/TRA/';
 export const BUS = '/api/basic/v2/Bus/';
@@ -19,7 +23,7 @@ function sortedBySequence(rows) {
 }
 
 /** Use only trains stopping in order at both requested stations. No arrival is called live. */
-export function normalizeRail(payload, day, stations, origin, destination, retrieved) {
+export function normalizeRail(payload, day, stations, origin, destination, retrieved, validUntil = retrieved + SCHEDULE_VALID_MS) {
     if (req(payload, 'TrainDate') !== day) throw new SchemaError('wrong service date');
     const rows = req(payload, 'TrainTimetables');
     if (!Array.isArray(rows)) throw new SchemaError('invalid rail response');
@@ -71,7 +75,7 @@ export function normalizeRail(payload, day, stations, origin, destination, retri
                     edges.push({id: day + ':' + train, provider: 'TDX TRA v3', providerId: train,
                         from: first, to: last, mode: 'rail', depart: start + departure * 1000, arrive: start + arrival * 1000,
                         status: 'on-time', evidenceStatus: 'SCHEDULED', retrievedAt: retrieved, serviceDate: day,
-                        validUntil: retrieved + 900000, sourceUpdated: (payload.SrcUpdateTime || payload.UpdateTime) ?? null});
+                        validUntil, sourceUpdated: (payload.SrcUpdateTime || payload.UpdateTime) ?? null});
                 }
             });
         } catch (error) {
@@ -110,12 +114,14 @@ export async function railEvidence(client, corridor, day, origin, destination) {
     let report;
     let edges;
     let retrieved;
+    let validUntil;
     try {
         let payload;
-        [payload, retrieved] = await client.get(path, 900);
+        [payload, retrieved, validUntil] = await client.get(path, DAILY_TTL);
+        validUntil ??= retrieved + SCHEDULE_VALID_MS;
         if (highSpeed) payload = thsrSchedule(payload, day);
         const stations = Object.fromEntries(Object.entries(reverse).filter(([, code]) => code).map(([id, code]) => [code, id]));
-        [report, edges] = normalizeRail(payload, day, stations, origin, destination, retrieved);
+        [report, edges] = normalizeRail(payload, day, stations, origin, destination, retrieved, validUntil);
     } catch (error) {
         if (error instanceof ProviderFailure) return [error.status(), null];
         if (error instanceof SchemaError || error instanceof TypeError) return [{status: 'unavailable', reason: 'schema', http: 200}, null];
@@ -127,7 +133,7 @@ export async function railEvidence(client, corridor, day, origin, destination) {
         report.fields = ['TrainDate', 'DailyTrainInfo.TrainNo', 'StopTimes.StationID', 'StopTimes.StopSequence', 'StopTimes.ArrivalTime', 'StopTimes.DepartureTime'];
     }
     const planned = {provider, source: 'scheduled', serviceDate: day, complete: true, coverage: {origin, destination},
-        asOf: retrieved, validUntil: retrieved + 900000, edges, places: []};
+        asOf: retrieved, validUntil, edges, places: []};
     // Empty/partial contract data does not establish that no service exists.
     return [report, edges.length ? planned : null];
 }
