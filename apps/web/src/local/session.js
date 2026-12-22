@@ -2,6 +2,7 @@ import {dataGaps} from '../core/data-gaps.js';
 import {privacyView} from './privacy-view.js';
 import {accountView} from './account-view.js';
 import {createSync} from './sync.js';
+import {createGoogleCalendar} from '../core/google-calendar.js';
 import {demoWorkspace,persistDemo} from '../core/demo-workspace.js';
 import {journeys,refreshJourneys} from '../core/journey-view.js';
 import {welcome} from '../core/welcome.js';
@@ -199,11 +200,12 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             pending=operation.catch(()=>{});
             return operation;
         }});
+    const google=createGoogleCalendar({storage,current:()=>data,blocked:()=>!ready||needsRecovery||Boolean(ui.demoWorkspace),change:edit=>ctx.change(edit)});
     let notice=null,noticeRoute='',mood='idle',timer;
     // Every new message gets a sequence number so a redraw does not replay an old toast.
     let messageSeq=0,shownSeq=0,undoSnapshot=null;
     const ctx={
-        ui,repo,sync,go,redraw,current:()=>data,storage,
+        ui,repo,sync,google,go,redraw,current:()=>data,storage,
         get data(){return data;},
         get mood(){return {state:mood,copy:moods[mood]};},
         showError(message){error=message;messageSeq++;undoSnapshot=null;redraw();},
@@ -267,12 +269,13 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
     window.addEventListener('offline',()=>{
         if(ready&&!needsRecovery&&refreshJourneys(structuredClone(data)))ctx.change(d=>refreshJourneys(d),'已撤回離線交通預估');
     });
-    initialize.then(()=>sync.start());
-    window.addEventListener('online',()=>{if(ready)sync.start();});
+    const update=()=>{sync.start();google.auto();};
+    initialize.then(update);
+    window.addEventListener('online',()=>{if(ready)update();});
     // Coming back to the app picks up what other devices saved, unless something is being filled in here.
     document.addEventListener('visibilitychange',()=>{
         const busy=document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select')||location.hash==='#core-camera';
-        if(!document.hidden&&ready&&!busy)sync.start();
+        if(!document.hidden&&ready&&!busy)update();
     });
     window.addEventListener('node:companion',event=>ctx.react(event.detail));
     let toastTimer;

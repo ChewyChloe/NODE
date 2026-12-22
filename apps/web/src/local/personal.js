@@ -1,5 +1,6 @@
 import {clearLookups} from '../core/data-gaps.js';
 import {backupLimit} from './store.js';
+import {isGoogleEvent} from '../core/google-calendar.js';
 import {reviewImport} from '../core/calendar-import.js';
 import {addCalendarOpportunity,earlyOptions} from '../core/calendar-view.js';
 import {roleNames,interests,localDay,moveMonth,monthDays,eventsInMonth,newId} from './domain.js';
@@ -95,7 +96,7 @@ export function commute(parent,ctx) {
     }
 }
 export function calendar(parent,ctx) {
-    action(parent,'匯入 ICS／課表',()=>ctx.go('local-calendar-import'));
+    action(parent,'Google 行事曆／匯入課表',()=>ctx.go('local-calendar-import'));
     addCalendarOpportunity(parent,ctx);
     const month=ctx.ui.month??localDay().slice(0,7);
     const rows=eventsInMonth(ctx.data.events,month);
@@ -161,9 +162,10 @@ export function calendar(parent,ctx) {
     finish();
     const visible=rows.filter(e=>!ctx.ui.calendarDate||e.occurrence===ctx.ui.calendarDate);
     if(ctx.ui.calendarDate)action(parent,'顯示整月',()=>{ctx.ui.calendarDate=null;ctx.redraw();},'node-text');
-    if(!visible.length)card(parent,'這段期間沒有行程','可選日期新增，所有變更留在這台裝置。');
+    if(!visible.length)card(parent,'這段期間沒有行程','可選日期新增，或連接 Google 行事曆。');
     for(const e of visible.slice(0,60)){
         const panel=card(parent,e.title,e.occurrence+' · '+(e.allDay?'全天':e.time)+(e.endDate?' · 跨日至 '+e.endDate:'')+(e.repeat==='none'?'':' · 重複行程'),'purple');
+        if(isGoogleEvent(e)){node('p','來自 Google 行事曆，請在 Google 修改。',panel,'node-note');continue;}
         action(panel,'編輯',()=>{ctx.ui.editEvent=e.id;ctx.redraw();});
         action(panel,'刪除整組',()=>ctx.remove(d=>{d.events=d.events.filter(x=>x.id!==e.id);},'行程已刪除'),'node-text');
     }
@@ -206,7 +208,7 @@ export function backups(parent,ctx) {
     }
     const clear=card(parent,'清除本機工作區','清除後可由先前備份還原。這台裝置會停止同步，帳號裡的紀錄不受影響。');
     if(ctx.ui.confirmClear) {
-        action(clear,'確認清除',async()=>{ctx.ui.confirmClear=false;ctx.sync.forget();try{ctx.set(await ctx.repo.clear(),'本機工作區已清除');clearLookups();}
+        action(clear,'確認清除',async()=>{ctx.ui.confirmClear=false;ctx.sync.forget();await ctx.google.leave();try{ctx.set(await ctx.repo.clear(),'本機工作區已清除');clearLookups();}
             catch(error){ctx.showError(error.message);}});
         action(clear,'取消',()=>{ctx.ui.confirmClear=false;ctx.redraw();},'node-text');
     } else action(clear,'清除資料',()=>{ctx.ui.confirmClear=true;ctx.redraw();},'node-text');

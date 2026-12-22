@@ -3,7 +3,7 @@ import {card,node} from './ui.js';
 export function privacyView(parent){
     const privacy=card(parent,'隱私權政策','臺灣測試版資料說明','cream');
     node('p','行事曆、收藏、打卡、照片和繪本保存在目前的瀏覽器或 App。不登入也能使用全部本機功能。',privacy);
-    node('p','使用 Google 登入時，NODE 只取得 Google 提供的帳號識別碼和名稱，不會取得電子郵件或密碼。只有你按下「開始同步」後，行程、行事曆、收藏、打卡和日誌文字才會存到 NODE 的雲端資料庫（Cloudflare D1）；照片不會上傳。你可以隨時停止同步、刪除雲端紀錄或刪除帳號。',privacy);
+    node('p','使用 Google 登入時，NODE 只取得 Google 提供的帳號識別碼和名稱，不會取得電子郵件或密碼。只有你按下「開始同步」後，行程、行事曆、收藏、打卡和日誌文字才會存到 NODE 的雲端資料庫（Cloudflare D1）；照片不會上傳。連接 Google 行事曆需要你另外同意：NODE 只能讀取主要行事曆未來 60 天的行程，行程內容只存在你的裝置，資料庫只存加密的讀取權限；可以隨時中斷連接。你可以隨時停止同步、刪除雲端紀錄或刪除帳號。',privacy);
     node('p','定位、相機和通知由你選擇是否開啟，也可以在瀏覽器或裝置設定撤銷。道路圖磚由國土測繪中心提供，地圖載入時會向該服務發送匿名請求。開啟外部導航時，由該服務處理查詢地點。',privacy);
     const storage=card(parent,'Cookie 與裝置儲存','登入與離線使用','cream');
     node('p','登入使用必要的 Cookie，最長保留 30 天，登出時清除。網站也使用裝置儲存保留紀錄與偏好，並快取離線畫面。',storage);

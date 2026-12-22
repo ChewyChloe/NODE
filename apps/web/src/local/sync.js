@@ -3,10 +3,11 @@ import {empty,validateData} from './store.js';
 const KEY='node.sync.v1';
 const photoLists=['entries','sources','announcementDrafts'];
 
-/** The copy that may leave the device: no photos and no demo visits. */
+/** The copy that may leave the device: no photos, no demo visits and nothing read from Google Calendar. */
 export function outgoing(data){
     const copy=structuredClone(data);
     copy.demoVisits=[];
+    copy.events=copy.events.filter(row=>!row.importKey?.startsWith('google:'));
     copy.profile.avatar='';
     for(const name of photoLists)for(const row of copy[name]){
         if(row.photo)row.photo='';
@@ -14,11 +15,12 @@ export function outgoing(data){
     }
     return copy;
 }
-/** Puts this device's own photos and demo visits back on a copy that came from the account. */
+/** Puts this device's own photos, demo visits and Google Calendar rows back on a copy that came from the account. */
 export function withDevicePhotos(data,local){
     const copy=structuredClone(data);
     copy.demoVisits=structuredClone(local.demoVisits);
     copy.profile.avatar=local.profile.avatar;
+    copy.events.push(...structuredClone(local.events.filter(row=>row.importKey?.startsWith('google:'))));
     for(const name of photoLists){
         const own=new Map(local[name].map(row=>[row.id,row]));
         for(const row of copy[name]){

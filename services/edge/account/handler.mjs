@@ -1,7 +1,11 @@
 // Optional Google sign-in and one synced workspace per person, stored in D1 (binding DB).
+// Google Calendar is a separate, revocable consent; see calendar.mjs.
 // Stored: Google's account id, display name, hashed session tokens and the workspace the person chose to upload.
+import {CALENDAR_SCOPE, calendarEvents, forgetCalendar, saveCalendar} from './calendar.mjs';
+
 const PREFIX = '/api/account/';
 const START = '/api/auth/google/start';
+const CALENDAR = '/api/auth/google/calendar';
 const CALLBACK = '/api/auth/google/callback';
 const SESSION = '__Host-node_session';
 const FLOW = '__Host-node_oauth';
@@ -13,7 +17,8 @@ const SCHEMA = [
     `CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, google_sub TEXT NOT NULL UNIQUE, name TEXT NOT NULL, created_at INTEGER NOT NULL)`,
     `CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at INTEGER NOT NULL)`,
     `CREATE INDEX IF NOT EXISTS sessions_user ON sessions (user_id)`,
-    `CREATE TABLE IF NOT EXISTS workspaces (user_id TEXT PRIMARY KEY, revision INTEGER NOT NULL, updated_at INTEGER NOT NULL, data TEXT NOT NULL)`
+    `CREATE TABLE IF NOT EXISTS workspaces (user_id TEXT PRIMARY KEY, revision INTEGER NOT NULL, updated_at INTEGER NOT NULL, data TEXT NOT NULL)`,
+    `CREATE TABLE IF NOT EXISTS calendars (user_id TEXT PRIMARY KEY, token TEXT NOT NULL, created_at INTEGER NOT NULL)`
 ];
 const prepared = new WeakMap();
 
@@ -25,7 +30,7 @@ function ready(db) {
     return prepared.get(db);
 }
 
-export const isAccountPath = path => path.startsWith(PREFIX) || path === START || path === CALLBACK;
+export const isAccountPath = path => path.startsWith(PREFIX) || [START, CALENDAR, CALLBACK].includes(path);
 export const accountConfigured = env => Boolean(env.DB && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 
 const base64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -52,13 +57,14 @@ function redirect(location, cookies = []) {
     return new Response(null, {status: 302, headers});
 }
 
-async function start(env, url) {
+async function start(env, url, calendar) {
     const [state, nonce, verifier] = [random(), random(), random()];
     const target = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     target.search = new URLSearchParams({client_id: env.GOOGLE_CLIENT_ID, redirect_uri: url.origin + CALLBACK, response_type: 'code',
-        scope: 'openid profile', state, nonce, code_challenge: await sha256(verifier), code_challenge_method: 'S256', prompt: 'select_account'});
+        scope: calendar ? 'openid ' + CALENDAR_SCOPE : 'openid profile', state, nonce, code_challenge: await sha256(verifier), code_challenge_method: 'S256',
+        ...(calendar ? {access_type: 'offline', prompt: 'consent', login_hint: calendar} : {prompt: 'select_account'})});
     // Lax, because Google sends the person back with a cross-site navigation.
-    return redirect(target.href, [setCookie(FLOW, [state, nonce, verifier].join('.'), FLOW_SECONDS, 'Lax')]);
+    return redirect(target.href, [setCookie(FLOW, [state, nonce, verifier, calendar ? 'calendar' : 'login'].join('.'), FLOW_SECONDS, 'Lax')]);
 }
 
 /** The ID token comes straight from Google over TLS, so its claims are checked without fetching signing keys. */
@@ -73,21 +79,31 @@ function claims(token, env, nonce, now) {
 
 async function callback(request, env, url, {fetch, now}) {
     const clear = setCookie(FLOW, '', 0, 'Lax');
-    const failed = reason => redirect(`/?login=${reason}#local-account`, [clear]);
-    const [state, nonce, verifier] = (cookie(request, FLOW) ?? '').split('.');
+    const [state, nonce, verifier, kind] = (cookie(request, FLOW) ?? '').split('.');
+    const calendar = kind === 'calendar';
+    const failed = reason => redirect(calendar ? `/?calendar=${reason}#local-calendar-import` : `/?login=${reason}#local-account`, [clear]);
     if (!state || !nonce || !verifier || url.searchParams.get('state') !== state) return failed('expired');
     const code = url.searchParams.get('code');
     if (!code) return failed('cancelled');
-    let who;
+    let who, tokens;
     try {
         const response = await fetch('https://oauth2.googleapis.com/token', {method: 'POST', signal: AbortSignal.timeout(10_000),
             body: new URLSearchParams({code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET,
                 redirect_uri: url.origin + CALLBACK, grant_type: 'authorization_code', code_verifier: verifier})});
         if (!response.ok) throw new Error('token ' + response.status);
-        who = claims((await response.json()).id_token, env, nonce, now());
+        tokens = await response.json();
+        who = claims(tokens.id_token, env, nonce, now());
     } catch (error) {
         console.error('google sign-in failed', error?.message);
         return failed('failed');
+    }
+    if (calendar) {
+        // The session cookie is Strict and absent here, so Google's own account id decides whose calendar this is.
+        const user = await env.DB.prepare('SELECT id FROM users WHERE google_sub = ?').bind(who.sub).first();
+        if (!user) return failed('other-account');
+        if (!tokens.refresh_token || !String(tokens.scope ?? '').split(' ').includes(CALENDAR_SCOPE)) return failed('denied');
+        await saveCalendar(env, user.id, tokens.refresh_token, now());
+        return redirect('/?calendar=connected#local-calendar-import', [clear]);
     }
     const name = (typeof who.name === 'string' && who.name.trim() || '使用者').slice(0, 80);
     const token = random();
@@ -105,7 +121,7 @@ async function callback(request, env, url, {fetch, now}) {
 async function currentUser(request, env, now) {
     const token = cookie(request, SESSION);
     if (!token) return null;
-    return env.DB.prepare(`SELECT users.id, users.name FROM sessions JOIN users ON users.id = sessions.user_id
+    return env.DB.prepare(`SELECT users.id, users.name, users.google_sub FROM sessions JOIN users ON users.id = sessions.user_id
         WHERE sessions.token_hash = ? AND sessions.expires_at > ?`).bind(await sha256(token), now()).first();
 }
 
@@ -161,8 +177,12 @@ export async function accountResponse(request, env, url, deps = {}) {
         return json({error: 'origin'}, 403);
     }
     await ready(env.DB);
-    if (path === START || path === CALLBACK) {
+    if ([START, CALENDAR, CALLBACK].includes(path)) {
         if (request.method !== 'GET') return json({error: 'method'}, 405);
+        if (path === CALENDAR) {
+            const user = await currentUser(request, env, now);
+            return user ? start(env, url, user.google_sub) : redirect('/#local-account');
+        }
         return path === START ? start(env, url) : callback(request, env, url, {fetch: fetcher, now});
     }
     const user = await currentUser(request, env, now);
@@ -174,10 +194,18 @@ export async function accountResponse(request, env, url, deps = {}) {
         if (token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256(token)).run();
         return json({}, 200, signedOut);
     }
-    if (!['workspace', 'delete'].includes(route)) return json({error: 'not found'}, 404);
+    if (!['workspace', 'delete', 'calendar'].includes(route)) return json({error: 'not found'}, 404);
     if (!user) return json({error: 'signed-out'}, 401);
     if (route === 'workspace') return workspace(request, env, user, now);
+    if (route === 'calendar') {
+        if (request.method === 'DELETE') {
+            await forgetCalendar(env, user.id, fetcher);
+            return json({connected: false});
+        }
+        return request.method === 'GET' ? json(await calendarEvents(env, user.id, {fetch: fetcher, now: now()})) : json({error: 'method'}, 405);
+    }
     if (request.method !== 'POST') return json({error: 'method'}, 405);
+    await forgetCalendar(env, user.id, fetcher);
     await env.DB.batch(['workspaces WHERE user_id', 'sessions WHERE user_id', 'users WHERE id']
         .map(target => env.DB.prepare(`DELETE FROM ${target} = ?`).bind(user.id)));
     return json({}, 200, signedOut);

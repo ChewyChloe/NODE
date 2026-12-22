@@ -4,7 +4,8 @@ import {accountRequest} from './sync.js';
 const loginMessages={expired:'登入逾時，請再試一次。',cancelled:'已取消登入。',failed:'Google 登入沒有完成，請稍後再試。'};
 const clock=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
 
-/** Reads the result Google's return trip left in the address, then cleans the address. */
+/** Reads the result Google's return trip left in the address, then cleans the address. Only for a page still shown:
+ *  at launch it is drawn twice and the first one is thrown away. */
 function loginResult(){
     const reason=new URLSearchParams(location.search).get('login');
     if(reason)history.replaceState(history.state,'',location.pathname+location.hash);
@@ -57,14 +58,14 @@ function syncCard(parent,ctx,user){
 function signedIn(parent,ctx,user){
     const who=card(parent,user.name,'已用 Google 登入。','purple');
     action(who,'登出',async()=>{
-        try{await accountRequest('logout',{method:'POST'});ctx.sync.forget();ctx.redraw();}catch(error){ctx.showError(error.message);}
+        try{await accountRequest('logout',{method:'POST'});ctx.sync.forget();await ctx.google.leave();ctx.redraw();}catch(error){ctx.showError(error.message);}
     });
-    node('p','登出後，這台裝置上的紀錄仍會保留。',who,'node-note');
+    node('p','登出後，這台裝置上的紀錄仍會保留，從 Google 行事曆讀取的行程會移除。',who,'node-note');
     syncCard(parent,ctx,user);
-    const danger=card(parent,'刪除帳號','會刪除 NODE 帳號、雲端紀錄，並登出所有裝置。這台裝置上的紀錄會保留。');
+    const danger=card(parent,'刪除帳號','會刪除 NODE 帳號、雲端紀錄和 Google 行事曆權限，並登出所有裝置。這台裝置上的紀錄會保留。');
     action(danger,'刪除帳號',async()=>{
         if(!confirm('帳號和雲端紀錄刪除後無法復原。確定要刪除嗎？'))return;
-        try{await accountRequest('delete',{method:'POST'});ctx.sync.forget();ctx.redraw();}catch(error){ctx.showError(error.message);}
+        try{await accountRequest('delete',{method:'POST'});ctx.sync.forget();await ctx.google.leave();ctx.redraw();}catch(error){ctx.showError(error.message);}
     },'node-text');
 }
 
@@ -75,9 +76,9 @@ export function accountView(parent,ctx){
     node('a','隱私與使用條款',parent,'node-text').href='#local-privacy';
     if(ctx.ui.demoWorkspace){status.textContent='請先離開示意工作區。';return;}
     if(!navigator.onLine||!window.isSecureContext){status.textContent='登入需要網路連線，本機紀錄仍可使用。';return;}
-    const result=loginResult();
     accountRequest('session').then(({available,user})=>{
         if(!status.isConnected)return;
+        const result=loginResult();
         if(!available){status.textContent='登入服務尚未設定，本機紀錄仍可使用。';return;}
         status.textContent=user?'':result;
         status.hidden=!status.textContent;

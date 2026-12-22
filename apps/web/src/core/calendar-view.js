@@ -1,6 +1,7 @@
 import {readPicture} from './ocr.js';
 import {icon} from '../icons.js';
 import {eventFingerprint} from '../planning/journey.js';
+import {googleCalendarCard} from './google-calendar-view.js';
 import {addReviewedEvents,calendarWindow,parseICS,reviewImport,suggestScheduleText,timetableDrafts} from './calendar-import.js';
 import {node,action,field,formFor,card,photoData,sheetRow} from '../local/ui.js';
 import {localDay} from '../local/domain.js';
@@ -34,6 +35,7 @@ export function addCalendarOpportunity(parent,ctx){
 }
 export function calendarImport(parent,ctx){
     const state=ctx.ui.calendarImport??={rows:[],warnings:[]};
+    if(!state.rows.length&&!state.image)googleCalendarCard(parent,ctx);
     const picker=node('section',null,parent,'calendar-import-options');
     function source(title,name,symbol,actionLabel,accept){
         const input=field(picker,title,name,{type:'file'});
