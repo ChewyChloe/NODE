@@ -572,16 +572,21 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
         area.querySelector('.place-area-station').textContent=(selected.id==='yingge'?'鶯歌車站':selected.name)+' ▾';
         area.setAttribute('aria-label','目前區域 '+selected.district+'，'+selected.name+'，切換站點');
         const stationLine=node('div',null,listHead,'place-station');
-        node('span',(selected.kind==='rail'?'路廊第 '+selected.order+' 站・':'')+'出口：'+(selected.exits?.join('、')??'未核對'),stationLine);
+        if(selected.exits?.length)node('span','出口 '+selected.exits.join('、'),stationLine);
         // Monthly gate counts describe a usual day; they are never shown as live crowding.
         if(selected.kind==='rail'){
-            const usual=node('p',null,listHead,'node-note station-traffic');
+            const usual=node('ul',null,listHead,'trip-stats station-traffic');
             usual.hidden=true;
             stationTraffic??=fetch('assets/data/station-traffic.json').then(row=>row.ok?row.json():null).catch(()=>null);
             stationTraffic.then(data=>{
                 const row=data?.stations[selected.id];
                 if(!row||!usual.isConnected)return;
-                usual.textContent='日均進出：平日約 '+people(row.weekday)+'、假日約 '+people(row.weekend)+'（'+data.from.slice(0,7).replace('-','/')+' 至 '+data.until.slice(0,7).replace('-','/')+' 臺鐵統計，非即時人潮）';
+                const period=data.from.slice(0,7).replace('-','/')+'–'+data.until.slice(5,7)+' 日均，非即時';
+                for(const [value,caption] of [[people(row.weekday),'平日進出'],[people(row.weekend),'假日進出']]){
+                    const item=node('li',null,usual);item.innerHTML=glyph('users');node('b',value,item);node('small',caption,item);
+                }
+                usual.setAttribute('aria-label','臺鐵統計 '+period);usual.title=period;
+                node('li',period,usual,'trip-stats-note');
                 usual.hidden=false;
             });
         }

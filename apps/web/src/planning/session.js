@@ -89,6 +89,14 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         node.setAttribute('role','status');
         return node;
     }
+    /** Short facts as a row of tags instead of a sentence. */
+    function chips(parent, items) {
+        const list = el('ul',null,parent);
+        list.className = 'trip-flags is-plain';
+        for (const text of items.filter(Boolean)) el('li',text,list);
+        return list;
+    }
+    const plainName = text => String(text??'').replace('（示意）','');
     const current = () => corridors[id];
     // Names for the demo scenario when no corridor is loaded. Never show a raw node id.
     const demoNames={taipei:'臺北車站',yingge:'鶯歌車站',zhongli:'中壢車站',ncu:'國立中央大學',ceramics:'鶯歌陶瓷博物館'};
@@ -357,22 +365,13 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             return;
         }
         const fixture = result.source==='fixture';
-        if (fixture) status(host,'示意行程・非真實班次，不能用來搭車').classList.add('plan-demo-warning');
+        if (fixture) status(host,'示意資料・不能用來搭車').classList.add('plan-demo-warning');
         if(result.source==='scheduled'){
-            const note=el('div',null,host);
-            note.className='plan-result-note';
-            if(result.estimatedTransfer){
-                const art=el('img',null,note);
-                art.src='assets/pottery-transparent.png';
-                art.alt='';
-            }
-            status(note,result.estimatedTransfer
-                ? '官方班表・車程為推估・另留 '+minutes(result.transportMarginSeconds)+' 分鐘接駁緩衝'
-                : (result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・即時到站待確認');
             const last=result.lastService;
-            const notes=[last&&'末班 '+(last.mode==='bus'?last.providerId+' 公車':last.providerId+' 次列車')+' '+time(last.depart),
-                result.estimatedBoarding&&'132、133 到中央大學的時間為推估，請提早候車'].filter(Boolean);
-            if(notes.length)status(host,notes.join('・'));
+            chips(host,[...(result.estimatedTransfer?['官方班表','車程推估','緩衝 '+minutes(result.transportMarginSeconds)+' 分']
+                :[(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表','即時到站待確認']),
+                last&&'末班 '+(last.mode==='bus'?last.providerId+' 公車':last.providerId+' 次')+' '+time(last.depart),
+                result.estimatedBoarding&&'132、133 到站為推估，請提早候車']);
         }
         if(!fixture&&result.source!=='scheduled'&&evidence?.railSection)
             status(host,(id==='thsr-ncu'?'高鐵':'臺鐵')+'區段 '+evidence.railSection.trains+' 班已核對・接駁資料不足，全程抵達時間待確認');
@@ -397,16 +396,15 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         card.className='plan-result-card';
         if(fixture){
             card.dataset.demo='true';
-            el('p','示意・非真實班次',card).className='plan-demo-tag';
+            el('p','示意',card).className='plan-demo-tag';
         }
         const hero=el('div',null,card);
         hero.className='plan-result-cover';
         hero.dataset.cover=option.id==='ceramics'?'ceramics':'rail';
         const title=el('h3',null,hero);
         title.insertAdjacentHTML('afterbegin',icon(direct?'train':'pin'));
-        title.append(document.createTextNode(direct?(heading??'直接前往'):option.title));
-        if(!direct)el('p','可停留 '+minutes(option.visitSeconds)+' 分鐘',hero);
-        else el('p',label(trip?.destination??option.legs.at(-1)?.to),hero);
+        title.append(document.createTextNode(direct?(heading??'直接前往'):plainName(option.title)));
+        if(direct)el('p',label(trip?.destination??option.legs.at(-1)?.to),hero);
 
         const body=el('div',null,card);
         body.className='plan-result-card-body';
@@ -690,7 +688,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
                 const source=el('span',null,heading);
                 source.className='plan-result-badge';
                 source.innerHTML=icon('train');
-                source.append(document.createTextNode(result.source==='scheduled'?(result.estimatedTransfer?'依鐵路與公車班表':'依鐵路班表'):result.source==='fixture'?'示意路線':'依交通資料規劃'));
+                source.append(document.createTextNode(result.source==='scheduled'?(result.estimatedTransfer?'鐵路＋公車班表':'鐵路班表'):result.source==='fixture'?'示意':'交通資料'));
             }
             heading.after(links);
             results(host);return;
@@ -752,13 +750,13 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             return;
         }
         if (page==='plan-route') {
-            planHeading(host,selected?.title ?? '探索路線詳情',{art:'route',back:()=>go('plan')});
+            planHeading(host,plainName(selected?.title ?? '探索路線詳情'),{art:'route',back:()=>go('plan')});
             if(resultExpired())status(host,'資料離線或過期，請回行程設定重新核對');
             else planTimeline(host,selected?.legs ?? [],{modeNames,time,label});
             const nodes=current()?.nodes??[];
             if(trip)mapsLink(host,'用 Google 地圖查看交通路線',nodes.find(node=>node.id===trip.destination),
                 'transit',nodes.find(node=>node.id===trip.origin));
-            if(result?.source==='scheduled')status(host,(result.estimatedTransfer?'官方班表・車程為推估・另留 5 分鐘接駁緩衝':(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・非即時到站時間'));
+            if(result?.source==='scheduled')chips(host,result.estimatedTransfer?['官方班表','車程推估','緩衝 5 分']:[(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表','非即時到站']);
             if (result?.source==='fixture') {
                 const notice = el('aside',null,host);
                 notice.className = 'plan-route-note';

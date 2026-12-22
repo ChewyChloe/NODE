@@ -302,3 +302,25 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 .trip-stats:has(li:nth-child(2):last-child), .trip-stats:has(li:only-child) { grid-template-columns:repeat(2,1fr); }
 #app .node-card.lime .trip-stats li { background:#ffffffb8; }
 #app .core-key { font-size:14px; }
+
+/* Sample data carries one small tag per card, not a label on every line */
+#app .plan-result-card { position:relative; }
+#app .plan-result-card .plan-demo-tag { position:absolute; z-index:2; top:12px; right:12px; margin:0 !important; padding:4px 10px !important; border-radius:999px !important; font-size:12px !important; line-height:1.3; width:auto; }
+#app .plan-result-card[data-demo] .plan-result-time::before { content:none !important; }
+#app .plan-result-card[data-demo] :is(dd,.plan-result-time) { font-style:normal !important; opacity:1 !important; }
+.trip-flags.is-plain { margin:0 0 12px; }
+.trip-flags.is-plain li { background:var(--block); }
+.trip-stats-note { grid-column:1/-1; padding:0 2px !important; background:none !important; font-size:12px; color:#6a657a; }
+#app .station-traffic { margin-top:12px; grid-template-columns:repeat(2,1fr); }
+#app .station-traffic li:not(.trip-stats-note) { background:var(--block); }
+#app .story-host .trip-stats { margin-top:4px; }
+#app .story-host .trip-stats li { background:var(--block); }
+#app .story-notice { margin:0 0 12px; padding:4px 18px; border-radius:18px; background:var(--block); }
+#app .story-notice summary { min-height:48px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; list-style:none; font-size:15px; }
+#app .story-notice summary::-webkit-details-marker { display:none; }
+#app .story-notice summary::after { content:''; width:8px; height:8px; border:solid #9a98a3; border-width:0 2px 2px 0; transform:rotate(45deg); margin-right:4px; }
+#app .story-notice[open] summary::after { transform:rotate(-135deg); }
+#app .story-notice ul { margin:0 0 12px; padding-left:18px; font-size:14px; line-height:1.6; color:#55535f; }
+#app .story-notice li { font-weight:400 !important; }
+#app .node-card.purple .trip-stats { margin:8px 0 0; }
+#app .node-card.purple .trip-stats li { background:#ffffffb8; }

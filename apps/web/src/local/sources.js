@@ -46,14 +46,26 @@ export function culture(parent,ctx) {
             node('p',story.statusNote,article,'story-body');
         }else{
             node('p',story.story,article,'story-body');
-            const facts=node('dl',null,article,'story-facts');
             const place=places.places.find(row=>row.id===story.placeId);
             const walk=place&&places.walks.find(row=>row.from===story.station&&row.to===place.id);
-            for(const [label,value] of [['開放時間',story.hours],['票價',story.ticket],['地址',story.address?story.district+story.address:null],['打卡地點',story.placeId?null:(region?.stationName??'車站')+'（定位打卡）'],
-                [story.placeId?'從'+(region?.stationName??'車站')+'步行':'',!story.placeId?null:walk?.meters?'約 '+walk.meters+' 公尺・約 '+Math.ceil(walk.seconds/60)+' 分鐘（OpenStreetMap 路徑估算）':'待確認'],
-                ['參觀提醒',story.notice?.join('\n')]]){
+            const figures=node('ul',null,article,'trip-stats');
+            const figure=(name,value,caption)=>{const item=node('li',null,figures);item.innerHTML=glyph(name);node('b',value,item);node('small',caption,item);};
+            if(story.placeId){
+                figure('walk',walk?.meters?Math.ceil(walk.seconds/60)+' 分':'待確認','從'+(region?.stationName??'車站')+'步行');
+                if(walk?.meters)figure('pin',walk.meters+' m','路徑估算');
+            }else figure('pin',region?.stationName??'車站','定位打卡');
+            if(story.ticket&&[...story.ticket].length<=6)figure('star',story.ticket,'票價');
+            const facts=node('dl',null,article,'story-facts');
+            for(const [label,value] of [['開放',story.hours],['票價',story.ticket&&[...story.ticket].length>6?story.ticket:null],['地址',story.address?story.district+story.address:null]]){
                 if(!value)continue;
                 node('dt',label,facts);node('dd',value,facts);
+            }
+            if(!facts.childElementCount)facts.remove();
+            if(story.notice?.length){
+                const more=node('details',null,article,'story-notice');
+                node('summary','參觀提醒 '+story.notice.length+' 則',more);
+                const list=node('ul',null,more);
+                for(const line of story.notice)node('li',line,list);
             }
             node('p',story.statusNote,article,'node-note');
             if(story.source.urlNote)node('p',story.source.urlNote,article,'node-note');

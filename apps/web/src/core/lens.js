@@ -100,11 +100,14 @@ export function lens(parent,ctx){
         {icon:'train',label:'交通規劃',value:null,live:true,ref:(v,b)=>{transitValue=v;transitBox=b;}},
         {icon:'walk',label:'可用探索',value:null,live:true,ref:(v,b)=>{exploreValue=v;exploreBox=b;}}
     ]).classList.add('is-joined');
-    if(state.demo||handoff)node('p',state.demo?'虛構班表 · 臺北 → 鶯歌 → 中壢 → 中央大學':'沿用上次行程設定・缺漏或過期資料顯示待確認',parent,'node-note');
+    if(!state.demo&&handoff)node('p','沿用上次行程設定・缺漏資料顯示待確認',parent,'node-note');
     if(state.minimumStaySeconds)node('p','所選景點至少停留 '+state.minimumStaySeconds/60+' 分鐘',parent,'node-note');
     if(state.demo){
-        const schedule=card(parent,'示意行事曆・'+(state.eventTitle??'中央大學行程'),(state.routeTitle??'臺北車站 → 中央大學')+'・'+clock(midnight+state.arrive*minute)+' 前抵達','purple');
-        node('p','示意空檔 '+clock(midnight+state.depart*minute)+'–'+clock(midnight+state.arrive*minute),schedule,'node-note');
+        const schedule=card(parent,state.routeTitle??'臺北車站 → 中央大學',null,'purple');
+        const figures=node('ul',null,schedule,'trip-stats');
+        for(const [name,value,caption] of [['clock',clock(midnight+state.depart*minute)+'–'+clock(midnight+state.arrive*minute),'空檔'],['flag',clock(midnight+state.arrive*minute),'最晚抵達']]){
+            const item=node('li',null,figures);item.innerHTML=glyph(name);node('b',value,item);node('small',caption,item);
+        }
     }
     const controls=node('section',null,parent,'core-controls lens-panel');
     const head=node('div',null,controls,'lens-panel-head');
@@ -144,7 +147,7 @@ export function lens(parent,ctx){
         }
         const list=node('div',null,resultHost,'core-choices');
         for(const item of result.recommendations){
-            const button=action(list,item.title+'・可停 '+Math.floor(item.capacitySeconds/60)+' 分',()=>{state.selected=item.id;update();},'core-choice');
+            const button=action(list,item.title.replace('（示意）','')+'・'+Math.floor(item.capacitySeconds/60)+' 分',()=>{state.selected=item.id;update();},'core-choice');
             button.dataset.option=item.id;
             button.setAttribute('aria-pressed',String(item.id===selected?.id));
         }
