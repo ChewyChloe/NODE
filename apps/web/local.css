@@ -1481,3 +1481,5 @@ input.picker-value { position:absolute!important;width:1px!important;height:1px!
 .picker-foot .node-action:disabled { opacity:.45; }
 .picker-sheet .picker-foot .node-action { color:#fff; }
 .plan-field-control > .picker-button { padding:0 16px 0 60px;font-size:1rem; }
+.taoyuan-place-text > p:not([class]) { margin:4px 0 0;font-size:.86rem;font-weight:500;line-height:1.55; }
+.corridor-sheet > .node-field:first-of-type { margin-top:12px; }

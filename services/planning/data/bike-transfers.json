@@ -20,7 +20,7 @@
       "seconds": 567,
       "meters": 702,
       "source": "FOSSGIS / OpenStreetMap",
-      "retrievedAt": 1796223193342
+      "retrievedAt": 1797901551946
     },
     "last": {
       "status": "ok",
@@ -30,11 +30,11 @@
       "seconds": 126,
       "meters": 157,
       "source": "FOSSGIS / OpenStreetMap",
-      "retrievedAt": 1796223194550
+      "retrievedAt": 1797901553541
     },
     "seconds": 1387,
     "meters": 4217,
-    "retrievedAt": 1796223195655,
+    "retrievedAt": 1797901555120,
     "source": "FOSSGIS / OpenStreetMap bicycle routing"
   },
   "thsr-ncu": {
@@ -58,7 +58,7 @@
       "seconds": 363,
       "meters": 453,
       "source": "FOSSGIS / OpenStreetMap",
-      "retrievedAt": 1796223196035
+      "retrievedAt": 1797901556711
     },
     "last": {
       "status": "ok",
@@ -68,11 +68,11 @@
       "seconds": 126,
       "meters": 157,
       "source": "FOSSGIS / OpenStreetMap",
-      "retrievedAt": 1796223194550
+      "retrievedAt": 1797901558298
     },
     "seconds": 1831,
     "meters": 6868,
-    "retrievedAt": 1796223197243,
+    "retrievedAt": 1797901559884,
     "source": "FOSSGIS / OpenStreetMap bicycle routing"
   }
 }

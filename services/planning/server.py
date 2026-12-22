@@ -45,6 +45,9 @@ def current_transfer_walks(transfer, station, now):
     return {**transfer,'transfers':paths}
 
 
+HOURS_MAX_AGE_DAYS = 30  # routine hours are re-read from the official pages at least monthly
+
+
 def scheduled_visits(evidence, day, venues, nodes, walks):
     """Published weekly hours give a conditional window. Exceptions remain unverified."""
     if not evidence:
@@ -55,7 +58,7 @@ def scheduled_visits(evidence, day, venues, nodes, walks):
         if not hours or local_day.weekday() in hours.get('closedWeekdays',[]) or (
                 hours.get('closedFirstMonday') and local_day.weekday()==0 and local_day.day<=7):
             continue
-        if not 0<=(local_day-date.fromisoformat(hours['checked'])).days<=14:
+        if not 0<=(local_day-date.fromisoformat(hours['checked'])).days<=HOURS_MAX_AGE_DAYS:
             continue
         place,station=venue['id'],venue['station']
         legs=[row for row in walks if row['status']=='ok' and

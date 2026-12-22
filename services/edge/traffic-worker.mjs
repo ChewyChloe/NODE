@@ -28,10 +28,25 @@ function services(env) {
     return shared;
 }
 
+/** Same values as apps/web/_headers, which covers files served without the Worker. */
+const securityHeaders = {
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Strict-Transport-Security': 'max-age=31536000',
+    'Permissions-Policy': 'geolocation=(self), camera=(self), microphone=(), payment=(), usb=()',
+    'Content-Security-Policy': "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+};
+
+function secured(response) {
+    const headers = new Headers(response.headers);
+    for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);
+    return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
+}
+
 export const trafficConfigured = env => Boolean(env.TDX_CLIENT_ID && env.TDX_CLIENT_SECRET);
 
 function json(body, status = 200, extra = {}) {
-    return Response.json(body, {status, headers: {'Content-Type': 'application/json; charset=utf-8', ...noStore, ...extra}});
+    return Response.json(body, {status, headers: {'Content-Type': 'application/json; charset=utf-8', ...noStore, 'X-Content-Type-Options': 'nosniff', ...extra}});
 }
 
 export default {
@@ -69,7 +84,7 @@ export default {
         }
         if (url.pathname.startsWith('/api/')) return json({error: 'not found'}, 404);
 
-        const response = await env.ASSETS.fetch(request);
+        const response = secured(await env.ASSETS.fetch(request));
         const appShell = url.pathname === '/' || url.pathname === '/index.html';
         if (!appShell || !response.ok || !trafficConfigured(env) ||
             !response.headers.get('content-type')?.includes('text/html')) return response;

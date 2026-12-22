@@ -4,7 +4,7 @@ import {busFilter} from './traffic.mjs';
 import {SchemaError, isInt, req, sourceEpoch} from './time.mjs';
 
 const MAX_AGE = 180000;
-const ROUTE_MAX_AGE = 7 * 86400000;
+const ROUTE_MAX_AGE = 90 * 86400000; // roads rarely change; the docks themselves are checked live
 
 export function bikeEdges(route, rows, now) {
     const {pickup, dropoff} = route;

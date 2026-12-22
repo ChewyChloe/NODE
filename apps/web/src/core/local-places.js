@@ -67,8 +67,10 @@ function corridorSheet(parent,buttons,id,title,symbol,label,style){
     return sheet;
 }
 
+let stationTraffic;
+const people=count=>count>=10000?(count/10000).toFixed(1).replace('.0','')+' 萬人次':(Math.round(count/100)*100).toLocaleString('zh-TW')+' 人次';
 function taoyuanDirectory(parent,controls,style='node-text'){
-    const sheet=corridorSheet(parent,controls,'taoyuan-directory','全桃園景點','map','全桃園景點',style);
+    const sheet=corridorSheet(parent,controls,'taoyuan-directory','全桃園景點與餐廳','map','全桃園景點與餐廳',style);
     let loaded=false;
     sheet.addEventListener('toggle',async()=>{
         if(!sheet.open||loaded)return;
@@ -78,8 +80,11 @@ function taoyuanDirectory(parent,controls,style='node-text'){
             const response=await fetch('assets/data/taoyuan-places.json');
             if(!response.ok)throw new Error('catalog');
             const catalog=await response.json();
+            const listings=await fetch('assets/data/taoyuan-listings.json').then(row=>row.ok?row.json():null).catch(()=>null);
             const districts=Object.keys(catalog.districts);
-            status.textContent=catalog.places.length+' 個景點。開放狀態依市府公布的例行時間推算，出發前請再確認。';
+            const attractionNote=catalog.places.length+' 個景點。開放狀態依市府公布的例行時間推算，出發前請再確認。';
+            const kind=listings?field(sheet,'種類','listingKind',{options:[['','景點'],['food','客家餐廳'],['parks','埤塘公園']],value:''}):null;
+            status.textContent=attractionNote;
             const filter=field(sheet,'行政區','district',{options:districts.map(name=>[name,name]),value:districts[0]});
             const chips=node('div',null,sheet,'taoyuan-place-filters');chips.setAttribute('role','group');chips.setAttribute('aria-label','篩選條件');
             const active=new Set();
@@ -87,8 +92,34 @@ function taoyuanDirectory(parent,controls,style='node-text'){
             const tests={open:place=>['open','later'].includes(openingStatus(place,Date.now(),holiday).state),free:place=>place.free,accessible:place=>place.accessible};
             const count=node('p',null,sheet,'node-note');count.setAttribute('aria-live','polite');
             const rows=node('ul',null,sheet,'taoyuan-place-list');
+            const listing=node('p',null,sheet,'node-note');
+            const drawListing=list=>{
+                const near=list.items.filter(item=>item.district===filter.value);
+                status.textContent=kind.value==='food'?'市府認證名單，沒有提供營業時間，出發前請先查地圖確認。':'市府工務局的埤塘公園；開放時間未提供。';
+                count.textContent=near.length?'這一區有 '+near.length+' 個':'這一區沒有收錄，可換到'+[...new Set(list.items.map(item=>item.district))].join('、')+'。';
+                for(const item of near){
+                    const row=node('li',null,rows),text=node('div',null,row,'taoyuan-place-text');
+                    node('strong',item.name,text);
+                    if(item.address)node('span',item.address,text);
+                    if(item.note)node('p',item.note,text);
+                    if(item.parking||item.toilet){
+                        const facts=node('p',null,text,'taoyuan-place-facts');
+                        if(item.parking)node('span','有停車場',facts);
+                        if(item.toilet)node('span','有廁所',facts);
+                    }
+                    const map=link(row,'地圖 ↗',item.map??'https://www.google.com/maps/search/?'+new URLSearchParams({api:'1',query:item.name+' '+item.address}));
+                    map.className='taoyuan-place-map';
+                    map.setAttribute('aria-label','在 Google 地圖查看'+item.name+'（另開視窗）');
+                }
+                listing.replaceChildren('來源：');
+                link(listing,list.source,list.sourceURL);
+                listing.append('・資料更新 '+list.updated.replaceAll('-','/')+'・'+list.coverage+'。');
+            };
             const draw=()=>{
                 rows.replaceChildren();
+                chips.hidden=Boolean(kind?.value);listing.hidden=!kind?.value;
+                if(kind?.value){drawListing(listings[kind.value]);return;}
+                status.textContent=attractionNote;
                 const shown=catalog.places.filter(item=>item.district===filter.value&&[...active].every(key=>tests[key](item)));
                 count.textContent=shown.length?'符合 '+shown.length+' 個':'這一區沒有資料能確認符合條件的景點，可以換一區或取消篩選。';
                 for(const place of shown){
@@ -121,6 +152,7 @@ function taoyuanDirectory(parent,controls,style='node-text'){
                 chip.setAttribute('aria-pressed','false');
             }
             filter.addEventListener('change',draw);
+            kind?.addEventListener('change',draw);
             draw();
             link(sheet,'桃園市政府觀光旅遊局開放資料',catalog.cityFeed.url);
             link(sheet,'觀光署開放資料來源',catalog.sourceURL);
@@ -538,6 +570,18 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
         area.setAttribute('aria-label','目前區域 '+selected.district+'，'+selected.name+'，切換站點');
         const stationLine=node('div',null,listHead,'place-station');
         node('span',(selected.kind==='rail'?'路廊第 '+selected.order+' 站・':'')+'出口：'+(selected.exits?.join('、')??'未核對'),stationLine);
+        // Monthly gate counts describe a usual day; they are never shown as live crowding.
+        if(selected.kind==='rail'){
+            const usual=node('p',null,listHead,'node-note station-traffic');
+            usual.hidden=true;
+            stationTraffic??=fetch('assets/data/station-traffic.json').then(row=>row.ok?row.json():null).catch(()=>null);
+            stationTraffic.then(data=>{
+                const row=data?.stations[selected.id];
+                if(!row||!usual.isConnected)return;
+                usual.textContent='平常一天進出：平日約 '+people(row.weekday)+'、假日約 '+people(row.weekend)+'（'+data.from.slice(0,7).replace('-','/')+' 至 '+data.until.slice(0,7).replace('-','/')+' 臺鐵統計，不是現在的人潮）';
+                usual.hidden=false;
+            });
+        }
         const stationSaved=ctx.data.stationBookmarks.includes(selected.id);
         const saveStation=action(stationLine,stationSaved?'已收藏站點':'收藏站點',()=>{remember();ctx.undoable(d=>{
             d.stationBookmarks=stationSaved?d.stationBookmarks.filter(id=>id!==selected.id):[...d.stationBookmarks,selected.id];

@@ -167,7 +167,7 @@
           "opens": "09:30",
           "weekdayClose": "17:00",
           "weekendClose": "18:00",
-          "checked": "2026-12-02",
+          "checked": "2026-12-22",
           "closedFirstMonday": true
         },
         "admission": {
@@ -192,7 +192,7 @@
           "closedWeekdays": [
             0
           ],
-          "checked": "2026-12-09"
+          "checked": "2026-12-22"
         },
         "admission": {
           "price": 0,
@@ -215,7 +215,7 @@
           "closedWeekdays": [
             0
           ],
-          "checked": "2026-12-09"
+          "checked": "2026-12-22"
         },
         "admission": {
           "price": 0,

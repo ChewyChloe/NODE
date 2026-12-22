@@ -1,0 +1,230 @@
+{
+ "checkedOn": "2026-12-22",
+ "license": "政府資料開放授權條款-第1版",
+ "food": {
+  "source": "桃園市政府客家事務局「客家美食認證優質餐廳名單」",
+  "sourceURL": "https://data.gov.tw/dataset/156760",
+  "updated": "2026-08-05",
+  "coverage": "只收中壢、桃園、平鎮；官方名單中有 1 家店名缺字，未收錄",
+  "items": [
+   {
+    "name": "中平素食之家",
+    "district": "中壢區",
+    "address": "桃園市中壢區新興路210號"
+   },
+   {
+    "name": "佳家福客家菜館",
+    "district": "中壢區",
+    "address": "桃園市中壢區環西路69號"
+   },
+   {
+    "name": "千暉鵝肉店",
+    "district": "中壢區",
+    "address": "桃園市中壢區志廣路65號"
+   },
+   {
+    "name": "品傑首烏御膳館",
+    "district": "中壢區",
+    "address": "桃園市中壢區環北路435號"
+   },
+   {
+    "name": "微笑元素蔬食咖啡",
+    "district": "中壢區",
+    "address": "桃園市中壢區南園二路388號"
+   },
+   {
+    "name": "新百王客式海鮮料理",
+    "district": "中壢區",
+    "address": "桃園市中壢區天祥三街7號"
+   },
+   {
+    "name": "新轉角手作料理",
+    "district": "中壢區",
+    "address": "桃園市中壢區月眉路一段126號"
+   },
+   {
+    "name": "欣園餐館",
+    "district": "中壢區",
+    "address": "桃園市中壢區中美路二段142號"
+   },
+   {
+    "name": "滿滿客家菜館",
+    "district": "中壢區",
+    "address": "桃園市中壢區中豐路183、185號"
+   },
+   {
+    "name": "皇帝嶺國際餐飲事業",
+    "district": "中壢區",
+    "address": "桃園市中壢區環中東路776號"
+   },
+   {
+    "name": "碧園(欣園)餐館",
+    "district": "中壢區",
+    "address": "桃園市中壢區中台路10號"
+   },
+   {
+    "name": "美鵑園餐廳",
+    "district": "中壢區",
+    "address": "桃園市中壢區吉林二路77號"
+   },
+   {
+    "name": "輕鬆餐館",
+    "district": "中壢區",
+    "address": "桃園市中壢區中央西路2段195號1樓"
+   },
+   {
+    "name": "金欣鵝肉亭",
+    "district": "中壢區",
+    "address": "桃園市中壢區龍岡路一段170號"
+   },
+   {
+    "name": "錦家御宴",
+    "district": "中壢區",
+    "address": "桃園市中壢區中山路88號B1"
+   },
+   {
+    "name": "阿海飲食店",
+    "district": "中壢區",
+    "address": "桃園市中壢區新興路268號"
+   },
+   {
+    "name": "饌園餐館",
+    "district": "中壢區",
+    "address": "桃園市中壢區普義路186號"
+   },
+   {
+    "name": "善園客家小館",
+    "district": "平鎮區",
+    "address": "桃園市平鎮區環南路三段315號"
+   },
+   {
+    "name": "土埆厝復古小館",
+    "district": "平鎮區",
+    "address": "桃園市平鎮區東光路7號"
+   },
+   {
+    "name": "大中壢鵝莊",
+    "district": "平鎮區",
+    "address": "桃園市平鎮區民族路二段133號"
+   },
+   {
+    "name": "茂園和漢美食館",
+    "district": "平鎮區",
+    "address": "桃園市平鎮區延平路二段371號"
+   },
+   {
+    "name": "萬芳鄉親鵝肉城(鄉親鵝肉店)",
+    "district": "平鎮區",
+    "address": "桃園市平鎮區民族路235號"
+   },
+   {
+    "name": "酒廠復古小館",
+    "district": "平鎮區",
+    "address": "桃園市平鎮區延平路二段79號"
+   },
+   {
+    "name": "釀香居懷舊餐廳",
+    "district": "平鎮區",
+    "address": "桃園市平鎮區平東路25號"
+   },
+   {
+    "name": "柚子花花青春客家菜",
+    "district": "桃園區",
+    "address": "桃園市桃園區中正路1270號"
+   },
+   {
+    "name": "桃園金讚鵝肉店",
+    "district": "桃園區",
+    "address": "桃園市桃園區中山東路32之20號"
+   }
+  ]
+ },
+ "parks": {
+  "source": "桃園市政府工務局「桃園市公園」",
+  "sourceURL": "https://data.gov.tw/dataset/148726",
+  "updated": "2026-12-20",
+  "coverage": "官方資料的埤塘公園類，共 10 處",
+  "items": [
+   {
+    "name": "1-4號生態埤塘",
+    "district": "桃園區",
+    "note": "有木棧步道、休憩花架與觀景台。為了保護生態，設有閉園時間。",
+    "map": "https://goo.gl/maps/haLaBPk9arUWBV8u9",
+    "address": "桃園市桃園區國際路一段（第 1–4 號池）",
+    "parking": true
+   },
+   {
+    "name": "士校生態埤塘公園",
+    "district": "中壢區",
+    "note": "環塘步道、觀景台、水上木棧道、籃球場與體健設施。",
+    "map": "https://goo.gl/maps/dMXKkGb5jpyzhiaq5",
+    "address": "桃園市中壢區榮民南路與同慶路口",
+    "toilet": true
+   },
+   {
+    "name": "高鐵青塘園",
+    "district": "中壢區",
+    "note": "在高鐵桃園站附近，有大片草地、步道、景觀台與遊客中心。",
+    "map": "https://g.page/greenpondpark?share",
+    "address": "桃園市中壢區高鐵南路二段與文德路口",
+    "parking": true,
+    "toilet": true
+   },
+   {
+    "name": "中原生態埤塘",
+    "district": "中壢區",
+    "note": "由埤塘改造的滯洪池，有景觀平台、樹陣廣場與步道。",
+    "map": "https://goo.gl/maps/JRVNpRHsdZ3WT7wt7",
+    "address": "桃園市中壢區環中東路中原大學旁",
+    "parking": true,
+    "toilet": true
+   },
+   {
+    "name": "茄苳埤塘公園",
+    "district": "八德區",
+    "note": "茄苳溪自行車道旁的長形埤塘，有步道、涼亭與遊戲場。",
+    "map": "https://goo.gl/maps/9BYtrabr7y4D5S55A",
+    "address": "桃園市八德區東泰街"
+   },
+   {
+    "name": "霄裡大池",
+    "district": "八德區",
+    "note": "霄裡地區早期開闢的埤塘，東邊有落羽松林。",
+    "map": "https://goo.gl/maps/RM2SSESUM2rMVwJF8",
+    "address": "桃園市八德區霄裡里浮覓街185巷"
+   },
+   {
+    "name": "八德埤塘生態公園",
+    "district": "八德區",
+    "note": "有生態導覽、木棧道與餐廳，可以認識鳥類和水生植物。",
+    "map": "https://goo.gl/maps/gjZ11atWN1bw1cgx6",
+    "address": "桃園市八德區興豐路1315號",
+    "parking": true,
+    "toilet": true
+   },
+   {
+    "name": "龍潭大池公園",
+    "district": "龍潭區",
+    "note": "有環湖步道、觀光吊橋與腳踏船，湖中央是南天宮。",
+    "map": "https://goo.gl/maps/ndNsXB5eaBm7skxz9",
+    "address": "桃園市龍潭區上林里中豐路上林段115巷11號",
+    "toilet": true
+   },
+   {
+    "name": "三坑自然生態公園",
+    "district": "龍潭區",
+    "note": "大漢溪畔的森林與草地，有涼亭、木拱橋與戲水渠道。",
+    "map": "https://goo.gl/maps/UbDxXGsTpwgUAQdaA",
+    "parking": true,
+    "toilet": true
+   },
+   {
+    "name": "鑊篤陂塘生態公園",
+    "district": "平鎮區",
+    "note": "有桐花、落羽松步道與遊戲場，可銜接石門水圳步道。",
+    "map": "https://goo.gl/maps/hTcwZiZSRsv4aJBH8",
+    "address": "桃園市平鎮區新光路5段與天津街交叉口"
+   }
+  ]
+ }
+}

@@ -5,7 +5,7 @@ from guardian_evidence import source_epoch
 from tdx_client import ProviderFailure
 
 MAX_AGE=180000
-ROUTE_MAX_AGE=7*86400000
+ROUTE_MAX_AGE = 90*86400000
 
 
 def bike_edges(route, rows, now):

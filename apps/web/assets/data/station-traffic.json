@@ -1,0 +1,54 @@
+{
+ "source": "國營臺灣鐵路公司「臺鐵每日各站點進出站人數」",
+ "sourceURL": "https://data.gov.tw/dataset/8792",
+ "license": "政府資料開放授權條款-第1版",
+ "from": "2026-09-03",
+ "until": "2026-12-01",
+ "days": 90,
+ "stations": {
+  "taipei": {
+   "weekday": 122399,
+   "weekend": 127937
+  },
+  "wanhua": {
+   "weekday": 10647,
+   "weekend": 9262
+  },
+  "banqiao": {
+   "weekday": 50256,
+   "weekend": 54427
+  },
+  "fuzhou": {
+   "weekday": 8533,
+   "weekend": 6343
+  },
+  "shulin": {
+   "weekday": 30681,
+   "weekend": 29088
+  },
+  "shanjia": {
+   "weekday": 3610,
+   "weekend": 3244
+  },
+  "yingge": {
+   "weekday": 18391,
+   "weekend": 17982
+  },
+  "fengming": {
+   "weekday": 5237,
+   "weekend": 4735
+  },
+  "taoyuan": {
+   "weekday": 54065,
+   "weekend": 58502
+  },
+  "neili": {
+   "weekday": 21593,
+   "weekend": 18286
+  },
+  "zhongli": {
+   "weekday": 44655,
+   "weekend": 55137
+  }
+ }
+}

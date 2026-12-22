@@ -36,16 +36,20 @@ async function currentTransferWalks(walk, transfer, station, now) {
     return {...transfer, transfers: paths};
 }
 
+/** Routine hours are re-read from the official pages at least monthly. */
+export const HOURS_MAX_AGE_DAYS = 30;
+
 /** Published weekly hours give a conditional window. Exceptions remain unverified. */
-function scheduledVisits(evidence, day, venues, nodes, walks) {
+export function scheduledVisits(evidence, day, venues, nodes, walks) {
     if (!evidence) return;
     const local = new Date(day + 'T00:00:00Z');
     const weekday = (local.getUTCDay() + 6) % 7; // Monday = 0
     for (const venue of venues) {
         const hours = venue.planningHours;
-        if (!hours || (weekday === 0 && local.getUTCDate() <= 7)) continue;
+        if (!hours || hours.closedWeekdays?.includes(weekday) ||
+            (hours.closedFirstMonday && weekday === 0 && local.getUTCDate() <= 7)) continue;
         const age = (local - new Date(hours.checked + 'T00:00:00Z')) / 86400000;
-        if (!(age >= 0 && age <= 14)) continue;
+        if (!(age >= 0 && age <= HOURS_MAX_AGE_DAYS)) continue;
         const place = venue.id;
         const station = venue.station;
         const legs = walks.filter(row => row.status === 'ok' &&

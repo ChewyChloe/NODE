@@ -254,6 +254,8 @@ const SHELL=[
   "assets/taoyuan/bus-stops/11-tudigong-temple.webp",
   "assets/taoyuan/bus-stops/12-sanmin-zhongzheng.webp",
   "assets/data/taoyuan-places.json",
+  "assets/data/taoyuan-listings.json",
+  "assets/data/station-traffic.json",
   "assets/data/activities.json",
   "assets/data/activities-tourism.json",
   "assets/data/corridor-boundary.json",
