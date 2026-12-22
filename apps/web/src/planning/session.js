@@ -135,7 +135,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
                 const option = el('option',text,control);
                 option.value = key;
             } else control.type = type;
-            if(type==='number'){control.min='0';control.max='100000';control.inputMode='numeric';}
+            if(type==='number'){control.min='0';control.max='100000';control.inputMode='numeric';control.placeholder='不限';}
             control.value = initial;
             enhancePicker(control,title);
             return control;
@@ -156,8 +156,8 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         field('轉乘多留時間','buffer',[['0','0 分鐘'],['5','5 分鐘'],['10','10 分鐘'],['15','15 分鐘'],['20','20 分鐘']],trip?.buffer ?? String(preferred.buffer ?? 5));
         const railName=id==='thsr-ncu'?'高鐵':'臺鐵';
         field('交通方式','mode',[['rail,bus',railName+'、公車與步行'],['rail',railName+'與步行'],['bus','公車與步行'],['rail,bus,bike',railName+'、公車或 YouBike'],['bus,bike','公車或 YouBike']],trip?.mode ?? 'rail,bus');
-        field('步行上限（公尺，選填）','maxWalk',null,trip?.maxWalk??'','number');
-        field('交通預算（元，選填）','maxFare',null,trip?.maxFare??'','number');
+        field('步行上限（公尺）','maxWalk',null,trip?.maxWalk??'','number');
+        field('交通預算（元）','maxFare',null,trip?.maxFare??'','number');
         field('探索偏好','preference',[['','不限'],['文化','文化'],['戶外','戶外']],trip?.preference ?? '');
         field('指定探索點','preferredPlace',[['','不限'], ...current().venues.map(v=>[v.id,label(v.id)])],trip?.preferredPlace ?? '');
         if(calendarPlan){
