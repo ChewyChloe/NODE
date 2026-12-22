@@ -1,5 +1,6 @@
 import {icon} from '../icons.js';
 import {image} from '../art.js';
+import {pageTop} from '../core/place-ui.js';
 
 export function planAsset(parent, name, className = 'plan-art') {
     const wrapper = document.createElement('span');
@@ -9,25 +10,9 @@ export function planAsset(parent, name, className = 'plan-art') {
     return wrapper;
 }
 
-export function planHeading(parent, title, {art = 'settings', back} = {}) {
-    const hero = document.createElement('section');
-    hero.className = 'plan-hero';
-    parent.append(hero);
-    const settings = document.createElement('button');
-    settings.type = 'button';
-    settings.className = 'dark plan-back';
-    const arrow = document.createElement('span');
-    arrow.setAttribute('aria-hidden','true');
-    arrow.textContent = '‹';
-    // One back control everywhere: it names the action, not the current page.
-    settings.append(arrow, document.createTextNode('返回'));
-    settings.addEventListener('click', back);
-    settings.setAttribute('aria-label', art === 'settings' ? '返回今天' : '返回行程設定');
-    hero.append(settings);
-    const heading = document.createElement('h2');
-    heading.textContent = title;
-    hero.append(heading);
-    planAsset(hero, art+'-art', 'plan-hero-art');
+export function planHeading(parent, title, {go} = {}) {
+    // The same top as every other screen: 返回, the screen's name, its row of switches.
+    pageTop(parent,{go},title);
 }
 
 /** Hours and minutes as a short figure: 174 → 2 小時 54 分. */

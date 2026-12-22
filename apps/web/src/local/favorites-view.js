@@ -3,7 +3,7 @@
 import {node,action,sheetHandle} from './ui.js';
 import {places,stations} from './domain.js';
 import {loadPlaceData} from '../core/local-places.js';
-import {glyph,iconButton,loadScenes,artworkResolver,PlaceThumbnail,BookmarkButton} from '../core/place-ui.js';
+import {glyph,iconButton,pageTop,loadScenes,artworkResolver,PlaceThumbnail,BookmarkButton} from '../core/place-ui.js';
 import {STATUS_LABELS,SORTS,LIST_SUGGESTIONS,favoriteRows,statusCounts,visibleRows,typesOf,setStatus,unsave,deleteList,listName,toggleListItem,listCover} from './favorites-data.js';
 import {newId} from './domain.js';
 
@@ -42,11 +42,7 @@ export function favorites(parent,ctx){
 }
 
 function drawTop(host,ctx){
-    const top=node('header',null,host,'fav-top');
-    iconButton(top,'back','返回',()=>{if(window.history.state?.nodeFrom)window.history.back();else ctx.go('local-account');},'fav-back');
-    node('h2','我的收藏',top);
-    const add=action(top,'',()=>host.querySelector('.fav-new-list')?.click(),'fav-new');add.setAttribute('aria-label','建立新清單');
-    add.innerHTML=svg('plus')+'<span>新清單</span>';
+    const {top,button:add}=pageTop(host,ctx,'我的收藏',{action:{icon:'plus',label:'建立新清單',run:()=>host.querySelector('.fav-new-list')?.click()}});
     return top;
 }
 

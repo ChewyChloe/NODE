@@ -8,6 +8,7 @@ import {nodeApi} from './api.js';
 import {recordLookup} from './data-gaps.js';
 import {unsave} from '../local/favorites-data.js';
 import {placeFacts,placeIntro,placeMeta,savePlace,sourceName,SOURCE_DISCLAIMER} from './place-facts.js';
+import {hubOf} from './hubs.js';
 
 const PATHS={
     back:'M15 5l-7 7 7 7',share:'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',city:'M3 21h18M5 21V11h5v10M10 21V5h7v16M17 21v-7h3v7M13 9h1M13 13h1',lock:'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',chat:'M4 5h16v11H9l-5 4z',photo:'M4 5h16v14H4zM4 15l5-5 5 5 3-3 3 3M15 9h.01',filter:'M4 5h16l-6 8v6l-4-2v-4z',move:'M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',rotate:'M20 12a8 8 0 1 1-3-6.2M20 4v5h-5',plus:'M12 5v14M5 12h14',sliders:'M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6',
@@ -240,27 +241,65 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
  * a large title with an optional action, a one-line lead and an optional illustration.
  * Passport pages (fallback 'passport') put 返回 and the title into the brand header row instead.
  */
-export function pageTop(parent,ctx,title,{fallback='explore',action:right,lead,art,inline:forceInline}={}){
-    const goBack=()=>{if(window.history.state?.nodeFrom)window.history.back();else ctx.go(fallback);};
-    const brand=parent.closest('#app')?.querySelector(':scope > header');
-    const inline=forceInline===true&&brand;
-    const top=node('header',null,parent,'place-top page-head'+(inline?' is-inline':'')+(art?' has-art':''));
-    if(inline){
-        brand.classList.add('has-page-title');
-        const back=action(null,'',goBack,'page-back is-pill');back.innerHTML=glyph('back')+'<span>返回</span>';
-        brand.prepend(back);
-        const h1=brand.querySelector('h1');if(h1){h1.textContent=title;h1.classList.toggle('is-long',[...title].length>5);}
+/** The row of switches under an area or a second-level title. Switching replaces the address, so 返回 leaves the whole screen. */
+function hubStrip(host,hub,current){
+    const strip=node('div',null,host,'hub-strip');
+    strip.setAttribute('role','navigation');
+    strip.setAttribute('aria-label',(hub.title??hub.tabs[0][1])+'的分頁');
+    for(const [route,label] of hub.tabs){
+        const tab=action(strip,label,()=>{if(route!==current||location.hash.slice(1)!==route)location.replace('#'+route);},'hub-tab');
+        if(route===current){tab.setAttribute('aria-current','page');queueMicrotask(()=>revealInRow(strip,tab));}
+    }
+    return strip;
+}
+/** Bring the chosen chip into view sideways only; scrollIntoView would also drag the whole page down to it. */
+export function revealInRow(row,chip){
+    if(!row||!chip?.getBoundingClientRect)return;
+    const left=chip.getBoundingClientRect().left-row.getBoundingClientRect().left;
+    if(left<0||left+chip.offsetWidth>row.clientWidth)row.scrollLeft+=left-(row.clientWidth-chip.offsetWidth)/2;
+}
+/** Every page top sits in one fixed place, right under the brand bar, so no page can push it around. */
+function topSlot(parent){
+    const slot=parent.closest?.('#app')?.querySelector(':scope > .page-top-slot');
+    if(!slot)return parent;
+    slot.replaceChildren();
+    return slot;
+}
+/** The strip alone, for the four area pages that keep the brand bar. */
+export function areaStrip(host,route){
+    const at=hubOf(route);
+    if(!at?.hub.main||at.step)return null;
+    const top=node('header',null,topSlot(host),'place-top page-head is-area');
+    hubStrip(node('div',null,top,'hub-row'),at.hub,at.tab);
+    return top;
+}
+/**
+ * One page top everywhere.
+ * Area tabs: the row of switches. Second-level screens: 返回, the screen's name, its switches.
+ * A step under a switch keeps the same top and goes back to that switch.
+ */
+export function pageTop(parent,ctx,title,{fallback='explore',action:right,lead,art,inside=false,route=location.hash.slice(1)}={}){
+    const at=hubOf(route),hub=at?.hub;
+    const areaTab=Boolean(hub?.main&&!at.step);
+    const plain=!hub||Boolean(hub.main&&at.step);
+    const top=node('header',null,inside?parent:topSlot(parent),'place-top page-head'+(areaTab?' is-area':'')+(art?' has-art':''));
+    let button=null,row;
+    if(areaTab){
+        row=node('div',null,top,'hub-row');
         node('h2',title,top,'visually-hidden');
     }else{
-        const back=action(top,'',goBack,'page-back');back.innerHTML=glyph('back')+'<span>返回</span>';
+        const target=at?.step?at.tab:hub?hub.owner:fallback;
+        const back=action(top,'',()=>{if(window.history.state?.nodeFrom)window.history.back();else ctx.go(target);},'page-back');
+        back.innerHTML=glyph('back')+'<span>返回</span>';
+        row=node('div',null,top,'page-title-row');
+        node('h2',plain?title:hub.title,row);
     }
-    const row=node('div',null,top,'page-title-row');
-    if(!inline)node('h2',title,row);
-    let button=null;
-    if(right)button=iconButton(row,right.icon,right.label,right.run,'place-round');
+    if(right&&!areaTab)button=iconButton(row,right.icon,right.label,right.run,'place-round');
+    if(hub&&!plain&&hub.tabs.length>1)hubStrip(areaTab?row:top,hub,at.tab);
+    if(right&&areaTab)button=iconButton(row,right.icon,right.label,right.run,'place-round');
     if(lead)node('p',lead,top,'page-lead');
     if(art){const img=node('img',null,top,'page-art');img.src='assets/'+art+'.png';img.alt='';}
-    return {top,button};
+    return {top,button,row};
 }
 
 /**
@@ -306,7 +345,7 @@ export function pills(parent,label,items,value,onPick){
         const pill=action(row,text,()=>onPick(id),'place-pill');
         pill.setAttribute('aria-pressed',String(value===id));
     }
-    queueMicrotask(()=>row.querySelector('[aria-pressed=true]')?.scrollIntoView?.({block:'nearest',inline:'nearest'}));
+    queueMicrotask(()=>revealInRow(row,row.querySelector('[aria-pressed=true]')));
     return row;
 }
 

@@ -390,3 +390,42 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
     .passport-mark-icon.is-flipping, .passport-mark-icon.is-flipping svg { animation:none !important; }
     .passport-mark-icon.is-flipping::before, .passport-mark-icon.is-flipping::after { display:none; }
 }
+
+/* ── One page top, in one place ─────────────────────────────────── */
+#app > .page-top-slot { --gutter:20px;padding:0 var(--gutter);position:relative;z-index:2; }
+#app > .page-top-slot:empty { display:none; }
+#app .page-top-slot > .page-head { display:block !important;margin:0 !important;padding:4px 0 var(--stack) !important;min-height:0 !important;background:none !important;position:relative; }
+#app .page-top-slot .page-back { margin:0 0 4px -8px !important;padding:0 8px !important; }
+#app .page-top-slot .page-title-row { display:flex;align-items:center;gap:12px;min-height:44px;margin:0 !important;padding:0 !important; }
+#app .page-top-slot .page-title-row h2 { flex:1;min-width:0;margin:0 !important; }
+#app .page-top-slot .page-lead { margin:8px 0 0; }
+#app .page-top-slot .page-art { position:absolute;right:0;top:4px;width:96px;height:72px;object-fit:contain;pointer-events:none;z-index:0; }
+#app .page-top-slot .page-head > :not(.page-art) { position:relative;z-index:1; }
+/* One row of switches per screen. */
+#app .hub-strip { display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter); }
+#app .hub-strip::-webkit-scrollbar { display:none; }
+#app .hub-tab { flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-size:15px;white-space:nowrap;box-shadow:none; }
+#app .hub-tab[aria-current] { background:var(--ink);color:#fff; }
+#app .hub-row { display:flex;align-items:center;gap:8px;min-width:0; }
+#app .hub-row > .hub-strip { flex:1;min-width:0; }
+#app .hub-row > .place-round { flex:none; }
+#app .page-head > .hub-strip { margin-top:12px; }
+#app .page-area-tab { padding-bottom:120px; }
+/* Parts of a screen that used to be separate pages. */
+#app .hub-part + .hub-part { margin-top:var(--section); }
+#app .hub-part-title { margin:0 0 var(--stack);font-size:20px; }
+/* 探索: two doors to its second-level screens. */
+#app .explore-doors { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:var(--stack) 0 0; }
+#app .explore-door { display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 14px;border:0;border-radius:var(--radius);background:#fff;color:var(--ink);text-align:left; }
+#app .explore-door .row-icon { flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--yellow); }
+#app .explore-door-text { flex:1;min-width:0;font-size:17px; }
+#app .explore-door > svg:last-child { flex:none;width:18px;height:18px; }
+/* The story studio is full-screen; it carries the same top on its dark ground. */
+#app .studio > .page-head { display:block;padding:8px 12px 0 !important;margin:0 !important;background:none !important;min-height:0 !important; }
+#app .studio > .page-head :is(.page-back,h2) { color:#fff !important; }
+#app .studio > .page-head .hub-strip { margin-inline:0;padding-inline:0; }
+#app .studio > .page-head .hub-tab { background:#2a2a2a;color:#fff; }
+#app .studio > .page-head .hub-tab[aria-current] { background:#fff;color:#111; }
+#app .studio > .page-head .place-round { background:#2a2a2a;color:#fff; }
+#app .studio > .page-head .place-round { background:#2a2a2a !important;color:#fff !important; }
+#app .studio > .page-head .place-round svg { stroke:#fff; }

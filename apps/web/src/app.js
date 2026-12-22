@@ -5,7 +5,9 @@ import {profileAvatar} from './local/avatar.js';
 import {statePanel} from './core/state-panel.js';
 import {drawCompanion} from './local/personal.js';
 import {paintCompanion} from './local/companion-view.js';
-import {mountLocal,localRoutes,sectionOwner} from './local/session.js';
+import {mountLocal,localRoutes} from './local/session.js';
+import {resolveRoute,areaOf,hubOf} from './core/hubs.js';
+import {areaStrip} from './core/place-ui.js';
 import {mountPlanning,planningRoutes} from './planning/session.js';
 import {routes,header,navigation} from './components.js';
 import {home} from './home.js';
@@ -17,7 +19,9 @@ takeInvite();
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
 const mode = () => {
- const key=location.hash.slice(1);
+ const asked=location.hash.slice(1),key=resolveRoute(asked);
+ // An old address lands on the screen that now holds its content.
+ if(key!==asked)history.replaceState(history.state,'','#'+key);
  return routes.includes(key)||planningRoutes.includes(key)||localRoutes.includes(key)?key:'home';
 };
 const show = (title, message) => {
@@ -60,7 +64,8 @@ function render() {
     const page = mode();
     app.dataset.page = page;
     const offline = navigator.onLine ? '' : '<div data-offline></div>';
-    app.innerHTML = `${header(page)}${offline}<div class="screen ${page}">${screens[page]?.({passportState:local.passportState()}) ?? ''}</div>${navigation(localRoutes.includes(page)?sectionOwner(page):planningRoutes.includes(page)?'home':page)}<p class="specimen" role="status">${'即時交通待確認'}</p>`;
+    const area=areaOf(page),areaTab=hubOf(page)?.hub.main&&!hubOf(page).step;
+    app.innerHTML = `${header(areaTab?area:page)}${offline}<div class="page-top-slot"></div><div class="screen ${page}">${screens[page]?.({passportState:local.passportState()}) ?? ''}</div>${navigation(area)}<p class="specimen" role="status">${'即時交通待確認'}</p>`;
  const offlineSlot=app.querySelector('[data-offline]');
  if(offlineSlot)statePanel(offlineSlot,{type:'offline',mode:'banner',title:'目前離線',
     description:'本機紀錄仍可使用；交通與天氣待確認。',
@@ -72,6 +77,7 @@ function render() {
     if(['plan-active','plan-replan'].includes(page))drawCompanion(host,local.data,local.mood,local.greet);
  }
  else local.enhance(host,page,planning.recommendHome);
+ if(routes.includes(page))areaStrip(host,page);
  updateCompanions();
  for(const button of app.querySelectorAll('[data-action=profile]')){
     button.append(profileAvatar(local.data.profile,button.classList.contains('profile-avatar-large')));
@@ -85,7 +91,7 @@ function render() {
  app.querySelectorAll('[data-badge]').forEach((el,i)=>el.setAttribute('aria-label',local.openBadge(i).title));
  // Page name for the tab, history and screen readers.
  const heading=app.querySelector('.screen .node-section-head h2, .screen .place-top h2, .screen .plan-hero h2, .screen .plan-result-heading h2');
- const name=routeNames[page]??heading?.textContent.trim()??'';
+ const name=routeNames[page]??heading?.textContent.trim()??hubOf(page)?.hub.tabs.find(([key])=>key===page)?.[1]??'';
  document.title=name?name+'・節點':'節點';
  if(page===renderedPage)restoreFocus(keep);
  else if(renderedPage!==null){
@@ -99,6 +105,7 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden)app.querySelectorAll('[data-companion-image][data-motion]').forEach(image=>image.removeAttribute('data-motion'));
 });
 function go(page) {
+ page=resolveRoute(page);
  if(mode()===page) render();
  else {history.pushState({nodeFrom:mode()},'', '#'+page);render();window.scrollTo(0,0);}
 }
@@ -124,7 +131,7 @@ app.addEventListener('click',event=>{
   case 'companion-back': if(history.state?.nodeFrom)history.back();else go(mode()==='local-activities'?'explore':'home');break;
   case 'yingge': local.selectStation('yingge');go('map');break;
   case 'taoyuan': local.selectStation('taoyuan');go('map');break;
-  case 'profile': go(mode()==='user'?'local-avatar':'user');break;
+  case 'profile': go(mode()==='user'?'local-settings':'user');break;
   case 'passport': go('passport');break;
   case 'notifications':show('通知',local.notifications());break;
   case 'conditions':show('天氣與交通狀態（桃園站）',conditionsMessage());break;

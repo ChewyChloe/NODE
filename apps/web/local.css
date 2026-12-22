@@ -355,7 +355,7 @@
 .node-checks .node-field input[type=checkbox]::after { content:none !important; }
 
 /* 我的收藏 */
-#app[data-page=local-favorites] > header,#app[data-page=local-favorites] > .specimen { display:none; }
+#app[data-page=local-favorites] > .specimen { display:none; }
 .fav { --fav-cream:#fffaf4;--fav-line:#e7e7e7;display:flex;flex-direction:column;gap:14px;padding:max(10px,env(safe-area-inset-top)) 0 120px;font-family:Round,system-ui,sans-serif;color:var(--ink); }
 .fav button { font:inherit;color:inherit;cursor:pointer; }
 .fav svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none; }

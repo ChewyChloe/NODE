@@ -11,6 +11,7 @@ import {newId,localDay} from '../local/domain.js';
 import {sampleScenario} from './scenario.js';
 import {loadPlaceData} from '../repository.js';
 import {PlaceThumbnail,glyph} from '../core/place-ui.js';
+import {pageTop} from '../core/place-ui.js';
 
 export const planningRoutes = ['plan','plan-results','plan-station','plan-place','plan-route','plan-active','plan-replan'];
 const clock = new Intl.DateTimeFormat('zh-TW', {timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -660,7 +661,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
     function render(host, page) {
         host.classList.add('plan-screen');
         if (page==='plan') {
-            planHeading(host,'行程設定',{back:()=>go('home')});
+            planHeading(host,'行程設定',{go});
             const controls=el('section',null,host);
             controls.className='plan-settings-content';
             form(controls);
@@ -671,10 +672,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         }
         if(page==='plan-results'||page==='plan-replan'){
             host.classList.add('plan-results-layout');
-            const back=button(host,'返回',()=>go('plan'));
-            back.classList.add('plan-back');
-            back.setAttribute('aria-label','返回行程設定');
-            back.insertAdjacentHTML('afterbegin','<span aria-hidden="true">‹</span>');
+            pageTop(host,{go},'可行路線');
             const links=el('div',null,host);
             links.className='plan-result-links';
             for(const [copy,glyph,route] of [['行程設定','cal','plan'],['在時間透鏡比較','clock','core-lens'],
@@ -750,7 +748,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             return;
         }
         if (page==='plan-route') {
-            planHeading(host,plainName(selected?.title ?? '探索路線詳情'),{art:'route',back:()=>go('plan')});
+            planHeading(host,plainName(selected?.title ?? '探索路線詳情'),{art:'route',go});
             if(resultExpired())status(host,'資料離線或過期，請回行程設定重新核對');
             else planTimeline(host,selected?.legs ?? [],{modeNames,time,label});
             const nodes=current()?.nodes??[];

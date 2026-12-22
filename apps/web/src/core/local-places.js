@@ -15,7 +15,7 @@ import {corridorIllustration} from './corridor-art.js';
 import {googleFactsSection} from './google-facts.js';
 
 import {node,action,field,card,capsuleField,distanceField,sheetHandle,sheetRow} from '../local/ui.js';
-import {PlaceCard,PlaceDetailSheet,Sheet,glyph,iconButton,loadScenes,artworkResolver} from './place-ui.js';
+import {PlaceCard,PlaceDetailSheet,Sheet,glyph,iconButton,loadScenes,artworkResolver,revealInRow} from './place-ui.js';
 import {categoryPills,sourceName,sourceNotice} from './place-facts.js';
 
 function link(host,label,url){
@@ -606,7 +606,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
                 const pill=action(pills,label,()=>{type.value=id;draw();},'place-pill');
                 pill.setAttribute('aria-pressed',String(type.value===id));
             }
-            queueMicrotask(()=>pills.querySelector('[aria-pressed=true]')?.scrollIntoView?.({block:'nearest',inline:'nearest'}));
+            queueMicrotask(()=>revealInRow(pills,pills.querySelector('[aria-pressed=true]')));
         }
 
         if(!matches.length){

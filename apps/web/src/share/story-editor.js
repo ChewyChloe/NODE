@@ -2,6 +2,7 @@
 // Layers, bottom to top: background, data text, then the person's photos, stickers and text in one ordered list.
 // Preview and export call the same render() with the same 1080 × 1920 coordinates.
 import {node,action,download} from '../local/ui.js';
+import {pageTop} from '../core/place-ui.js';
 import {roleNames} from '../local/companion.js';
 import {earnedBadges,stations,STATION_STAMPS} from '../local/domain.js';
 import {loadTemplate,drawTextLayers} from './template.js';
@@ -64,11 +65,8 @@ export function storyEditor(parent,ctx){
     const studio=node('section',null,parent,'studio');
     studio.setAttribute('aria-label','分享探索卡編輯');
 
-    // Top bar: close, title, edit entry.
-    const top=node('div',null,studio,'studio-top');
-    iconButton(top,'close','關閉',leave,'studio-icon studio-close');
-    node('h2','分享探索卡',top);
-    iconButton(top,'edit','編輯',()=>openPanel('edit'),'studio-icon studio-edit');
+    // The shared top: 返回, 分享 and its switches; the edit entry sits beside the title.
+    pageTop(studio,ctx,'分享探索卡',{inside:true,action:{icon:'pencil',label:'編輯',run:()=>openPanel('edit')}}).top.classList.add('studio-top');
 
     const periods=node('div',null,studio,'studio-periods');
     periods.setAttribute('role','group');periods.setAttribute('aria-label','統計範圍');
@@ -487,10 +485,6 @@ export function storyEditor(parent,ctx){
             download(blob,name);
             say('圖片已儲存（1080 × 1920）');
         }catch(error){say(error?.name==='AbortError'?'已取消分享':'分享未完成，可改用儲存圖片');}
-    }
-    function leave(){
-        if(window.history.state?.nodeFrom)window.history.back();
-        else ctx.go('passport');
     }
 
     // Gestures: one finger drags, two fingers scale and rotate, the wheel scales (Shift rotates).

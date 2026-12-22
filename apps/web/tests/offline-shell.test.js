@@ -62,8 +62,7 @@ test('no page changes the size of the shared top bar or bottom navigation',()=>{
     }
 });
 
-test('the shared top bar renders, with a back button only on the companion page',async()=>{
+test('the brand bar never carries its own back button; 返回 has one form, in the page top',async()=>{
     const {header}=await import('../src/components.js');
-    assert.match(header('core-companion'),/page-back is-pill" aria-label="返回"><svg[\s\S]*和旅伴聊聊/);
-    assert.doesNotMatch(header('home'),/page-back|undefined/);
+    for(const page of ['home','map','explore','passport','user','core-companion','local-tasks'])assert.doesNotMatch(header(page),/page-back|undefined/);
 });
