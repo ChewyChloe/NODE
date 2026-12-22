@@ -154,7 +154,7 @@ function exploreMagazine(section,ctx){
     loadActivities().then(feed=>{
         if(!events.isConnected)return;
         const items=eligibleActivities(feed,localDay()).slice(0,4);
-        if(!items.length){node('p','近 7 天沒有核對過的活動資料。',events,'explore-empty');return;}
+        if(!items.length){node('p',feed.liveMissing?'活動資料暫時連不上，稍後再試。':'近 7 天沒有核對過的活動資料。',events,'explore-empty');return;}
         items.forEach((item,index)=>{
             const box=action(events,'',()=>{ctx.ui.activityId=item.id;ctx.go('local-activities');},'explore-event');
             const pic=node('span',null,box,'explore-event-art');

@@ -17,7 +17,7 @@ import {addDays, isServiceDay, taipeiParts} from './time.mjs';
 
 export const TRAFFIC_PATHS = new Set(['/api/corridors', '/api/corridor-evidence', '/api/boarding-arrivals', '/api/station-status', '/api/activities']);
 // 不需要 TDX 金鑰也能回應的路徑。
-export const KEYLESS_PATHS = new Set(['/api/station-status']);
+export const KEYLESS_PATHS = new Set(['/api/station-status', '/api/activities']);
 // 首頁可查的車站（桃園第一階段）。
 const STATUS_STATIONS = ['taoyuan', 'neili', 'zhongli'];
 export const DATA = {corridors, busTransfer, thsrTransfer, bikeRoutes, busProfiles, returnTransfer};
@@ -97,7 +97,7 @@ export async function trafficResponse(url, deps, data = DATA) {
     }
     if (url.pathname === '/api/activities') {
         if (param(query, 'city', 'Taoyuan') !== 'Taoyuan') return [404, {error: 'unknown city'}];
-        return taoyuanActivities(tdx, now());
+        return taoyuanActivities(tdx, now(), deps.culture);
     }
     if (url.pathname !== '/api/corridor-evidence') return [404, {error: 'not found'}];
 

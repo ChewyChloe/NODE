@@ -63,7 +63,10 @@ export function loadActivities(){
     activityRequest??=Promise.allSettled([fetchTaoyuanLive(),...['activities.json','activities-tourism.json'].map(fetchActivitySnapshot)]).then(results=>{
         const feeds=results.filter(row=>row.status==='fulfilled').map(row=>row.value);
         if(!feeds.length)throw new Error('活動資料無法取得');
-        return mergeActivityFeeds(feeds);
+        // A failed live query is reported and retried on the next visit, not remembered as "no activities".
+        const liveMissing=results[0].status==='rejected';
+        if(liveMissing)activityRequest=null;
+        return {...mergeActivityFeeds(feeds),liveMissing};
     }).catch(error=>{activityRequest=null;throw error;});
     return activityRequest;
 }

@@ -97,7 +97,13 @@ function mount(root,ctx,state,data){
     }
     // Each redraw of the app mounts a new player; the old one's timers and listeners end with it.
     const listeners=new AbortController();
-    function stopTimers(){clearInterval(clock);clock=null;}
+    function stopTimers(){clearInterval(clock);clock=null;wake?.release().catch(()=>{});wake=null;}
+    // A web page gets no position once the phone locks, so keep the screen on while it is following one.
+    let wake=null;
+    async function keepAwake(){
+        if(!state.gps||state.status!=='riding'||document.hidden||wake&&!wake.released||!navigator.wakeLock)return;
+        try{wake=await navigator.wakeLock.request('screen');if(!clock)stopTimers();}catch{wake=null;}
+    }
     const alive=()=>{if(root.isConnected)return true;stopTimers();listeners.abort();return false;};
     window.addEventListener('hashchange',()=>{stopTimers();listeners.abort();},{signal:listeners.signal});
     window.addEventListener('node:guardian-alert',event=>{if(alive()&&event.detail?.priority>=3)warn('交通提醒・請以官方資訊為準。');},{signal:listeners.signal});
@@ -157,8 +163,9 @@ function mount(root,ctx,state,data){
             if(speech.utterance)drawProgress();
             if(state.gps&&++tick%15===0)checkPosition();
         },1000);
-        if(state.gps)checkPosition();
+        if(state.gps){checkPosition();keepAwake();}
     }
+    document.addEventListener('visibilitychange',()=>{if(alive()&&!document.hidden){keepAwake();checkPosition();}},{signal:listeners.signal});
     function alight(){silence();stopTimers();Object.assign(state,{status:'done',alert:null});draw();}
 
     // Lock-screen and headphone controls, where the browser supports them.
@@ -250,7 +257,7 @@ function mount(root,ctx,state,data){
         const how=node('section',null,root,'ride-panel');
         node('span','怎麼切換到下一站',how,'ride-label');
         pills(how,'怎麼切換到下一站',[['manual','我自己按下一站'],['gps','依手機定位自動切換']],state.gps?'gps':'manual',id=>{state.gps=id==='gps';draw();});
-        if(state.gps)node('p','只在這次乘車期間讀取定位，下車後停止；不會存下位置。',how,'node-note');
+        if(state.gps)node('p','只在這次乘車期間讀取定位，下車後停止；不會存下位置。請讓螢幕保持開啟：手機鎖住或切到別的 App 時，網頁收不到定位，也無法提醒下車。',how,'node-note');
         voicePicker(root);
         if(state.note)node('p',state.note,root,'node-error');
         const start=action(root,'上車',board,'ride-board');start.disabled=!count;

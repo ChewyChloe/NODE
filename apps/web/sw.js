@@ -44,6 +44,8 @@ const SHELL=[
   "src/core/badge-rules.js",
   "src/core/calendar-import.js",
   "src/core/calendar-view.js",
+  "src/core/ocr.js",
+  "src/core/timetable-grid.js",
   "src/core/camera.js",
   "src/core/exploration-profile.js",
   "src/core/corridor-art.js",

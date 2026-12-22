@@ -9,6 +9,7 @@ import {taipeiParts} from './time.mjs';
 export const ACTIVITY_PATH = '/api/tourism/service/odata/V2/Tourism/Event?$filter=' +
     encodeURIComponent("PostalAddress/City eq '桃園市'") + '&$top=500&$format=JSON';
 const SOURCE_URL = 'https://tdx.transportdata.tw/';
+const CULTURE_URL = 'https://data.gov.tw/dataset/6478';
 const LICENSE = '政府資料開放授權條款第 1 版（TDX 運輸資料流通服務，觀光署供應資料）';
 const STATUS = {EventCancelled: 'cancelled', EventPostponed: 'postponed', EventScheduled: 'scheduled'};
 const MAX_ROWS = 60;
@@ -47,22 +48,55 @@ export function normalizeActivity(row) {
         sourceUpdated: text(row.UpdateTime, 40)};
 }
 
-/** Returns [status, body]. Only activities that have not ended, soonest first. */
-export async function taoyuanActivities(client, now) {
-    let payload;
-    let retrieved;
-    try {
-        [payload, retrieved] = await client.get(ACTIVITY_PATH, 1800);
-    } catch (error) {
-        if (error instanceof ProviderFailure) return [502, {error: 'traffic-unavailable', reason: error.reason}];
-        throw error;
-    }
-    const rows = Array.isArray(payload) ? payload : payload?.value;
-    if (!Array.isArray(rows)) return [502, {error: 'traffic-unavailable', reason: 'schema'}];
+const slashDay = value => typeof value === 'string' && /^\d{4}\/\d{2}\/\d{2}$/.test(value) ? value.replaceAll('/', '-') : null;
+
+/** One 文化部 exhibition in the App's activity shape, or null when a required field is missing. */
+export function normalizeExhibition(row) {
+    const show = row?.showInfo?.find?.(entry => entry?.location?.startsWith?.('桃園市'));
+    const id = text(row?.UID, 80);
+    const title = text(row?.title, 120);
+    const start = slashDay(row?.startDate);
+    const end = slashDay(row?.endDate);
+    if (!show || !id || !title || !start || !end || start > end) return null;
+    const lat = Number(show.latitude), lon = Number(show.longitude);
+    const located = lat > 21 && lat < 26.5 && lon > 119 && lon < 123;
+    const web = [row.sourceWebPromote, row.webSales].map(url => text(url, 500)).find(url => url?.startsWith('https://'));
+    // onSales 'N' means no ticket sales, which is not the same as free: only the provider's own words count.
+    return {id: 'moc-' + id, title, start, end, status: 'unknown', region: 'taoyuan',
+        venue: text(show.locationName)?.replace(/=$/, '') ?? null, sourceAddress: text(show.location, 120), placeId: null,
+        lat: located ? lat : null, lon: located ? lon : null, category: '展覽', price: text(show.price, 160),
+        reservation: null, organizer: text(row.showUnit, 60) ?? text(row.masterUnit?.[0], 60), registrationDeadline: null,
+        originalSource: web ?? CULTURE_URL, sourceUpdated: text(row.editModifyDate, 40)};
+}
+
+const ongoing = (items, now) => {
     const today = taipeiParts(now).date;
-    const items = rows.filter(row => row?.PostalAddress?.City === '桃園市').map(normalizeActivity)
-        .filter(item => item && item.end >= today)
+    return items.filter(item => item && item.end >= today)
         .sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end)).slice(0, MAX_ROWS);
-    return [200, {source: 'TDX 觀光資料・桃園市', sourceURL: SOURCE_URL, license: LICENSE,
-        retrievedAt: new Date(Math.max(retrieved, now)).toISOString(), items}];
+};
+
+/** Returns [status, body]. TDX first; when it cannot answer, 文化部 exhibitions, clearly marked as the backup. */
+export async function taoyuanActivities(client, now, culture = null) {
+    let reason = 'not-configured';
+    if (client) {
+        try {
+            const [payload, retrieved] = await client.get(ACTIVITY_PATH, 1800);
+            const rows = Array.isArray(payload) ? payload : payload?.value;
+            if (Array.isArray(rows)) {
+                return [200, {source: 'TDX 觀光資料・桃園市', sourceURL: SOURCE_URL, license: LICENSE,
+                    retrievedAt: new Date(Math.min(retrieved, now)).toISOString(),
+                    items: ongoing(rows.filter(row => row?.PostalAddress?.City === '桃園市').map(normalizeActivity), now)}];
+            }
+            reason = 'schema';
+        } catch (error) {
+            if (!(error instanceof ProviderFailure)) throw error;
+            reason = error.reason;
+        }
+    }
+    const backup = await culture?.();
+    if (backup?.status === 'ok') {
+        return [200, {source: '文化部展演資訊・桃園展覽', sourceURL: CULTURE_URL, license: '政府資料開放授權條款-第1版', backup: reason,
+            retrievedAt: new Date(backup.retrievedAt).toISOString(), items: ongoing(backup.rows.map(normalizeExhibition), now)}];
+    }
+    return client ? [502, {error: 'traffic-unavailable', reason}] : [503, {error: 'traffic-not-configured'}];
 }

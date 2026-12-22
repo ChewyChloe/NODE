@@ -4,6 +4,7 @@ import {SchemaError} from './time.mjs';
 
 const WALK = 'https://routing.openstreetmap.de/routed-foot/route/v1/driving/';
 const WEATHER = 'https://api.open-meteo.com/v1/forecast';
+const CULTURE = 'https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=6';
 const LIMIT = 8_000_000;
 
 /** fetch-based transport: redirects, oversize bodies and non-JSON are errors, never provider text. */
@@ -77,6 +78,20 @@ export function publicSources({transport = jsonTransport(), memo = new Memo(), n
         return run;
     };
 
+    /** 文化部展演資訊（展覽），免金鑰；TDX 活動查不到時的備援。只留桃園市的列。 */
+    function culture() {
+        return memo.get('culture-exhibitions', 3600, async () => {
+            try {
+                const rows = await transport(CULTURE);
+                if (!Array.isArray(rows)) throw new SchemaError('culture feed');
+                return {status: 'ok', retrievedAt: now(),
+                    rows: rows.filter(row => row?.showInfo?.some?.(show => typeof show?.location === 'string' && show.location.startsWith('桃園市')))};
+            } catch (error) {
+                return failure(error);
+            }
+        });
+    }
+
     function walk(a, b) {
         return memo.get(JSON.stringify(['foot', a.lat, a.lon, b.lat, b.lon]), 3600, () => spaced(async () => {
             try {
@@ -123,7 +138,7 @@ export function publicSources({transport = jsonTransport(), memo = new Memo(), n
         });
     }
 
-    return {walk, weather};
+    return {walk, weather, culture};
 }
 
 const budget = (value, fallback) => {

@@ -1,6 +1,6 @@
+import {readPicture} from './ocr.js';
 import {icon} from '../icons.js';
 import {eventFingerprint} from '../planning/journey.js';
-import {withStateTimeout} from './state-panel.js';
 import {addReviewedEvents,calendarWindow,parseICS,reviewImport,suggestScheduleText,timetableDrafts} from './calendar-import.js';
 import {node,action,field,formFor,card,photoData,sheetRow} from '../local/ui.js';
 import {localDay} from '../local/domain.js';
@@ -32,24 +32,6 @@ export function addCalendarOpportunity(parent,ctx){
         action(box,'儲存為本機行程',()=>prepare('core-journeys'),'node-text');
     }
 }
-export async function localTextFromImage(file,mode='text'){
-    if(document.body.hasAttribute('data-local-ocr')){
-        const response=await withStateTimeout(signal=>fetch('/api/local-ocr?mode='+encodeURIComponent(mode),{
-            method:'POST',signal,headers:{'Content-Type':file.type,'X-Node-Local-OCR':'1'},body:file
-        }),{timeout:18000});
-        const result=await response.json();
-        if(!response.ok)throw new Error(result.error??'本機 OCR 無法完成');
-        return result;
-    }
-    if(!globalThis.TextDetector||!globalThis.createImageBitmap)return null;
-    const bitmap=await createImageBitmap(file);
-    try {
-        if(bitmap.width*bitmap.height>16_000_000)throw new Error('圖像像素過多');
-        const rows=await new TextDetector().detect(bitmap);
-        return {text:rows.map(row=>row.rawValue).join('\n').slice(0,6000),source:'device'};
-    } finally {bitmap.close();}
-}
-
 export function calendarImport(parent,ctx){
     const state=ctx.ui.calendarImport??={rows:[],warnings:[]};
     const picker=node('section',null,parent,'calendar-import-options');
@@ -96,7 +78,7 @@ export function calendarImport(parent,ctx){
     });
     if(state.image){
         const image=node('img',null,parent,'node-journal-photo');image.src=state.image;image.alt='待核對的課表原圖預覽';
-        const text=field(parent,'OCR 或手動抄錄','ocr',{type:'textarea',value:state.imageText??'',max:6000});
+        const text=field(parent,'圖片中的文字（可辨識或自行輸入）','ocr',{type:'textarea',value:state.imageText??'',max:6000});
         text.addEventListener('input',()=>{state.imageText=text.value;});
         action(parent,'從文字建立待核對草稿',()=>{
             const draft=suggestScheduleText(text.value);
@@ -109,19 +91,27 @@ export function calendarImport(parent,ctx){
             ctx.go('local-announcement');
         },'node-text');
         const ocrMode=field(parent,'圖片文字版型','ocrMode',{options:[['text','海報或公告'],['table','課表'],['sparse','站牌或零散文字']],value:'text'});
-        action(parent,'嘗試本地 OCR',async()=>{
-            if(!activeFile){
-                notice.textContent='本機辨識使用目前課表預覽，請逐字核對結果。';
-            }
+        const readButton=action(parent,'從圖片辨識文字',async()=>{
             const current=++revision;
+            readButton.disabled=true;
             try{
                 const input=state.sourceFile??await (await fetch(state.image)).blob();
-                const result=await localTextFromImage(input,ocrMode.value);
+                const result=await readPicture(input,ocrMode.value,message=>{if(current===revision)notice.textContent=message;});
                 if(current!==revision||!photo.isConnected)return;
-                notice.textContent=result?.text?'已擷取文字，請對照圖片。'+(result.meanTokenConfidence==null?'':'辨識平均可信度 '+result.meanTokenConfidence+'／100。'):'此瀏覽器無可信本地 OCR 結果，請手動填寫。';
-                if(result?.text){text.value=result.text;state.imageText=result.text;}
-            }catch{if(current===revision)notice.textContent='本地辨識未完成，請手動填寫。';}
+                if(!result.text){notice.textContent='沒有讀到文字，請換一張清楚的圖片或手動填寫。';return;}
+                text.value=result.text;state.imageText=result.text;
+                if(!result.timetable){notice.textContent='已讀出文字（可信度 '+result.confidence+'／100），請對照圖片修改。';return;}
+                const {lines:courses,unread,assumedDays}=result.timetable;
+                if(courses.every(line=>/\d\d:\d\d/.test(line))){school.value='';school.sync?.();}
+                lines.value=courses.join('\n');keep();
+                notice.textContent='已從課表整理出 '+courses.length+' 門課，請在「課表匯入」對照圖片。';
+                weeklyNote.textContent='從圖片整理出 '+courses.length+' 門課（可信度 '+result.confidence+'／100），可能有錯字，請對照原圖修改。'+
+                    (unread?'有 '+unread+' 格讀不出節次或課名，請自行補上。':'')+(assumedDays?'星期列看不清楚，先當作從週一開始。':'');
+                weekly.sheet.showModal();
+            }catch(error){if(current===revision)notice.textContent=error.message;}
+            finally{readButton.disabled=false;}
         },'node-text');
+        node('p','圖片只在這台裝置上辨識，不會上傳。第一次使用約需下載 6 MB。',parent,'node-note');
         aiPanel(parent,'AI 活動海報解析',tools=>{
             const read=action(tools,'AI 讀取海報',()=>runAi(read,notice,async()=>{
                 const result=await aiRequest('/api/ai/poster',{image:state.image,today:localDay()});

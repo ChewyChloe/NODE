@@ -111,3 +111,11 @@ test('static corridor list matches the planning service corridors', async () => 
             assert.deepEqual(copy[key][name], corridor[name], key + '.' + name);
     assert.deepEqual(Object.keys(copy), Object.keys(service));
 });
+
+test('every venue the planner can use offers its stay length on the place sheet', async () => {
+    const {readFile} = await import('node:fs/promises');
+    const {PLANNABLE} = await import('../src/core/local-places.js');
+    const corridors = JSON.parse(await readFile(new URL('../assets/data/corridors.json', import.meta.url)));
+    const venues = Object.values(corridors).flatMap(corridor => corridor.venues.map(venue => venue.id));
+    assert.deepEqual([...PLANNABLE].sort(), [...new Set(venues)].sort());
+});

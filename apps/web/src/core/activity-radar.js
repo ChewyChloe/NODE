@@ -195,9 +195,10 @@ export function activityFilters(parent,ctx,items,feed,{filterButton}={}){
         resultsHead.textContent+=rows.length?'・'+rows.length+' 筆':'';
         if(!rows.length){
             const empty=node('div',null,result,'place-empty');
-            node('strong','目前沒有可列出的活動',empty);
-            node('p','資料過期、條件未核實，或沒有符合篩選的項目。',empty);
-        }
+            node('strong',feed.liveMissing?'活動資料暫時連不上':'目前沒有可列出的活動',empty);
+            node('p',feed.liveMissing?'這不代表沒有活動，請稍後再試。':'資料過期、條件未核實，或沒有符合篩選的項目。',empty);
+            if(feed.liveMissing)action(empty,'重新讀取',()=>ctx.redraw(),'node-text');
+        }else if(feed.liveMissing)node('p','桃園的即時活動暫時連不上，以下只有先前核對過的活動。',result,'node-note');
         for(const item of rows){
             const tile=node('article',null,result,'place-card activity-card');
             tile.dataset.activity=item.id;
@@ -270,9 +271,9 @@ export function announcementDrafts(parent,ctx){
         if(!image.files?.[0]){feedback.textContent='請先選擇一張公告照片。';return;}
         ocr.disabled=true;
         try{
-            const {localTextFromImage}=await import('./calendar-view.js');
-            const result=await localTextFromImage(image.files[0]);
-            if(!result?.text){feedback.textContent='目前無法擷取文字，請手動輸入。';return;}
+            const {readPicture}=await import('./ocr.js');
+            const result=await readPicture(image.files[0],'text',message=>{feedback.textContent=message;});
+            if(!result.text){feedback.textContent='沒有讀到文字，請手動輸入。';return;}
             copy.value=[copy.value,result.text].filter(Boolean).join('\n').slice(0,3000);
             feedback.textContent='文字已放入草稿，請核對日期、分店及異動內容。';
         }catch(error){feedback.textContent=error.message;}

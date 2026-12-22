@@ -67,6 +67,8 @@ function corridorSheet(parent,buttons,id,title,symbol,label,style){
     return sheet;
 }
 
+// Places whose hours and walking legs the planning service holds (corridors.json venues).
+export const PLANNABLE=new Set(['ceramics','tour-attraction_376430000a_001423','tour-attraction_376430000a_000997']);
 let stationTraffic;
 const people=count=>count>=10000?(count/10000).toFixed(1).replace('.0','')+' 萬人次':(Math.round(count/100)*100).toLocaleString('zh-TW')+' 人次';
 function taoyuanDirectory(parent,controls,style='node-text'){
@@ -439,11 +441,12 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             node('p','人潮：'+(crowd.message??'有來源資料可供核對'),body,'node-note');
         }
         // Sections without content are left out instead of each saying it is empty.
-        if(point.id==='ceramics'){
+        if(PLANNABLE.has(point.id)){
             const stay=node('section',null,body,'place-sheet-section');
             node('h4','探索停留規劃',stay);
             const duration=field(stay,'想停留多久','stay',{options:[15,30,60,90].map(n=>[String(n),n+' 分鐘']),value:preferences.stay??'30'});
             duration.addEventListener('change',()=>{preferences.stay=duration.value;});
+            node('p','官方沒有公布建議停留時間，請依自己的步調選擇。',stay,'node-note');
             const check=decorate(action(stay,'檢查可行探索',()=>{
                 remember();
                 ctx.ui.placeSheet=null;
