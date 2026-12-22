@@ -324,3 +324,14 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 #app .story-notice li { font-weight:400 !important; }
 #app .node-card.purple .trip-stats { margin:8px 0 0; }
 #app .node-card.purple .trip-stats li { background:#ffffffb8; }
+
+/* Badge conditions as small step icons: grey to do, yellow done */
+.ty-badge-steps { display:flex; justify-content:center; gap:6px; margin-top:6px; }
+.ty-badge-steps i { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#f1f1f1; color:#8b8994; }
+.ty-badge-steps i svg { width:15px; height:15px; }
+.ty-badge-steps i.is-done { background:#ffe500; color:#111; }
+#app .ty-badge { padding:14px 6px 14px !important; }
+#app .ty-badge small { font-size:12px !important; }
+.ty-legend { display:flex; flex-wrap:wrap; gap:6px 14px; margin:0 2px 12px; padding:0; list-style:none; font-size:12px; color:#6a657a; }
+.ty-legend li { display:inline-flex; align-items:center; gap:5px; }
+.ty-legend svg { width:14px; height:14px; color:#111; }

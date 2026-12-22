@@ -322,6 +322,11 @@ function taoyuanMissions(parent,ctx,compact=false){
     // 12 桃園探索任務: badge art from the supplied set; unlocks only from evidence on this device.
     const section=node('section',null,parent,'ty-missions');
     const head=node('h3',null,section,'quest-heading');
+    if(!compact){
+        // One key for the step icons, so no card needs a sentence.
+        const key=node('ul',null,section,'ty-legend');
+        for(const [name,label] of [['pin','到場打卡'],['train','車站打卡'],['book','讀故事'],['bookmark','收藏'],['pencil','寫繪本'],['shield','行程守護']])node('li',label,key).insertAdjacentHTML('afterbegin',glyph(name));
+    }
     const grid=node('div',null,section,'ty-badges');
     loadPlaceData().then(catalog=>{
         if(!grid.isConnected)return;
@@ -329,11 +334,16 @@ function taoyuanMissions(parent,ctx,compact=false){
         head.textContent='桃園探索徽章（'+rows.filter(row=>row.complete).length+' / '+rows.length+'）';
         for(const row of rows){
             const card=action(grid,'',()=>{if(row.story){ctx.ui.storyId=row.story;ctx.go('local-culture');}},'ty-badge'+(row.complete?' is-done':row.pending?' is-pending':''));
-            card.setAttribute('aria-label',row.title+'：'+(row.complete?'已取得 '+row.date:row.pending?'資料待補':'未取得，'+row.condition));
+            card.setAttribute('aria-label',row.title+'：'+(row.complete?'已取得 '+row.date:row.pending?'資料待補':'未取得。'+row.steps.map(step=>step.label+(step.done?'（已完成）':'')).join('、')));
             const img=node('img',null,card);img.src=row.badge;img.alt='';img.loading='lazy';
             node('strong',row.title,card);
             node('small',row.complete?'已取得・'+row.date:row.pending?'資料待補':row.place,card);
-            if(!compact)node('span',row.pending??row.condition,card,'ty-badge-rule');
+            if(!compact&&!row.pending){
+                const steps=node('span',null,card,'ty-badge-steps');
+                for(const step of row.steps){
+                    const dot=node('i',null,steps,step.done?'is-done':'');dot.innerHTML=glyph(step.icon);dot.title=step.label;
+                }
+            }
         }
     }).catch(()=>{head.textContent='桃園探索徽章';node('p','地點暫時無法載入',grid,'node-note');});
 }
