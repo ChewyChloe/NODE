@@ -202,3 +202,13 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
     #app .atlas-hero { padding-right:38% !important; }
 }
 #app .atlas-hero :is(strong,b,p) { white-space:nowrap; }
+
+/* Safari (WebKit) */
+/* A percentage max-height does not resolve inside an aspect-ratio box there, so the picture is placed explicitly. */
+#app .story-host .story-art { position:relative; }
+#app .story-host .story-art img { position:absolute; inset:6%; width:88% !important; height:88% !important; max-width:none; max-height:none; object-fit:contain !important; object-position:center !important; }
+/* Opening a sheet focuses its handle; Safari then draws the focus ring as a box around it. */
+.node-sheet-handle:focus-visible { outline:none !important; }
+.node-sheet-handle:focus-visible::before, .node-sheet-handle:focus-visible > * { background:#111 !important; }
+/* Parks on the drawn map are a quiet grey, not the accent colour */
+#app .cmap-green { fill:#dcdcdc !important; }
