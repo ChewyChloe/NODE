@@ -117,7 +117,7 @@ img[src*="/taoyuan/prints/"]{object-fit:contain!important;object-position:center
 #app .station-line{--line:#1f4fa2;--rule:#c5d0de;position:relative;display:grid;padding:0;isolation:isolate}
 #app .station-line-row{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:92px minmax(0,160px) 1fr;align-items:center;min-height:74px;padding:0 15px 0 55px;cursor:pointer;color:var(--line)}
 #app .station-line-row:has(+ .station-line-row:not(.is-bus)){background:linear-gradient(var(--rule),var(--rule)) 55px 100%/calc(100% - 64px) 1px no-repeat}
-#app .station-line-row::before{content:"";position:absolute;left:16px;top:50%;width:22px;height:22px;margin-top:-11px;box-sizing:border-box;border:4px solid var(--line);border-radius:50%;background:#fffdf6;z-index:1}
+#app .station-line-row::before{content:"";position:absolute;left:16px;top:50%;width:22px;height:22px;margin-top:-11px;box-sizing:border-box;border:4px solid var(--line);border-radius:50%;background:#ffffff;z-index:1}
 #app .station-line-row.is-current::before{background:var(--line)}
 #app .station-line-row::after{content:"";position:absolute;left:25px;top:0;bottom:0;width:4px;background:var(--line)}
 #app .station-line-row:first-child::after{top:50%}
@@ -138,7 +138,7 @@ img[src*="/taoyuan/prints/"]{object-fit:contain!important;object-position:center
 #app .station-bus-stops ol{list-style:none;margin:0;padding:0;position:relative}
 #app .station-bus-stops ol::before{content:"";position:absolute;left:-17px;top:0;bottom:22px;border-left:2px dashed var(--line)}
 #app .station-bus-stops li{position:relative}
-#app .station-bus-stops li::before{content:"";position:absolute;left:-22px;top:26px;width:12px;height:12px;box-sizing:border-box;border:2px solid var(--line);border-radius:50%;background:#fffdf6}
+#app .station-bus-stops li::before{content:"";position:absolute;left:-22px;top:26px;width:12px;height:12px;box-sizing:border-box;border:2px solid var(--line);border-radius:50%;background:#ffffff}
 #app :is(.station-bus-stops summary,.station-bus-plain){list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;padding-right:15px;cursor:pointer;border-bottom:1px solid var(--rule)}
 #app .station-bus-stops summary::-webkit-details-marker{display:none}
 #app .station-bus-stops summary::after{content:"";margin-left:auto;width:7px;height:7px;margin-top:-4px;border:solid var(--line);border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -155,7 +155,7 @@ img[src*="/taoyuan/prints/"]{object-fit:contain!important;object-position:center
 #app .station-bus-end{min-height:60px;display:flex;align-items:center;padding-left:60px}
 #app .station-bus-end::before{background:var(--line)!important}
 #app .station-bus-end strong{font-size:15px;font-weight:800}
-#app .station-more{margin-top:10px;border:2px solid #1f4fa2;border-radius:12px;background:#fffdf6}
+#app .station-more{margin-top:10px;border:2px solid #1f4fa2;border-radius:12px;background:#ffffff}
 #app .station-more summary{list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 20px;font-size:17px;font-weight:800;color:#1f4fa2;cursor:pointer}
 #app .station-more summary::-webkit-details-marker{display:none}
 #app .station-more summary::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid #1f4fa2;border-width:0 2.6px 2.6px 0;border-radius:1px;transform:rotate(45deg)}

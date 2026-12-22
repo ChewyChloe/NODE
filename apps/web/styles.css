@@ -62,7 +62,7 @@ header h1 {
     line-height:1}
 header .bell {margin-left:auto}
 header .profile {margin-left:1.9cqw}
-.round {height:10.5cqw;width:10.5cqw;border-radius:50%;display:grid;place-items:center;flex:none;font-size:4.8cqw;background:#faf4f0;box-shadow:0 2px 6px #25173912}
+.round {height:10.5cqw;width:10.5cqw;border-radius:50%;display:grid;place-items:center;flex:none;font-size:4.8cqw;background:#ffffff;box-shadow:0 2px 6px #25173912}
 .screen {
     padding:0 var(--gutter) 2cqw;
     font-size:3.6cqw}
@@ -216,7 +216,7 @@ nav {
     margin:1.2cqw .6cqw 0;
     display:grid;
     grid-template-columns:repeat(5,minmax(0,1fr));
-    background:#fbf5f2;
+    background:#ffffff;
     border-radius:8cqw;
     padding:2cqw;
     gap:.65cqw;
@@ -270,7 +270,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     font-weight:900;
     border-radius:100px;
     flex:auto;
-    background:#f7eee9;
+    background:#ffffff;
     box-shadow:0 1px 4px #21133a14}
 .category button {
     background:#e3d7fa;
@@ -299,7 +299,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     width:4.6cqw;
     height:4.6cqw;
     border-radius:50%;
-    background:#fffdfb;
+    background:#ffffff;
     border:.7cqw solid var(--ink)}
 .station.selected i {
     width:5.3cqw;
@@ -307,7 +307,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     background:white;
     border:1.05cqw solid #ff51a5}
 .station b {
-    background:#fffdfb;
+    background:#ffffff;
     border-radius:100px;
     padding:.25cqw 2cqw;
     font-size:3.75cqw;
@@ -323,7 +323,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     transform:translate(-50%,-45%) rotate(-45deg);
     display:grid;
     place-items:center;
-    border:.58cqw solid #fff;
+    border:.58cqw solid transparent;
     background:var(--marker);
     box-shadow:0 3px 4px #67518224;
     color:white;
@@ -367,7 +367,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
 .route-card {
     border-radius:3.7cqw;
     overflow:hidden;
-    background:#fbf0e5;
+    background:#ffffff;
     text-align:left;
     width:100%;
     display:flex;
@@ -453,7 +453,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
 
 
 .stats {
-    background:#fcf6f4;
+    background:#ffffff;
     border-radius:5cqw;
     padding:1.1cqw 3cqw;
     box-shadow:0 3px 12px #23142608}
@@ -542,7 +542,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     margin-top:1.1cqw}
 .stamp {
     height:17cqw;
-    border:.7cqw dashed #fff4f8;
+    border:.7cqw dashed transparent;
     border-radius:1.9cqw;
     background:#ff78bb;
     position:relative;
@@ -566,13 +566,13 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
 .stamp b {
     width: 95%;
     border-radius: 1.2cqw;
-    background: #fff8f4;
+    background: #ffffff;
     font-size: 2.75cqw;
     line-height: 1.25;
 }
 .stamp.locked,.badge-3 {
     color:#b5a5ed;
-    border:.5cqw dashed #bcacf3;
+    border:.5cqw solid transparent;
     background:#f5edf5;
     font-size:9cqw;
     font-weight:900}
@@ -582,7 +582,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
 .badge {
     aspect-ratio:1;
     border-radius:50%;
-    border:.8cqw solid #fff;
+    border:.8cqw solid transparent;
     background:#ffe400;
     overflow:hidden;
     box-shadow:0 2px 3px #241a290e}
@@ -592,7 +592,7 @@ nav a[aria-current=page] .icon:has(path[d^="M3 11"]) {
     background:#f77bb8}
 .badge-3 {
     background:#f8f0f4;
-    border:.5cqw dashed #bcacf3;
+    border:.5cqw solid transparent;
     font-size:7cqw}
 .profile-page {
     text-align:center;
@@ -609,7 +609,7 @@ dialog {
     border:0;
     padding:1.4rem;
     border-radius:1.25rem;
-    background:#fbf1f2;
+    background:#ffffff;
     color:var(--ink);
     box-shadow:0 12px 40px #12163233}
 dialog p {

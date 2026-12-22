@@ -1,0 +1,65 @@
+/* One visual system on top of every page: a single neutral ground, flat solid blocks in four colours,
+   one radius, one gutter, one gap. No outlines, no shadows, no tints of tints. */
+:root {
+    --ground:#f6f5f3; --block:#ffffff;
+    --c-purple:#cfc0f9; --c-lime:#c8f773; --c-pink:#ff8cc6; --c-blue:#9db8ff;
+    --r-card:24px; --r-inner:16px; --page-gutter:20px; --stack:16px; --section:32px;
+    --canvas:var(--ground); --paper:var(--ground); --surface-raised:#ffffff;
+}
+html, body, #app { background:var(--ground) !important; }
+#app > header { background:var(--ground) !important; }
+
+/* Gutter and rhythm */
+#app .screen:not(.map):not(.core-companion) { padding-inline:var(--page-gutter) !important; }
+#app .screen > .node-local { padding-inline:0 !important; margin-inline:0 !important; }
+#app[data-page=home] .screen { gap:var(--stack) !important; }
+#app .node-local :is(h2,h3) { letter-spacing:-.01em; }
+#app .node-local > h3, #app .node-local > section > h3, #app .group-trip > h3 { margin:var(--section) 2px 12px !important; font-size:1.1rem; }
+#app .explore-head { margin:var(--section) 0 12px !important; }
+#app .explore-head h2 { font-size:1.25rem; }
+#app .page-head { padding-bottom:var(--stack) !important; }
+
+/* Blocks */
+#app :is(.node-card,.node-form,.node-row,.explore-feature,.explore-event,.passport-tool,.stats,.home-next,.home-month,
+    .passport-band,.poster,.explore-quest,.home-quick-grid button,.place-card,.fav-empty,.task-row,.badge-card) {
+    box-shadow:none !important; border:0 !important; border-radius:var(--r-card) !important;
+}
+#app :is(.node-card,.node-form) { padding:20px !important; margin-block:0 var(--stack) !important; background:var(--block) !important; }
+#app .node-card.lime { background:var(--c-lime) !important; }
+#app .node-card.purple { background:var(--c-purple) !important; }
+#app .node-card .node-form, #app .node-form .node-form { padding:0 !important; margin:12px 0 0 !important; background:none !important; }
+#app .node-card > :last-child { margin-bottom:0 !important; }
+#app .node-card > h3 { margin:0 0 6px !important; }
+#app .node-card > p { margin:0 0 4px !important; line-height:1.55; }
+#app .node-row { margin:0 0 12px !important; padding:16px 18px !important; min-height:64px; background:var(--block) !important; }
+#app .trip-list { padding:6px 18px !important; }
+#app .trip-row { border-top-color:#f0eef0; }
+#app :is(.explore-feature,.explore-event,.passport-tool,.home-next,.home-quick-grid button,.stats) { background:var(--block) !important; }
+#app :is(.home-month,.explore-quest) { background:var(--c-purple) !important; }
+#app .poster { background:var(--c-pink) !important; }
+#app :is(.place-thumb,.explore-event-art,.poster .art) { border-radius:var(--r-inner) !important; }
+
+/* Passport: three solid bands */
+#app .passport-band { margin-bottom:var(--stack) !important; padding:18px !important; }
+#app .passport-band.records { background:var(--block) !important; }
+#app .passport-band.stamps { background:var(--c-purple) !important; }
+#app .passport-band.badges { background:var(--c-lime) !important; }
+#app .passport-band :is(.stamp,.badge-slot).locked { border:0 !important; background:#ffffffb8 !important; }
+#app .passport-top { margin-bottom:var(--stack) !important; }
+#app .passport-tools { margin:var(--stack) 0 !important; }
+
+/* Controls: one dark button, one quiet button, one chip */
+#app .node-local > .node-text, #app .node-local > section > .node-text { background:var(--block); }
+#app .node-card:not(.lime):not(.purple) .node-text { background:#f1eff3; }
+#app .explore-chip { background:var(--block) !important; border:0 !important; box-shadow:none !important; }
+#app .explore-chip:first-child { background:var(--c-lime) !important; }
+#app :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.picker-button) { border:1.5px solid #dcd8e2 !important; border-radius:14px !important; background:#fff !important; box-shadow:none !important; }
+
+/* Quiet secondary text */
+#app :is(.node-row-sub,.trip-row-text small,.home-next-sub,.explore-feature-theme,.node-note) { font-weight:500 !important; color:#6a657a !important; }
+
+/* Side-scrolling rows run to the screen edge instead of being cut at the gutter */
+#app :is(.explore-chips,.explore-features,.explore-events) { margin-inline:calc(-1*var(--page-gutter)) !important; padding-inline:var(--page-gutter) !important; scroll-padding-inline:var(--page-gutter); }
+#app .passport-band.records { overflow:hidden; }
+#app :is(.explore-tool,.explore-tools button,.explore-tools a) { background:var(--block) !important; border:0 !important; box-shadow:none !important; border-radius:var(--r-card) !important; }
+#app :is(.task-card,.badge-tile,.stamp-slot,.plan-card,.lens-card,.cal-grid,.story-facts,.place-card,.stats-tile) { box-shadow:none !important; }
