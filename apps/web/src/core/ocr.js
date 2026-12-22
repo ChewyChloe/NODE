@@ -9,7 +9,7 @@ let running=false;
 async function canvasFrom(file){
     const bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});
     try{
-        if(bitmap.width*bitmap.height>40_000_000)throw new Error('圖片太大，請先裁切或縮小。');
+        if(bitmap.width*bitmap.height>40_000_000)throw new Error('圖片太大，請先裁切或縮小');
         // Small print needs enlarging; huge photos only slow the phone down.
         const scale=Math.min(2,Math.max(1400/bitmap.width,.2),2200/Math.max(bitmap.width,bitmap.height));
         const canvas=document.createElement('canvas');
@@ -45,12 +45,12 @@ function cellCanvas(canvas,grey,left,top,right,bottom){
 
 /** mode: text (poster), sparse (signs) or table (timetable). Returns {text, confidence, timetable?}. */
 export async function readPicture(file,mode='text',onProgress=()=>{}){
-    if(running)throw new Error('上一張圖片還在辨識，請稍候。');
-    if(!globalThis.WebAssembly||!globalThis.createImageBitmap)throw new Error('這個瀏覽器不支援圖片辨識，請手動填寫。');
+    if(running)throw new Error('上一張還在辨識，請稍候');
+    if(!globalThis.WebAssembly||!globalThis.createImageBitmap)throw new Error('瀏覽器不支援圖片辨識，請手動填寫');
     running=true;
     let worker,timer,expired=false;
     try{
-        onProgress('正在準備辨識工具，第一次約需下載 6 MB…');
+        onProgress('準備辨識工具，首次約下載 6 MB…');
         const canvas=await canvasFrom(file);
         const {default:engine}=await import(BASE+'tesseract.esm.min.js');
         const work=(async()=>{
@@ -82,9 +82,9 @@ export async function readPicture(file,mode='text',onProgress=()=>{}){
             const result=await read(canvas,mode==='sparse'?'11':'3');
             return {text:result.text.slice(0,6000),confidence:Math.round(result.confidence)};
         })();
-        return await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(new Error('辨識超過 90 秒，已停止。請裁切圖片後再試，或手動填寫。'));},LIMIT);})]);
+        return await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(new Error('辨識逾 90 秒已停止，請裁切後再試或手動填寫'));},LIMIT);})]);
     }catch(error){
-        if(/fetch|import|network|load/i.test(error?.message??''))throw new Error('辨識工具下載失敗，請確認網路後再試，或手動填寫。');
-        throw error instanceof Error?error:new Error('圖片辨識沒有完成，請手動填寫。');
+        if(/fetch|import|network|load/i.test(error?.message??''))throw new Error('辨識工具下載失敗，請檢查網路或手動填寫');
+        throw error instanceof Error?error:new Error('圖片辨識未完成，請手動填寫');
     }finally{clearTimeout(timer);running=false;worker?.terminate();}
 }

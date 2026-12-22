@@ -34,20 +34,20 @@ export function reminderCenter(parent,ctx){
     const notice=node('p','App 需保持開啟才會提醒',parent,'node-note');
     notice.setAttribute('role','status');
     action(row,'確認瀏覽器通知權限',async()=>{
-        if(!globalThis.Notification){notice.textContent='此瀏覽器不支援裝置通知，可以使用頁內提醒。';return;}
-        try{notice.textContent=(await Notification.requestPermission())==='granted'?'已允許前景裝置通知。':'裝置通知尚未允許。';}
-        catch{notice.textContent='無法請求裝置通知。';}
+        if(!globalThis.Notification){notice.textContent='此瀏覽器不支援裝置通知';return;}
+        try{notice.textContent=(await Notification.requestPermission())==='granted'?'已允許裝置通知':'尚未允許裝置通知';}
+        catch{notice.textContent='無法請求裝置通知';}
     },'node-text');
     const plan=ctx.ui.lens?.demo?ctx.ui.lens.active:null;
     const now=Date.now();
     const live=remindersFor(ctx.data,{now}).slice(0,12);
-    if(!live.length)card(pane,'沒有即將到來的本機提醒','新增行程或通勤時間後會出現','purple');
+    if(!live.length)card(pane,'沒有即將到來的提醒',null,'purple');
     for(const item of live){
         const tile=card(pane,item.title,new Date(item.at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}),'cream');
         node('p',null,tile,'node-note').dataset.countdown=String(item.at);
     }
     if(plan){
-        const sample=card(pane,'行程守護提醒架構','示意・與隔離的模擬旅程連動','purple');
+        const sample=card(pane,'行程守護提醒','示意・模擬旅程','purple');
         const demoNow=ctx.ui.lens.now??plan.visitStarts;
         for(const item of remindersFor(ctx.data,{now:demoNow,demo:true,plan}).filter(item=>item.demo)){
             node('p',item.title+'・剩餘 '+Math.ceil(Math.max(0,item.at-demoNow)/60000)+' 分',sample);

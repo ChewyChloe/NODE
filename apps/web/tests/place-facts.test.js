@@ -39,7 +39,7 @@ test('meta, distance and the shared source line',()=>{
     assert.equal(placeMeta({type:'公園'}),'公園');
     assert.equal(formatMeters(856),'856 公尺');
     assert.equal(formatMeters(1250),'1.3 公里');
-    assert.equal(sourceNotice([{sourceKind:'tourism-open-data'},{sourceKind:'tourism-open-data'}]),'觀光署公開資料收錄，實際開放與費用請以場館或店家公告為準。');
+    assert.equal(sourceNotice([{sourceKind:'tourism-open-data'},{sourceKind:'tourism-open-data'}]),'觀光署公開資料收錄，開放與費用以現場公告為準');
     assert.equal(sourceNotice([]),'');
 });
 

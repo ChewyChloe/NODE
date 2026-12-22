@@ -26,7 +26,7 @@ export function lensResult(state,handoff) {
     const request={origin:demo?state.resumeStation??state.origin??'taipei':'taipei',destination:demo?state.destination??'ncu':'ncu',modes:['rail','bus'],
         ...(!demo?handoff.request:{preference:state.preference}),departAt,arriveBy,now:demo?(state.now??departAt):Date.now(),bufferSeconds:state.buffer*60,minimumStaySeconds:state.minimumStaySeconds,
         ...(state.preferredPlace?{preferredPlace:state.preferredPlace}: {})};
-    if(!demo&&!withinCalendarPlan(handoff.trip.calendarPlan,departAt,arriveBy))return {recommendations:[],status:'infeasible',reason:'選擇的時間超出行事曆空檔。'};
+    if(!demo&&!withinCalendarPlan(handoff.trip.calendarPlan,departAt,arriveBy))return {recommendations:[],status:'infeasible',reason:'選擇的時間超出行事曆空檔'};
     if(arriveBy<=departAt)return {recommendations:[],status:'infeasible',reason:'抵達期限須晚於出發時間'};
     const evidence=demo?sampleScenario(state.date??day):handoff.evidence;
     if(demo){
@@ -100,11 +100,11 @@ export function lens(parent,ctx){
         {icon:'train',label:'交通規劃',value:null,live:true,ref:(v,b)=>{transitValue=v;transitBox=b;}},
         {icon:'walk',label:'可用探索',value:null,live:true,ref:(v,b)=>{exploreValue=v;exploreBox=b;}}
     ]).classList.add('is-joined');
-    if(state.demo||handoff)node('p',state.demo?'虛構班表 · 臺北 → 鶯歌 → 中壢 → 中央大學':'使用最近一次行程設定，交通資料缺漏或過期時保留未知。',parent,'node-note');
-    if(state.minimumStaySeconds)node('p','所選景點至少停留 '+state.minimumStaySeconds/60+' 分鐘，須通過原行程期限。',parent,'node-note');
+    if(state.demo||handoff)node('p',state.demo?'虛構班表 · 臺北 → 鶯歌 → 中壢 → 中央大學':'沿用上次行程設定・缺漏或過期資料顯示待確認',parent,'node-note');
+    if(state.minimumStaySeconds)node('p','所選景點至少停留 '+state.minimumStaySeconds/60+' 分鐘',parent,'node-note');
     if(state.demo){
         const schedule=card(parent,'示意行事曆・'+(state.eventTitle??'中央大學行程'),(state.routeTitle??'臺北車站 → 中央大學')+'・'+clock(midnight+state.arrive*minute)+' 前抵達','purple');
-        node('p','示意空檔 '+clock(midnight+state.depart*minute)+'–'+clock(midnight+state.arrive*minute)+'。下方時間透鏡會扣除交通與緩衝。',schedule,'node-note');
+        node('p','示意空檔 '+clock(midnight+state.depart*minute)+'–'+clock(midnight+state.arrive*minute),schedule,'node-note');
     }
     const controls=node('section',null,parent,'core-controls lens-panel');
     const head=node('div',null,controls,'lens-panel-head');
@@ -126,12 +126,13 @@ export function lens(parent,ctx){
         if(!result.baseline){
             const box=node('section',null,resultHost,'lens-notice');box.setAttribute('role','status');
             const title=node('strong',null,box);title.innerHTML=glyph('info');title.append(result.status==='unknown'?'還算不出空檔':'這段時間不夠');
-            node('p',result.status==='unknown'?(handoff?'班表或即時資料暫時查不到，稍後再試一次。':''):result.reason,box);
+            const why=result.status==='unknown'?(handoff?'班表或即時資料查不到，請稍後再試':''):result.reason;
+            if(why)node('p',why,box);
             return;
         }
-        if(result.source==='scheduled')node('p',(result.estimatedTransfer?'官方鐵路與公車班表・站間車程推估・另留 5 分鐘接駁緩衝':(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・表定時間，不是即時到站時間'),resultHost,'node-note');
+        if(result.source==='scheduled')node('p',(result.estimatedTransfer?'官方班表・車程為推估・另留 5 分鐘接駁緩衝':(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・非即時到站時間'),resultHost,'node-note');
         const selected=result.recommendations.find(item=>item.id===state.selected)??result.recommendations[0];
-        if(selected?.openState==='scheduled')node('p','依例行開放時間試算，請再核對公休與接駁。',resultHost,'node-note');
+        if(selected?.openState==='scheduled')node('p','依例行開放時間，公休與接駁待核對',resultHost,'node-note');
         const status=node('p',selected?'最多可停留 '+Math.floor(Math.max(...result.recommendations.map(p=>p.capacitySeconds))/60)+' 分鐘':result.reason,resultHost,'core-summary');status.setAttribute('role','status');
         const line=node('div',null,resultHost,'core-track');line.setAttribute('aria-label','路廊站序示意');
         const stations=[...new Set([result.baseline.legs[0].from,...result.baseline.legs.filter(leg=>leg.mode!=='wait').map(leg=>leg.to),...result.recommendations.map(item=>item.station)])];
@@ -177,8 +178,8 @@ export function lens(parent,ctx){
     checkButton.innerHTML=glyph('search')+'<span>檢查可用選項</span>';
     if(!state.demo&&!ctx.ui.demoWorkspace){
         const more=node('div',null,parent,'lens-more');
-        linkRow(more,handoff?'重新設定行程':'設定出發地與目的地','到行程設定填寫出發、到達與時間',()=>ctx.go('plan'));
-        linkRow(more,'改看示意路線範圍','使用虛構班表演練時間透鏡',()=>{state.demo=true;ctx.redraw();});
+        linkRow(more,handoff?'重新設定行程':'設定出發地與目的地','',()=>ctx.go('plan'));
+        linkRow(more,'改看示意路線範圍','虛構班表',()=>{state.demo=true;ctx.redraw();});
     }
     update();
 }
@@ -190,18 +191,18 @@ function sendToGuardian(ctx,handoff,result,candidate){
 
 export function lensRoute(parent,ctx){
     const state=ctx.ui.lens;
-    const result=state?lensResult(state,window.nodePlanningContext):{recommendations:[],reason:'請先從時間透鏡選擇探索方案。'};
+    const result=state?lensResult(state,window.nodePlanningContext):{recommendations:[],reason:'請先從時間透鏡選擇探索方案'};
     const option=result.recommendations.find(item=>item.id===state?.selected)??result.recommendations[0];
-    node('p',option?(state.demo?'示意班表・不代表實際交通':'最近一次行程規劃的有效證據'):'依目前設定，尚未取得完整交通證據。',parent,'page-lead');
+    node('p',option?(state.demo?'示意班表・不代表實際交通':'依最近一次行程規劃'):'尚未取得完整交通證據',parent,'page-lead');
     if(!option){
         const art=node('div',null,parent,'route-empty-art');art.setAttribute('aria-hidden','true');
         art.innerHTML=glyph('train')+'<i></i><i></i><i></i>'+glyph('pin');
         node('h3','目前沒有可用探索方案',parent,'route-empty-title');
-        node('p',(result.reason??'尚未取得完整交通證據')+'，無法產生探索路線。',parent,'node-note');
+        node('p',result.reason??'尚未取得完整交通證據',parent,'node-note');
         const next=node('section',null,parent,'route-next');
         node('h3','你可以先…',next);
-        linkRow(next,'調整時間或出發／到達地','回到「行程設定」進行編輯',()=>ctx.go('plan')).insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('pencil')+'</span>');
-        linkRow(next,'重新檢查交通資訊','回到時間透鏡取得最新的交通連結',()=>ctx.go('core-lens')).insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('refresh')+'</span>');
+        linkRow(next,'調整時間或出發／到達地','',()=>ctx.go('plan')).insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('pencil')+'</span>');
+        linkRow(next,'重新檢查交通資訊','',()=>ctx.go('core-lens')).insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('refresh')+'</span>');
         return;
     }
     const route=node('section',null,parent,'route-card');
@@ -245,7 +246,7 @@ export function lensActive(parent,ctx,drawBuddy){
         sub:'到 '+(leg.toLabel??names[leg.to]??(leg.to===state.active.id?state.active.title:leg.to))})),{label:'示意行程時間軸'});
     const panel=node('section',null,parent,'guard-controls');
     node('h3','演練控制',panel);
-    node('p',evaluation.baseline?'照模擬班表可在 '+clock(evaluation.baseline.arrival)+' 抵達目的地':evaluation.reason,panel,'node-note');
+    node('p',evaluation.baseline?'照模擬班表 '+clock(evaluation.baseline.arrival)+' 抵達':evaluation.reason,panel,'node-note');
     action(panel,'模擬經過 10 分鐘',()=>{state.now=now+10*minute;ctx.redraw();});
     const clockControls=node('div',null,panel,'p3-actions');
     action(clockControls,state.running?'暫停時鐘':'加速時鐘',()=>{
@@ -289,7 +290,7 @@ export function lensActive(parent,ctx,drawBuddy){
     },'node-text');
     if(state.demoStamp){
         const passport=card(parent,'示意護照 · 已解鎖站點印章',
-            (names[state.demoStamp]??state.demoStamp)+'印章・此成果只存在本次展示。','purple');
+            (names[state.demoStamp]??state.demoStamp)+'印章・僅限本次展示','purple');
         const pictures=node('div',null,passport,'demo-prizes');
         for(const [src,alt] of state.demoStamp==='yingge'?[['stamp-0','示意鶯歌印章'],['station-pottery','示意小城市陶器']]:[]){
             const img=node('img',null,pictures);
@@ -298,5 +299,5 @@ export function lensActive(parent,ctx,drawBuddy){
     }
     if(ctx.ui.demoWorkspace)action(panel,'查看示意護照與小城市',()=>{state.running=false;ctx.go('core-demo');},'node-text');
     action(panel,'結束示意探索',()=>{state.active=null;state.now=null;state.disruption=null;state.resumeStation=null;state.demoStamp=null;ctx.go('core-lens');},'node-text');
-    node('p','示意守護 · 不使用背景定位，也不寫入打卡紀錄。',parent,'node-note');
+    node('p','示意守護 · 不用背景定位、不寫入打卡紀錄',parent,'node-note');
 }

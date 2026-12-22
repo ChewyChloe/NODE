@@ -44,7 +44,7 @@ export function recommendationPage(parent,ctx){
         ui.demo=!ui.demo;ui.skip=[];ui.recent=[];ui.random=null;ctx.redraw();
     });
     action(tools,'回到時間透鏡',()=>ctx.go('core-lens'),'node-text');
-    node('p',ui.demo?'示意班表及熟悉地點，不能作為出行建議。':'',parent,'node-note');
+    if(ui.demo)node('p','示意班表與地點，不可作為出行依據',parent,'node-note');
     const label=value=>value<34?'熟悉日常':value<67?'半陌生探索':'完全陌生';
     const controls=node('div',null,parent,'core-controls');
     range(controls,'探索陌生程度',ui.novelty,{min:0,max:100},label,value=>{ui.novelty=value;ui.random=null;refresh();});
@@ -167,7 +167,7 @@ function explainWithAi(parent,title,reasons,excluded){
         const status=node('p',null,parent,'node-note');status.setAttribute('role','status');
         const ask=action(tools,excluded?'為什麼沒推薦？':'用白話說明',()=>runAi(ask,status,async()=>{
             const {text}=await aiRequest('/api/ai/explain',{title,facts:reasons,excluded});
-            status.textContent='AI：'+text+'（只根據上方列出的原因改寫）';
+            status.textContent='AI：'+text+'（僅依上方原因改寫）';
         }),'node-text');
     });
 }

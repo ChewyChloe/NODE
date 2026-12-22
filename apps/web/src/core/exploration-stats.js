@@ -79,7 +79,7 @@ export function statsPage(parent,ctx){
             ['只經過的自述站點',stats.passOnly.map(id=>stations.find(s=>s.id===id)?.name??id).join('、')||'沒有']
         ]){node('dt',label,details);node('dd',value,details);}
         node('p','手動補記不計入',more,'node-note');
-        const share=linkRow(content,'分享紀念卡','把探索紀錄製作成紀念卡',()=>{ctx.ui.shareTheme='month';ctx.go('local-share');},'stats-share');
+        const share=linkRow(content,'分享紀念卡','',()=>{ctx.ui.shareTheme='month';ctx.go('local-share');},'stats-share');
         share.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('photo')+'</span>');
     }
     picker.addEventListener('change',draw);

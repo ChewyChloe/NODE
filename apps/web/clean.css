@@ -152,3 +152,53 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 #app [class*=lens] :is(small,span,p), #app .explore-chip:first-child * { color:#111 !important; }
 .stats-stack .is-pink, .stats-legend .is-pink::before { background:#111 !important; }
 #app .stats-tile.is-pink { background:var(--block) !important; }
+
+/* 探索: picture first, then one title line, one supporting line, tags. Cards share one width. */
+#app :is(.explore-features,.explore-events) { grid-auto-columns:232px !important; gap:12px !important; }
+#app :is(.explore-feature,.explore-event) { display:flex !important; flex-direction:column; gap:0 !important; padding:10px 10px 14px !important; }
+#app .explore-feature .place-thumb, #app .explore-event-art { order:-1; width:100%; aspect-ratio:16/11 !important; margin:0 0 12px; background:#f3f3f3 !important; }
+#app .explore-feature .place-thumb img { object-fit:cover !important; width:100%; height:100%; }
+#app :is(.explore-feature,.explore-event) > strong { margin:0 4px; font-size:16px !important; line-height:1.3 !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; min-height:0 !important; }
+#app .explore-feature-theme { margin:4px 4px 0; min-height:0 !important; -webkit-line-clamp:1 !important; }
+#app .explore-feature-tags { margin:10px 4px 0; }
+#app .explore-event-meta { margin:6px 4px 0; }
+#app .explore-quest { margin-top:var(--section) !important; }
+#app .explore-mag > .node-row { margin-top:var(--section) !important; }
+#app .explore-tools { gap:12px !important; }
+#app .explore-tool > span { background:#f3f3f3 !important; }
+
+/* 地圖: same gutter as every page, a taller map, one white card under it, and tools as an even grid */
+#app .map-toolbar { padding:4px var(--page-gutter) 12px !important; gap:12px !important; background:none !important; }
+#app .map-search-row input { background:var(--block) !important; border:0 !important; border-radius:999px !important; min-height:52px; font-weight:400 !important; }
+#app .map-transport { gap:8px; }
+#app .map-transport .node-text { margin:0 !important; box-shadow:none !important; }
+#app .map-stage { margin:0 var(--page-gutter) !important; }
+#app .cmap { height:360px !important; border-radius:var(--r-card) !important; }
+#app .map-preview { margin:var(--stack) var(--page-gutter) 0 !important; padding:18px !important; border-radius:var(--r-card) !important; box-shadow:none !important; }
+#app .map-drawer-actions { gap:10px; }
+#app .map-drawer-btn { border-radius:999px !important; }
+#app .corridor-page > .map-labels { display:grid !important; grid-template-columns:1fr 1fr; gap:10px !important; margin:var(--stack) var(--page-gutter) 0 !important; overflow:visible !important; }
+#app .corridor-page > .map-labels > * { min-height:52px !important; justify-content:center; background:var(--block) !important; border-radius:18px !important; font-size:14px !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@media (max-width:360px) { #app .cmap { height:300px !important; } }
+#app .map-search-row label { font-size:0 !important; }
+#app .map-search-row input { font-size:16px !important; }
+#app .corridor-page > .map-labels > * { width:100%; justify-self:stretch; font-size:13px !important; padding:0 10px !important; gap:6px; }
+#app .corridor-page > .map-labels > * { grid-column:auto !important; min-width:0; }
+#app .corridor-page > .map-labels > * > :is(span,p,div):last-child { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+
+/* Every control is at least 44px to touch */
+#app :is(.page-back,.time-chip,.time-source,.studio-segment,.fav-layout-button,.atlas-geo,.node-text,.place-pill,.node-choice-option) { min-height:44px !important; }
+#app .node-choice-option { min-width:44px; }
+#app .page-back { min-width:60px; }
+#app .home-month-dot { width:44px !important; height:44px !important; }
+#app .place-link { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px !important; }
+
+/* The narrowest iPhone (320 wide) */
+@media (max-width:360px) {
+    #app select { padding-inline:10px !important; font-size:15px !important; text-overflow:ellipsis; }
+    #app .atlas-head { flex-wrap:wrap; row-gap:8px; }
+    #app .atlas-legend { border-right:0 !important; justify-content:flex-start; }
+    #app .atlas-hero-art { width:38% !important; opacity:.9; }
+    #app .atlas-hero { padding-right:38% !important; }
+}
+#app .atlas-hero :is(strong,b,p) { white-space:nowrap; }

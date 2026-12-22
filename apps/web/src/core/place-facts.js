@@ -34,7 +34,7 @@ export const sourceName=kind=>SOURCE_NAMES[kind]??'公開資料';
 export function sourceNotice(points){
     const names=[...new Set(points.map(point=>sourceName(point.sourceKind)))];
     if(!names.length)return '';
-    return names.join('、')+'收錄，實際開放與費用請以場館或店家公告為準。';
+    return names.join('、')+'收錄，開放與費用以現場公告為準';
 }
 
 /** Category pills for one station: 全部 plus the types found there, keeping a chosen type that has no match. */
@@ -50,7 +50,7 @@ export function savePlace(favorites,place){
 }
 
 /** Tourism records carry the source disclaimer as their summary; that is not an introduction to the place. */
-export const SOURCE_DISCLAIMER='觀光署公開資料收錄，實際開放與費用請以場館或店家公告為準。';
+export const SOURCE_DISCLAIMER='觀光署公開資料收錄，開放與費用以現場公告為準';
 export function placeIntro(point){
     const text=String(point.summary??'').trim();
     return text&&text!==SOURCE_DISCLAIMER?text:null;

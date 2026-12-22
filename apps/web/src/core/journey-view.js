@@ -43,7 +43,7 @@ export function journeys(parent,ctx){
         const title=candidate===plan.result.fallback?'公車備案':candidate.title??'直接前往';
         action(parent,(plan.result.source==='scheduled'?'保存班表方案・':'保存交通候選・')+title,()=>ctx.change(data=>{
             const now=Date.now();
-            if(!currentTrafficHandoff(plan,data.events,now,navigator.onLine))throw new Error('交通或行事曆資料已有異動，請重新規劃');
+            if(!currentTrafficHandoff(plan,data.events,now,navigator.onLine))throw new Error('交通或行事曆有異動，請重新規劃');
             const existing=data.journeys.find(row=>row.id===plan.journeyId);
             if(existing&&!['draft','replanning','candidate'].includes(existing.status))throw new Error('請先在原行程選擇重新規劃');
             const event=eventFor(data,plan.trip.calendarEventId);
@@ -85,14 +85,14 @@ export function journeys(parent,ctx){
     ctx.ui.journeyDestination=null;
     field(form,'出發時間（臺灣）','depart',{type:'datetime-local',required:true,value:calendar?.depart??localDay()+'T10:00'});
     field(form,'抵達期限（臺灣）','deadline',{type:'datetime-local',required:true,value:calendar?.arrive??localDay()+'T13:00'});
-    const extra=moreFields(form,'更多（轉乘緩衝、想停留的地方）');
+    const extra=moreFields(form,'更多設定');
     field(extra,'轉乘多留時間','buffer',{options:[0,5,10,15,20].map(n=>[n,n+' 分鐘']),value:ctx.data.profile.buffer});
     field(extra,'想停留的地方','place',{options:[['','尚未選擇'],...places.map(item=>[item.id,item.name])]});
     finish();
     form.classList.add('journey-steps');
     const list=node('section',null,parent,'journey-list');
     node('h3',{draft:'我的行程草稿',active:'規劃中的行程',done:'已完成的行程'}[tab],list);
-    if(!shown.length)node('p',{draft:'還沒有草稿',active:'沒有規劃中的行程',done:'完成或取消的行程會留在這裡。'}[tab],list,'node-note');
+    if(!shown.length)node('p',{draft:'還沒有草稿',active:'沒有規劃中的行程',done:'沒有已完成的行程'}[tab],list,'node-note');
     for(const row of shown){
         const item=linkRow(list,row.origin+' → '+row.destination+(row.status==='draft'?'（草稿）':''),journeyLabels[row.status]+'・期限 '+format.format(row.deadline),()=>{ctx.ui.journeyId=row.id;ctx.redraw();},'journey-row');
         item.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('pin')+'</span>');
@@ -103,7 +103,7 @@ function detail(parent,ctx,row){
     const panel=card(parent,row.origin+' → '+row.destination,journeyLabels[current.status],current.status==='warning'?'pink':'lime');
     node('p','出發 '+format.format(row.depart)+'・抵達期限 '+format.format(row.deadline),panel);
     node('p','轉乘多留 '+row.buffer+' 分鐘',panel,'node-note');
-    node('p',current.source==='scheduled'?'班表查核有效至 '+format.format(current.validUntil)+'，出發前請重新核對':current.source==='live'?'交通證據有效至 '+format.format(current.validUntil):'人工行程・交通與預計抵達時間待確認',panel,'node-note');
+    node('p',current.source==='scheduled'?'班表查核有效至 '+format.format(current.validUntil)+'，出發前請重新核對':current.source==='live'?'交通證據有效至 '+format.format(current.validUntil):'人工行程・交通與抵達時間待確認',panel,'node-note');
     if(current.stationId)node('p','探索站點 '+(stations.find(item=>item.id===current.stationId)?.name??current.stationId),panel,'node-note');
     if(current.leaveBy&&['live','scheduled'].includes(current.source))node('p','最晚離開 '+format.format(current.leaveBy),panel);
     if(current.legs.length){
@@ -146,7 +146,7 @@ function detail(parent,ctx,row){
         const fresh=refreshJourney(data.journeys[index],eventFor(data,row.eventId),Date.now(),navigator.onLine);
         data.journeys[index]=moveJourney(fresh,to,reason?{reason}:undefined);
         if(to==='completed')createJourneyMemory(data,data.journeys[index]);
-    },to==='completed'?'已完成行程。印章需獨立定位打卡。':'行程狀態已更新');
+    },to==='completed'?'行程已完成・印章需另外定位打卡':'行程狀態已更新');
     const askReason=to=>{
         const sheet=node('dialog',null,parent,'corridor-sheet');
         const heading=node('h3',titles[to],sheet);
@@ -185,7 +185,7 @@ function detail(parent,ctx,row){
     }else if(current.status==='replanning')action(panel,'開啟時間透鏡',()=>ctx.go('core-lens'));
     if(current.leaveBy&&['exploring','paused','warning'].includes(current.status)){
         const remaining=Math.max(0,Math.floor((current.leaveBy-Date.now())/60000));
-        node('p',remaining?'距規劃的最晚離開時間約 '+remaining+' 分鐘':'已到規劃的最晚離開時間。請重新核對接駁。',panel);
+        node('p',remaining?'距最晚離開約 '+remaining+' 分鐘':'已到最晚離開時間，請重新核對接駁',panel);
     }
     node('p','App 需保持開啟才會提醒',panel,'node-note');
     if(current.status==='replanning')action(panel,'回到手動草稿',()=>ctx.change(data=>{

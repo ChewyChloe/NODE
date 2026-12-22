@@ -127,7 +127,7 @@ function exploreMagazine(section,ctx){
     Promise.all([loadPlaceData(),loadTaoyuanStories()]).then(([data,stories])=>{
         if(!list.isConnected)return;
         const rows=featuredStories(stories).slice(0,4);
-        if(!rows.length)node('p','目前沒有可顯示的地點。',list,'node-note');
+        if(!rows.length)node('p','沒有可顯示的地點',list,'node-note');
         for(const story of rows){
             const place=data.places.find(row=>row.id===story.placeId);
             const item=action(list,'',()=>{ctx.ui.placeStation=story.station;ctx.ui.focusPlace=story.placeId;ctx.ui.storyId=story.id;ctx.go('local-culture');},'explore-feature');
@@ -139,7 +139,7 @@ function exploreMagazine(section,ctx){
             node('span',story.district,tags);
             node('span',walk?.meters?'步行約 '+walk.meters+' 公尺':'步行待確認',tags,walk?.meters?'is-lime':'');
         }
-    }).catch(()=>node('p','地點資料暫時無法載入，可稍後再試。',list,'node-note'));
+    }).catch(()=>node('p','地點資料暫時無法載入',list,'node-note'));
 
     const rules=taskProgress(ctx.data.visits,localDay().slice(0,7)).filter(rule=>rule.unlocked);
     const next=rules.find(rule=>!rule.complete)??rules[0];
@@ -158,7 +158,7 @@ function exploreMagazine(section,ctx){
     loadActivities().then(feed=>{
         if(!events.isConnected)return;
         const items=eligibleActivities(feed,localDay()).slice(0,4);
-        if(!items.length){node('p',feed.liveMissing?'活動資料暫時連不上，稍後再試。':'近 7 天沒有核對過的活動資料。',events,'explore-empty');return;}
+        if(!items.length){node('p',feed.liveMissing?'活動資料暫時連不上':'近 7 天沒有核對過的活動',events,'explore-empty');return;}
         items.forEach((item,index)=>{
             const box=action(events,'',()=>{ctx.ui.activityId=item.id;ctx.go('local-activities');},'explore-event');
             const pic=node('span',null,box,'explore-event-art');
@@ -169,8 +169,8 @@ function exploreMagazine(section,ctx){
             if(item.venue)node('span',null,meta).innerHTML=glyph('pin')+'<span></span>';
             if(item.venue)meta.lastElementChild.lastElementChild.textContent=item.venue;
         });
-    }).catch(()=>{if(events.isConnected)node('p','活動資料暫時無法載入。',events,'explore-empty');});
-    const group=linkRow(section,'和朋友一起探索','傳連結給朋友，一起排時間、選地點',()=>ctx.go('core-group'),'explore-group');
+    }).catch(()=>{if(events.isConnected)node('p','活動資料暫時無法載入',events,'explore-empty');});
+    const group=linkRow(section,'和朋友一起探索','',()=>ctx.go('core-group'),'explore-group');
     group.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('users')+'</span>');
 
     head('其他探索工具');

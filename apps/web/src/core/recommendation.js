@@ -7,7 +7,7 @@ export const preferenceOptions={
 export function rankExploration(result,{now=Date.now(),demo=false,preferences={},session={},visits=[],favorites=[],taskIds=[],feedback=[],recent=[],blockedPlaces=[],weather=null,allowScheduled=false,learnedTags={},random}={}){
     if(result?.status!=='feasible'||(result.source==='fixture'?!demo:!['live',...(allowScheduled?['scheduled']:[])].includes(result.source)||
         !Number.isFinite(result.asOf)||result.asOf>now||!Number.isFinite(result.validUntil)||result.validUntil<=now)){
-        return {ranked:[],excluded:[],reason:result?.reason??'目前沒有有效的可行交通方案'};
+        return {ranked:[],excluded:[],reason:result?.reason??'目前沒有可行的交通方案'};
     }
     const ranked=[],excluded=[];
     const mode=session.novelty??preferences.novelty??50;
@@ -54,7 +54,7 @@ export function rankExploration(result,{now=Date.now(),demo=false,preferences={}
         if(Number.isFinite(cap)&&cost===null)score-=3;
         if(Number.isFinite(walkCap)&&walk===null)score-=3;
         const reasons=[result.source==='scheduled'?'依班表通過抵達期限檢查，出發前須重查':'已通過抵達期限檢查'];
-        if(learned)reasons.push('符合已同意使用的本機收藏與造訪偏好');
+        if(learned)reasons.push('符合你同意使用的收藏與造訪偏好');
         if(saved)reasons.push('已收藏');
         if(firstStation)reasons.push('沒有本站的定位造訪紀錄');
         if(matches.length)reasons.push('符合興趣：'+matches.join('、'));
@@ -67,7 +67,7 @@ export function rankExploration(result,{now=Date.now(),demo=false,preferences={}
     }
     const fresh=ranked.filter(item=>!recent.includes(item.id));
     const pool=fresh.length?fresh:ranked;
-    for(const item of ranked.filter(row=>!pool.includes(row)))excluded.push({id:item.id,title:item.title,reasons:['最近已推薦，優先顯示其他可行地點']});
+    for(const item of ranked.filter(row=>!pool.includes(row)))excluded.push({id:item.id,title:item.title,reasons:['最近已推薦，先顯示其他地點']});
     pool.sort((a,b)=>b.score-a.score||a.arrival-b.arrival||a.id.localeCompare(b.id));
     if(random&&pool.length>1){
         const unique=pool.filter((item,i)=>pool.findIndex(row=>row.category===item.category)===i);
@@ -75,7 +75,7 @@ export function rankExploration(result,{now=Date.now(),demo=false,preferences={}
         const picked=choices[Math.min(choices.length-1,Math.floor(random()*choices.length))];
         pool.unshift(...pool.splice(pool.indexOf(picked),1));
     }
-    return {ranked:pool,excluded,reason:pool.length?null:'目前沒有符合所選條件的探索方案'};
+    return {ranked:pool,excluded,reason:pool.length?null:'沒有符合條件的探索方案'};
 }
 
 /**

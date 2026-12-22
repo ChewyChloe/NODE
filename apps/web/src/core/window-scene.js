@@ -65,6 +65,6 @@ export async function attachWindowScene(parent,ctx,state,station){
         drawChoices();
         update();
     } catch {
-        if(container.isConnected)node('p','目前無法載入場景，仍可瀏覽站序與地方故事。',container,'node-note');
+        if(container.isConnected)node('p','場景載不出來，站序與故事仍可瀏覽',container,'node-note');
     }
 }

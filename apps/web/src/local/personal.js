@@ -74,7 +74,7 @@ export function commute(parent,ctx) {
         const selected=values.getAll('day').map(Number);
         if(!selected.length)throw new Error('請選擇至少一天通勤日');
         const value={id:row?.id??newId(),origin:values.get('origin').trim(),destination:values.get('destination').trim(),time:values.get('time'),days:selected};
-        if(value.origin===value.destination)throw new Error('出發地和目的地不能一樣。');
+        if(value.origin===value.destination)throw new Error('出發地和目的地不能相同');
         ctx.change(d=>{d.routes=d.routes.filter(r=>r.id!==value.id).concat(value);ctx.ui.editRoute=null;},'路線已儲存');
     });
     stationInput(field(form,'出發地','origin',{value:row?.origin??ctx.data.profile.origin,required:true}));
@@ -144,7 +144,7 @@ export function calendar(parent,ctx) {
             time:values.get('time'),endTime:values.get('endTime'),location:values.get('location').trim(),early:values.get('early')===''?undefined:Number(values.get('early')),repeat:values.get('repeat'),until:values.get('until')};
         const [review]=reviewImport(ctx.data.events.filter(e=>e.id!==event.id),[event]);
         if(review.duplicate)throw new Error('這筆行程已存在');
-        if(review.conflict&&!values.has('allowConflict')){form.querySelector('.node-more-fields').open=true;throw new Error('行程時間重疊，若要保留請勾選「確認可保留重疊行程」');}
+        if(review.conflict&&!values.has('allowConflict')){form.querySelector('.node-more-fields').open=true;throw new Error('時間重疊，要保留請勾選「確認可保留重疊行程」');}
         compose.sheet.close();
         ctx.change(d=>{d.events=d.events.filter(e=>e.id!==event.id).concat(event);ctx.ui.editEvent=null;
             ctx.ui.month=event.date.slice(0,7);ctx.ui.calendarDate=null;},'行程已儲存');
@@ -165,19 +165,19 @@ export function calendar(parent,ctx) {
     if(!visible.length)card(parent,'這段期間沒有行程');
     for(const e of visible.slice(0,60)){
         const panel=card(parent,e.title,e.occurrence+' · '+(e.allDay?'全天':e.time)+(e.endDate?' · 跨日至 '+e.endDate:'')+(e.repeat==='none'?'':' · 重複行程'),'purple');
-        if(isGoogleEvent(e)){node('p','來自 Google 行事曆，請在 Google 修改。',panel,'node-note');continue;}
+        if(isGoogleEvent(e)){node('p','來自 Google 行事曆，請在 Google 修改',panel,'node-note');continue;}
         action(panel,'編輯',()=>{ctx.ui.editEvent=e.id;ctx.redraw();});
         action(panel,'刪除整組',()=>ctx.remove(d=>{d.events=d.events.filter(x=>x.id!==e.id);},'行程已刪除'),'node-text');
     }
-    if(visible.length>60)node('p','顯示前 60 筆，點日期可查看當天。',parent);
+    if(visible.length>60)node('p','只顯示前 60 筆',parent);
 }
 export function backups(parent,ctx) {
-    if(ctx.ui.demoWorkspace){node('p','請先離開示意工作區，再管理正式備份。',parent);return;}
+    if(ctx.ui.demoWorkspace){node('p','請先離開示意工作區',parent);return;}
     card(parent,'這台裝置的備份','含個人資料與照片，請自行保管','purple');
     const capacity=node('p',null,parent,'node-note');
     ctx.repo.estimate().then(estimate=>{
         if(!estimate||!Number.isFinite(estimate.usage)||!Number.isFinite(estimate.quota))return;
-        capacity.textContent='此網站已使用約 '+(estimate.usage/1048576).toFixed(1)+' MB，瀏覽器估計配額約 '+Math.round(estimate.quota/1048576)+' MB。';
+        capacity.textContent='此網站已使用約 '+(estimate.usage/1048576).toFixed(1)+' MB，瀏覽器估計配額約 '+Math.round(estimate.quota/1048576)+' MB';
     });
     const exportStatus=node('p',null,parent,'node-note');
     exportStatus.setAttribute('role','status');
@@ -185,7 +185,7 @@ export function backups(parent,ctx) {
         const blob=new Blob([ctx.repo.export(ctx.data)],{type:'application/json'});
         if(!window.nodeNative){download(blob,'node-backup.json');return;}
         try{await window.nodeNative.shareFile(blob,'node-backup.json','節點私人備份');}
-        catch{exportStatus.textContent='未完成匯出，現有資料仍保留。';}
+        catch{exportStatus.textContent='匯出未完成，資料仍保留';}
     });
     const {form,finish}=formFor(parent,'預覽備份',async values=>{
         const file=values.get('backup');

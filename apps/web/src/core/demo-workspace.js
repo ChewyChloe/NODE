@@ -28,7 +28,7 @@ export function demoWorkspace(parent,ctx){
     if(demo){
         const panel=card(parent,'展示工作區',demo.eventTitle+' · '+demo.date,'purple');
         node('p','示意探索 '+(demo.stamp?'1':'0')+' 筆・示意印章 '+(demo.stamp?'1':'0')+' 枚',panel);
-        const encounter=card(panel,'示意地方偶遇','鶯歌陶藝小展 · 由時間透鏡檢查示意班次及可停留時間','cream');
+        const encounter=card(panel,'示意地方偶遇','鶯歌陶藝小展 · 示意班次與停留時間','cream');
         action(encounter,'核對小展的停留時間',()=>{
             ctx.ui.lens.preferredPlace='demo-ceramic-exhibit';
             ctx.ui.lens.selected=null;
@@ -36,7 +36,7 @@ export function demoWorkspace(parent,ctx){
         });
         action(panel,'好友共遊',()=>ctx.go('core-group'),'node-text');
         action(panel,'示意旅伴推薦',()=>{
-            const reply=card(panel,'綠寶的示意建議','先核對小展的開場時間與回程班次，再決定要不要停留。','pink');
+            const reply=card(panel,'綠寶的示意建議','先核對開場時間與回程班次，再決定停留','pink');
             const art=node('img',null,reply,'demo-art');
             art.src='assets/characters/green_explorer/exploring.png';art.alt='綠寶';
             action(reply,'試算示意活動',()=>{

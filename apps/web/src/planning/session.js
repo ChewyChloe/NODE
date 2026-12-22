@@ -96,7 +96,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
     function form(host) {
         if (!current()) {
             if(!document.body.hasAttribute('data-planning')){
-                const note=status(host,'目前連不上行程服務，下面只是示意，不能用來搭車。');
+                const note=status(host,'連不上行程服務，以下僅為示意，不能用來搭車');
                 note.classList.add('plan-demo-warning');
                 const links=el('p',null,host);links.className='plan-official-links';
                 for(const [text,href] of [['臺鐵官方網站','https://www.railway.gov.tw/'],['高鐵官方網站','https://www.thsrc.com.tw/']]){
@@ -111,7 +111,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             return;
         }
         if(!document.body.hasAttribute('data-planning')){
-            const note=status(host,'目前連不上行程服務，算出來的結果會標「待確認」，不能用來搭車。');
+            const note=status(host,'連不上行程服務，結果為待確認，不能用來搭車');
             note.classList.add('plan-demo-warning');
             const links=el('p',null,host);links.className='plan-official-links';
             for(const [text,href] of [['臺鐵官方網站','https://www.railway.gov.tw/'],['高鐵官方網站','https://www.thsrc.com.tw/']]){
@@ -165,7 +165,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             detach.type='button';detach.className='node-text';
             detach.addEventListener('click',()=>{preferred.clearCalendarPlan();trip=null;onChange();});
         }
-        if(calendarPlan?.destination&&!match(calendarPlan.destination))status(form,'行事曆地點未對應路廊站點，請先核對目的地。');
+        if(calendarPlan?.destination&&!match(calendarPlan.destination))status(form,'行事曆地點對不到站點，請選目的地');
         const submit = el('button','計算可行行程',form);
         submit.className = 'dark plan-submit';
         const forward = el('span',' →',submit);
@@ -179,12 +179,12 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             event.preventDefault();
             const values = Object.fromEntries(new FormData(form));
             if (values.origin===values.destination || values.depart>=values.arrive) {
-                error.textContent = '出發和抵達的地方要不同，而且要到的時間要晚於出發時間。';
+                error.textContent = '起訖點要不同，抵達時間要晚於出發';
                 return;
             }
             if(!calendarPlanCurrent(calendarPlan,preferred.events??[])||
                 !withinCalendarPlan(calendarPlan,Date.parse(values.depart+'+08:00'),Date.parse(values.arrive+'+08:00'))){
-                error.textContent='時間超出行事曆空檔，或行程已有異動。請回行事曆重新確認。';
+                error.textContent='時間超出行事曆空檔或行程有異動，請回行事曆確認';
                 return;
             }
             const keep=trip?.calendarEventId===(calendarPlan?.eventId??null)&&['origin','destination','depart','arrive'].every(key=>trip[key]===values[key]);
@@ -287,7 +287,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         const board = svg('svg');
         board.setAttribute('viewBox','0 0 390 210');
         board.setAttribute('role','img');
-        board.setAttribute('aria-label','真實座標示意圖，顯示路廊站點及已取得的步行路線');
+        board.setAttribute('aria-label','路廊站點與步行路線示意圖');
         board.classList.add('geo-board');
         for (const segment of walks) {
             const line = svg('polyline');
@@ -316,7 +316,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         }
         host.append(board);
         if (inline) return;
-        el('p','地理座標與步行資料 © OpenStreetMap contributors；路由由 FOSSGIS 提供。圖中無即時交通線。',host);
+        el('p','© OpenStreetMap contributors・路由 FOSSGIS・圖中無即時交通',host);
         const osm = el('a','OpenStreetMap 資料授權',host);
         osm.href = 'https://www.openstreetmap.org/copyright';
     }
@@ -334,14 +334,14 @@ export function mountPlanning(onChange, preferences = () => ({})) {
                 el('h4',title,block);
                 const usable=navigator.onLine&&value?.baseline&&Number.isFinite(value.validUntil)&&value.validUntil>Date.now();
                 if(!usable){
-                    el('p',value?.baseline?'時刻已撤回，需重新核對。':value?.reason??'無可核對的時間。',block);
+                    el('p',value?.baseline?'時刻已撤回，需重新核對':value?.reason??'無可核對的時間',block);
                 }else{
                     el('p',`${value.source==='scheduled'?'班表計畫抵達':'預估抵達'} ${time(value.baseline.arrival)}`,block);
                     if(value.source==='scheduled')el('small',value.provider+'・班表推估',block);
                     if(Number.isFinite(value.asOf))el('small','查核時間 '+time(value.asOf)+'（臺灣）',block);
                 }
             }
-            el('p','這次重算結果需由你確認，已保存的行程不會自動改動。',dialog);
+            el('p','已保存的行程不會自動改動',dialog);
             const close=button(dialog,'關閉',()=>dialog.close());
             close.autofocus=true;
             dialog.addEventListener('close',()=>dialog.remove(),{once:true});
@@ -350,14 +350,14 @@ export function mountPlanning(onChange, preferences = () => ({})) {
     }
     function results(host) {
         if (state==='loading') {statePanel(host,{type:'loading',title:location.hash==='#plan-replan'?'正在更新行程規劃…':'正在計算你的可用時間…'});return;}
-        if (!result) {status(host,'請先設定行程。');return;}
+        if (!result) {status(host,'請先設定行程');return;}
         if(resultExpired()){
-            status(host,'交通資料離線或已過期，原班次與抵達時間已撤回。');
+            status(host,'交通資料離線或過期，班次與抵達時間已撤回');
             if(trip&&navigator.onLine)button(host,'重新計算',()=>calculate(true));
             return;
         }
         const fixture = result.source==='fixture';
-        if (fixture) status(host,'示意行程：以下時刻是測試資料，不是真實班次，不能用來搭車。').classList.add('plan-demo-warning');
+        if (fixture) status(host,'示意行程・非真實班次，不能用來搭車').classList.add('plan-demo-warning');
         if(result.source==='scheduled'){
             const note=el('div',null,host);
             note.className='plan-result-note';
@@ -367,26 +367,26 @@ export function mountPlanning(onChange, preferences = () => ({})) {
                 art.alt='';
             }
             status(note,result.estimatedTransfer
-                ? '官方鐵路與公車班表・站間車程推估，另留 '+minutes(result.transportMarginSeconds)+' 分鐘接駁緩衝。'
-                : (result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・即時到站待確認。');
+                ? '官方班表・車程為推估・另留 '+minutes(result.transportMarginSeconds)+' 分鐘接駁緩衝'
+                : (result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・即時到站待確認');
             const last=result.lastService;
-            const notes=[last&&'當天最後一班：'+(last.mode==='bus'?last.providerId+' 公車':last.providerId+' 次列車')+' '+time(last.depart)+'。',
-                result.estimatedBoarding&&'132、133 經過中央大學的時間是推估，請提早到站牌等車。'].filter(Boolean);
-            if(notes.length)status(host,notes.join(''));
+            const notes=[last&&'末班 '+(last.mode==='bus'?last.providerId+' 公車':last.providerId+' 次列車')+' '+time(last.depart),
+                result.estimatedBoarding&&'132、133 到中央大學的時間為推估，請提早候車'].filter(Boolean);
+            if(notes.length)status(host,notes.join('・'));
         }
         if(!fixture&&result.source!=='scheduled'&&evidence?.railSection)
-            status(host,(id==='thsr-ncu'?'高鐵':'臺鐵')+'區段有 '+evidence.railSection.trains+' 班已核對時刻，完整接駁證據不足，全程抵達時間待確認。');
+            status(host,(id==='thsr-ncu'?'高鐵':'臺鐵')+'區段 '+evidence.railSection.trains+' 班已核對・接駁資料不足，全程抵達時間待確認');
         const rail=evidence?.transit?.feeds?.timetable;
         if(rail?.reason==='rate-limit'||rail?.reason==='cooldown'||rail?.reason==='local-budget')
-            status(host,'交通來源暫時限流。請稍後重試。');
-        if (!result.recommendations.length) status(host,result.reason ?? '無可行探索。');
+            status(host,'交通來源暫時限流，請稍後再試');
+        if (!result.recommendations.length) status(host,result.reason ?? '無可行探索');
         for(const candidate of result.recommendations) resultCard(host,candidate,fixture);
         if(result.baseline) resultCard(host,result.baseline,fixture,true);
         if(result.fallback)resultCard(host,result.fallback,fixture,true,'公車備案');
         if (!fixture && result.status==='unknown') {
             statePanel(host,{type:'transit_alert',mode:'banner',severity:'critical',details:[['來源','尚未取得有效交通資料'],['更新時間','待確認']]});
-            if (evidence?.transit?.status==='needs-credentials') status(host,'目前無法核對臺鐵和公車的抵達及可停留時間。');
-            else status(host,'目前無完整且有效的交通證據，請改用官方交通資訊確認。');
+            if (evidence?.transit?.status==='needs-credentials') status(host,'無法核對抵達與可停留時間');
+            else status(host,'交通資料不完整，請改查官方交通資訊');
         }
         if(!fixture&&result.status==='unknown'&&evidence?.busTransfer)button(host,id==='thsr-ncu'?'看高鐵桃園接駁資訊':'看中壢接駁資訊',()=>go('plan-station'));
         if(location.hash==='#plan-replan'&&!fixture)comparePlans(host);
@@ -457,8 +457,8 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         const hints=[];
         if(!direct&&option.leaveBy)hints.push('最晚離開 '+time(option.leaveBy));
         if(!direct&&option.risk==='elevated')hints.push('緩衝外餘裕較小或含延誤');
-        if(option.legs.some(leg=>leg.mode==='bike'))hints.push('租借及空位可能變動，抵達車柱前請再確認');
-        if(option.openState==='scheduled')hints.push('依場館例行開放時間，當日公告仍待核對');
+        if(option.legs.some(leg=>leg.mode==='bike'))hints.push('YouBike 車位可能變動，到站前請再確認');
+        if(option.openState==='scheduled')hints.push('依例行開放時間，當日公告待核對');
         if(result.estimatedTransfer)hints.push('出發及接駁前請重新核對班次');
         if(option.metrics)hints.push('交通費 '+(option.metrics.fare===null?'待確認':option.metrics.fare+' 元'));
         if(hints.length)el('p',hints.join('・'),body).className='plan-result-hints';
@@ -505,7 +505,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
                 .catch(()=>{busStops={stops:[],failed:true};onChange();});
             return;
         }
-        if(busStops.failed){el('p','沿途站點暫時無法載入。',box).className='plan-state';return;}
+        if(busStops.failed){el('p','沿途站點暫時無法載入',box).className='plan-state';return;}
         const head=el('p',null,box);head.className='station-bus-note';
         head.append(document.createTextNode(busStops.routes.join('、')+' 路・'+busStops.direction+'・'));
         const official=el('a','站序：桃園市公車站址表',head);official.href=busStops.stopSource;official.target='_blank';official.rel='noopener noreferrer';
@@ -577,7 +577,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
                 }
                 const list=el('ul',null,host);list.className='station-places';
                 const shown=rows.filter(row=>!placeKind||kindOf(row.type)===placeKind).sort((a,b)=>!LINE_ART[a.id]-!LINE_ART[b.id]);
-                if(!shown.length)el('li','這個分類目前沒有核對過的景點。',list).className='station-places-empty';
+                if(!shown.length)el('li','這個分類沒有已核對的景點',list).className='station-places-empty';
                 const stationName=key=>shortName(nodes.find(node=>node.id===key)?.name ?? '');
                 for(const row of shown){
                     const item=el('li',null,list);
@@ -611,20 +611,20 @@ export function mountPlanning(onChange, preferences = () => ({})) {
     function publicSources(host) {
         const w=navigator.onLine ? evidence?.weather : null;
         if (w?.status==='ok') el('p',`${label(current().defaults.weather)}附近 ${w.temperature}°C，降水 ${w.precipitation} mm｜Open-Meteo 模型 ${w.observationTime}（${w.timezone}）`,host);
-        else status(host,'目前無法確認氣象資料。');
+        else status(host,'氣象資料待確認');
         for (const v of current()?.venues ?? []) {
             const citation=el('a',`${label(v.id)}開放時間`,host);
             citation.href=v.source;
-            el('p',v.weeklyHours+'。當日臨時營業狀態待確認。',host);
+            el('p',v.weeklyHours+'・當日營業狀態待確認',host);
         }
     }
     function boardingPanel(bus){
         const targets=new Map();
-        const message=el('p','按更新查看公車在上車站的到站預估。',bus);
+        const message=el('p','按更新查詢到站預估',bus);
         message.setAttribute('role','status');
         const controls=[];
         async function update(){
-            if(!navigator.onLine){message.textContent='目前離線，無法查詢。';return;}
+            if(!navigator.onLine){message.textContent='目前離線，無法查詢';return;}
             controls.forEach(control=>{control.disabled=true;});
             for(const node of targets.values()){clearTimeout(node.timer);node.textContent='更新中…';}
             message.textContent='正在查詢 TDX…';
@@ -632,20 +632,20 @@ export function mountPlanning(onChange, preferences = () => ({})) {
                 const response=await withStateTimeout(signal=>nodeApi('/api/boarding-arrivals?'+new URLSearchParams({id}),{signal,cache:'no-store'}));
                 const data=await response.json();
                 if(!bus.isConnected)return;
-                message.textContent=data.status==='ok'?'TDX 上車站預估・不含到校時間。':'目前無法取得預估，請稍後查詢。';
+                message.textContent=data.status==='ok'?'TDX 上車站預估・不含到校時間':'無法取得預估，請稍後再查';
                 for(const [key,node] of targets){
                     if(node.timer)clearTimeout(node.timer);
                     const value=data.arrivals?.find(row=>row.routeId===key);
                     if(value?.status==='ESTIMATED'&&value.validUntil>Date.now()&&navigator.onLine){
                         node.textContent='上車站預估 '+time(value.estimatedAt)+'・來源更新 '+time(value.sourceUpdated);
-                        node.timer=setTimeout(()=>{node.textContent='預估已過期，請更新。';},value.validUntil-Date.now());
+                        node.timer=setTimeout(()=>{node.textContent='預估已過期，請更新';},value.validUntil-Date.now());
                     }else if(value?.reason==='not-dispatched'&&Number.isFinite(value.nextScheduledAt)&&value.validUntil>Date.now()){
                         node.textContent='尚未發車・來源所列下班 '+time(value.nextScheduledAt)+'（班表）';
-                        node.timer=setTimeout(()=>{node.textContent='資料已過期，請更新。';},value.validUntil-Date.now());
-                    }else node.textContent=value?.status==='STALE'?'來源資料已過期。':boardingReasons[value?.reason]??'目前沒有可顯示的上車站預估。';
+                        node.timer=setTimeout(()=>{node.textContent='資料已過期，請更新';},value.validUntil-Date.now());
+                    }else node.textContent=value?.status==='STALE'?'來源資料已過期':boardingReasons[value?.reason]??'沒有上車站預估';
                 }
             }catch{
-                message.textContent='無法連線至交通來源，請稍後查詢。';
+                message.textContent='連不上交通來源，請稍後再查';
                 for(const node of targets.values())node.textContent='上車站預估待確認';
             }
             finally{controls.forEach(control=>{control.disabled=false;});}
@@ -715,7 +715,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
                 bus.className='station-transfer';
                 const intro=el('section',null,bus);intro.className='station-transfer-intro';
                 const heading=el('h3','中央大學接駁',intro);heading.insertAdjacentHTML('afterbegin',icon('bus'));
-                el('p','已核對站序及轉乘步行。即時校園到站時間待確認。',intro);
+                el('p','站序與轉乘步行已核對・即時到站待確認',intro);
                 const tools=el('div',null,bus);tools.className='station-transfer-tools';
                 const bindArrival=boardingPanel(tools);
                 for(const route of [...evidence.busTransfer.routes].sort((a,b)=>Number(a.name)-Number(b.name))){
@@ -759,17 +759,17 @@ export function mountPlanning(onChange, preferences = () => ({})) {
         }
         if (page==='plan-route') {
             planHeading(host,selected?.title ?? '探索路線詳情',{art:'route',back:()=>go('plan')});
-            if(resultExpired())status(host,'資料離線或已過期，先返回行程設定重新核對。');
+            if(resultExpired())status(host,'資料離線或過期，請回行程設定重新核對');
             else planTimeline(host,selected?.legs ?? [],{modeNames,time,label});
             const nodes=current()?.nodes??[];
             if(trip)mapsLink(host,'用 Google 地圖查看交通路線',nodes.find(node=>node.id===trip.destination),
                 'transit',nodes.find(node=>node.id===trip.origin));
-            if(result?.source==='scheduled')status(host,(result.estimatedTransfer?'官方鐵路與公車班表・站間車程推估・另留 5 分鐘接駁緩衝':(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・表定時間，不是即時到站時間'));
+            if(result?.source==='scheduled')status(host,(result.estimatedTransfer?'官方班表・車程為推估・另留 5 分鐘接駁緩衝':(result.provider?.startsWith('TDX THSR')?'高鐵':'臺鐵')+'官方時刻表・非即時到站時間'));
             if (result?.source==='fixture') {
                 const notice = el('aside',null,host);
                 notice.className = 'plan-route-note';
                 planAsset(notice,'rain-buddy','plan-note-art');
-                el('p','示意班次，不能作為出行建議。',notice);
+                el('p','示意班次，不能用來搭車',notice);
             }
             if (selected?.id && result?.source==='live' && !resultExpired()) button(host,'開始探索',()=>{
                 active={id:selected.id,leave:selected.leave};
@@ -782,10 +782,10 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             return;
         }
         el('h2','探索進行中',host);
-        if(active&&resultExpired())status(host,'交通資料已失效，請先重新核對。');
-        else if (!active) status(host,'目前沒有已開始的可驗證探索。');
+        if(active&&resultExpired())status(host,'交通資料已失效，請重新核對');
+        else if (!active) status(host,'沒有進行中的探索');
         else {
-            status(host,`目前在 ${label(active.id)}。預定離開 ${time(active.leave)}。`);
+            status(host,`目前在 ${label(active.id)}・預定離開 ${time(active.leave)}`);
             button(host,'我已超過停留時間／交通有變',()=>calculate(true));
         }
     }

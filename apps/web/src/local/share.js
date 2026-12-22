@@ -49,7 +49,7 @@ export function share(parent,ctx){
     const tpl=field(lf,'版型','cardTemplate',{options:TEMPLATES,value:state.template});
     const kind=field(lf,'主題','cardKind',{options:shareKinds,value:state.kind});
     const station=field(lf,'主角站點','cardStation',{options:stations.map(s=>[s.id,s.name]),value:state.station});
-    action(layout,'還原這個版型的排版與文字',()=>{state.edits={};state.added=[];state.selected=null;rebuild();},'node-text');
+    action(layout,'還原排版與文字',()=>{state.edits={};state.added=[];state.selected=null;rebuild();},'node-text');
     for(const [el,key] of [[tpl,'template'],[kind,'kind'],[station,'station']])
         el.addEventListener('change',()=>{state[key]=el.value;if(key==='template'){state.edits={};state.added=[];}state.selected=null;rebuild();});
 
@@ -88,7 +88,6 @@ export function share(parent,ctx){
     },'node-chip');
     // ---- 文字 sheet
     const words=sheetRow(sheets,'文字',{key:'share-words'});words.row.hidden=true;
-    node('p','文字可以改寫、隱藏或新增',words,'node-note');
     const textList=node('div',null,words,'card-slot-list');
     action(words,'新增一段文字',()=>{
         const id='add-text-'+Date.now().toString(36);
@@ -114,9 +113,9 @@ export function share(parent,ctx){
         try{
             if(window.nodeNative){await window.nodeNative.shareFile(file,'node-share.png','節點探索紀念');return;}
             const shared=new File([file],'node-share.png',{type:'image/png'});
-            if(!navigator.canShare?.({files:[shared]})){status.textContent='此裝置不支援檔案分享，請使用儲存。';return;}
+            if(!navigator.canShare?.({files:[shared]})){status.textContent='此裝置不支援分享，請改用儲存';return;}
             await navigator.share({files:[shared],title:'節點探索紀念'});
-        }catch(error){status.textContent=error.name==='AbortError'?'已取消分享。':'分享未完成，可改用儲存。';}
+        }catch(error){status.textContent=error.name==='AbortError'?'已取消分享':'分享未完成，可改用儲存';}
     },'share-studio-ig');
     native.innerHTML=uiIcon('instagram')+'<span>Instagram</span>';native.setAttribute('aria-label','透過裝置分享到 Instagram 或其他 App');
     const save=action(exports,'',async()=>{
@@ -124,11 +123,11 @@ export function share(parent,ctx){
         try{
             if(window.nodeNative)await window.nodeNative.shareFile(file,'node-card.png','儲存節點紀念卡');
             else download(file,'node-card.png');
-            status.textContent='PNG 已產生（'+card.width+' × '+card.height+'）。';
-        }catch{status.textContent='未完成儲存。';}
+            status.textContent='PNG 已產生（'+card.width+' × '+card.height+'）';
+        }catch{status.textContent='儲存未完成';}
     },'share-studio-save');
     save.innerHTML=uiIcon('save')+'<span>儲存</span>';save.setAttribute('aria-label','儲存 PNG');
-    linkRow(parent,'製作 IG 限動：我的探索路徑','可加入文字、貼紙與照片圖層',()=>ctx.go('local-story'),'share-story-link');
+    linkRow(parent,'製作 IG 限動：我的探索路徑','',()=>ctx.go('local-story'),'share-story-link');
 
     function current(){return applyEdits(card.layers,state.edits,state.added);}
     function edit(id,patch){state.edits[id]={...(state.edits[id]??{}),...patch};const added=state.added.find(l=>l.id===id);if(added)Object.assign(added,patch);}
@@ -138,7 +137,7 @@ export function share(parent,ctx){
         canvas.width=card.width;canvas.height=card.height;
         drawLayers(canvas.getContext('2d'),card,layers,images,{selected:selection?state.selected:null});
         const userPhotos=layers.some(l=>l.type==='image'&&l.user&&!l.hidden);
-        status.textContent=card.width+' × '+card.height+'・'+(userPhotos?'輸出會包含你選的照片，請確認沒有敏感資訊。':'不包含私人照片、行事曆或即時位置。');
+        status.textContent=card.width+' × '+card.height+'・'+(userPhotos?'含你選的照片，請確認沒有敏感資訊':'不含私人照片、行事曆、即時位置');
         canvas.setAttribute('aria-label','紀念卡預覽，'+layers.filter(l=>l.type==='text'&&l.text&&!l.hidden).map(l=>l.text).join('，'));
     }
     let frame=0;
@@ -149,7 +148,7 @@ export function share(parent,ctx){
             await loadImages(layers,images);
             drawLayers(out.getContext('2d'),card,current(),images,{selected:null});
             return blob=await png(out);
-        }catch{status.textContent='圖片輸出失敗，請再試一次。';return null;}
+        }catch{status.textContent='圖片輸出失敗，請再試一次';return null;}
     }
     function rebuild(){
         card=buildCard({template:state.template,kind:state.kind,data:ctx.data,day:localDay(),stationId:state.station,role:ctx.data.profile.role});

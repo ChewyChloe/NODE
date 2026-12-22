@@ -105,11 +105,11 @@ export function planTrip(request, evidence) {
     const reachable = search(edges,origin,start);
     const direct = reachable.get(destination);
     if (!direct || direct.time > cutoff) return source==='scheduled'
-        ? {...result,status:'unknown',reason:'在已核對的班表中找不到符合期限的班次'}
+        ? {...result,status:'unknown',reason:'已核對班表沒有趕得上的班次'}
         : {...result,status:'infeasible',reason:'無法在期限與緩衝內抵達'};
     const directLegs=withWaiting(direct.legs,start);
     const metrics=routeMetrics(directLegs);
-    if(!withinLimits(metrics,request))return {...result,status:'unknown',reason:'目前最快方案超出步行或預算限制，或缺少可核對的交通費用。'};
+    if(!withinLimits(metrics,request))return {...result,status:'unknown',reason:'超出步行或預算上限，或車資待確認'};
     result.mode={scheduled:'SCHEDULED',live:'LIVE',fixture:'DEMO'}[source];
     if(directLegs.some(leg=>leg.mode==='bike'))result.validUntil=Math.min(result.validUntil,...directLegs.filter(leg=>leg.mode==='bike').map(leg=>leg.validUntil));
     result.baseline = {depart:start,arrival:direct.time,durationSeconds:(direct.time-start)/second,legs:directLegs,metrics};
@@ -176,5 +176,5 @@ export function planTrip(request, evidence) {
     const cutoffForBike=recommendations.flatMap(option=>option.legs.filter(leg=>leg.mode==='bike').map(leg=>leg.validUntil));
     if(cutoffForBike.length)result.validUntil=Math.min(result.validUntil,...cutoffForBike);
     return {...result,status:recommendations.length?'feasible':'direct-only',recommendations,
-        reason:recommendations.length?null:source==='scheduled'?'班表與開放資料下沒有符合期限的探索方案，建議直接前往。':'目前沒有符合期限、營業及交通限制的探索'};
+        reason:recommendations.length?null:source==='scheduled'?'依班表沒有趕得上的探索，建議直接前往':'沒有符合條件的探索'};
 }

@@ -20,9 +20,9 @@ export function advisoryFor(rows,{id,kind='place',day}){
     return {status:stale?'expired':'unknown',blocks:false,records:[]};
 }
 export const advisoryCopy={
-    hold:'本機已核對異動公告，暫停推薦；原開放資訊仍供參考。',
-    conflict:'同一地點與日期的公告互相矛盾，暫停推薦。',
-    restricted:'公告提及額滿或預約限制，暫停推薦，請自行核對。',
-    expired:'先前公告已過適用期間，當日狀態仍待確認。',
-    unknown:'尚無足以判定當日狀態的公告。'
+    hold:'已核對異動公告，暫停推薦',
+    conflict:'同地點同日的公告互相矛盾，暫停推薦',
+    restricted:'公告提及額滿或預約限制，暫停推薦，請自行核對',
+    expired:'先前公告已過期，當日狀態待確認',
+    unknown:'尚無公告可判定當日狀態'
 };

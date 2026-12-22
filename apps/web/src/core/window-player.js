@@ -68,7 +68,7 @@ export function windowPlayer(parent,ctx){
         if(!root.isConnected)return;
         loading.remove();
         mount(root,ctx,state,data);
-    }).catch(()=>{if(loading.isConnected)loading.textContent='沿線資料暫時無法讀取。';});
+    }).catch(()=>{if(loading.isConnected)loading.textContent='沿線資料暫時讀不到';});
 }
 
 function mount(root,ctx,state,data){
@@ -90,9 +90,9 @@ function mount(root,ctx,state,data){
         const now=Date.now();
         const reminder=ctx.data.journeys.flatMap(journey=>journeyReminders(journey,{status:'ready',validUntil:journey.validUntil,
             source:journey.source},{now,online:navigator.onLine})).find(item=>item.priority>=3);
-        if(reminder&&state.alert!==reminder.title)warn(reminder.title+'・請返回行程守護。');
+        if(reminder&&state.alert!==reminder.title)warn(reminder.title+'・請返回行程守護');
         const ride=buildCompanionContext(ctx.data,{online:navigator.onLine}).ride;
-        if(ride?.nextStation===state.to&&ride.seconds<=0&&!state.alighting){state.alighting=true;warn('依已驗證班次，即將抵達下車站 '+nameOf(state.to)+'，請準備下車。');}
+        if(ride?.nextStation===state.to&&ride.seconds<=0&&!state.alighting){state.alighting=true;warn('依已驗證班次，即將抵達 '+nameOf(state.to)+'，請準備下車');}
     }
     // Each redraw of the app mounts a new player; the old one's timers and listeners end with it.
     const listeners=new AbortController();
@@ -105,7 +105,7 @@ function mount(root,ctx,state,data){
     }
     const alive=()=>{if(root.isConnected)return true;stopTimers();listeners.abort();return false;};
     window.addEventListener('hashchange',()=>{stopTimers();listeners.abort();},{signal:listeners.signal});
-    window.addEventListener('node:guardian-alert',event=>{if(alive()&&event.detail?.priority>=3)warn('交通提醒・請以官方資訊為準。');},{signal:listeners.signal});
+    window.addEventListener('node:guardian-alert',event=>{if(alive()&&event.detail?.priority>=3)warn('交通提醒・請以官方資訊為準');},{signal:listeners.signal});
 
     function story(stationId=route[state.index]?.id){
         const found=stationStory(data,stationId,stationId===route[state.index]?.id?state.place:null);
@@ -115,15 +115,15 @@ function mount(root,ctx,state,data){
             guideText(station,found.place,state.length)};
     }
     function play(){
-        if(state.quiet){state.note='安靜模式中，只顯示文字。';draw();return;}
+        if(state.quiet){state.note='安靜模式：只顯示文字';draw();return;}
         const current=story();
-        if(!current){state.note='這站的故事尚未收錄。';draw();return;}
+        if(!current){state.note='這站的故事尚未收錄';draw();return;}
         const ok=speak(current.text,{onEnd:()=>{
             const last=state.index>=route.length-1;
-            state.note=last?'本站導覽結束。':state.gps?'導覽結束，接近下一站時會自動播放。':'導覽結束，按「下一站」繼續。';
+            state.note=last?'本站導覽結束':state.gps?'導覽結束，近下一站自動播放':'導覽結束，按「下一站」繼續';
             draw();
         }});
-        if(!ok)state.note='這台裝置沒有繁體中文語音，請直接閱讀文字，或到「語音」挑選其他聲音。';
+        if(!ok)state.note='裝置沒有繁體中文語音，請閱讀文字或到「語音」換聲音';
         draw();
     }
     function moveTo(index,{auto=false}={}){
@@ -132,7 +132,7 @@ function mount(root,ctx,state,data){
         state.passed=Math.max(state.passed,index);
         state.index=index;state.place=null;state.rewrite=null;state.note='';
         const arriving=index===route.length-1;
-        if(arriving)warn((auto?'即將抵達':'下一站是')+'你的下車站 '+route[index].name+'，請準備下車。');
+        if(arriving)warn((auto?'即將抵達':'下一站是')+'你的下車站 '+route[index].name+'，請準備下車');
         else{state.alert=null;if(state.auto&&!state.quiet)play();else draw();}
     }
     function checkPosition(){
@@ -143,12 +143,12 @@ function mount(root,ctx,state,data){
             const ahead=approachingStation(route,state.index,fix);
             state.fix='定位誤差約 '+Math.round(fix.accuracy)+' 公尺';
             if(ahead)moveTo(ahead.index,{auto:true});else draw();
-        },()=>{if(root.isConnected){state.gps=false;state.note='無法取得定位，已改回手動切換。';draw();}},
+        },()=>{if(root.isConnected){state.gps=false;state.note='無法取得定位，已改手動切換';draw();}},
         {enableHighAccuracy:true,maximumAge:10000,timeout:12000});
     }
     function board(){
         route=rideRoute(rail,state.from,state.to);
-        if(!route.length){state.note='上車站和下車站不能相同。';draw();return;}
+        if(!route.length){state.note='上車站和下車站不能相同';draw();return;}
         Object.assign(state,{status:'riding',index:0,passed:0,alert:null,alighting:false,note:'',rewrite:null});
         startTimers();
         if(state.auto&&!state.quiet)play();else draw();
@@ -251,12 +251,12 @@ function mount(root,ctx,state,data){
         iconButton(pair,'swap','起訖對調',()=>{[state.from,state.to]=[state.to,state.from];draw();},'ride-swap',{hidden:true});
         chooser(pair,'下車站','rideTo',state.to,value=>{state.to=value;draw();});
         const count=rideRoute(rail,state.from,state.to).length;
-        node('p',count?'共 '+count+' 站・'+nameOf(state.from)+' → '+nameOf(state.to):'上車站和下車站不能相同。',trip,count?'node-note':'node-error');
+        node('p',count?'共 '+count+' 站・'+nameOf(state.from)+' → '+nameOf(state.to):'上車站和下車站不能相同',trip,count?'node-note':'node-error');
         lengthPicker(node('section',null,root,'ride-panel'));
         const how=node('section',null,root,'ride-panel');
-        node('span','怎麼切換到下一站',how,'ride-label');
-        pills(how,'怎麼切換到下一站',[['manual','我自己按下一站'],['gps','依手機定位自動切換']],state.gps?'gps':'manual',id=>{state.gps=id==='gps';draw();});
-        if(state.gps)node('p','只在這次乘車期間讀取定位，下車後停止；不會存下位置。請讓螢幕保持開啟：手機鎖住或切到別的 App 時，網頁收不到定位，也無法提醒下車。',how,'node-note');
+        node('span','切換下一站',how,'ride-label');
+        pills(how,'切換下一站',[['manual','手動'],['gps','依定位自動']],state.gps?'gps':'manual',id=>{state.gps=id==='gps';draw();});
+        if(state.gps)node('p','只在這次乘車讀取定位，下車即停止，不儲存位置。請保持螢幕開啟，否則收不到定位與下車提醒',how,'node-note');
         voicePicker(root);
         if(state.note)node('p',state.note,root,'node-error');
         const start=action(root,'上車',board,'ride-board');start.disabled=!count;
@@ -288,13 +288,13 @@ function mount(root,ctx,state,data){
         skip.disabled=!next;
 
         const tools=node('div',null,root,'ride-tools');
-        const quiet=iconButton(tools,state.quiet?'mute':'volume','安靜',()=>{state.quiet=!state.quiet;if(state.quiet)silence();state.note=state.quiet?'已切換安靜模式：不出聲，只顯示文字與下車提醒。':'';draw();},'ride-tool');
+        const quiet=iconButton(tools,state.quiet?'mute':'volume','安靜',()=>{state.quiet=!state.quiet;if(state.quiet)silence();state.note=state.quiet?'安靜模式：只顯示文字與下車提醒':'';draw();},'ride-tool');
         quiet.setAttribute('aria-pressed',String(state.quiet));
         const auto=iconButton(tools,'autoplay','自動播放',()=>{state.auto=!state.auto;draw();},'ride-tool');
         auto.setAttribute('aria-pressed',String(state.auto));
         iconButton(tools,'alight','下車',alight,'ride-tool ride-alight');
 
-        const status=node('p',state.note||(state.gps?'依手機定位切換站點'+(state.fix?'・'+state.fix:'')+'。實際到站以車廂廣播為準。':'手動切換站點。實際到站以車廂廣播為準。'),root,'node-note');
+        const status=node('p',state.note||(state.gps?'依定位切換站點'+(state.fix?'・'+state.fix:'')+'・到站以車廂廣播為準':'手動切換站點・到站以車廂廣播為準'),root,'node-note');
         status.setAttribute('role','status');
 
         if(current){
@@ -310,7 +310,7 @@ function mount(root,ctx,state,data){
                     const {text:spoken}=await aiRequest('/api/ai/window-story',{seconds:state.length,station:station.name,
                         place:current.place.name,source:guideText(station,current.place,180)});
                     state.rewrite={station:station.id,length:state.length,text:spoken};
-                    state.note='已換成 AI 口語版本。';
+                    state.note='已換成 AI 口語版本';
                     if(!state.quiet)play();else draw();
                 }),'node-text');
             });
@@ -333,7 +333,7 @@ function mount(root,ctx,state,data){
 
     function done(){
         node('h3','已下車',root,'ride-heading');
-        node('p','從 '+nameOf(state.from)+' 到 '+nameOf(state.to)+'，這趟一共聽過 '+(state.passed+1)+' 站的故事。',root);
+        node('p',nameOf(state.from)+' → '+nameOf(state.to)+'・聽了 '+(state.passed+1)+' 站的故事',root);
         if(stations.some(s=>s.id===state.to))action(root,'在 '+nameOf(state.to)+' 打卡',()=>{ctx.ui.checkStation=state.to;ctx.go('local-checkin');});
         action(root,'回程再聽一次',()=>{[state.from,state.to]=[state.to,state.from];state.status='setup';draw();},'node-text');
         action(root,'重新選站',()=>{state.status='setup';draw();},'node-text');

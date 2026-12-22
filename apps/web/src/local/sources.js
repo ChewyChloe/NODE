@@ -72,7 +72,7 @@ export function culture(parent,ctx) {
         for(const row of data.stories.filter(item=>item.station===story.station&&item.id!==story.id))
             linkRow(others,row.name,row.status==='verified'?row.theme:'資料待補',()=>{ctx.ui.storyId=row.id;ctx.redraw();});
         storyLinks(parent,ctx);
-    }).catch(()=>{loading.textContent='桃園地方故事暫時無法載入，可稍後再試。';});
+    }).catch(()=>{loading.textContent='桃園地方故事暫時讀不到';});
 }
 function storyLinks(parent,ctx){
     const next=node('div',null,parent,'story-next');
@@ -169,14 +169,14 @@ export function timeMachine(parent,ctx) {
             if(place&&!current)action(meta,place.name,()=>{ctx.ui.historyPlace=place.id;ctx.redraw();},'time-chip');
             const source=node('a','來源與查核 ↗',meta,'time-source');source.href=item.source;source.target='_blank';source.rel='noopener noreferrer';
         }
-        if(!items.length)node('p','這個地方還沒有收錄的歷史資料。',timelineSection,'node-note');
-    }).catch(()=>{loading.textContent='目前無法載入已核對的沿線歷史。';});
+        if(!items.length)node('p','這裡還沒有收錄歷史資料',timelineSection,'node-note');
+    }).catch(()=>{loading.textContent='沿線歷史暫時讀不到';});
 
     // Sources the user registered on this device.
     const mine=node('section',null,parent,'time-section');
     node('h3','我登錄的史料',mine,'time-heading');
     const timeline=ctx.data.sources.filter(row=>!ctx.ui.historyPlace||row.placeId===ctx.ui.historyPlace).sort((a,b)=>a.date.localeCompare(b.date));
-    if(!timeline.length)node('p','還沒有可展示的歷史照片（有來源及使用權的照片才能加入時間軸）',mine,'node-note');
+    if(!timeline.length)node('p','還沒有歷史照片（須附來源與使用權）',mine,'node-note');
     const groups=new Map();
     for(const entry of timeline.filter(x=>x.photo&&x.site&&!x.placeId)){
         const group=groups.get(entry.site)??[];
@@ -191,7 +191,6 @@ export function timeMachine(parent,ctx) {
     if(new Set(photos.map(x=>x.date)).size>1){
         const panel=node('section',null,mine,'time-compare');
         node('h4','歷史照片比較',panel);
-        node('p','拖動比較同一地點不同日期的本機來源。',panel,'node-note');
         comparison(panel,[photos[0],photos.at(-1)]);
     }
     const ownList=node('ol',null,mine,'time-line');
@@ -210,7 +209,7 @@ export function timeMachine(parent,ctx) {
     const contribute=sheetRow(mine,'提供一筆史料或今照',{subtitle:'需附來源與使用權'});
     const {form,finish}=formFor(contribute,'登錄歷史來源',async v=>{
         const photo=await photoData(v.get('photo'));
-        if(v.get('kind')==='today'&&(!v.get('placeId')||!photo||v.get('date')!==localDay()))throw new Error('今日照片須選擇地方並附上今天拍攝的照片');
+        if(v.get('kind')==='today'&&(!v.get('placeId')||!photo||v.get('date')!==localDay()))throw new Error('今照須選地方並附今天拍的照片');
         if(v.get('placeId')&&!v.get('collector').trim())throw new Error('請填寫原始收藏單位或作者');
         ctx.change(d=>d.sources.push({id:newId(),date:v.get('date'),title:v.get('title').trim(),summary:v.get('summary').trim(),
             link:v.get('link').trim(),rights:v.get('rights').trim(),site:v.get('site').trim(),photo:photo??'',
@@ -226,7 +225,7 @@ export function timeMachine(parent,ctx) {
     }).catch(()=>{});
     field(form,'原始收藏單位或作者','collector',{max:160});
     const kind=field(form,'影像年代類型','kind',{options:[['historical','歷史史料'],['today','自己拍攝的今照']]});
-    field(form,'照片地點識別（同地點請填相同名稱）','site',{max:160});
+    field(form,'照片地點（同地點填相同名稱）','site',{max:160});
     const url=field(form,'來源網址（HTTPS）','link',{type:'url',required:true});
     field(form,'權利或授權說明','rights',{required:true});
     field(form,'地方故事或史料摘要','summary',{type:'textarea',max:3000});
@@ -240,7 +239,7 @@ export function timeMachine(parent,ctx) {
     finish();
     const more=node('section',null,parent,'time-section time-links');
     linkRow(more,'地方故事','桃園軌道願景館、中平路故事館等',()=>{ctx.ui.storyId=null;ctx.go('local-culture');});
-    linkRow(more,'車窗導覽','坐車經過時聽沿線故事',()=>{ctx.ui.guide={index:1,sim:false,reverse:false};ctx.go('core-window');});
+    linkRow(more,'車窗導覽','沿途聽故事',()=>{ctx.ui.guide={index:1,sim:false,reverse:false};ctx.go('core-window');});
 }
 export function community(parent,ctx) {
     const enabled=ctx.data.profile.community;
@@ -252,7 +251,7 @@ export function community(parent,ctx) {
     toggle.setAttribute('aria-pressed',String(enabled));
     if(enabled){
         const pins=events.filter(row=>row.mapPosition);
-        const map=node('div',pins.length?null:'目前沒有經核實的捐血活動標記',parent,'node-community-map');
+        const map=node('div',pins.length?null:'目前沒有已核實的捐血活動',parent,'node-community-map');
         for(const event of pins){
             const {lat,lon}=event.mapPosition;
             link(map,event.title,'https://www.google.com/maps/search/?'+new URLSearchParams({api:'1',query:lat+','+lon}));
@@ -311,7 +310,7 @@ export function communityDetail(parent) {
 }
 export function activities(parent,ctx) {
     const {button}=pageTop(parent,ctx,'沿線活動',{action:{icon:'sliders',label:'篩選活動',run:()=>{}}});
-    const status=node('p','正在讀取文化部活動快照…',parent,'node-note');
+    const status=node('p','讀取文化部活動資料…',parent,'node-note');
     status.setAttribute('role','status');
     loadActivities().then(feed=>{
         if(!status.isConnected)return;
@@ -327,10 +326,10 @@ export function activities(parent,ctx) {
             link(row,'來源與授權 ↗',source.sourceURL);
         }
         const notice=node('div',null,parent,'place-notice');
-        node('p',(feed.sources??[feed]).map(row=>row.source).filter(Boolean).join('、')+'公開資料，時間與費用請以主辦單位公告為準。',notice);
+        node('p',(feed.sources??[feed]).map(row=>row.source).filter(Boolean).join('、')+'公開資料，時間與費用以主辦公告為準',notice);
         const explain=action(notice,'',sources.open,'place-notice-link');
         explain.innerHTML='<span>資料與查核說明</span>'+glyph('chevron');
     }).catch(()=>{
-        if(status.isConnected)status.textContent='目前無法載入活動快照，可從官方資料查看。';
+        if(status.isConnected)status.textContent='活動資料暫時讀不到，請看官方資料';
     });
 }

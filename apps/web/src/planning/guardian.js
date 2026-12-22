@@ -23,13 +23,13 @@ export function compareJourney(original, proposed) {
 export function journeyDecision({journey,request,evidence,now,online=true,event=undefined,placeClosed=false,weatherHold=false,replay=false}) {
     const response=(status,reason,extra={})=>({status,title:titles[status],reason,journeyId:journey.id,...extra});
     if(['completed','cancelled'].includes(journey.status))return response(journey.status,null);
-    if(!online)return response('offline','連線恢復前，抵達與接駁時間待確認。');
+    if(!online)return response('offline','離線中，抵達與接駁時間待確認');
     if(journey.eventId&&event!==undefined&&eventFingerprint(event)!==journey.eventVersion)
-        return response('replan','來源行事曆有異動，請重新確認抵達期限。');
-    if(now>=journey.deadline)return response('late','原抵達期限已過，請確認目前位置與後續交通。');
+        return response('replan','行事曆有異動，請重新確認期限');
+    if(now>=journey.deadline)return response('late','已過抵達期限，請確認後續交通');
     if(!evidence||evidence.asOf>now||evidence.validUntil<=now||(evidence.source==='fixture'||evidence.archive)&&!replay)
-        return response('unknown','缺少有效交通證據，請重新核對。');
-    if(!request)return response('unknown','請先核對目前所在站點或景點。');
+        return response('unknown','交通資料不足，請重新核對');
+    if(!request)return response('unknown','請先核對目前所在位置');
     const leaveBy=journey.leaveBy;
     const atPlace=journey.placeId&&request.origin===journey.placeId;
     const exploring=['exploring','paused'].includes(journey.status);
@@ -52,11 +52,11 @@ export function journeyDecision({journey,request,evidence,now,online=true,event=
         remainingSeconds:exploring&&Number.isFinite(leaveBy)?Math.max(0,Math.floor((leaveBy-now)/1000)):null};
     if(!result.baseline)return response(result.status==='infeasible'?'late':'replan',result.reason,context);
     if(placeClosed||weatherHold||returnNow||visitOver||graph.guardianEvents?.some(event=>event.id?planned.some(leg=>leg.id===event.id):planned.some(leg=>leg.providerId===event.trainNo))||planned.some(leg=>!graph.edges.some(edge=>key(edge)===key(leg)&&edge.status!=='cancelled')))
-        return response('replan',placeClosed?'景點有異動，已排除停留。':weatherHold?'景點所在站降雨，已排除原定戶外停留。':returnNow||visitOver?'停留時間已到，請核對返回與接駁。':'班次或接駁已有異動，請確認替代方案。',context);
-    if(exploring&&context.remainingSeconds!==null&&context.remainingSeconds<=300)return response('leave','已接近最晚離開時間。',context);
+        return response('replan',placeClosed?'景點有異動，已排除停留':weatherHold?'當地降雨，已排除戶外停留':returnNow||visitOver?'停留時間已到，請核對接駁':'班次或接駁有異動，請確認替代方案',context);
+    if(exploring&&context.remainingSeconds!==null&&context.remainingSeconds<=300)return response('leave','已接近最晚離開時間',context);
     if(journey.deadline-result.baseline.arrival<=(journey.buffer*60+result.transportMarginSeconds)*1000+5*minute)
-        return response('buffer','抵達期限前的餘裕縮小。',context);
-    return response('ready',result.mode==='SCHEDULED'?'依現有班表有餘裕，即時狀態待核對。':'依目前有效證據計算。',context);
+        return response('buffer','抵達餘裕變少',context);
+    return response('ready',result.mode==='SCHEDULED'?'依班表有餘裕，即時狀態待核對':'依目前有效資料計算',context);
 }
 
 export function journeyReminders(journey,decision,{now,observation,lead=5,online=true}) {

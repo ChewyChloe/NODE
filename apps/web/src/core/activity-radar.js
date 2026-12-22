@@ -84,11 +84,11 @@ export function activityFilters(parent,ctx,items,feed,{filterButton}={}){
                 const {plan}=option;
                 node('p',(option.state==='scheduled'?'班表推估':'依有效交通資料試算')+
                     '・可停留 '+Math.floor(plan.visitSeconds/60)+' 分・最晚 '+clock.format(plan.leaveBy)+' 離開',row);
-                node('p','估計 '+clock.format(plan.arrival)+' 抵達・出發前請重新核對。',row,'node-note');
+                node('p','估計 '+clock.format(plan.arrival)+' 抵達・出發前請再核對',row,'node-note');
             }else node('p',option.reason,row,'node-note');
             action(row,'查看活動資訊',()=>{ctx.ui.activityId=option.event.id;encounters.sheet.close();draw();resultsHead.scrollIntoView({block:'start'});},'node-text');
         }
-    }).catch(()=>{if(results.isConnected)node('p','地方來源暫時無法讀取。',results,'node-note');});
+    }).catch(()=>{if(results.isConnected)node('p','地方來源暫時讀不到',results,'node-note');});
     const advanced=new Map();
     for(const [key,label,type,values] of [
         ['date','活動日期','date'],['time','活動時間','time'],
@@ -168,7 +168,7 @@ export function activityFilters(parent,ctx,items,feed,{filterButton}={}){
         const source=node('section',null,body,'place-sheet-source');
         node('h4','資料來源',source);
         node('p',(feed.sources?.find(row=>row.sourceURL&&item.source?.startsWith?.(row.sourceURL))?.source??'文化部活動資料')+(item.checkedAt?'・資料更新 '+item.checkedAt.slice(0,10):''),source);
-        node('p','圖片為 AI 情境插畫，不代表活動現場。',source,'node-note');
+        node('p','圖片為 AI 插畫，非活動現場',source,'node-note');
         const url=node('a','查看官方資料 ↗',source,'node-text');url.href=item.originalSource??item.source??feed.sourceURL;url.target='_blank';url.rel='noopener noreferrer';
     }
     function draw(){
@@ -196,9 +196,9 @@ export function activityFilters(parent,ctx,items,feed,{filterButton}={}){
         if(!rows.length){
             const empty=node('div',null,result,'place-empty');
             node('strong',feed.liveMissing?'活動資料暫時連不上':'目前沒有可列出的活動',empty);
-            node('p',feed.liveMissing?'這不代表沒有活動，請稍後再試。':'資料過期、條件未核實，或沒有符合篩選的項目。',empty);
+            node('p',feed.liveMissing?'不代表沒有活動，請稍後再試':'資料過期、未核實或不符合篩選',empty);
             if(feed.liveMissing)action(empty,'重新讀取',()=>ctx.redraw(),'node-text');
-        }else if(feed.liveMissing)node('p','桃園的即時活動暫時連不上，以下只有先前核對過的活動。',result,'node-note');
+        }else if(feed.liveMissing)node('p','桃園即時活動連不上，僅列先前核對過的活動',result,'node-note');
         for(const item of rows){
             const tile=node('article',null,result,'place-card activity-card');
             tile.dataset.activity=item.id;
@@ -232,12 +232,12 @@ export function draftSignals(copy){
 }
 export function announcementDrafts(parent,ctx){
     const {button:add}=pageTop(parent,ctx,'地方公告草稿',{action:{icon:'plus',label:'新增公告草稿',run:()=>{}}});
-    node('p','自行核對原文與來源，草稿只存在這台裝置。',parent,'page-lead');
+    node('p','草稿只存本機，請自行核對原文',parent,'page-lead');
     const sheet=Sheet(parent,ctx,{key:'announce-new',title:'新增公告草稿'});
     add.addEventListener('click',sheet.open);
     const {form,finish}=formFor(sheet.body,'儲存公告草稿',async values=>{
         const from=values.get('appliesFrom'),through=values.get('appliesThrough');
-        if(from&&through&&through<from)throw new Error('適用截止日期須晚於或等於開始日期');
+        if(from&&through&&through<from)throw new Error('適用迄日不可早於起日');
         const photo=await photoData(values.get('photo'));
         const target=values.get('target')||'';
         const [targetKind,targetId]=target.split(':');
@@ -268,14 +268,14 @@ export function announcementDrafts(parent,ctx){
     const feedback=node('p',null,form,'node-note');
     feedback.setAttribute('role','status');
     const ocr=action(form,'從公告照片擷取文字',async()=>{
-        if(!image.files?.[0]){feedback.textContent='請先選擇一張公告照片。';return;}
+        if(!image.files?.[0]){feedback.textContent='請先選公告照片';return;}
         ocr.disabled=true;
         try{
             const {readPicture}=await import('./ocr.js');
             const result=await readPicture(image.files[0],'text',message=>{feedback.textContent=message;});
-            if(!result.text){feedback.textContent='沒有讀到文字，請手動輸入。';return;}
+            if(!result.text){feedback.textContent='沒讀到文字，請手動輸入';return;}
             copy.value=[copy.value,result.text].filter(Boolean).join('\n').slice(0,3000);
-            feedback.textContent='文字已放入草稿，請核對日期、分店及異動內容。';
+            feedback.textContent='已放入草稿，請核對日期、分店與異動';
         }catch(error){feedback.textContent=error.message;}
         finally{ocr.disabled=false;}
     },'node-text');
@@ -286,7 +286,7 @@ export function announcementDrafts(parent,ctx){
         const result=node('div',null,tools.parentElement,'node-ai-result');result.setAttribute('aria-live','polite');
         const read=action(tools,'AI 判讀公告',()=>runAi(read,feedback,async()=>{
             const file=image.files?.[0];
-            if(!copy.value.trim()&&!file)throw new Error('請先貼上公告原文或選擇公告照片。');
+            if(!copy.value.trim()&&!file)throw new Error('請先貼上公告原文或選照片');
             const picture=file?await photoData(file):null;
             const published=form.elements.date.value||null;
             const answer=await aiRequest('/api/ai/notice',{text:copy.value.trim(),image:picture,published});
@@ -298,14 +298,14 @@ export function announcementDrafts(parent,ctx){
             if(answer.branch)node('p','分店：'+answer.branch,result,'node-note');
             if(answer.hoursText)node('p','時間異動（原文）：'+answer.hoursText,result,'node-note');
             for(const quote of answer.quotes)node('blockquote',quote,result);
-            node('p',{quoted:'依據：上方引文都能在原文中找到。',unsupported:'AI 給的依據找不到對應原文，請不要採用這個判讀。','image-only':'依據：只來自照片，無法逐字比對，請對照照片。'}[answer.evidence]+
-                '查詢時間 '+new Date(answer.checkedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+'。',result,'node-note');
-            if(answer.kind==='none')node('p','沒有找到異動，只代表這份公告沒寫，不代表保證營業。',result,'node-note');
+            node('p',{quoted:'依據：引文可在原文找到',unsupported:'AI 的依據找不到原文，請勿採用','image-only':'依據：只來自照片，請對照照片'}[answer.evidence]+
+                '・查詢 '+new Date(answer.checkedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}),result,'node-note');
+            if(answer.kind==='none')node('p','公告沒寫到異動，不代表保證營業',result,'node-note');
             if(answer.evidence!=='unsupported'){
                 if(answer.appliesFrom&&!form.elements.appliesFrom.value)form.elements.appliesFrom.value=answer.appliesFrom;
                 if(answer.appliesThrough&&!form.elements.appliesThrough.value)form.elements.appliesThrough.value=answer.appliesThrough;
             }
-            feedback.textContent='AI 判讀已完成。日期只會填入空白欄位；儲存後仍需「確認已核對原文」才會影響推薦。';
+            feedback.textContent='AI 判讀完成；儲存後須「確認已核對原文」才影響推薦';
         }));
     });
     node('p','僅存本機',form,'node-note');
@@ -313,7 +313,6 @@ export function announcementDrafts(parent,ctx){
     if(!ctx.data.announcementDrafts.length){
         const empty=node('div',null,parent,'place-empty');
         node('strong','還沒有公告草稿',empty);
-        node('p','看到店家或場館公告時，可以先記下來，核對後再影響推薦。',empty);
         action(empty,'新增公告草稿',sheet.open,'place-pill');
     }
     const list=node('div',null,parent,'notice-list');
@@ -325,11 +324,11 @@ export function announcementDrafts(parent,ctx){
         node('p',[item.type,item.date,item.place].filter(Boolean).join('・')+'・僅本人可見',tile,'notice-meta');
         node('p',item.text,tile,'notice-text');
         const signals=draftSignals(item.text);
-        if(signals.length)node('p','文字可能涉及：'+signals.join('、')+'。需逐項核對。',tile,'node-note');
+        if(signals.length)node('p','可能涉及：'+signals.join('、')+'・需逐項核對',tile,'node-note');
         if(item.appliesFrom||item.appliesThrough)node('p','適用期間：'+(item.appliesFrom||'起日未知')+' ～ '+(item.appliesThrough||'迄日未知'),tile,'node-note');
         if(item.appliesThrough&&item.appliesThrough<localDay())node('p','適用期間已過',tile,'node-note');
         if(item.place&&ctx.data.announcementDrafts.some(other=>other.id!==item.id&&other.place===item.place&&other.text!==item.text))
-            node('p','同地點另有不同公告，請比較原文、分店與適用日期。',tile,'node-note');
+            node('p','同地點另有不同公告，請比對原文',tile,'node-note');
         if(item.photo){const photo=node('img',null,tile,'node-journal-photo');photo.src=item.photo;photo.alt='本機草稿附圖';}
         if(item.targetId){
             const advice=advisoryFor(ctx.data.announcementDrafts,{id:item.targetId,kind:item.targetKind,day:localDay()});

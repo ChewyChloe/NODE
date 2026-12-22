@@ -2,22 +2,22 @@ import {canUseArtwork} from './location-assets.js';
 import {node,action} from '../local/ui.js';
 
 export const stateCopy={
-    empty_search:['這附近好像沒有找到符合的地方。','沒有符合的站點或活動，試試不同關鍵字。'],
-    error:['資料暫時載入不了。','無法載入資料。請重新載入或稍後再試。'],
+    empty_search:['找不到符合的地方','換個關鍵字試試'],
+    error:['資料載入失敗','請重新載入或稍後再試'],
     loading:['正在載入資料…',''],
-    success:['操作已完成。',''],
+    success:['已完成',''],
     location_permission:['要從哪裡開始探索呢？','按打卡時才會取得一次定位'],
-    offline:['現在沒有網路連線。','目前離線，仍可使用本機收藏、護照和已載入的示意資料。交通與天氣的最新狀態待確認。'],
-    empty_history:['你的第一個節點還在等你。','還沒有符合的正式紀錄。'],
-    empty_favorites:['把想去的地方收在這裡。','從探索頁開始瀏覽地點。'],
-    notification_disabled:['通知尚未開啟。','允許通知後才能收到行程提醒'],
-    transit_alert:['交通狀態待確認','目前沒有完整且有效的交通資料。'],
+    offline:['目前離線','本機資料仍可使用，交通與天氣待確認'],
+    empty_history:['還沒有紀錄',''],
+    empty_favorites:['還沒有收藏',''],
+    notification_disabled:['通知尚未開啟','允許後才能收到行程提醒'],
+    transit_alert:['交通狀態待確認','交通資料不完整或已過期'],
     weather_alert:['請留意天氣變化',''],
     app_update:['有新版可用','']
 };
 export const businessStates={
     insufficient_time:{type:'empty_search',art:'MISSING_ASSET',title:'剩餘時間不足'},
-    no_deadline_match:{type:'empty_search',art:'MISSING_ASSET',title:'找不到符合抵達期限的探索方案'},
+    no_deadline_match:{type:'empty_search',art:'MISSING_ASSET',title:'沒有趕得上的探索方案'},
     venue_closed:{type:'error',art:'MISSING_ASSET',title:'景點目前休息或停業'},
     missed_train:{type:'transit_alert',art:'transit_alert',title:'錯過原定列車'},
     overrun:{type:'transit_alert',art:'transit_alert',title:'行程即將超時'},

@@ -60,7 +60,7 @@ function download(name,type,text){
 }
 export function dataGaps(parent,ctx){
     const state=ctx.ui.gaps??={status:'待補',field:'',district:'',limit:20};
-    node('p','整理哪些景點還缺資料，常被查的排前面。查詢次數只存在這台裝置，不會上傳；要提供給市府時，由你自己匯出。',parent,'node-note');
+    node('p','查詢次數只存在這台裝置，不會上傳',parent,'node-note');
     const host=node('div',null,parent,'gap-host');
     const loading=node('p','正在整理景點資料…',host,'node-note');loading.setAttribute('role','status');
     Promise.all([fetch('assets/data/taoyuan-places.json').then(r=>r.ok?r.json():Promise.reject()),loadPlaceData()]).then(([catalog,local])=>{
@@ -101,5 +101,5 @@ export function dataGaps(parent,ctx){
         action(tools,'匯出 JSON',()=>download('node-data-gaps-'+today+'.json','application/json',JSON.stringify({generatedOn:today,source:catalog.cityFeed,
             filters:{status:state.status,field:state.field,district:state.district},summary:gapSummary(shown()),places:shown()},null,2)),'node-text');
         action(tools,'清除查詢次數',()=>{clearLookups();ctx.redraw();},'node-text');
-    }).catch(()=>{if(host.isConnected)loading.textContent='景點資料暫時讀不到，請稍後再試。';});
+    }).catch(()=>{if(host.isConnected)loading.textContent='景點資料暫時讀不到';});
 }

@@ -22,8 +22,8 @@ export function addCalendarOpportunity(parent,ctx){
     if(!window)return;
     const {next,deadline,freeFrom,freeMinutes,commute}=window;
     const box=card(parent,'下一個行程：'+next.title,next.occurrence+' '+next.time+(next.location?'・'+next.location:''),'lime');
-    node('p','抵達期限 '+datetime.format(deadline)+'。'+(freeMinutes===null?'前一個行程缺少結束時間，空檔待確認。':'行事曆空檔 '+freeMinutes+' 分鐘，尚未扣除交通。'),box);
-    if(commute)node('p','相符的常用路線：'+commute.origin+' → '+commute.destination+'，平常 '+commute.time+' 出發。',box);
+    node('p','抵達期限 '+datetime.format(deadline)+'・'+(freeMinutes===null?'空檔待確認':'空檔 '+freeMinutes+' 分鐘，未扣交通'),box);
+    if(commute)node('p','常用路線 '+commute.origin+' → '+commute.destination+'・平常 '+commute.time+' 出發',box);
     const prepare=route=>{
         ctx.ui.calendarPlan=calendarPlanFor(window,ctx.data.profile);
         ctx.go(route);
@@ -80,15 +80,15 @@ export function calendarImport(parent,ctx){
     });
     if(state.image){
         const image=node('img',null,parent,'node-journal-photo');image.src=state.image;image.alt='待核對的課表原圖預覽';
-        const text=field(parent,'圖片中的文字（可辨識或自行輸入）','ocr',{type:'textarea',value:state.imageText??'',max:6000});
+        const text=field(parent,'圖片中的文字','ocr',{type:'textarea',value:state.imageText??'',max:6000});
         text.addEventListener('input',()=>{state.imageText=text.value;});
-        action(parent,'從文字建立待核對草稿',()=>{
+        action(parent,'從文字建立草稿',()=>{
             const draft=suggestScheduleText(text.value);
-            if(!draft){notice.textContent='文字沒有唯一日期與可確認的時間，請逐列填寫。';return;}
+            if(!draft){notice.textContent='讀不出明確的日期與時間，請逐列填寫';return;}
             state.rows.push(draft);ctx.redraw();
         },'node-text');
         action(parent,'帶入公告草稿',()=>{
-            if(!text.value.trim()){notice.textContent='請先抄錄或辨識公告文字。';return;}
+            if(!text.value.trim()){notice.textContent='請先輸入或辨識文字';return;}
             ctx.ui.announcementText=text.value.trim().slice(0,3000);
             ctx.go('local-announcement');
         },'node-text');
@@ -100,15 +100,15 @@ export function calendarImport(parent,ctx){
                 const input=state.sourceFile??await (await fetch(state.image)).blob();
                 const result=await readPicture(input,ocrMode.value,message=>{if(current===revision)notice.textContent=message;});
                 if(current!==revision||!photo.isConnected)return;
-                if(!result.text){notice.textContent='沒有讀到文字，請換一張清楚的圖片或手動填寫。';return;}
+                if(!result.text){notice.textContent='沒有讀到文字，請換張圖或手動填寫';return;}
                 text.value=result.text;state.imageText=result.text;
-                if(!result.timetable){notice.textContent='已讀出文字（可信度 '+result.confidence+'／100），請對照圖片修改。';return;}
+                if(!result.timetable){notice.textContent='已讀出文字（可信度 '+result.confidence+'／100），請對照圖片';return;}
                 const {lines:courses,unread,assumedDays}=result.timetable;
                 if(courses.every(line=>/\d\d:\d\d/.test(line))){school.value='';school.sync?.();}
                 lines.value=courses.join('\n');keep();
-                notice.textContent='已從課表整理出 '+courses.length+' 門課，請在「課表匯入」對照圖片。';
-                weeklyNote.textContent='從圖片整理出 '+courses.length+' 門課（可信度 '+result.confidence+'／100），可能有錯字，請對照原圖修改。'+
-                    (unread?'有 '+unread+' 格讀不出節次或課名，請自行補上。':'')+(assumedDays?'星期列看不清楚，先當作從週一開始。':'');
+                notice.textContent='整理出 '+courses.length+' 門課，請在「課表匯入」對照圖片';
+                weeklyNote.textContent='整理出 '+courses.length+' 門課（可信度 '+result.confidence+'／100），可能有錯字，請對照原圖'+
+                    (unread?'・'+unread+' 格讀不出節次或課名':'')+(assumedDays?'・星期列看不清，先當作週一開始':'');
                 weekly.sheet.showModal();
             }catch(error){if(current===revision)notice.textContent=error.message;}
             finally{readButton.disabled=false;}
@@ -122,13 +122,13 @@ export function calendarImport(parent,ctx){
                 state.rows.push({title:result.title??'',date:result.startDate??'',time:result.startTime??'',endTime:result.endTime??'',
                     endDate:result.endDate&&result.endDate!==result.startDate?result.endDate:'',location:result.venue??'',repeat:'none',until:'',selected:false});
                 state.warnings=[...state.warnings,'AI 草稿（尚未勾選匯入）：費用「'+(result.fee??'未標示')+'」・報名「'+registration+'」'+
-                    (result.unreadable.length?'・看不清楚：'+result.unreadable.join('、'):'')+'。AI 可能看錯，請逐欄對照海報。'];
+                    (result.unreadable.length?'・看不清楚：'+result.unreadable.join('、'):'')+'。AI 可能看錯，請對照海報'];
                 ctx.redraw();
             }));
         });
     }
-    const weekly=sheetRow(parent,'課表匯入',{subtitle:'依節次建立每週課程，到學期最後一天'});
-    node('p','一行一門課，例如「週三 3-4 課程名稱｜E1-137」或「週三 10:00-11:50 課程名稱｜教室」。不用匯入的課直接不寫。',weekly,'node-note');
+    const weekly=sheetRow(parent,'課表匯入',{subtitle:'每週課程，到學期最後一天'});
+    node('p','一行一門課，例如「週三 3-4 課名｜E1-137」或「週三 10:00-11:50 課名｜教室」',weekly,'node-note');
     const school=field(weekly,'節次對照','school',{options:[['ncu','國立中央大學（1–8、Z 節）'],['','不用節次，只寫時間']],value:state.school??'ncu'});
     const from=field(weekly,'從哪天開始','timetableFrom',{type:'date',value:state.timetableFrom??localDay()});
     const until=field(weekly,'學期最後一天','timetableUntil',{type:'date',value:state.timetableUntil??''});
@@ -139,20 +139,20 @@ export function calendarImport(parent,ctx){
     const weeklyNote=node('p',null,weekly,'node-note');weeklyNote.setAttribute('role','status');
     action(weekly,'建立每週課程',()=>{
         keep();
-        if(!until.value){weeklyNote.textContent='請填學期最後一天。';return;}
+        if(!until.value){weeklyNote.textContent='請填學期最後一天';return;}
         const result=timetableDrafts(lines.value,from.value,{school:school.value,until:until.value});
-        if(!result.length){weeklyNote.textContent='沒有可建立的課程：請確認日期，以及每行是「星期 節次或時間 課名｜教室」。';return;}
+        if(!result.length){weeklyNote.textContent='沒有可建立的課程，請確認日期與每行格式';return;}
         state.rows.push(...result.slice(0,60));
         weekly.sheet.addEventListener('close',()=>ctx.redraw(),{once:true});weekly.sheet.close();
     });
     for(const warning of state.warnings)node('p',warning,parent,'node-note');
-    const manualRow=action(parent,'新增人工核對列',()=>{
+    const manualRow=action(parent,'手動新增一列',()=>{
         state.rows.push({title:'',date:localDay(),time:'09:00',endTime:'',location:'',repeat:'none',until:'',selected:true});
         ctx.redraw();
     });
     manualRow.classList.add('calendar-manual-row');
     if(!state.rows.length)return;
-    const {form,finish}=formFor(parent,'確認匯入已選行程',values=>{
+    const {form,finish}=formFor(parent,'匯入已選行程',values=>{
         const selected=state.rows.filter(row=>row.selected).map(({selected,...row})=>row);
         if(!selected.length)throw new Error('請至少勾選一筆');
         ctx.change(draft=>{
@@ -186,12 +186,12 @@ export function calendarImport(parent,ctx){
             state.rows.forEach((row,index)=>{
                 const result=results[selected.indexOf(row)];
                 const day=row.date?weekday.format(new Date(row.date+'T12:00:00+08:00')):'未選日期';
-                feedback[index].textContent=day+'・'+(result?.duplicate?(result.update?'重複，匯入時略過；可明確選擇更新既有行程':'重複，匯入時略過'):result?.conflict?'與既有或同批行程重疊':'請核對日期、時間和地點');
+                feedback[index].textContent=day+'・'+(result?.duplicate?(result.update?'重複，將略過；可勾選更新既有行程':'重複，將略過'):result?.conflict?'與既有或同批行程重疊':'請核對日期、時間和地點');
             });
         }catch{feedback.forEach(item=>item.textContent='請先修正日期或時間');}
     }
-    field(form,'更新已核對的相同 ICS 識別碼','applyUpdates',{type:'checkbox'});
-    field(form,'我已確認仍要匯入重疊行程','allowConflict',{type:'checkbox'});
+    field(form,'更新相同 ICS 識別碼的行程','applyUpdates',{type:'checkbox'});
+    field(form,'仍要匯入重疊行程','allowConflict',{type:'checkbox'});
     finish();
     report();
 }

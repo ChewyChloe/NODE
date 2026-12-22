@@ -104,7 +104,7 @@ export function createRepository(storage) {
             } else data=validateData(JSON.parse(raw));
             return {data,error:storage?null:'本機儲存無法使用'};
         } catch {
-            return {data:empty(),error:'本機資料無法讀取。可匯入備份，或清除後重新開始。'};
+            return {data:empty(),error:'本機資料無法讀取，可匯入備份或清除後重來'};
         }
     }
     function save(value) {

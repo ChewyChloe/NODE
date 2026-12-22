@@ -29,7 +29,7 @@ export function surroundingPlaces(data,station,{kind='',walk=Infinity,free=false
         .filter(row=>walk===Infinity||row.walking?.meters<=walk);
 }
 export function localPlaces(parent,ctx){
-    const loading=statePanel(parent,{type:'loading',title:'正在載入核對過的地方資料…'});
+    const loading=statePanel(parent,{type:'loading',title:'載入地方資料…'});
     Promise.all([loadPlaceData(),loadScenes()]).then(([data,manifest])=>{
         if(!loading.isConnected)return;
         loading.remove();
@@ -97,8 +97,8 @@ function taoyuanDirectory(parent,controls,style='node-text'){
             const listing=node('p',null,sheet,'node-note');
             const drawListing=list=>{
                 const near=list.items.filter(item=>item.district===filter.value);
-                status.textContent=kind.value==='food'?'市府認證名單，未提供營業時間':'市府工務局的'+(kind.value==='parks'?'埤塘公園':'特色遊戲場')+'；開放時間未提供。';
-                count.textContent=near.length?'這一區有 '+near.length+' 個':'這一區沒有收錄，可換到'+[...new Set(list.items.map(item=>item.district))].join('、')+'。';
+                status.textContent=kind.value==='food'?'市府認證名單，未提供營業時間':'市府工務局的'+(kind.value==='parks'?'埤塘公園':'特色遊戲場')+'；開放時間未提供';
+                count.textContent=near.length?'這一區有 '+near.length+' 個':'這一區沒有收錄，可換'+[...new Set(list.items.map(item=>item.district))].join('、');
                 for(const item of near){
                     const row=node('li',null,rows),text=node('div',null,row,'taoyuan-place-text');
                     node('strong',item.name,text);
@@ -115,7 +115,7 @@ function taoyuanDirectory(parent,controls,style='node-text'){
                 }
                 listing.replaceChildren('來源：');
                 link(listing,list.source,list.sourceURL);
-                listing.append('・資料更新 '+list.updated.replaceAll('-','/')+'・'+list.coverage+'。');
+                listing.append('・資料更新 '+list.updated.replaceAll('-','/')+'・'+list.coverage);
             };
             const draw=()=>{
                 rows.replaceChildren();
@@ -123,7 +123,7 @@ function taoyuanDirectory(parent,controls,style='node-text'){
                 if(kind?.value){drawListing(listings[kind.value]);return;}
                 status.textContent=attractionNote;
                 const shown=catalog.places.filter(item=>item.district===filter.value&&[...active].every(key=>tests[key](item)));
-                count.textContent=shown.length?'符合 '+shown.length+' 個':'這一區沒有資料能確認符合條件的景點，可以換一區或取消篩選。';
+                count.textContent=shown.length?'符合 '+shown.length+' 個':'這一區沒有可確認符合的景點';
                 for(const place of shown){
                     const row=node('li',null,rows);
                     const text=node('div',null,row,'taoyuan-place-text');
@@ -159,7 +159,7 @@ function taoyuanDirectory(parent,controls,style='node-text'){
             link(sheet,'桃園市政府觀光旅遊局開放資料',catalog.cityFeed.url);
             link(sheet,'觀光署開放資料來源',catalog.sourceURL);
         }catch{
-            status.textContent='景點資料暫時無法讀取。';
+            status.textContent='景點資料暫時讀不到';
             loaded=false;
         }
     });
@@ -385,10 +385,10 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
     const evidence=corridorSheet(parent,routeActions,'corridor-evidence','資料與查核說明','task','資料與查核',embedded?'node-text':'place-link');
     const placeSources=node('section',null,evidence,'corridor-fare-status');
     node('h4','地點資料',placeSources);
-    node('p','名稱、座標與營業時間來自'+[...new Set(data.places.map(point=>sourceName(point.sourceKind)))].join('、')+'，摘要為 NODE 自撰。',placeSources);
-    node('p','步行路線由 OpenStreetMap 路由核對；沒有核對的地點顯示「步行尚未驗證」。',placeSources);
-    node('p','沒有官方資料的營業時間、價位一律標示待確認或未確認，不推估開放狀態、評分或距離。',placeSources);
-    node('p','地點圖片是插畫，不是現場照片。',placeSources);
+    node('p','名稱、座標與營業時間來自'+[...new Set(data.places.map(point=>sourceName(point.sourceKind)))].join('、')+'，摘要為 NODE 自撰',placeSources);
+    node('p','步行路線經 OpenStreetMap 核對；未核對者標示「步行尚未驗證」',placeSources);
+    node('p','無官方資料的營業時間與價位標示待確認，不推估開放狀態、評分或距離',placeSources);
+    node('p','地點圖片為插畫，非現場照片',placeSources);
     const snapshot=node('section',null,evidence,'corridor-fare-status');
     node('h4','資料查核日期',snapshot);
     const checked=node('time',data.checkedOn,snapshot);
@@ -429,7 +429,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
     function placeWarnings(point){
         const advisory=advisoryFor(ctx.data.announcementDrafts,{id:point.id,day:localDay()});
         const list=advisory.status!=='unknown'?[advisoryCopy[advisory.status]]:[];
-        if(placeStatus(point.intelligence,{id:point.id}).blocks)list.push('地方資訊有異動或衝突，先暫停順訪。');
+        if(placeStatus(point.intelligence,{id:point.id}).blocks)list.push('地方資訊有異動或衝突，暫停順訪');
         return list;
     }
     function detailSections(body,point,selected){
@@ -455,7 +455,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
                 ctx.go('core-lens');
             },'node-text lime'),'walk');
             check.disabled=advisory.blocks;
-            if(advisory.blocks)node('p','此地今天有公告異動，暫停檢查。',stay,'node-note');
+            if(advisory.blocks)node('p','今天有公告異動，暫停檢查',stay,'node-note');
         }
         const stories=(data.knowledge??[]).filter(row=>row.place===point.id);
         const history=stories.length?node('section',null,body,'place-sheet-section'):null;
@@ -473,9 +473,9 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             button.querySelector('.node-row-title').textContent=label;
             button.querySelector('.node-row-sub').textContent=sub;
         };
-        row('留言牆','看看大家在這裡留下的話',go('local-memory',()=>{ctx.ui.memoryPlace=point.id;}));
-        row('城市時光機','這裡從前的樣子與史料',go('local-time',()=>{ctx.ui.historyPlace=point.id;ctx.ui.knowledgeId=null;}));
-        row('車窗模式','坐車經過時聽這一站的故事',go('core-window',()=>{
+        row('留言牆','大家留下的話',go('local-memory',()=>{ctx.ui.memoryPlace=point.id;}));
+        row('城市時光機','從前的樣子與史料',go('local-time',()=>{ctx.ui.historyPlace=point.id;ctx.ui.knowledgeId=null;}));
+        row('車窗模式','聽這一站的故事',go('core-window',()=>{
             ctx.ui.guide={index:0,sim:false,reverse:false,selectedStation:selected,selectedPlace:point.id};
         }));
         if(point.id==='ceramics')row('地方故事','鶯歌陶瓷的故事',go('local-culture',()=>{ctx.ui.storyId='yingge';}));
@@ -547,7 +547,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             if(selected.kind==='rail')fact('路廊站序','第 '+selected.order+' 站');
             fact('出口',selected.exits?.join('、')??'未核對');
             fact('附近地方',atStation.length?atStation.length+' 處（含待核對資料）':'尚無資料');
-            node('p','即時班次與步行時間待確認，請以營運單位公告為準。',infoSheet.body,'node-note');
+            node('p','即時班次與步行時間待確認，以營運單位公告為準',infoSheet.body,'node-note');
             if(/^https:\/\//.test(selected.source??'')){
                 const src=node('a','站點資料來源',infoSheet.body,'node-text map-station-source');
                 src.href=selected.source;src.target='_blank';src.rel='noopener noreferrer';
@@ -581,7 +581,7 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
             stationTraffic.then(data=>{
                 const row=data?.stations[selected.id];
                 if(!row||!usual.isConnected)return;
-                usual.textContent='平常一天進出：平日約 '+people(row.weekday)+'、假日約 '+people(row.weekend)+'（'+data.from.slice(0,7).replace('-','/')+' 至 '+data.until.slice(0,7).replace('-','/')+' 臺鐵統計，不是現在的人潮）';
+                usual.textContent='日均進出：平日約 '+people(row.weekday)+'、假日約 '+people(row.weekend)+'（'+data.from.slice(0,7).replace('-','/')+' 至 '+data.until.slice(0,7).replace('-','/')+' 臺鐵統計，非即時人潮）';
                 usual.hidden=false;
             });
         }
@@ -607,7 +607,6 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
         if(!matches.length){
             const empty=node('div',null,details,'place-empty');
             node('strong',atStation.length?'沒有符合篩選的地方':'這一站還沒有核對過的地方',empty);
-            node('p',atStation.length?'換個類型或清除篩選看看。':'可以切換其他站點。',empty);
             if(atStation.length)action(empty,'顯示全部',()=>{type.value='';walk.value='';walk.sync?.();free.checked=false;open.checked=false;indoor.checked=false;quiet.checked=false;draw();},'place-pill');
         }
         for(const point of matches)PlaceCard(details,ctx,point,{art:artworkFor(point),before:remember,open:()=>openDetail(point,selected)});

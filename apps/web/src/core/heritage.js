@@ -10,25 +10,25 @@ export const museumSource='https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L
 export const heritage={
     ceramics:{id:'ceramics',station:'yingge',place:'ceramics',building:'新北市立鶯歌陶瓷博物館',
         topic:'陶瓷工藝',story:'從鶯歌車站出發，可以到新北市立鶯歌陶瓷博物館認識地方陶瓷。館方提供展覽與參觀資訊，出發前可以先查看最新公告。',
-        source:museumSource,rights:'館方公開網頁。本站僅自撰摘要與連結，插圖非史料。'}
+        source:museumSource,rights:'摘要為本站自撰，插圖非史料'}
 };
 function sourceLink(parent,entry){
     const source=sheetRow(parent,'資料來源',{className:'node-story-source',subtitle:entry.building,key:'source-'+entry.building});
-    node('p',entry.building+'官方網站。'+entry.rights,source,'node-note');
+    node('p',entry.building+'官方網站・'+entry.rights,source,'node-note');
     const link=node('a','開啟館方官網（新分頁）',source,'node-text');
     link.href=entry.source;link.target='_blank';link.rel='noopener noreferrer';
 }
 const objects=[
-    ['ceramics','鶯歌陶器','在鶯歌車站完成定位打卡','assets/station-pottery.png'],
-    ['ceramics-workshop','陶藝工坊','在鶯歌陶瓷博物館附近完成景點打卡','assets/scenes/assets/culture/pottery_workshop_v1.png'],
-    ['park-garden','小花園','在已查核的公園附近完成景點打卡','assets/scenes/assets/nature/urban_park_v2.png'],
-    ['book-house','小書屋','在已查核的書店或圖書館附近完成景點打卡',null],
-    ['railway','沿線鐵道','在兩座不同的沿線鐵道站點完成定位打卡','assets/corridor-railway.png'],
-    ['ty-rail-warehouse','鐵道倉庫','在桃園軌道願景館附近完成景點打卡','assets/taoyuan/prints/01-railway-warehouse.webp'],
-    ['ty-japanese-house','日式老屋','在中平路故事館、壢景町或壢小故事森林完成景點打卡','assets/taoyuan/prints/07-zhongping-story-house.webp'],
-    ['ty-art-street','藝文街區','在桃園77藝文町附近完成景點打卡','assets/taoyuan/prints/02-arts-77.webp'],
-    ['ty-river','老街溪水岸','在老街溪河川教育中心附近完成景點打卡','assets/taoyuan/prints/10-laojie-river.webp'],
-    ['ty-temple','舊城大廟','在桃園景福宮附近完成景點打卡','assets/taoyuan/prints/03-jingfu-temple.webp']
+    ['ceramics','鶯歌陶器','到鶯歌車站打卡','assets/station-pottery.png'],
+    ['ceramics-workshop','陶藝工坊','到鶯歌陶瓷博物館附近打卡','assets/scenes/assets/culture/pottery_workshop_v1.png'],
+    ['park-garden','小花園','到已查核的公園附近打卡','assets/scenes/assets/nature/urban_park_v2.png'],
+    ['book-house','小書屋','到已查核的書店或圖書館附近打卡',null],
+    ['railway','沿線鐵道','到兩個不同的沿線車站打卡','assets/corridor-railway.png'],
+    ['ty-rail-warehouse','鐵道倉庫','到桃園軌道願景館附近打卡','assets/taoyuan/prints/01-railway-warehouse.webp'],
+    ['ty-japanese-house','日式老屋','到中平路故事館、壢景町或壢小故事森林打卡','assets/taoyuan/prints/07-zhongping-story-house.webp'],
+    ['ty-art-street','藝文街區','到桃園77藝文町附近打卡','assets/taoyuan/prints/02-arts-77.webp'],
+    ['ty-river','老街溪水岸','到老街溪河川教育中心附近打卡','assets/taoyuan/prints/10-laojie-river.webp'],
+    ['ty-temple','舊城大廟','到桃園景福宮附近打卡','assets/taoyuan/prints/03-jingfu-temple.webp']
 ];
 export function cityObjects(data,catalog){
     const evidence=cityEvidence(data,catalog);
@@ -108,16 +108,16 @@ export function miniCity(parent,ctx){
             ['move','移動',()=>{
                 if(!building){ctx.ui.cityBuild=true;ctx.redraw();return;}
                 keyboard.row.click();
-                status.textContent='在格位上選擇要放置或查看的位置。';
+                status.textContent='請選一個格位';
             }],
             ['rotate','復原',()=>{
                 const record=history.undo.at(-1);
-                if(!record||record.scene!==select.value){status.textContent='這個場景目前沒有可復原的配置。';return;}
+                if(!record||record.scene!==select.value){status.textContent='這個場景沒有可復原的配置';return;}
                 apply(record.id,record.from,'undo');
             }],
             ['trash','移除',()=>{
                 const id=placedHere();
-                if(id===null){status.textContent='請先在建築清單選擇一件已放在這個場景的物件。';return;}
+                if(id===null){status.textContent='請先在建築清單選一件已放置的物件';return;}
                 apply(id,null);
             }],
             ['check','完成',()=>{ctx.ui.cityBuild=false;ctx.redraw();}]
@@ -146,7 +146,7 @@ export function miniCity(parent,ctx){
                         node('figcaption',row.name,tile);
                     }
                 }
-            }catch{pending.textContent='目前無法讀取素材，可稍後再試。';}
+            }catch{pending.textContent='素材暫時讀不到';}
         },'node-row');
         const history=ctx.ui.isoHistory??={undo:[],redo:[]};
         let updating=false;
@@ -192,7 +192,7 @@ export function miniCity(parent,ctx){
                 const button=action(cells,item?item.title:'＋',()=>{
                     const selected=ctx.ui.cityObject;
                     if(item){details(item);return;}
-                    if(!selected){status.textContent='請先選一件已解鎖的物件。';return;}
+                    if(!selected){status.textContent='請先選一件已解鎖的物件';return;}
                     apply(selected,slot);
                 },item?'growth-cell filled':'growth-cell');
                 if(item?.art){
@@ -240,7 +240,7 @@ export function miniCity(parent,ctx){
                 if(!item.unlocked){details(item);return;}
                 ctx.ui.cityObject=item.id;
                 for(const button of shelfGrid.querySelectorAll('[aria-pressed]'))button.setAttribute('aria-pressed',String(button===thumb));
-                status.textContent='已選擇 '+item.title+'，'+(building?'請用「移動」選擇格位。':'切換到編輯即可放置。');
+                status.textContent='已選擇 '+item.title+'，'+(building?'請用「移動」選格位':'切到編輯即可放置');
             },'city-shelf-item'+(item.unlocked?'':' is-locked'));
             if(item.art&&item.unlocked){const image=node('img',null,thumb);image.src=item.art;image.alt='';image.loading='lazy';}
             else thumb.innerHTML=glyph('lock');
@@ -257,7 +257,7 @@ export function miniCity(parent,ctx){
                 const choose=action(tile,'選擇放置',()=>{
                     ctx.ui.cityObject=item.id;
                     for(const button of list.querySelectorAll('[aria-pressed]'))button.setAttribute('aria-pressed',String(button===choose));
-                    status.textContent='已選擇 '+item.title+'，請選一個空位。';
+                    status.textContent='已選擇 '+item.title+'，請選一個空位';
                     drawer.close();
                     if(!building){ctx.ui.cityBuild=true;ctx.redraw();}
                 });

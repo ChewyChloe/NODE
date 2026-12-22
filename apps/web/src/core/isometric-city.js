@@ -121,7 +121,7 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
     state.zoom??=initialZoom;
     state.x??=0;
     state.y??=0;
-    const status=node('p',building?'拖曳收藏物件，或選擇素材後點按場景。':null,panel,'node-note');
+    const status=node('p',building?'拖曳物件，或選素材後點場景':null,panel,'node-note');
     status.setAttribute('role','status');
     if(!building)status.classList.add('visually-hidden');
     let gesture=null;
@@ -401,7 +401,7 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
             const target=slot===null?null:lots[slot];
             const footprint=cityArt[features[id]]?.footprint??[1,1];
             if(target&&canPlace(rows,id,target.x,target.y,footprint,size))move(id,slot);
-            else status.textContent='位置超出網格或已有物件。';
+            else status.textContent='位置超出網格或已有物件';
         }
         draw();
     });
@@ -414,7 +414,7 @@ export function isometricCity(parent,{items,layout,selected,move,details,state,s
         for(const key of candidates)picker.add(new Option(key.split('.')[1],key));
         picker.addEventListener('change',()=>{
             reviewing=Boolean(picker.value);
-            status.textContent='拖曳物件到空格，或拖曳場景背景。';
+            status.textContent='拖曳物件到空格，或拖曳背景';
             if(reviewing)Object.assign(trial,{asset:picker.value,x:2,y:2,footprint:cityArt[picker.value].footprint});
             draw();
         });

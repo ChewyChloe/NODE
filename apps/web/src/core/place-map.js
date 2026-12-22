@@ -77,11 +77,11 @@ export function placeMap(parent,{points,walks,boundary,onSelect,extraLayers=[],t
         readDevicePosition(result=>{
             finish();
             if(!board.isConnected)return;
-            if(result.coords.accuracy>500){locationStatus.textContent='定位精確度不足，請手動選擇站點。';return;}
+            if(result.coords.accuracy>500){locationStatus.textContent='定位不夠精確，請手動選站';return;}
             position={lat:result.coords.latitude,lon:result.coords.longitude};
             center=project(position,zoom);
             locationStatus.textContent='已移到我的位置。';paint();
-        },error=>{finish();locationStatus.textContent=error.code===1?'定位權限未開啟，可繼續手動選站。':'無法定位，可繼續手動選站。';},{timeout:8000,maximumAge:10000});
+        },error=>{finish();locationStatus.textContent=error.code===1?'沒有定位權限，請手動選站':'無法定位，可繼續手動選站。';},{timeout:8000,maximumAge:10000});
     },'node-text');
     let about=null;
     if(float){
@@ -188,7 +188,7 @@ export function placeMap(parent,{points,walks,boundary,onSelect,extraLayers=[],t
                     tile.crossOrigin='anonymous';tile.referrerPolicy='no-referrer';
                     tile.addEventListener('error',()=>{
                         if(!tile.isConnected)return;
-                        status.textContent='部分道路圖磚無法載入，仍可查看站點及步行資料。';
+                        status.textContent='部分地圖載不出來，站點資料仍可查看';
                         reload.hidden=false;
                     });
                     tile.addEventListener('load',()=>{if(status.textContent==='正在重新載入道路圖磚…')status.textContent='';});

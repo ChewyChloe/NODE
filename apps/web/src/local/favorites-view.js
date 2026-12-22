@@ -96,9 +96,9 @@ function render(host,ctx,catalog,artworkFor){
     }
     const shown=visibleRows(rows,ui,stations.map(row=>row.id));
     const list=node('ul',null,host,'fav-items is-'+ui.layout);
-    if(!rows.length)empty(host,'還沒有收藏的地方','按書籤收藏喜歡的地方',()=>openBrowse(),'找地方收藏');
+    if(!rows.length)empty(host,'還沒有收藏的地方','',()=>openBrowse(),'找地方收藏');
     else if(!shown.length)empty(host,ui.status==='visited'?'還沒有標記去過的地方':ui.status==='wish'?'還沒有想去的地方':'沒有符合條件的地方',
-        '換個分類或篩選條件看看。',()=>{ui.status='all';ui.type='';ctx.redraw();},'顯示全部');
+        '',()=>{ui.status='all';ui.type='';ctx.redraw();},'顯示全部');
     for(const row of shown){
         const item=node('li',null,list,'fav-item');
         const main=action(item,'',()=>goDetail(row),'fav-main');
@@ -138,7 +138,7 @@ function render(host,ctx,catalog,artworkFor){
     }
     const creator=sheet(host,ctx,'new-list','建立收藏清單');
     const create=action(node('li',null,lists),'',creator.open,'fav-create fav-new-list');
-    create.innerHTML=svg('folder')+'<span class="fav-copy"><strong class="fav-name">建立收藏清單</strong><span class="fav-type">整理你的下一趟旅程</span></span>';
+    create.innerHTML=svg('folder')+'<span class="fav-copy"><strong class="fav-name">建立收藏清單</strong></span>';
     nameForm(creator.body,ctx,'',ctx.data.lists,null,name=>{
         ctx.ui.favoriteSheet=null;creator.dialog.close();
         ctx.change(d=>{d.lists.push({id:newId(),name,items:[]});},'已建立清單「'+name+'」');
@@ -175,7 +175,7 @@ function render(host,ctx,catalog,artworkFor){
 
 function empty(host,title,text,run,label){
     const box=node('div',null,host,'fav-empty');
-    node('strong',title,box);node('p',text,box);
+    node('strong',title,box);if(text)node('p',text,box);
     action(box,label,run,'fav-chip');
 }
 
@@ -189,7 +189,7 @@ function itemMenu(body,ctx,row,saveStatus,goDetail){
     node('p','「去過」不算打卡，沒有地方章',body,'node-note');
     node('h4','加入清單',body);
     const lists=node('div',null,body,'fav-chips');
-    if(!ctx.data.lists.length)node('p','還沒有清單，可以先建立一個。',lists,'node-note');
+    if(!ctx.data.lists.length)node('p','還沒有清單',lists,'node-note');
     for(const list of ctx.data.lists){
         const inList=list.items.includes(row.id);
         const chip=action(lists,list.name,()=>ctx.change(d=>{
@@ -222,7 +222,7 @@ function listEditor(editor,ctx,list,rows){
     });
     node('h4','清單裡的地方',editor.body);
     const items=node('div',null,editor.body,'fav-chips');
-    if(!rows.length)node('p','先收藏地方，才能放進清單。',items,'node-note');
+    if(!rows.length)node('p','還沒有收藏的地方',items,'node-note');
     for(const row of rows){
         const inList=list.items.includes(row.id);
         const chip=action(items,row.name,()=>ctx.change(d=>{
@@ -230,6 +230,6 @@ function listEditor(editor,ctx,list,rows){
         },(inList?'已從清單移除「':'已加入「')+row.name+'」'),'fav-chip');
         chip.setAttribute('aria-pressed',String(inList));
     }
-    node('p','刪除清單不會取消裡面地方的收藏。',editor.body,'node-note');
+    node('p','刪除清單不會取消收藏',editor.body,'node-note');
     action(editor.body,'刪除這個清單',()=>{editor.dialog.close();ctx.ui.favoriteSheet=null;ctx.remove(d=>deleteList(d,list.id),'已刪除清單「'+list.name+'」');},'fav-menu-item is-danger');
 }

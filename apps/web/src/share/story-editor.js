@@ -55,7 +55,7 @@ function initialState(storage){
     try{draft=parseDraft(storage?.getItem(DRAFT_KEY)??'');}catch{draft=null;}
     return {period:draft?.period??'month',styleId:draft?.styleId??'',showText:draft?.showText??true,
         stickers:draft?.stickers??[],images:new Map(),selected:null,history:createHistory(),panel:null,
-        notice:draft?.droppedPhotos?'草稿中的照片太大，未能保留，其他圖層已還原。':''};
+        notice:draft?.droppedPhotos?'照片太大未保留，其他圖層已還原':''};
 }
 
 export function storyEditor(parent,ctx){
@@ -144,7 +144,7 @@ export function storyEditor(parent,ctx){
             c.save();
             c.fillStyle='rgba(7,53,74,.82)';c.fillRect(0,1700,W,140);
             c.fillStyle='#FFF8E8';c.font='800 52px "Round","Noto Sans TC",sans-serif';c.textAlign='center';c.textBaseline='middle';
-            c.fillText('完成第一站打卡後解鎖輸出',540,1770);
+            c.fillText('完成第一站打卡後解鎖',540,1770);
             c.restore();
         }
     }
@@ -163,7 +163,7 @@ export function storyEditor(parent,ctx){
     function saveDraft(){
         clearTimeout(saveTimer);
         saveTimer=setTimeout(()=>{
-            try{ctx.storage?.setItem(DRAFT_KEY,serializeDraft(state));}catch{say('裝置空間不足，草稿未能保存。');}
+            try{ctx.storage?.setItem(DRAFT_KEY,serializeDraft(state));}catch{say('空間不足，草稿未保存');}
         },300);
     }
     function describe({refresh=true}={}){
@@ -330,7 +330,7 @@ export function storyEditor(parent,ctx){
         for(const row of explorationStyles)
             chip(styles,row.title,state.styleId===row.id,()=>{state.styleId=row.id;changed({fade:true});fillPanel('edit',true);});
         node('p',current.style.reason,panelBody,'studio-reason');
-        if(current.ready&&current.summary.stayMinutes===null)node('p','停留時間只計入你在繪本確認的分鐘數，目前未記錄。',panelBody,'studio-reason');
+        if(current.ready&&current.summary.stayMinutes===null)node('p','停留時間未記錄，只計繪本確認的分鐘',panelBody,'studio-reason');
         node('h4','圖層',panelBody);
         const list=node('div',null,panelBody,'studio-layers');
         if(!state.stickers.length)node('p','還沒有自訂圖層',list,'studio-empty');
@@ -344,7 +344,7 @@ export function storyEditor(parent,ctx){
         card.setAttribute('aria-pressed','true');
         const img=node('img',null,card);img.src=template?.background??'assets/share/explorer/background.webp';img.alt='';
         node('span',template?.name?.split('｜')[0]??'順路探險家',card);
-        node('p','目前只有這一款主題。',panelBody,'studio-empty');
+        node('p','目前只有這款主題',panelBody,'studio-empty');
         node('h4','構圖',panelBody);
         const options=node('div',null,panelBody,'studio-chips');
         chip(options,'完整資訊',state.showText,()=>{if(state.showText)return;record();state.showText=true;changed({fade:true});fillPanel('layout',true);});
@@ -369,12 +369,12 @@ export function storyEditor(parent,ctx){
         const photos=ctx.data.entries.filter(row=>row.photo);
         const thumbs=rows=>rows.slice(0,24).map(row=>[row.date+' 照片',row.photo,()=>addPhoto(row.photo,(row.journeyId?'旅行照片 ':'繪本照片 ')+row.date,cut.checked)]);
         node('h4','旅行照片',panelBody);
-        grid(panelBody,thumbs(photos.filter(row=>row.journeyId)),'完成旅程並在繪本加照片後會出現在這裡');
+        grid(panelBody,thumbs(photos.filter(row=>row.journeyId)),'還沒有旅行照片');
         node('h4','繪本照片',panelBody);
         grid(panelBody,thumbs(photos.filter(row=>!row.journeyId)),'繪本還沒有照片');
         const consentWrap=node('label',null,panelBody,'studio-check studio-consent');
         const consent=node('input',null,consentWrap);consent.type='checkbox';consent.checked=Boolean(state.consent);
-        node('span','我確認圖片中的照片可以公開分享',consentWrap);
+        node('span','我確認照片可以公開分享',consentWrap);
         consent.addEventListener('change',()=>{state.consent=consent.checked;});
     }
     function stickerPanel(){
@@ -386,9 +386,9 @@ export function storyEditor(parent,ctx){
         if(tab==='role')grid(panelBody,Object.entries(roleNames).flatMap(([id,name])=>POSES.map(pose=>[name,'assets/characters/'+id+'/'+pose+'.png'])),'');
         else if(tab==='stamp'){
             const collected=new Set(ctx.data.visits.filter(r=>r.origin==='device'&&r.kind==='visit').map(r=>r.station));
-            grid(panelBody,STAMPS.filter(([id])=>collected.has(id)).map(([,name,file])=>[name+'印章',file]),'到站打卡後可使用該站印章');
+            grid(panelBody,STAMPS.filter(([id])=>collected.has(id)).map(([,name,file])=>[name+'印章',file]),'還沒有印章，到站打卡取得');
         }else if(tab==='badge'){
-            grid(panelBody,earnedBadges(ctx.data.visits).map((badge,i)=>[badge.reward??'徽章','assets/badge-'+i%3+'.png']),'完成探索任務後可使用徽章');
+            grid(panelBody,earnedBadges(ctx.data.visits).map((badge,i)=>[badge.reward??'徽章','assets/badge-'+i%3+'.png']),'還沒有徽章');
         }else{
             const box=node('div',null,panelBody);
             node('p','正在載入…',box,'studio-empty');
@@ -423,7 +423,7 @@ export function storyEditor(parent,ctx){
         const aligns=node('div',null,panelBody,'studio-chips');
         for(const [id,label] of [['left','靠左'],['center','置中'],['right','靠右']])
             chip(aligns,label,source.align===id,()=>{if(editing){record();editText({align:id});describe();}else state.textDraft.align=id;fillPanel('text',true);});
-        if(editing)node('p','拖曳預覽中的文字可調整位置。',panelBody,'studio-empty');
+        if(editing)node('p','可拖曳文字調整位置',panelBody,'studio-empty');
         else action(panelBody,'加入文字',()=>{
             const text=area.value.trim();
             if(!text){say('請先輸入文字');area.focus();return;}
@@ -433,7 +433,7 @@ export function storyEditor(parent,ctx){
     }
     function adjustPanel(){
         const selected=selectedLayer();
-        if(!selected){node('p','先在預覽中點選一個圖層',panelBody,'studio-empty');return;}
+        if(!selected){node('p','先點選一個圖層',panelBody,'studio-empty');return;}
         node('p',selected.label,panelBody,'studio-reason');
         slider(panelBody,'大小',Math.log(MIN_SCALE),Math.log(MAX_SCALE),0.01,Math.log(selected.scale),value=>update(s=>({...s,scale:Math.exp(value)})));
         const degrees=Math.round(((selected.rotation*180/Math.PI)+540)%360-180);
@@ -459,7 +459,7 @@ export function storyEditor(parent,ctx){
         const current=values();
         if(!current.ready){say('完成第一站打卡後才能分享');return;}
         if(state.stickers.some(s=>s.photo)&&!state.consent){
-            say('圖片含有照片，請先在「照片」勾選可以公開分享');
+            say('請先在「照片」勾選可公開分享');
             openPanel('photo');
             return;
         }
@@ -473,12 +473,12 @@ export function storyEditor(parent,ctx){
                 if(window.nodeNative){await window.nodeNative.shareFile(blob,name,'分享到 Instagram 限時動態');say('已開啟分享面板，請選擇 Instagram');return;}
                 if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});say('已交給分享面板');return;}
                 download(blob,name);
-                say('此瀏覽器無法直接開啟 Instagram，已儲存圖片，請在限時動態選取這張圖');
+                say('無法開啟 Instagram，圖片已儲存，請到限時動態選取');
                 return;
             }
             if(mode==='system'){
                 if(window.nodeNative){await window.nodeNative.shareFile(blob,name,'節點探索卡');return;}
-                if(!navigator.canShare?.({files:[file]})){say('此瀏覽器不支援分享檔案，請改用儲存圖片');return;}
+                if(!navigator.canShare?.({files:[file]})){say('不支援分享檔案，請改用儲存圖片');return;}
                 await navigator.share({files:[file],title:'我的探索路徑'});
                 say('已交給分享面板');return;
             }

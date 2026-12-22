@@ -105,7 +105,7 @@ async function write(db,data,expected,pendingMigration=false){
     lookup.onsuccess=()=>{
         try{
             const current=lookup.result?.revision??0;
-            if(expected!==null&&current!==expected)throw new Error('其他分頁已更新本機資料，請重新開啟再編輯');
+            if(expected!==null&&current!==expected)throw new Error('其他分頁已更新資料，請重新開啟');
             next=current+1;
             for(const [name,keys] of Object.entries(groups)){
                 tx.objectStore(name).put(Object.fromEntries(keys.map(key=>[key,value[key]])),'workspace');
@@ -172,7 +172,7 @@ export function createWorkspaceRepository(storage,factory=globalThis.indexedDB){
                 revision=existing.revision;
                 return {data:existing.data,error:null};
             }catch{
-                return {data:(original??legacy.load()).data,error:'本機資料無法讀取或移轉，舊資料已保留。請先匯出，再由備份還原。'};
+                return {data:(original??legacy.load()).data,error:'本機資料無法讀取或移轉，舊資料已保留；請先匯出再由備份還原'};
             }
         },
         async save(data,{replace=false}={}){

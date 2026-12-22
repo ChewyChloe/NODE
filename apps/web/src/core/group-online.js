@@ -34,7 +34,7 @@ export function takeInvite(){
 export function pendingInvite(){try{return JSON.parse(session()?.getItem(INVITE)??'null');}catch{return null;}}
 export const dropInvite=()=>session()?.removeItem(INVITE);
 
-const messages={gone:'這個邀請已失效，或共遊已經結束。請朋友再傳一次新的連結。','not-member':'你已不在這個共遊裡。',full:'人數或候選地點已達上限。',
+const messages={gone:'邀請已失效，請朋友再傳一次連結','not-member':'你已不在這個共遊裡。',full:'人數或候選地點已達上限。',
     busy:'操作太頻繁，請一分鐘後再試。',time:'結束時間須晚於開始時間。',date:'日期須在今天到 90 天內。',text:'請檢查暱稱和文字長度。'};
 export async function groupRequest(path,{method='GET',body,key,fetcher=nodeApi}={}){
     let response;

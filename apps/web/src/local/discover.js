@@ -48,7 +48,7 @@ export function passportPanel(parent,ctx) {
         const selected=stationById(ctx.ui.stamp);
         if(selected){
             const found=ctx.data.visits.find(r=>r.station===selected.id&&r.origin==='device');
-            const tile=card(body,selected.name+'印章',found?'首次取得 · '+found.date:'尚未解鎖 · 在站點附近以裝置定位打卡','pink');
+            const tile=card(body,selected.name+'印章',found?'首次取得 · '+found.date:'尚未解鎖 · 到站定位打卡','pink');
             if(!found)action(tile,'前往站點打卡',()=>{ctx.ui.checkStation=selected.id;ctx.go('local-checkin');});
             if(selected.id==='yingge')action(tile,'閱讀陶藝地方故事',()=>{ctx.ui.storyId='yingge';ctx.go('local-culture');},'node-text');
             if(['taoyuan','neili','zhongli'].includes(selected.id))action(tile,'閱讀這站的地方故事',()=>{ctx.ui.storyId=null;ctx.go('local-culture');},'node-text');
@@ -68,7 +68,7 @@ export function passportPanel(parent,ctx) {
                 const visit=story.placeId?placesEarned.get(story.placeId):
                     ctx.data.visits.find(row=>row.origin==='device'&&row.kind==='visit'&&row.station===story.station&&!row.place);
                 const tile=action(localGrid,'',()=>{ctx.ui.storyId=story.id;ctx.go('local-culture');},'node-stamp'+(visit?'':' is-locked'));
-                tile.setAttribute('aria-label',story.name+'印章：'+(visit?'已解鎖 '+visit.date:story.status==='verified'?'未解鎖，到場定位打卡後取得':'資料待補，暫不開放'));
+                tile.setAttribute('aria-label',story.name+'印章：'+(visit?'已解鎖 '+visit.date:story.status==='verified'?'未解鎖，到場打卡取得':'資料待補，暫不開放'));
                 if(visit)picture(tile,story.stamp).className='node-stamp-art';
                 else node('strong',null,tile,'node-stamp-art').innerHTML=glyph('lock');
                 node('span',story.name,tile);
@@ -83,7 +83,7 @@ export function passportPanel(parent,ctx) {
                 node('span',place.name,tile);
                 node('small',visit.date,tile);
             }
-        }).catch(()=>node('p','景點資料暫時無法載入。',body,'node-note'));
+        }).catch(()=>node('p','景點暫時無法載入',body,'node-note'));
     } else {
         taoyuanMissions(body,ctx,true);
         node('h3','任務徽章（'+new Set(badges.map(b=>b.reward)).size+'/'+taskRules.length+'）',body);
@@ -105,21 +105,21 @@ export function passportPanel(parent,ctx) {
             if(!list.isConnected)return;
             let earned=0;
             const corridor=corridorMark(ctx.data,catalog.rail.filter(row=>stationById(row.id)));
-            if(corridor){earned++;memorial(list,{art:{src:'assets/corridor-railway.png',kind:'illustration'},title:'路廊探索紀念章',date:corridor.date,text:corridor.count+' 站都有裝置定位打卡紀錄。'});}
+            if(corridor){earned++;memorial(list,{art:{src:'assets/corridor-railway.png',kind:'illustration'},title:'路廊探索紀念章',date:corridor.date,text:corridor.count+' 站都有定位打卡'});}
             for(const [id,visit] of placesEarned){
                 const place=catalog.places.find(row=>row.id===id&&row.station===visit.station);
                 if(!place)continue;
                 earned++;
                 memorial(list,{art:resolve(place),title:place.name,date:visit.date,text:place.summary});
             }
-            for(const item of marks){earned++;memorial(list,{art:null,title:item.title,date:item.date,text:'活動時段有場館附近定位紀錄。',source:item.source});}
+            for(const item of marks){earned++;memorial(list,{art:null,title:item.title,date:item.date,text:'活動時段有場館定位紀錄',source:item.source});}
             const locked=node('article',null,list,'memorial is-locked');
             node('span',null,locked,'memorial-art').innerHTML=glyph('lock');
             const copy=node('div',null,locked,'memorial-copy');
             node('strong','待解鎖',copy);
-            node('p',corridor?'在景點附近打卡即可取得':'臺北、鶯歌、中壢都以裝置定位打卡後，可取得路廊探索紀念章。',copy);
+            node('p',corridor?'到景點打卡取得':'臺北、鶯歌、中壢都定位打卡，取得路廊紀念章',copy);
             count(earned);
-        }).catch(()=>node('p','紀念章資料暫時無法載入。',list,'node-note'));
+        }).catch(()=>node('p','紀念章暫時無法載入',list,'node-note'));
     }
 }
 function memorial(parent,{art,title,date,text,source}){
@@ -190,27 +190,27 @@ export function checkin(parent,ctx) {
     const geoTitle=node('strong',null,geoHead);geoTitle.innerHTML=glyph('pin');geoTitle.append('定位狀態');
     node('span',geoAllowed?'已允許':'待定位',geoHead,'checkin-tag'+(geoAllowed?' is-on':''));
     node('p',geoAllowed?'需在站點 180 公尺內（景點 70 公尺）'
-        :'需在站點 180 公尺內。定位只存在這台裝置',geo);
+        :'需在站點 180 公尺內，定位只存這台裝置',geo);
     const saved=ctx.ui.checkMessage;
-    const msg=node('p',saved?.text??(geoAllowed?'定位需在站點 180 公尺內，並計入裝置回報的誤差。':null),controls,saved?.error?'node-error':'node-note');
+    const msg=node('p',saved?.text??(geoAllowed?'距離會計入定位誤差':null),controls,saved?.error?'node-error':'node-note');
     msg.setAttribute('role','status');
     function report(text,error=true){
         msg.textContent=text;msg.className=error?'node-error':'node-note';
         ctx.ui.checkMessage={text,error};
     }
     const verify=action(controls,geoAllowed?'定位並打卡':'允許定位並打卡',()=>{
-        if(ctx.ui.checkMode==='place'&&!spot.value){report('請先選擇要打卡的景點。');return;}
+        if(ctx.ui.checkMode==='place'&&!spot.value){report('請先選景點');return;}
         if(!ctx.current().profile.geo){
             // The tap itself is the consent: store it, then continue straight into the location request.
             ctx.ui.checkMessage=null;ctx.ui.autoVerify=true;
             ctx.change(data=>{data.profile.geo=true;},'已允許打卡時定位');
             return;
         }
-        if(!window.nodeNative?.location&&!navigator.geolocation){report('此裝置或頁面無法提供定位。');return;}
+        if(!window.nodeNative?.location&&!navigator.geolocation){report('此裝置無法定位');return;}
         const id=choose.value;
         const point=placesForCheckin.find(row=>row.id===spot.value&&row.station===id);
         if(linked&&(linked.stationId&&linked.stationId!==id||linked.placeId&&linked.placeId!==point?.id)){
-            report('請選擇原行程景點，或改為獨立打卡。');return;
+            report('請選原行程景點，或改獨立打卡');return;
         }
         verify.disabled=true;
         report('正在取得位置…',false);
@@ -220,37 +220,37 @@ export function checkin(parent,ctx) {
             const target=point??stationById(id),radius=point?70:180;
             const status=checkPosition(position,target,Date.now(),radius);
             if(status!=='verified') {
-                const far='你離'+(target?.name??'這裡')+distanceText(distanceMeters(position,target))+'，要在 '+radius+' 公尺內才能打卡'+
-                    (position.coords.accuracy>=20?'（目前定位誤差約 '+Math.round(position.coords.accuracy)+' 公尺）':'')+'。';
-                report({accuracy:'定位誤差約 '+Math.round(position.coords.accuracy||0)+' 公尺，太大了，請移到開闊處再試。',distance:far,invalid:'讀不到有效的位置，請再試一次。'}[status]);return;
+                const far='你離'+(target?.name??'這裡')+distanceText(distanceMeters(position,target))+'，須在 '+radius+' 公尺內'+
+                    (position.coords.accuracy>=20?'（定位誤差約 '+Math.round(position.coords.accuracy)+' 公尺）':'');
+                report({accuracy:'定位誤差約 '+Math.round(position.coords.accuracy||0)+' 公尺，請到開闊處再試',distance:far,invalid:'讀不到位置，請再試一次'}[status]);return;
             }
             if(impossibleMove(ctx.current().visits,id)){
-                report('和上一次打卡的地點離太遠，時間對不上，這次不列入護照。請稍後再試，或到探索紀錄手動補記。');return;
+                report('離上次打卡太遠、時間對不上，這次不列入護照；可稍後再試或手動補記');return;
             }
             const entry={...newVisit(id),place:point?.id??'',role:ctx.current().profile.role};
             const duplicate=v=>v.station===id&&v.place===entry.place&&v.date===entry.date&&v.origin==='device';
-            if(ctx.current().visits.some(duplicate)){report('今天已在此地點打卡。');return;}
-            ctx.ui.checkMessage={text:'定位打卡成功，已更新正式護照。',error:false};
+            if(ctx.current().visits.some(duplicate)){report('今天已在此地點打卡');return;}
+            ctx.ui.checkMessage={text:'打卡成功，護照已更新',error:false};
             const journeyId=ctx.ui.checkinJourney;
             ctx.change(data=>{
                 if(data.visits.some(duplicate))throw new Error('今天已在此地點打卡');
                 data.visits.push(entry);
                 const journey=data.journeys.find(row=>row.id===journeyId);
-                if(journeyId&&!linkJourneyVisit(journey,entry))throw new Error('行程狀態或地點已變更，請重新開啟打卡。');
+                if(journeyId&&!linkJourneyVisit(journey,entry))throw new Error('行程或地點已變更，請重開打卡');
                 const memory=createJourneyMemory(data,journey);
                 if(memory)ctx.ui.checkMemory=memory.id;
                 ctx.ui.checkinJourney=null;
             },'定位打卡成功','stamp');
         },error=>{
             verify.disabled=false;
-            report(error.code===1?'定位權限遭拒，請在瀏覽器設定允許。':error.code===3?'定位逾時，請再試一次。':'目前無法取得定位。');
+            report(error.code===1?'定位被拒，請到設定允許':error.code===3?'定位逾時，請再試一次':'目前無法取得定位');
         },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
     });
     verify.className='node-primary is-dark checkin-verify';verify.insertAdjacentHTML('afterbegin',glyph('pin'));
     if(ctx.ui.autoVerify&&geoAllowed&&mode!=='place'){ctx.ui.autoVerify=false;queueMicrotask(()=>verify.click());}
     const demo=node('section',null,parent,'checkin-practice');
     node('h3','練習模式（不計入紀錄）',demo);
-    const practice=linkRow(demo,'進入練習模式','可模擬打卡流程，熟悉操作方式。',()=>{
+    const practice=linkRow(demo,'進入練習模式','',()=>{
         ctx.ui.checkMessage=null;
         ctx.change(d=>d.demoVisits.push(newVisit(choose.value,'demo')),'模擬打卡已保存，不計入護照');
     },'checkin-practice-row');
@@ -335,7 +335,7 @@ function taoyuanMissions(parent,ctx,compact=false){
             node('small',row.complete?'已取得・'+row.date:row.pending?'資料待補':row.place,card);
             if(!compact)node('span',row.pending??row.condition,card,'ty-badge-rule');
         }
-    }).catch(()=>{head.textContent='桃園探索徽章';node('p','地點資料暫時無法載入。',grid,'node-note');});
+    }).catch(()=>{head.textContent='桃園探索徽章';node('p','地點暫時無法載入',grid,'node-note');});
 }
 export function tasks(parent,ctx) {
     pageTop(parent,ctx,'探索任務',{fallback:'passport'});
@@ -384,7 +384,6 @@ export function tasks(parent,ctx) {
     if(windowInfo?.freeMinutes>0){
         const gap=node('section',null,parent,'quest-gap');
         node('strong','下一個行程前有 '+windowInfo.freeMinutes+' 分鐘空檔',gap);
-        node('p','順路任務會保留既定行程的期限。',gap,'node-note');
         const trip=handoff?.request;
         const destination=windowInfo.next.location?.trim();
         const station=stations.find(row=>row.id===trip?.destination);
@@ -398,7 +397,7 @@ export function tasks(parent,ctx) {
             for(const choice of result.recommendations.slice(0,3))
                 node('p','順路任務・探索 '+choice.title+'・可停 '+Math.floor(choice.visitSeconds/60)+' 分鐘',gap);
             if(result.recommendations.length)action(gap,'查看行程與班次',()=>ctx.go('core-lens'),'node-text lime');
-            else node('p','目前沒有可核對的順路任務。',gap,'node-note');
+            else node('p','沒有可核對的順路任務',gap,'node-note');
         }else action(gap,'先核對交通',()=>ctx.go('plan'),'node-text');
     }
     const growth=node('section',null,parent,'quest-themes');
@@ -434,14 +433,14 @@ export function tasks(parent,ctx) {
         pills(history,'月份',months.map(month=>[month,month]),chosen,month=>{ctx.ui.taskMonth=month;ctx.redraw();});
         const completed=taskProgress(ctx.data.visits.filter(r=>r.date.slice(0,7)<=chosen),chosen).filter(t=>t.complete);
         const rows=node('ul',null,history,'quest-list');
-        if(!completed.length)node('li','這個月沒有完成的任務。',rows,'quest-empty');
+        if(!completed.length)node('li','這個月沒有完成的任務',rows,'quest-empty');
         for(const rule of completed){
             const item=node('li',null,rows,'quest-item is-done');
             const mark=node('span',null,item,'quest-mark');mark.innerHTML=icon('check');
             const body=node('div',null,item,'quest-body');node('strong',rule.reward,body);node('span',rule.label,body,'quest-sub');
         }
     }
-    const next=linkRow(parent,'下一步','探索更多地點可解鎖新任務',()=>{ctx.ui.placeStation='yingge';ctx.go('core-local-places');},'quest-next');
+    const next=linkRow(parent,'下一步','探索更多地點',()=>{ctx.ui.placeStation='yingge';ctx.go('core-local-places');},'quest-next');
     next.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('flag')+'</span>');
 }
 
@@ -462,11 +461,9 @@ export function journal(parent,ctx) {
     node('span',null,hero,'journal-shelf-board').setAttribute('aria-hidden','true');
     const status=node('div',null,parent,'journal-status');
     if(!ctx.data.entries.length){
-        node('h3','尚無任何日誌或繪本',status);
-        node('p','開始記錄你的旅程第一篇。',status);
+        node('h3','還沒有日誌或繪本',status);
     }else{
         node('h3','繪本 '+included.length+' 頁・日誌 '+ctx.data.entries.length+' 篇',status);
-        node('p','點書本可以翻閱收進繪本的頁面。',status);
     }
     let openCompose,openFilter;
     const write=action(parent,'',()=>openCompose?.(),'node-primary is-dark journal-write');
@@ -478,7 +475,7 @@ export function journal(parent,ctx) {
         tile.querySelector('strong').textContent=title;tile.querySelector('small').textContent=text;
     }
     const pick=ctx.ui.shelf??'none';
-    if(pick==='book'&&!included.length)card(parent,'繪本還是空的','寫日誌時勾選「同時加入繪本」就會收進來','cream');
+    if(pick==='book'&&!included.length)card(parent,'繪本還是空的','','cream');
     if(pick==='book'&&included.length){
         const preview=card(parent,'繪本預覽',included.length+' 頁','cream');
         const index=Math.min(ctx.ui.bookIndex??0,included.length-1),entry=included[index];
@@ -499,7 +496,7 @@ export function journal(parent,ctx) {
             },'已調整繪本順序'),'node-text');
         }
     }
-    const compose=sheetRow(parent,old?'編輯這篇日誌':'寫一篇日誌',{className:'journal-compose',subtitle:old?old.date:'放一張照片、寫幾句，選個站就好',key:'journal-compose'});
+    const compose=sheetRow(parent,old?'編輯這篇日誌':'寫一篇日誌',{className:'journal-compose',subtitle:old?old.date:'',key:'journal-compose'});
     openCompose=()=>openSheet(compose);compose.row.hidden=true;
     if(old||comparison||ctx.ui.journalCompose){ctx.ui.journalCompose=false;openSheet(compose);}
     const {form,finish}=formFor(compose,old?'更新日誌':'儲存日誌',async values=>{
@@ -512,7 +509,7 @@ export function journal(parent,ctx) {
         const journey=journeys.find(row=>row.id===values.get('journey'));
         if(journey){
             const linked=verified.some(v=>journey.visitIds.includes(v.id)&&v.station===value.station&&v.date===value.date&&(!value.place||v.place===value.place));
-            if(!linked)throw new Error('請選擇與行程定位打卡相符的日期、車站與景點');
+            if(!linked)throw new Error('日期、車站、景點須與行程打卡相符');
             value.journeyId=journey.id;
         }
         if(value.photo){
@@ -562,7 +559,7 @@ export function journal(parent,ctx) {
     if(old?.photo)field(extra,'移除既有照片','deletePhoto',{type:'checkbox',value:false});
     finish();
     const filterActive=Object.values(ctx.ui.journalFilter??{}).some(Boolean);
-    const filterBox=sheetRow(parent,'篩選日誌',{className:'node-filter-box',subtitle:filterActive?'已套用篩選':'依日期、站點、類別或旅伴查詢'});
+    const filterBox=sheetRow(parent,'篩選日誌',{className:'node-filter-box',subtitle:filterActive?'已套用篩選':''});
     filterBox.row.hidden=true;openFilter=()=>openSheet(filterBox);
     const {form:filters,finish:apply}=formFor(filterBox,'套用篩選',values=>{
         ctx.ui.journalFilter=Object.fromEntries(values);ctx.redraw();
@@ -577,7 +574,7 @@ export function journal(parent,ctx) {
     const records=ctx.data.entries.filter(e=>Object.keys(filter).every(key=>!filter[key]||e[key]===filter[key]));
     if(records.length)node('h3',filterActive?'符合篩選的日誌':'我的日誌',parent,'shelf-title');
     if(filterActive)action(parent,'清除篩選',()=>{ctx.ui.journalFilter={};ctx.redraw();},'node-text');
-    if(!records.length&&ctx.data.entries.length)card(parent,'還沒有符合的日誌','換個篩選條件看看。');
+    if(!records.length&&ctx.data.entries.length)card(parent,'沒有符合的日誌');
     for(const entry of [...records].sort((a,b)=>b.date.localeCompare(a.date))){
         const tile=card(parent,`${entry.date} · ${stationById(entry.station).name}`,entry.type+(entry.place?' · '+(placeById(entry.place)?.name??entry.place):''),'purple');
         if(ctx.ui.focusEntry===entry.id){
@@ -599,13 +596,13 @@ export function journal(parent,ctx) {
         action(tile,'編輯日誌',()=>{ctx.ui.editEntry=entry.id;ctx.redraw();});
         action(tile,'刪除日誌',()=>ctx.remove(d=>{d.entries=d.entries.filter(e=>e.id!==entry.id);d.profile.bookPages=d.profile.bookPages?.filter(id=>id!==entry.id);},'日誌已刪除，也已從繪本移除'),'node-text');
     }
-    const wall=linkRow(parent,'地方留言牆','看看自己在各地留下的心得',()=>{ctx.ui.memoryPlace=null;ctx.go('local-memory');},'journal-memory-link');
+    const wall=linkRow(parent,'地方留言牆','',()=>{ctx.ui.memoryPlace=null;ctx.go('local-memory');},'journal-memory-link');
     wall.insertAdjacentHTML('afterbegin','<span class="row-icon">'+glyph('chat')+'</span>');
 }
 
 export function memoryWall(parent,ctx){
     if(ctx.ui.demoWorkspace){
-        card(parent,'目前沒有地方心得','可在正式工作區查看自己的私人日誌與投稿草稿。','cream');
+        card(parent,'目前沒有地方心得','請到正式工作區查看','cream');
         action(parent,'回到示意工作區',()=>ctx.go('core-demo'));
         return;
     }
@@ -624,7 +621,7 @@ export function memoryWall(parent,ctx){
         node('span',entry.memory?.status==='pending'?'待審草稿':'私人日誌',panel,'memory-tag'+(entry.memory?' is-draft':''));
         if(entry.photo){const photo=picture(panel,entry.photo,'日誌照片');photo.className='memory-photo';photo.loading='lazy';}
         if(entry.text)node('p',entry.text,panel,'memory-text');
-        const draftRow=sheetRow(panel,entry.memory?'修改投稿草稿':'整理成投稿草稿',{subtitle:entry.memory?'已存本機待審，可再調整':'加上參觀建議、環境狀況與推薦理由',key:'memory-'+entry.id});
+        const draftRow=sheetRow(panel,entry.memory?'修改投稿草稿':'整理成投稿草稿',{subtitle:entry.memory?'已存本機待審':'',key:'memory-'+entry.id});
         const {form,finish}=formFor(draftRow,'檢查公開範圍',values=>{
             const minutes=values.get('minutes')===''?null:Number(values.get('minutes'));
             if(minutes!==null&&(!Number.isInteger(minutes)||minutes<0||minutes>1440))throw new Error('請輸入 0 到 1440 分鐘');
@@ -637,8 +634,8 @@ export function memoryWall(parent,ctx){
             node('p',[preview.date,preview.text,preview.tips,preview.conditions,preview.reason].filter(Boolean).join(' · '),dialog);
             if(preview.minutes!==null)node('p','停留 '+preview.minutes+' 分鐘',dialog);
             if(preview.photo)picture(dialog,preview.photo,'選擇附上的地方照片').className='node-journal-photo';
-            if(preview.photo)node('p','請檢查照片是否含有可識別的臉孔或住址。',dialog,'node-note');
-            const consent=field(dialog,'我已確認上述內容與照片的公開範圍','confirmScope',{type:'checkbox'});
+            if(preview.photo)node('p','請確認照片沒有可辨識的臉孔或住址',dialog,'node-note');
+            const consent=field(dialog,'我已確認內容與照片的公開範圍','confirmScope',{type:'checkbox'});
             const save=action(dialog,'只存本機待審草稿',()=>{
                 dialog.close();
                 ctx.change(draft=>{const row=draft.entries.find(item=>item.id===entry.id);if(row)row.memory=details;},'已保存本機投稿草稿');
@@ -662,11 +659,10 @@ export function memoryWall(parent,ctx){
     if(!shown.length){
         const empty=node('section',null,wall,'memory-empty');
         empty.insertAdjacentHTML('beforeend','<svg class="memory-bubbles" viewBox="0 0 160 120" aria-hidden="true"><path d="M70 30h70a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12h-8l4 14-18-14H70a12 12 0 0 1-12-12V42a12 12 0 0 1 12-12z" fill="#dcd2f7"/><path d="M14 14h86a14 14 0 0 1 14 14v38a14 14 0 0 1-14 14H44L24 96l4-16H14A14 14 0 0 1 0 66V28a14 14 0 0 1 14-14z" fill="#a993ea"/><circle cx="32" cy="47" r="7" fill="#fffaf4"/><circle cx="57" cy="47" r="7" fill="#fffaf4"/><circle cx="82" cy="47" r="7" fill="#fffaf4"/></svg>');
-        node('h3',topic==='all'?'目前還沒有地方心得':'這個話題還沒有內容',empty);
-        node('p','寫私人日誌時選一個景點，就會出現在這裡。',empty);
+        node('h3',topic==='all'?'還沒有地方心得':'這個話題還沒有內容',empty);
     }
     const kinds=node('div',null,parent,'memory-kinds');
-    for(const [icon,title,text] of [['lock','私人日誌','僅自己可見，用於個人記錄與整理'],['shield','公開留言（需審核）','先存成本機草稿；審核上線前不會公開']]){
+    for(const [icon,title,text] of [['lock','私人日誌','僅自己可見'],['shield','公開留言（需審核）','先存本機，審核前不公開']]){
         const box=node('article',null,kinds,'memory-kind');
         node('h3',null,box).innerHTML=glyph(icon)+'<span>'+title+'</span>';
         node('p',text,box);

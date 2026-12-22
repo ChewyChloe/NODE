@@ -7,7 +7,7 @@ const TIMES=['06:30','07:00','07:30','08:00','08:30','09:00','09:30','10:00','12
 const ARRIVE=['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00','18:30','19:00'];
 export function welcome(parent,ctx){
     const profile=ctx.data.profile;
-    card(parent,'在原本的路上，多探索一站','選好平常上下車的地方，首頁就會算出今天的空檔。','lime');
+    card(parent,'在原本的路上，多探索一站','選好上下車的地方，首頁會算出今天的空檔','lime');
     const {form,finish}=formFor(parent,'完成，看今天的空檔',async values=>{
         const origin=values.get('origin')||'',destination=values.get('destination')||'';
         const days=values.getAll('day').map(Number);
