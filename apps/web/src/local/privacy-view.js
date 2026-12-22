@@ -11,6 +11,7 @@ export function privacyView(parent){
     const terms=card(parent,'測試版使用條款','', 'cream');
     node('p','班表、票價和地方資訊可能更新。出發或購票前請核對官方公告。',terms);
     node('p','NODE 測試版目前不提供付費訂閱或售票，因此沒有 NODE 訂閱取消或退款流程。交通業者的購票與退票依其規則辦理。',terms);
+    node('p','補資料清單會在這台裝置記下各景點被查看的次數，只有景點編號與次數，不含時間、位置或行程，也不會上傳；可在該頁清除。',terms);
     const data=card(parent,'刪除資料','', 'cream');
     node('p','可在本機資料管理清除工作區。已下載的備份、照片和分享圖片請自行刪除。若要清除網站設定或其他留存資料，請使用瀏覽器的網站資料設定。',data);
     const link=node('a','前往本機資料管理',data,'node-text');

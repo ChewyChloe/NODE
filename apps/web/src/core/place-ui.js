@@ -5,6 +5,7 @@ import {node,action,sheetHandle} from '../local/ui.js';
 import {icon} from '../icons.js';
 import {canUseArtwork} from './location-assets.js';
 import {nodeApi} from './api.js';
+import {recordLookup} from './data-gaps.js';
 import {unsave} from '../local/favorites-data.js';
 import {placeFacts,placeIntro,placeMeta,savePlace,sourceName,SOURCE_DISCLAIMER} from './place-facts.js';
 
@@ -226,7 +227,7 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
     });
     const open=()=>{
         ctx.ui.placeSheet=point.id;
-        if(!dialog.open){dialog.showModal();dialog.scrollTop=0;}
+        if(!dialog.open){dialog.showModal();dialog.scrollTop=0;if(!ctx.ui.demoWorkspace)recordLookup(point.id);}
         raiseSnackbar();
     };
     if(ctx.ui.placeSheet===point.id)queueMicrotask(()=>{if(dialog.isConnected&&!dialog.open){dialog.showModal();raiseSnackbar();}});

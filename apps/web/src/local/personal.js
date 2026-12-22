@@ -1,3 +1,4 @@
+import {clearLookups} from '../core/data-gaps.js';
 import {backupLimit} from './store.js';
 import {reviewImport} from '../core/calendar-import.js';
 import {addCalendarOpportunity,earlyOptions} from '../core/calendar-view.js';
@@ -72,18 +73,20 @@ export function commute(parent,ctx) {
         const selected=values.getAll('day').map(Number);
         if(!selected.length)throw new Error('請選擇至少一天通勤日');
         const value={id:row?.id??newId(),origin:values.get('origin').trim(),destination:values.get('destination').trim(),time:values.get('time'),days:selected};
+        if(value.origin===value.destination)throw new Error('出發地和目的地不能一樣。');
         ctx.change(d=>{d.routes=d.routes.filter(r=>r.id!==value.id).concat(value);ctx.ui.editRoute=null;},'路線已儲存');
     });
     stationInput(field(form,'出發地','origin',{value:row?.origin??ctx.data.profile.origin,required:true}));
     stationInput(field(form,'目的地','destination',{value:row?.destination??ctx.data.profile.destination,required:true}));
     field(form,'出發時間','time',{type:'time',value:row?.time??'08:00',required:true});
     const weekdays=node('fieldset',null,form,'node-checks');
-    node('legend','通勤星期',weekdays);
+    weekdays.classList.add('welcome-week');node('legend','通勤日',weekdays);
     days.forEach((day,index)=>{
         const box=field(weekdays,day,'day',{type:'checkbox',value:row?row.days.includes(index):index>=1&&index<=5});
         box.value=String(index);
     });
     finish();
+    if(row)action(parent,'取消編輯',()=>{ctx.ui.editRoute=null;ctx.redraw();},'node-text');
     if(!ctx.data.routes.length)card(parent,'還沒有常用路線','可以新增多條路線，依星期安排。');
     for(const item of ctx.data.routes){
         const panel=card(parent,item.origin+' → '+item.destination,'每週 '+item.days.map(d=>days[d]).join('、')+' · '+item.time,'purple');
@@ -203,7 +206,7 @@ export function backups(parent,ctx) {
     }
     const clear=card(parent,'清除本機工作區','清除後可由先前備份還原。');
     if(ctx.ui.confirmClear) {
-        action(clear,'確認清除',async()=>{ctx.ui.confirmClear=false;try{ctx.set(await ctx.repo.clear(),'本機工作區已清除');}
+        action(clear,'確認清除',async()=>{ctx.ui.confirmClear=false;try{ctx.set(await ctx.repo.clear(),'本機工作區已清除');clearLookups();}
             catch(error){ctx.showError(error.message);}});
         action(clear,'取消',()=>{ctx.ui.confirmClear=false;ctx.redraw();},'node-text');
     } else action(clear,'清除資料',()=>{ctx.ui.confirmClear=true;ctx.redraw();},'node-text');

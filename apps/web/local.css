@@ -1441,3 +1441,15 @@
 .taoyuan-place-facts .is-closed { background:#fbe0ea;color:#7c1846; }
 .taoyuan-place-more > summary { display:flex;align-items:center;min-height:44px;font-weight:700;color:#4a4560;cursor:pointer; }
 .taoyuan-place-more p { margin:0 0 6px;white-space:pre-line;font-size:14px;line-height:1.6; }
+
+/* 補資料清單 */
+.gap-tiles { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0; }
+.gap-tiles div { padding:12px;border-radius:18px;background:#efeaf6;text-align:center; }
+.gap-tiles dt { font-size:14px;color:#4a4560;font-weight:700; }
+.gap-tiles dd { margin:4px 0 0;font-size:20px;font-weight:900;color:var(--ink); }
+.gap-list { list-style:none;margin:8px 0;padding:0;display:grid;gap:8px; }
+.gap-list li { padding:14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px #efe6ef; }
+.gap-list p { margin:4px 0 0;font-size:14px;color:#4a4560; }
+.gap-head { display:flex;align-items:flex-start;justify-content:space-between;gap:10px; }
+.gap-status { flex:none;padding:2px 10px;border-radius:999px;background:#fbe0ea;color:#7c1846;font-size:13px;font-weight:700; }
+.gap-tools { display:flex;flex-wrap:wrap;gap:8px;margin:14px 0; }

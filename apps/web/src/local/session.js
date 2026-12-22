@@ -1,3 +1,4 @@
+import {dataGaps} from '../core/data-gaps.js';
 import {privacyView} from './privacy-view.js';
 import {accountView} from './account-view.js';
 import {demoWorkspace,persistDemo} from '../core/demo-workspace.js';
@@ -75,6 +76,7 @@ const sections = {
     'local-time':['城市時光機','',timeMachine],
     'local-community':['順路公益','捐血與志工活動的官方資訊',community],
     'local-community-detail':['公益活動詳情','',communityDetail],
+    'core-gaps':['補資料清單','',dataGaps],
     'local-backup':['本機資料管理','',backups]
 };
 export const localRoutes = Object.keys(sections);
@@ -386,7 +388,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 }).catch(()=>{if(list.isConnected)node('p','站點名稱暫時無法載入',list,'node-note');});
             }
             group('帳號與設定',[['local-account','users','帳號登入，需連上安全伺服器'],['local-settings','sliders','頭像、暱稱、興趣與預設路線'],['core-install','external','加到主畫面與通知測試']]);
-            group('資料與隱私',[['local-backup','folder','備份與還原這台裝置的資料'],['local-privacy','shield','隱私說明與使用條款']]);
+            group('資料與隱私',[['local-backup','folder','備份與還原這台裝置的資料'],['core-gaps','task','哪些景點還缺營業時間、費用等資料'],['local-privacy','shield','隱私說明與使用條款']]);
         } else if(page==='passport'){
             routeRecords(parent.querySelector('.records'),ctx);
             const tiles=node('div',null,section,'passport-tools');
@@ -395,9 +397,8 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             }
             const more=node('div',null,section,'passport-links');
             node('h3','更多紀錄',more);
-            for(const [key,sub] of [['local-story','用自己的紀錄做限時動態'],['local-history','依時間回看每次打卡與手動紀錄'],['local-checkin','在站點附近以裝置定位取得印章'],['core-stats','依月份回顧自己的探索紀錄'],['local-memory','地方心得與投稿草稿']])
-                // Read-only for now: shown so people know they exist, not opened yet.
-                linkRow(more,sections[key][0],sub,key==='local-story'?()=>go(key):null);
+            for(const [key,sub] of [['local-story','用自己的紀錄做限時動態'],['local-history','依時間回看每次打卡與手動紀錄'],['local-checkin','在站點附近以裝置定位取得印章'],['core-stats','依月份與年度回顧自己的探索紀錄'],['local-memory','寫下地方心得，目前只有自己看得到']])
+                linkRow(more,sections[key][0],sub,()=>go(key));
         } else {
             exploreMagazine(section,ctx);
 

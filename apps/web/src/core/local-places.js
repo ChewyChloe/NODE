@@ -3,6 +3,7 @@ import {crowdInformation,eventTime,matchVenue,normalizeActivities,placeStatus} f
 import {advisoryCopy,advisoryFor} from './place-intelligence.js';
 import {filterActivities} from './activity-radar.js';
 import {localDay} from '../local/domain.js';
+import {recordLookup} from './data-gaps.js';
 import {openingStatus} from './opening-hours.js';
 import {WEEKDAY_HOLIDAYS} from './holidays.js';
 import {icon} from '../icons.js';
@@ -103,6 +104,7 @@ function taoyuanDirectory(parent,controls,style='node-text'){
                     if(place.hours||place.ticket||place.parking||place.phone){
                         const more=node('details',null,text,'taoyuan-place-more');
                         node('summary','開放時間與費用',more);
+                        more.addEventListener('toggle',()=>{if(more.open&&!placesCtx?.ui.demoWorkspace)recordLookup(place.id);});
                         for(const [label,value] of [['開放時間',place.hours],['費用',place.ticket],['停車',place.parking],['電話',place.phone],
                             ['無障礙',place.accessible?'市府標示有無障礙空間':'未提供'],['資料日期',place.cityUpdated]])
                             if(value)node('p',label+'：'+value,more);
