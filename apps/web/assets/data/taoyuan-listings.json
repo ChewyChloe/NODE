@@ -226,5 +226,225 @@
     "address": "桃園市平鎮區新光路5段與天津街交叉口"
    }
   ]
+ },
+ "playgrounds": {
+  "source": "桃園市政府工務局「桃園市公園」",
+  "sourceURL": "https://data.gov.tw/dataset/148726",
+  "updated": "2026-12-20",
+  "coverage": "官方資料的特色遊戲場類，只收中壢、桃園、平鎮",
+  "items": [
+   {
+    "name": "大有梯田生態公園",
+    "district": "桃園區",
+    "note": "有親子鞦韆、軟墊盪鞦韆、木板盪鞦韆、粗繩盪鞦韆、城堡遊戲組等設施。",
+    "map": "https://goo.gl/maps/p2Rdc6sgNzeaTvA18",
+    "address": "桃園市桃園區民有十街88號(大有消防隊旁)",
+    "parking": true,
+    "toilet": true
+   },
+   {
+    "name": "冒險公園",
+    "district": "桃園區",
+    "note": "有攀爬牆、攀爬網、磨石子(直道)溜滑梯、梅花樁、隧道等設施。",
+    "map": "https://goo.gl/maps/iwSYt144BijhwJ8D7",
+    "address": "桃園市桃園區國道二號高架橋下"
+   },
+   {
+    "name": "汴洲公園",
+    "district": "桃園區",
+    "note": "有單車與滑板場地（Pump Track），分成三個難度區。",
+    "map": "https://goo.gl/maps/fqsWaDTzjRCv3iZz9",
+    "address": "桃園市桃園區大有路946巷60號對面"
+   },
+   {
+    "name": "陽明運動公園",
+    "district": "桃園區",
+    "note": "有塑膠(彎曲)溜滑梯、磨石子(直道)溜滑梯、低齡兒童遊具組、攀爬牆、隧道等設施。",
+    "map": "https://goo.gl/maps/mDyXK5xrEfSANrQh9",
+    "address": "桃園市桃園區長沙街十一號",
+    "parking": true,
+    "toilet": true
+   },
+   {
+    "name": "陽明社區公園",
+    "district": "桃園區",
+    "note": "有攀爬牆、攀爬架、攀爬網、磨石子(直道)、金屬(直道、彎道)溜滑梯等設施。",
+    "map": "https://goo.gl/maps/XeddJnMmsxvc6tAp7",
+    "address": "桃園市桃園區陽明六街10-16號"
+   },
+   {
+    "name": "溫州公園",
+    "district": "桃園區",
+    "note": "有攀爬牆、低齡兒童遊具組、搖搖馬、磨石子(直道、彎道)溜滑梯、平衡木。",
+    "map": "https://goo.gl/maps/t3BkzHes3YHE5HaW7",
+    "address": "桃園市桃園區溫州街",
+    "toilet": true
+   },
+   {
+    "name": "玉山公園",
+    "district": "桃園區",
+    "note": "有攀爬牆、低齡兒童遊具組、搖搖馬、磨石子(直道)溜滑梯、一般鞦韆等設施。",
+    "map": "https://goo.gl/maps/MDSHVhoD7KJ3Y1qF7",
+    "address": "桃園市桃園區漢中街、南豐二街口",
+    "toilet": true
+   },
+   {
+    "name": "永康公園",
+    "district": "桃園區",
+    "note": "有攀爬牆、(長型、球型)攀爬架、低齡兒童遊具組、搖搖馬、磨石子(直道)溜滑梯等設施。",
+    "map": "https://goo.gl/maps/X9KrM7CbNFSme6py7",
+    "address": "桃園市桃園區中正五街、永康街口",
+    "toilet": true
+   },
+   {
+    "name": "延平公園",
+    "district": "桃園區",
+    "note": "有旋轉攀爬架、磨石子(直道)溜滑梯、一般鞦韆、鞍式鞦韆、多人座搖椅。",
+    "map": "https://goo.gl/maps/c7vS9HUyXLfmb14F9",
+    "address": "桃園市桃園區延平路、大豐路口"
+   },
+   {
+    "name": "同安親子公園",
+    "district": "桃園區",
+    "note": "有巨型攀爬網架與(直道)溜滑梯、長型攀爬架、組合遊具、搖搖馬、船型組合由具等設施。",
+    "map": "https://goo.gl/maps/HUi4Dzzuzs7J82UB7",
+    "address": "桃園市桃園區新埔六街140號",
+    "toilet": true
+   },
+   {
+    "name": "民族公園",
+    "district": "桃園區",
+    "note": "有攀爬牆、攀爬網、攀爬繩、磨石子(直道)溜滑梯、塑膠(彎道)溜滑梯等設施。",
+    "map": "https://goo.gl/maps/PiFMcvYg4VDg8v2T8",
+    "address": "桃園市桃園區民族路305號"
+   },
+   {
+    "name": "福元公園",
+    "district": "桃園區",
+    "note": "有攀爬網、瞭望台、塑膠(直道)溜滑梯。",
+    "map": "https://goo.gl/maps/WjAf8v1Wi3et3fzGA",
+    "address": "桃園市桃園區民光東路與福元街交界"
+   },
+   {
+    "name": "風禾公園",
+    "district": "桃園區",
+    "note": "有滾輪(彎道)溜滑梯、磨石子(彎道、直道)溜滑梯、滑桿、攀爬牆、木樁爬坡等設施。",
+    "map": "https://goo.gl/maps/DLuhrdnKRrqvV8Ky6",
+    "address": "桃園市桃園區慈文路688號",
+    "parking": true,
+    "toilet": true
+   },
+   {
+    "name": "中壢文化公園",
+    "district": "中壢區",
+    "note": "有各種小車車訓練場、攀爬網、攀岩牆溜滑梯、彈跳床、鳥巢鞦韆。",
+    "map": "https://goo.gl/maps/HQEVsYvWfkgUrBaw9",
+    "address": "桃園市中壢區文化路與吉林路交叉口",
+    "parking": true,
+    "toilet": true
+   },
+   {
+    "name": "仁祥公園",
+    "district": "中壢區",
+    "note": "有攀爬牆與(直道)溜滑梯、多人翹翹板。",
+    "map": "https://goo.gl/maps/THaTVMbA8Eorf9wR8",
+    "address": "桃園市中壢區仁祥里華勛街"
+   },
+   {
+    "name": "中壢藝術園區",
+    "district": "中壢區",
+    "note": "有立體攀爬網、攀爬牆、磨石子(直道)溜滑梯、隧道、一般鞦韆等設施。",
+    "map": "https://goo.gl/maps/f2uE9MLhVfvWEPyw6",
+    "address": "桃園市中壢區南園二路62號",
+    "toilet": true
+   },
+   {
+    "name": "青埔公四公園",
+    "district": "中壢區",
+    "note": "有船型攀爬網架、巨型攀爬網架、多人翹翹板、旋轉飛椅、攀爬組合等設施。",
+    "map": "https://goo.gl/maps/vsWKBfbkMbvBY3CS6",
+    "address": "桃園市中壢區致善路二段與領航北路三段交界"
+   },
+   {
+    "name": "青埔公七公園",
+    "district": "中壢區",
+    "note": "有攀岩坡、金屬(螺旋)溜滑梯、磨石子(直道)溜滑梯、攀爬架。",
+    "map": "https://goo.gl/maps/9J3RqDhSiSsKpuAs9",
+    "address": "桃園市中壢區青商路228號",
+    "toilet": true
+   },
+   {
+    "name": "老街溪河川教育中心園區",
+    "district": "中壢區",
+    "note": "有隧道、磨石子(直道)溜滑梯。",
+    "map": "https://goo.gl/maps/6tTYeCo2QNV58RtK6",
+    "address": "桃園市中壢區中原路58號",
+    "toilet": true
+   },
+   {
+    "name": "星河親子公園",
+    "district": "中壢區",
+    "note": "有有三座大型遊樂設施、盪鞦韆、溜滑梯、攀岩、獨木橋等設施。",
+    "map": "https://goo.gl/maps/wyVCJ86QFAbRsrG57",
+    "address": "桃園市中壢區 內壢元生公園旁邊",
+    "toilet": true
+   },
+   {
+    "name": "1895乙未保台紀念公園",
+    "district": "平鎮區",
+    "note": "有山丘沙坑遊戲場、涵管遊戲隧道、鳥巢型鞦韆、磨石子溜滑梯、攀爬。",
+    "map": "https://goo.gl/maps/eE3ouVKkNHuDGCrQ6",
+    "address": "桃園市平鎮區復旦路二段66號",
+    "parking": true,
+    "toilet": true
+   },
+   {
+    "name": "66快速道路橋下",
+    "district": "平鎮區",
+    "note": "有攀爬網、攀爬牆、磨石子(直道)溜滑梯、隧道、沙坑。",
+    "map": "https://goo.gl/maps/7TCVyW2zNAtAoK659",
+    "address": "桃園市平鎮區快速路二段305號",
+    "parking": true
+   },
+   {
+    "name": "雙連坡碉堡公園",
+    "district": "平鎮區",
+    "note": "有攀爬障礙物坡道、攀爬繩、磨石子(直道)溜滑梯、旋轉盤、一般鞦韆等設施。",
+    "map": "https://goo.gl/maps/ioYns7qKfMv2JYFn8",
+    "address": "桃園市平鎮區陸光路14巷96弄",
+    "parking": true,
+    "toilet": true
+   },
+   {
+    "name": "新勢公園",
+    "district": "平鎮區",
+    "note": "有攀爬牆、攀爬繩、木箱階梯、木樁攀爬坡、磨石子(直道)溜滑梯等設施。",
+    "map": "https://goo.gl/maps/fUu6vWVA3KBLogZ9A",
+    "address": "桃園市平鎮區延平路一段及中原路交叉",
+    "toilet": true
+   },
+   {
+    "name": "鑊篤陂塘生態公園",
+    "district": "平鎮區",
+    "note": "有10米高透明管狀溜滑梯、複合式攀爬網、沙坑。",
+    "map": "https://goo.gl/maps/DBFk3nAGiJteSi1cA",
+    "address": "桃園市平鎮區新光路五段與天津街交叉路口"
+   },
+   {
+    "name": "新富公園",
+    "district": "平鎮區",
+    "note": "有大型沙坑、恐龍化石、沙坑挖土機、戲沙盤、攀岩牆等設施。",
+    "map": "https://goo.gl/maps/BuMZDLexrnQTTMKX6",
+    "address": "桃園市平鎮區中豐路與環南路交叉口附近",
+    "toilet": true
+   },
+   {
+    "name": "漢口環保公園",
+    "district": "平鎮區",
+    "note": "有小花傳聲筒、搖搖樂、敲擊鍵盤、學習轉盤、遊戲小火車等設施。",
+    "map": "https://goo.gl/maps/HRmJPzynALF9DZv18",
+    "address": "桃園市平鎮區漢口街26號對面"
+   }
+  ]
  }
 }
