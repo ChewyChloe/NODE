@@ -16,7 +16,7 @@
 | 編號 | 需要什麼 | 用在哪裡 | 狀態 |
 |---|---|---|---|
 | N1 | 每次部署：執行 `npx wrangler deploy` | 正式環境驗收 | 等待 |
-| N2 | 每兩週內重抓一次班表並部署：`python3 services/planning/tools/snapshot_timetables.py --days 28`（約 14 分鐘，中斷可續傳）。超過 14 天沒更新，系統會自動停用班表檔，改查即時 TDX | 空檔與行程計算 | 等待 |
+| N2 | 班表自動更新：`.github/workflows/timetables.yml` 每週二 03:17 重抓，失敗時週五補跑，`check_timetables.py` 與測試通過才存進 `main`。需要在 GitHub 設定 `TDX_CLIENT_ID`、`TDX_CLIENT_SECRET`，並在 Cloudflare 把 `node` 接上 `main` 自動部署。超過 14 天沒更新，系統會自動停用班表檔，改查即時 TDX | 空檔與行程計算 | 等待設定 |
 | N3 | 評估升級 TDX 會員方案。目前金鑰每分鐘只能查 5 次，所有使用者共用（實測 `X-Ratelimit-Limit-Minute: 5`） | 即時誤點、公車到站、YouBike | 待決定 |
 | N4 | 在 Cloudflare 建立 D1 資料庫，並決定登入方式（Google 登入，或電子郵件加寄信服務） | 帳號、同步、共遊、公開留言、背景推播 | 待決定 |
 | N5 | 在 Cloudflare 設定 `ANTHROPIC_API_KEY`（會產生費用） | AI 夥伴 | 等待 |

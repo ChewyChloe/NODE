@@ -1,0 +1,81 @@
+# Re-fetches the official timetables and commits them to main; Cloudflare Workers Builds then deploys main.
+# Needs the repository secrets TDX_CLIENT_ID and TDX_CLIENT_SECRET.
+name: 更新班表
+
+on:
+  schedule:
+    # Tuesday 03:17 in Taipei. The run uses the shared TDX quota for about 14 minutes, so it runs at night.
+    - cron: '17 19 * * 1'
+    # Friday 03:17 in Taipei: only fetches when Tuesday's run failed.
+    - cron: '17 19 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: timetables
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FILE: services/planning/data/timetables.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: 判斷是否需要更新
+        id: age
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          days=$(( ($(date +%s) - $(jq '.fetchedAt / 1000 | floor' "$FILE")) / 86400 ))
+          echo "目前班表是 $days 天前抓的"
+          if [ "$EVENT" = schedule ] && [ "$days" -lt 5 ]; then
+            echo "還很新，這次不抓"
+          else
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        if: steps.age.outputs.due
+        with:
+          python-version: '3.13'
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.age.outputs.due
+        with:
+          node-version: '22'
+
+      - name: 抓取班表
+        if: steps.age.outputs.due
+        env:
+          TDX_CLIENT_ID: ${{ secrets.TDX_CLIENT_ID }}
+          TDX_CLIENT_SECRET: ${{ secrets.TDX_CLIENT_SECRET }}
+        run: |
+          if [ -z "$TDX_CLIENT_ID" ] || [ -z "$TDX_CLIENT_SECRET" ]; then
+            echo "::error::還沒設定 TDX_CLIENT_ID 或 TDX_CLIENT_SECRET"
+            exit 1
+          fi
+          python3 services/planning/tools/snapshot_timetables.py --days 28 --out "$RUNNER_TEMP/timetables.json"
+
+      - name: 檢查新班表並測試
+        if: steps.age.outputs.due
+        run: |
+          python3 services/planning/tools/check_timetables.py "$RUNNER_TEMP/timetables.json" "$FILE"
+          cp "$RUNNER_TEMP/timetables.json" "$FILE"
+          npm ci --ignore-scripts
+          npm run test:worker
+
+      - name: 存進 main
+        if: steps.age.outputs.due
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$FILE"
+          git commit -m "Update official timetables ($(TZ=Asia/Taipei date +%F))"
+          git pull --rebase origin main
+          git push origin HEAD:main
