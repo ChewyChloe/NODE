@@ -1453,3 +1453,31 @@
 .gap-head { display:flex;align-items:flex-start;justify-content:space-between;gap:10px; }
 .gap-status { flex:none;padding:2px 10px;border-radius:999px;background:#fbe0ea;color:#7c1846;font-size:13px;font-weight:700; }
 .gap-tools { display:flex;flex-wrap:wrap;gap:8px;margin:14px 0; }
+
+/* 日期與時間選擇器 */
+input.picker-value { position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none; }
+.picker-button { width:100%;min-height:48px;padding:0 16px;border:1px solid var(--line-accessible);border-radius:var(--radius-control);background:#fff;color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer; }
+.picker-button.is-empty { color:var(--text-muted);font-weight:400; }
+.plan-field-control .picker-button { flex:1;border:0;background:transparent;padding:0 4px; }
+.picker-sheet { width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 32px);margin:auto;padding:18px;border:0;border-radius:var(--radius-panel);background:var(--surface-raised);color:var(--ink);overflow:auto; }
+.picker-sheet::backdrop { background:rgb(21 23 57/.45); }
+.picker-sheet button { font:inherit;color:inherit;cursor:pointer; }
+.picker-head { display:grid;gap:2px;margin-bottom:12px; }
+.picker-head strong { font-size:15px;color:var(--text-muted); }
+.picker-head span { font-size:20px;font-weight:900; }
+.picker-month { display:flex;align-items:center;justify-content:space-between; }
+.picker-month button { width:44px;height:44px;border:0;border-radius:50%;background:var(--surface-subtle);font-size:20px; }
+.picker-grid { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center; }
+.picker-week { margin:10px 0 4px;font-size:13px;color:var(--text-muted);font-weight:700; }
+.picker-grid button { min-width:0;height:44px;padding:0;border:0;border-radius:14px;background:transparent;font-weight:700; }
+.picker-grid .is-today { box-shadow:inset 0 0 0 2px var(--line-accessible); }
+.picker-sheet [aria-pressed=true] { background:var(--ink)!important;color:#fff!important; }
+.picker-time { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;text-align:center; }
+.picker-time b { font-size:13px;color:var(--text-muted); }
+.picker-column { display:grid;gap:4px;height:170px;margin-top:4px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none; }
+.picker-column button { height:44px;padding:0;border:0;border-radius:14px;background:var(--surface-subtle);font-weight:700; }
+.picker-foot { display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:16px; }
+.picker-foot .node-action { width:auto;margin:0;padding:0 24px; }
+.picker-foot .node-action:disabled { opacity:.45; }
+.picker-sheet .picker-foot .node-action { color:#fff; }
+.plan-field-control > .picker-button { padding:0 16px 0 60px;font-size:1rem; }

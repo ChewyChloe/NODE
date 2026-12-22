@@ -1,3 +1,4 @@
+import {enhancePicker} from '../local/picker.js';
 import {nodeApi} from '../core/api.js';
 import {calendarPlanCurrent,withinCalendarPlan} from './handoff.js';
 import {currentWeather} from '../core/context-evidence.js';
@@ -136,6 +137,7 @@ export function mountPlanning(onChange, preferences = () => ({})) {
             } else control.type = type;
             if(type==='number'){control.min='0';control.max='100000';control.inputMode='numeric';}
             control.value = initial;
+            enhancePicker(control,title);
             return control;
         }
         const corridor = field('路線','corridor',Object.entries(corridors).map(([k,v])=>[k,v.name]),id);

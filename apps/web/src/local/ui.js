@@ -1,3 +1,4 @@
+import {enhancePicker} from './picker.js';
 import {icon} from '../icons.js';
 export function node(tag,text,parent,cls='') {
     const el=document.createElement(tag);
@@ -131,7 +132,7 @@ export function field(form,label,name,{type='text',value='',options,required=fal
         note.id='node-hint-'+(++hintCount);
         input.setAttribute('aria-describedby',note.id);
     }
-    return input;
+    return enhancePicker(input,label);
 }
 export const opts = items => items.map(item=>[item,item]);
 export function formFor(parent,label,save) {
