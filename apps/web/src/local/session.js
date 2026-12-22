@@ -391,6 +391,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                     action(list,'清除站點收藏',()=>ctx.change(d=>{d.stationBookmarks=[];},'已清除站點收藏'),'node-text');
                 }).catch(()=>{if(list.isConnected)node('p','站點名稱暫時無法載入',list,'node-note');});
             }
+            group('旅伴',[['core-companion','chat','','和旅伴聊聊']]);
             group('關於',[['local-privacy','shield','','隱私與使用條款']]);
         } else if(page==='passport'){
             // Stamps and badges earned since the last look are stamped in once; sample workspaces are left alone.

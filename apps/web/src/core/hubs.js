@@ -19,7 +19,7 @@ export const MOVED={'core-local-places':'map','core-reminders':'local-commute','
     'local-companion':'local-settings','core-install':'local-backup','core-gaps':'local-backup','core-welcome':'local-commute'};
 /** A step that belongs to one switch: it keeps that switch lit and goes back to it. */
 export const STEP_OF={'local-calendar-import':'local-calendar','core-group-local':'core-group','local-community-detail':'local-community',
-    'local-announcement':'local-activities','local-checkin':'passport','local-privacy':'user','core-companion':'home','core-demo':'home'};
+    'local-announcement':'local-activities','local-checkin':'passport','local-privacy':'user','core-companion':'user','core-demo':'home'};
 
 export const resolveRoute=route=>MOVED[route]??route;
 

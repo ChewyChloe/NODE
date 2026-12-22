@@ -27,7 +27,8 @@ export function today(parent,ctx,recommendHome){
     const cta=tile.querySelector('[data-home=trip]');
     cta.addEventListener('click',()=>{
         if(upcoming){ui.calendarPlan=calendarPlanFor(upcoming,data.profile);go('plan');return;}
-        go(!data.profile.welcomeSeen&&!data.events.length&&!data.profile.origin?'core-welcome':'plan');
+        // Always the same door: 行程 › 排行程. Commute and calendar are the switches beside it.
+        go('plan');
     });
     const quickRoutes={places:'core-local-places',favorites:'local-favorites'};
     for(const button of parent.querySelectorAll('.home-quick [data-home]'))button.addEventListener('click',()=>go(quickRoutes[button.dataset.home]));
