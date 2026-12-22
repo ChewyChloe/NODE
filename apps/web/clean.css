@@ -464,3 +464,4 @@ dialog :is(h1,h2,h3,h4,strong,b,dt,summary,.node-action,[aria-pressed=true],.nod
 #app .passport-tools { display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px; }
 #app .welcome-week .node-field:has(input:checked) { background:#111 !important;color:#fff !important; }
 #app .page-top-slot .page-title-row h2 { color:var(--ink) !important;opacity:1 !important; }
+#app .hub-row { height:44px; } #app .hub-row > .place-round { width:44px !important;height:44px !important;min-height:44px !important; }
