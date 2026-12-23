@@ -6,6 +6,8 @@ import {loadPlaceData} from '../core/local-places.js';
 import {glyph,iconButton,pageTop,loadScenes,artworkResolver,PlaceThumbnail,BookmarkButton} from '../core/place-ui.js';
 import {STATUS_LABELS,SORTS,LIST_SUGGESTIONS,favoriteRows,statusCounts,visibleRows,typesOf,setStatus,unsave,deleteList,listName,toggleListItem,listCover} from './favorites-data.js';
 import {newId} from './domain.js';
+import {loadActivities} from '../repository.js';
+import {dateSpan} from '../core/activity-radar.js';
 
 const svg=glyph;
 
@@ -33,10 +35,12 @@ globalThis.addEventListener?.('hashchange',()=>{if(current)current.ui.favoriteSh
 export function favorites(parent,ctx){
     current=ctx;
     const host=node('section',null,parent,'fav');
-    Promise.all([loadPlaceData().then(data=>data.places).catch(()=>[]),loadScenes()]).then(([catalog,manifest])=>{
+    Promise.all([loadPlaceData().catch(()=>({places:[],rail:[],bus:[]})),loadScenes()]).then(([data,manifest])=>{
+        const catalog=data.places;
+        const stops=new Map([...data.rail,...data.bus].map(row=>[row.id,row.name]));
         if(!host.isConnected)return;
         const known=[...places,...catalog.filter(row=>!places.some(place=>place.id===row.id))];
-        render(host,ctx,known,artworkResolver(manifest));
+        render(host,ctx,known,artworkResolver(manifest),stops);
     });
     drawTop(host,ctx);
 }
@@ -46,10 +50,13 @@ function drawTop(host,ctx){
     return top;
 }
 
-function render(host,ctx,catalog,artworkFor){
+function render(host,ctx,catalog,artworkFor,stops){
     const ui=ctx.ui.favoritesView??={status:'all',type:'',sort:'recent',layout:'cards'};
     const rows=favoriteRows(ctx.data.favorites,catalog);
     const counts=statusCounts(rows);
+    // Stations and activities are saved from their own cards; they belong in the same list of saved things.
+    const others=ctx.data.stationBookmarks.length+ctx.data.activityFavorites.length;
+    counts.all+=others;
     if(ui.type&&!rows.some(row=>row.type===ui.type))ui.type='';
     const saveStatus=(place,status,message)=>ctx.change(d=>{d.favorites=setStatus(d.favorites,place,status);},message);
     const goDetail=row=>{
@@ -92,7 +99,8 @@ function render(host,ctx,catalog,artworkFor){
     }
     const shown=visibleRows(rows,ui,stations.map(row=>row.id));
     const list=node('ul',null,host,'fav-items is-'+ui.layout);
-    if(!rows.length)empty(host,'還沒有收藏的地方','',()=>openBrowse(),'找地方收藏');
+    if(!rows.length&&others&&ui.status==='all'){head.hidden=true;list.hidden=true;}
+    else if(!rows.length)empty(host,'還沒有收藏的地方','',()=>openBrowse(),'找地方收藏');
     else if(!shown.length)empty(host,ui.status==='visited'?'還沒有標記去過的地方':ui.status==='wish'?'還沒有想去的地方':'沒有符合條件的地方',
         '',()=>{ui.status='all';ui.type='';ctx.redraw();},'顯示全部');
     for(const row of shown){
@@ -112,6 +120,8 @@ function render(host,ctx,catalog,artworkFor){
         iconButton(tools,'more','更多操作：'+row.name,menu.open,'fav-icon');
         itemMenu(menu.body,ctx,row,saveStatus,goDetail);
     }
+
+    if(ui.status==='all'&&!ui.type)savedOthers(host,ctx,stops);
 
     // Personal lists: covers come from saved places inside them; deleting a list keeps the favorites.
     node('h3','我的清單',host,'fav-section');
@@ -167,6 +177,42 @@ function render(host,ctx,catalog,artworkFor){
         else if(match.length>40)node('p','還有 '+(match.length-40)+' 個，輸入關鍵字縮小範圍',results,'node-note');
     };
     search.addEventListener('input',draw);draw();
+}
+
+/** Saved stations and activities: one row each, opening where it was saved from, with the same bookmark to take it out. */
+function savedOthers(host,ctx,stops){
+    const row=(list,icon,name,note,open,remove)=>{
+        const item=node('li',null,list,'fav-other');
+        const main=action(item,'',open,'fav-other-main');
+        main.innerHTML='<span class="row-icon">'+svg(icon)+'</span>';
+        const copy=node('span',null,main,'fav-copy');
+        node('strong',name,copy,'fav-name');
+        const small=node('span',note,copy,'fav-type');small.hidden=!note;
+        const off=action(item,'',remove,'place-bookmark');off.innerHTML=svg('bookmark',true);
+        off.setAttribute('aria-pressed','true');off.setAttribute('aria-label','取消收藏 '+name);
+        return {title:copy.firstChild,small,main,off};
+    };
+    if(ctx.data.stationBookmarks.length){
+        node('h3','站點',host,'fav-section');
+        const list=node('ul',null,host,'fav-others');
+        for(const id of ctx.data.stationBookmarks)row(list,'train',stops.get(id)??id,'',()=>{ctx.ui.placeStation=id;ctx.go('map');},
+            ()=>ctx.undoable(d=>{d.stationBookmarks=d.stationBookmarks.filter(item=>item!==id);},'已取消收藏'));
+    }
+    if(ctx.data.activityFavorites.length){
+        node('h3','活動',host,'fav-section');
+        const list=node('ul',null,host,'fav-others');
+        const rows=ctx.data.activityFavorites.map(id=>[id,row(list,'cal','讀取活動中…','',()=>{ctx.ui.activityId=id;ctx.go('local-activities');},
+            ()=>ctx.undoable(d=>{d.activityFavorites=d.activityFavorites.filter(item=>item!==id);},'已取消收藏活動'))]);
+        const fill=items=>{
+            for(const [id,view] of rows){
+                const item=items?.find(entry=>entry.id===id);
+                view.title.textContent=item?.title??(items?'已結束或下架的活動':'活動資料暫時讀不到');
+                if(item){view.small.textContent=dateSpan(item.start,item.end||item.start)+(item.venue?'・'+item.venue:'');view.small.hidden=false;view.off.setAttribute('aria-label','取消收藏 '+item.title);}
+                else view.main.disabled=true;
+            }
+        };
+        loadActivities().then(feed=>{if(list.isConnected)fill(feed.items);}).catch(()=>{if(list.isConnected)fill(null);});
+    }
 }
 
 function empty(host,title,text,run,label){

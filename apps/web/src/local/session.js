@@ -13,6 +13,7 @@ import {appInstall} from '../core/pwa.js';
 import {groupPlan} from '../core/group-plan.js';
 import {groupOnline} from '../core/group-online-view.js';
 import {explorationAtlas,routeRecords} from '../core/exploration-profile.js';
+import {dateSpan} from '../core/activity-radar.js';
 import {noticeList} from '../core/notice-report.js';
 import {reminderCenter} from '../core/reminders.js';
 import {recommendationPage} from '../core/recommendation-view.js';
@@ -166,7 +167,7 @@ function exploreMagazine(section,ctx){
             const img=node('img',null,pic);img.src=index%2?'assets/exhibit.png':'assets/market.png';img.alt='';
             node('strong',item.title,box);
             const meta=node('span',null,box,'explore-event-meta');
-            node('span',null,meta).innerHTML=glyph('cal')+'<span>'+(item.start===item.end||!item.end?item.start:item.start+'～'+item.end)+'</span>';
+            node('span',null,meta).innerHTML=glyph('cal')+'<span>'+dateSpan(item.start,item.end||item.start)+'</span>';
             if(item.venue)node('span',null,meta).innerHTML=glyph('pin')+'<span></span>';
             if(item.venue)meta.lastElementChild.lastElementChild.textContent=item.venue;
         });
@@ -370,7 +371,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
             if(heading&&data.profile.name)heading.textContent=data.profile.name+'的節點';
             alert(section);
             const counts=node('div',null,section,'user-stats');
-            for(const [label,value,route] of [['站點印章',collection(data.visits).size+'/'+stations.length,'local-passport'],['我的收藏',new Set([...data.favorites.map(f=>f.place),...data.stationBookmarks]).size,'local-favorites'],['我的行程',data.journeys.length,'core-journeys']]){
+            for(const [label,value,route] of [['站點印章',collection(data.visits).size+'/'+stations.length,'local-passport'],['我的收藏',new Set([...data.favorites.map(f=>f.place),...data.stationBookmarks,...data.activityFavorites]).size,'local-favorites'],['我的行程',data.journeys.length,'core-journeys']]){
                 const tile=action(counts,'',()=>go(route),'user-stat');
                 node('strong',String(value),tile);node('span',label,tile);
             }
@@ -384,20 +385,7 @@ export function mountLocal(storage,go,redraw,refreshCompanion=()=>{},databaseFac
                 return box;
             };
             group('行程',[['plan','cal','排行程、行事曆、通勤與提醒','行程']]);
-            const saved=group('收藏',[['local-favorites','bookmark','收藏的地方、清單與站點']]);
-            if(data.stationBookmarks.length){
-                const ids=[...data.stationBookmarks];
-                const list=node('div',null,saved,'user-stations');
-                node('p','收藏站點',list,'node-note');
-                loadPlaceData().then(catalog=>{
-                    if(!list.isConnected)return;
-                    for(const id of ids){
-                        const station=[...catalog.rail,...catalog.bus].find(row=>row.id===id);
-                        action(list,station?.name??id,()=>{ui.placeStation=id;go('map');},'place-pill');
-                    }
-                    action(list,'清除站點收藏',()=>ctx.change(d=>{d.stationBookmarks=[];},'已清除站點收藏'),'node-text');
-                }).catch(()=>{if(list.isConnected)node('p','站點名稱暫時無法載入',list,'node-note');});
-            }
+            group('收藏',[['local-favorites','bookmark','地方、站點、活動與清單']]);
             group('旅伴',[['core-companion','chat','','和旅伴聊聊']]);
             group('關於',[['local-privacy','shield','','隱私與使用條款']]);
         } else if(page==='passport'){

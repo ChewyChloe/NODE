@@ -5,17 +5,18 @@ import {glyph} from './place-ui.js';
 // Only stations and places that exist in the verified catalog are drawn; nothing is inferred.
 const STEP=82,PAD=64,H=300;
 const PIN=[[-78,-66],[4,-96],[86,-70],[44,86]];
+// Every pin opens a place, so every pin is black; the picture says what kind. Grey is kept for things that cannot be used.
 const TONES=[
-    [/博物館|文化資產|古蹟|鐵道文化/,'city','#b6b6b6'],
-    [/工藝|陶/,'vase','#ffe500'],
-    [/美術館|展覽/,'star','#a5a5a5'],
-    [/咖啡|甜品|餐飲|市集|商家/,'food','#f6a23b'],
-    [/公園|步道|校園|公共空間/,'walk','#ffe500'],
-    [/圖書館|書店/,'book','#a5a5a5']
+    [/博物館|文化資產|古蹟|鐵道文化/,'city'],
+    [/工藝|陶/,'vase'],
+    [/美術館|展覽/,'star'],
+    [/咖啡|甜品|餐飲|市集|商家/,'food'],
+    [/公園|步道|校園|公共空間/,'walk'],
+    [/圖書館|書店/,'book']
 ];
 export function placeTone(type=''){
     const hit=TONES.find(([pattern])=>pattern.test(type));
-    return hit?{icon:hit[1],color:hit[2]}:{icon:'pin',color:'#b6b6b6'};
+    return {icon:hit?hit[1]:'pin',color:'#111111'};
 }
 const ns='http://www.w3.org/2000/svg';
 function draw(svg,tag,attrs){

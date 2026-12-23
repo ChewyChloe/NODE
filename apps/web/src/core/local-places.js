@@ -15,7 +15,7 @@ import {placeMap} from './place-map.js';
 import {corridorIllustration} from './corridor-art.js';
 import {googleFactsSection} from './google-facts.js';
 
-import {node,action,field,card,capsuleField,distanceField,sheetHandle,sheetRow} from '../local/ui.js';
+import {node,action,field,card,capsuleField,distanceField,sheetHandle} from '../local/ui.js';
 import {PlaceCard,PlaceDetailSheet,Sheet,glyph,iconButton,loadScenes,artworkResolver,revealInRow} from './place-ui.js';
 import {categoryPills,sourceName,sourceNotice} from './place-facts.js';
 
@@ -264,9 +264,8 @@ function renderPlaces(parent,ctx,data,artworkFor=()=>null){
     const checks=node('div',null,panel,'corridor-checks');
     const free=field(checks,'只顯示確認免費','free',{type:'checkbox',value:preferences.free});
     const open=field(checks,'只顯示已確認開放','open',{type:'checkbox',value:preferences.open});
-    const comfort=sheetRow(panel,'探索舒適度',{className:'corridor-comfort'});
-    const indoor=field(comfort,'室內優先（只顯示室內）','indoor',{type:'checkbox',value:preferences.indoor});
-    const quiet=field(comfort,'只顯示有安靜證據的地點','quiet',{type:'checkbox',value:preferences.quiet});
+    const indoor=field(checks,'只顯示室內','indoor',{type:'checkbox',value:preferences.indoor});
+    const quiet=field(checks,'只顯示安靜的地點','quiet',{type:'checkbox',value:preferences.quiet});
     if(!embedded)action(panel,'清除篩選',()=>{
         walk.value='';walk.sync?.();free.checked=false;open.checked=false;indoor.checked=false;quiet.checked=false;draw();
     },'node-text place-filter-reset');

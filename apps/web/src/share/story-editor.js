@@ -9,7 +9,7 @@ import {loadTemplate,drawTextLayers} from './template.js';
 import {storyValues,explorationStyles} from './story-data.js';
 import {createSticker,hitTest,moveSticker,scaleSticker,rotateSticker,pinch,reorder,fitScale,MIN_SCALE,MAX_SCALE} from './stickers.js';
 import {removeBackground,addOutline,framePhoto} from './cutout.js';
-import {createHistory,textBox,drawTextLayer,TEXT_COLORS,DRAFT_KEY,parseDraft,serializeDraft} from './studio-state.js';
+import {createHistory,textBox,drawTextLayer,TEXT_COLORS,isDark,DRAFT_KEY,parseDraft,serializeDraft} from './studio-state.js';
 
 const TEMPLATE='assets/share/explorer/layout.json';
 const STAMPS=stations.map(row=>[row.id,row.name.replace(/車站$/,''),STATION_STAMPS[row.id]]);
@@ -24,6 +24,8 @@ const ICONS={
     save:'M12 3v12M7 10l5 5 5-5M4 19h16',more:'M5 12h.01M12 12h.01M19 12h.01',
     undo:'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',redo:'M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3',
     adjust:'M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',
+    left:'M4 6h16M4 12h10M4 18h13',center:'M4 6h16M7 12h10M5 18h14',right:'M4 6h16M10 12h10M7 18h13',
+    boxed:'M4 5h16v14H4zM9 15l3-7 3 7M10 13h4',
     trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'
 };
 export const svg=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
@@ -65,44 +67,43 @@ export function storyEditor(parent,ctx){
     const studio=node('section',null,parent,'studio');
     studio.setAttribute('aria-label','分享探索卡編輯');
 
-    // The shared top: 返回, 分享 and its switches; the edit entry sits beside the title.
-    pageTop(studio,ctx,'分享探索卡',{inside:true,action:{icon:'pencil',label:'編輯',run:()=>openPanel('edit')}}).top.classList.add('studio-top');
-
-    const periods=node('div',null,studio,'studio-periods');
-    periods.setAttribute('role','group');periods.setAttribute('aria-label','統計範圍');
-    const periodButtons=PERIODS.map(([id,label])=>{
-        const button=action(periods,label,()=>{state.period=id;changed({fade:true});},'studio-segment');
-        button.dataset.period=id;
-        return button;
-    });
-
+    // Laid out like a story editor: the card as large as it goes, everything else floats over it or sits under it.
     const stage=node('div',null,studio,'studio-stage');
     const canvas=node('canvas',null,stage,'studio-canvas');
     canvas.width=W;canvas.height=H;canvas.tabIndex=0;canvas.setAttribute('role','img');
-    const toast=node('p',null,stage,'studio-toast');toast.setAttribute('role','status');toast.hidden=true;
+    const {top}=pageTop(studio,ctx,'分享探索卡',{inside:true});
+    top.classList.add('studio-top');
+    const tools=node('div',null,studio,'studio-tools');
+    tools.setAttribute('role','toolbar');tools.setAttribute('aria-label','加入內容');
+    const toolButtons={};
+    toolButtons.text=iconButton(tools,'text','文字',()=>openComposer(null),'studio-tool');
+    for(const [id,name,label] of [['sticker','sticker','貼紙'],['photo','photo','照片'],['layout','layout','版型']])
+        toolButtons[id]=iconButton(tools,name,label,()=>openPanel(id),'studio-tool');
+    const moreButton=iconButton(tools,'more','更多',()=>openPanel('more'),'studio-tool');
 
-    // Context row: history on the left, actions for the selected layer on the right.
-    const context=node('div',null,studio,'studio-context');
-    const undoButton=iconButton(context,'undo','復原',undo);
-    const redoButton=iconButton(context,'redo','重做',redo);
-    const selectionTools=node('div',null,context,'studio-selection');
+    // Over the foot of the card: the chosen layer's actions, the bin while dragging, and messages.
+    const selectionTools=node('div',null,stage,'studio-selection');
     selectionTools.setAttribute('role','toolbar');selectionTools.setAttribute('aria-label','選取的圖層');
-    iconButton(selectionTools,'adjust','調整',()=>openPanel(selectedLayer()?.kind==='text'?'text':'adjust'));
+    const rewrite=iconButton(selectionTools,'text','改字',()=>openComposer(selectedLayer()));
+    iconButton(selectionTools,'adjust','大小與角度',()=>openPanel('adjust'));
     iconButton(selectionTools,'down','下移一層',()=>layer(-1));
     iconButton(selectionTools,'up','上移一層',()=>layer(1));
     iconButton(selectionTools,'trash','刪除',remove);
-    const unlock=action(context,'去打卡解鎖分享',()=>ctx.go('local-checkin'),'studio-unlock');
+    const bin=node('div',null,stage,'studio-bin');bin.innerHTML=svg('trash');bin.hidden=true;bin.setAttribute('aria-hidden','true');
+    const toast=node('p',null,stage,'studio-toast');toast.setAttribute('role','status');toast.hidden=true;
 
     const dock=node('div',null,studio,'studio-dock');
-    const tools=node('div',null,dock,'studio-tools');
-    const toolButtons={};
-    for(const [id,name,label] of [['layout','layout','版型'],['photo','photo','照片'],['sticker','sticker','貼紙'],['text','text','文字']])
-        toolButtons[id]=iconButton(tools,name,label,()=>openPanel(id),'studio-tool');
-    const moreButton=iconButton(tools,'more','更多',()=>openPanel('more'),'studio-tool');
+    const undoButton=iconButton(dock,'undo','復原',undo);
+    const redoButton=iconButton(dock,'redo','重做',redo);
     const actions=node('div',null,dock,'studio-actions');
     const igButton=iconButton(actions,'instagram','Instagram 限時動態',()=>share('instagram'),'studio-share studio-ig');
     igButton.querySelector('span').textContent='限時動態';
     const saveButton=iconButton(actions,'save','儲存圖片',()=>share('save'),'studio-share studio-save');
+    saveButton.querySelector('span').textContent='儲存';
+    const unlock=action(dock,'去打卡解鎖分享',()=>ctx.go('local-checkin'),'studio-unlock');
+    // 探索卡, 紀念卡 and 相機 sit at the very bottom, where a story camera keeps its modes.
+    const modes=top.querySelector('.hub-strip');
+    if(modes)studio.append(modes);
 
     const panel=node('section',null,studio,'studio-panel');
     panel.hidden=true;panel.setAttribute('role','region');
@@ -112,6 +113,7 @@ export function storyEditor(parent,ctx){
     action(panelHead,'完成',closePanel,'studio-done');
     const panelBody=node('div',null,panel,'studio-panel-body');
 
+    let composing=null,binned=false,closeComposer=null;
     let template=null,background=null,frame=0,saveTimer=0,toastTimer=0,gestureRecorded=false;
     const values=()=>storyValues(ctx.data,{period:state.period,styleId:state.styleId||null});
     const selectedLayer=()=>state.stickers.find(s=>s.id===state.selected)??null;
@@ -125,7 +127,10 @@ export function storyEditor(parent,ctx){
         const current=values();
         if(template&&state.showText)drawTextLayers(c,template,current);
         for(const s of state.stickers){
+            // The words being typed are shown by the text field, not twice.
+            if(preview&&s.id===composing)continue;
             c.save();
+            if(preview&&binned&&s.id===state.selected)c.globalAlpha=.4;
             c.translate(s.x,s.y);c.rotate(s.rotation);c.scale(s.scale,s.scale);
             if(s.kind==='text')drawTextLayer(c,s);
             else{
@@ -166,17 +171,16 @@ export function storyEditor(parent,ctx){
     }
     function describe({refresh=true}={}){
         const current=values();
-        for(const button of periodButtons)button.setAttribute('aria-pressed',String(button.dataset.period===state.period));
         const selected=selectedLayer();
-        selectionTools.hidden=!selected;
-        unlock.hidden=current.ready||Boolean(selected);
+        selectionTools.hidden=!selected;rewrite.hidden=selected?.kind!=='text';
+        unlock.hidden=current.ready;actions.hidden=!current.ready;
         undoButton.disabled=!state.history.canUndo;redoButton.disabled=!state.history.canRedo;
         igButton.disabled=saveButton.disabled=!current.ready;
         moreButton.disabled=!current.ready;
         const {style,summary}=current;
         canvas.setAttribute('aria-label','分享預覽：'+style.title+'，'+summary.stations+' 站、停留'+
             (summary.stayMinutes===null?'未記錄':summary.stayMinutes+' 分鐘')+'、'+summary.savedPlaces+' 處收藏，'+state.stickers.length+' 個自訂圖層');
-        if(refresh&&(state.panel==='edit'||state.panel==='adjust'||state.panel==='text'))fillPanel(state.panel,false);
+        if(refresh&&(state.panel==='layout'||state.panel==='adjust'))fillPanel(state.panel,false);
     }
     function changed({fade:withFade=false}={}){
         describe();schedule();saveDraft();
@@ -234,6 +238,7 @@ export function storyEditor(parent,ctx){
             place({id,label,width:image.naturalWidth,height:image.naturalHeight,scale:fitScale(image.naturalWidth,image.naturalHeight,280),
                 kind:'asset',extra:{src}});
             say('已加入「'+label+'」');
+            if(state.panel==='sticker')closePanel();
         }catch{say('素材無法載入');}
     }
     async function addPhoto(src,label,cutout){
@@ -254,11 +259,12 @@ export function storyEditor(parent,ctx){
         place({id,label,width:result.width,height:result.height,scale:fitScale(result.width,result.height,400),rotation:-0.05,
             kind:'photo',photo:true,extra:{src:dataURL(result)}});
         say(message);
+        if(state.panel==='photo')closePanel();
     }
-    function addText(text,fontSize,color,align){
-        const base={text,fontSize,color,align};
+    function addText(base){
+        const {text}=base;
         const box=textBox(base,measure);
-        place({id:nextId(),label:'文字：'+text.split('\n')[0].slice(0,12),...box,scale:1,kind:'text',extra:{...base,...box}});
+        place({id:nextId(),label:'文字：'+text.split('\n')[0].slice(0,12),...box,x:W/2,y:H*.4,scale:1,kind:'text',extra:{...base,...box}});
     }
     function editText(change){
         const selected=selectedLayer();
@@ -270,7 +276,92 @@ export function storyEditor(parent,ctx){
         schedule();saveDraft();
     }
 
-    // Panels slide up below the preview; the preview shrinks instead of being covered.
+    /**
+     * Writing happens on the card itself: a dimmed card, the words in the middle in their real size and colour,
+     * size at the left edge, colours just above the keyboard.
+     */
+    function openComposer(selected){
+        if(closeComposer)return;
+        if(state.panel)closePanel();
+        const editing=selected?.kind==='text'?selected:null;
+        const draft=editing?{text:editing.text,fontSize:editing.fontSize,color:editing.color,align:editing.align,boxed:Boolean(editing.boxed)}
+            :{fontSize:96,color:'#FFFFFF',align:'center',boxed:false,...state.textStyle,text:''};
+        composing=editing?.id??null;schedule();
+        const box=node('div',null,studio,'studio-composer');studio.classList.add('is-writing');
+        box.setAttribute('role','dialog');box.setAttribute('aria-label','文字');
+        const bar=node('div',null,box,'composer-bar');
+        const alignButton=iconButton(bar,draft.align,'對齊',()=>{
+            draft.align={center:'left',left:'right',right:'center'}[draft.align];paint();},'composer-round');
+        const boxedButton=iconButton(bar,'boxed','文字底色',()=>{draft.boxed=!draft.boxed;paint();},'composer-round');
+        action(bar,'完成',()=>closeComposer?.(true),'composer-done');
+        const middle=node('div',null,box,'composer-middle');
+        const size=node('input',null,middle,'composer-size');
+        Object.assign(size,{type:'range',min:40,max:220,step:4,value:draft.fontSize});size.setAttribute('aria-label','字的大小');
+        const area=node('textarea',null,middle,'composer-text composer-field');
+        Object.assign(area,{rows:1,maxLength:200,value:draft.text,placeholder:'輸入文字'});
+        area.setAttribute('aria-label','文字內容');area.setAttribute('autocapitalize','off');area.setAttribute('spellcheck','false');
+        const colors=node('div',null,box,'composer-colors');
+        colors.setAttribute('role','group');colors.setAttribute('aria-label','顏色');
+        const swatches=TEXT_COLORS.map(([hex,name])=>{
+            const b=action(colors,'',()=>{draft.color=hex;paint();},'composer-swatch');
+            b.style.setProperty('--swatch',hex);b.setAttribute('aria-label',name);b.dataset.hex=hex;return b;
+        });
+        const custom=node('label',null,colors,'composer-swatch composer-custom');
+        const picker=node('input',null,custom);picker.type='color';picker.value=draft.color.toLowerCase();picker.setAttribute('aria-label','自訂顏色');
+        picker.addEventListener('input',()=>{draft.color=picker.value.toUpperCase();paint();});
+        function paint(){
+            const shown=draft.fontSize*canvas.getBoundingClientRect().width/W*(editing?.scale??1);
+            area.style.setProperty('--size',Math.min(96,Math.max(16,shown))+'px');
+            area.style.setProperty('--color',draft.boxed?(isDark(draft.color)?'#FFFFFF':'#111111'):draft.color);
+            area.style.setProperty('--back',draft.boxed?draft.color:'transparent');
+            area.style.setProperty('--edge',draft.boxed?'transparent':isDark(draft.color)?'rgba(255,255,255,.9)':'rgba(0,0,0,.55)');
+            area.style.setProperty('--align',draft.align);
+            // The field is as wide as its longest line, so a filled background hugs the words.
+            const px=Math.min(96,Math.max(16,shown)),longest=Math.max(...(area.value||area.placeholder).split('\n').map(line=>measure(line||' ','900 '+px+'px "Round","Noto Sans TC","PingFang TC",sans-serif')));
+            area.style.width='min(100%,'+Math.ceil(longest+px*1.1)+'px)';
+            area.style.height='auto';area.style.height=area.scrollHeight+'px';
+            alignButton.querySelector('svg').outerHTML=svg(draft.align);
+            alignButton.setAttribute('aria-label','對齊：'+{left:'靠左',center:'置中',right:'靠右'}[draft.align]);
+            boxedButton.setAttribute('aria-pressed',String(draft.boxed));
+            for(const b of swatches)b.setAttribute('aria-pressed',String(b.dataset.hex===draft.color));
+            custom.setAttribute('aria-pressed',String(!TEXT_COLORS.some(([hex])=>hex===draft.color)));
+        }
+        area.addEventListener('input',()=>{draft.text=area.value;paint();});
+        size.addEventListener('input',()=>{draft.fontSize=Number(size.value);paint();});
+        // Tapping a colour or a button keeps the keyboard up.
+        for(const el of [bar,colors])el.addEventListener('pointerdown',event=>{if(event.target.closest('button:not(.composer-done)'))event.preventDefault();});
+        for(const el of [bar,colors])el.addEventListener('mousedown',event=>{if(event.target.closest('button:not(.composer-done)'))event.preventDefault();});
+        // Tapping the dimmed card finishes, as it does in a story editor.
+        middle.addEventListener('click',event=>{if(event.target===middle)closeComposer?.(true);});
+        // The part of the screen the keyboard leaves free.
+        const view=globalThis.visualViewport;
+        const fit=()=>{
+            if(!view)return;
+            box.style.top=view.offsetTop-studio.getBoundingClientRect().top+'px';
+            box.style.height=view.height+'px';
+        };
+        view?.addEventListener('resize',fit);view?.addEventListener('scroll',fit);
+        closeComposer=keep=>{
+            closeComposer=null;composing=null;
+            view?.removeEventListener('resize',fit);view?.removeEventListener('scroll',fit);
+            box.remove();studio.classList.remove('is-writing');
+            const text=draft.text.replace(/\s+$/,'');
+            state.textStyle={fontSize:draft.fontSize,color:draft.color,align:draft.align,boxed:draft.boxed};
+            if(keep){
+                if(editing){
+                    state.selected=editing.id;
+                    if(!text.trim())remove();
+                    else if(['fontSize','color','align','boxed'].some(key=>draft[key]!==(editing[key]??false))||text!==editing.text){record();editText({...draft,text});}
+                }else if(text.trim())addText({...draft,text});
+            }
+            describe();schedule();
+            (editing?canvas:toolButtons.text).focus({preventScroll:true});
+        };
+        fit();paint();
+        area.focus({preventScroll:true});area.setSelectionRange(area.value.length,area.value.length);
+    }
+
+    // Panels slide up over the foot of the card, which stays its full size behind them.
     function openPanel(name){
         state.panel=name;
         studio.dataset.panel=name;
@@ -314,39 +405,33 @@ export function storyEditor(parent,ctx){
     }
     function fillPanel(name,fresh){
         if(!fresh&&panel.contains(document.activeElement)&&document.activeElement!==panelTitle)return;
-        const titles={edit:'編輯',layout:'版型',photo:'照片',sticker:'貼紙',text:'文字',adjust:'調整圖層',more:'更多分享方式'};
+        const titles={layout:'版型',photo:'照片',sticker:'貼紙',adjust:'大小與角度',more:'更多分享方式'};
         panelTitle.textContent=titles[name];
         panel.setAttribute('aria-label',titles[name]);
         panelBody.replaceChildren();
-        ({edit:editPanel,layout:layoutPanel,photo:photoPanel,sticker:stickerPanel,text:textPanel,adjust:adjustPanel,more:morePanel})[name]();
+        ({layout:layoutPanel,photo:photoPanel,sticker:stickerPanel,adjust:adjustPanel,more:morePanel})[name]();
     }
-    function editPanel(){
+    function layoutPanel(){
+        node('h4','統計範圍',panelBody);
+        const periods=node('div',null,panelBody,'studio-chips');
+        for(const [id,label] of PERIODS)chip(periods,label,state.period===id,()=>{state.period=id;changed({fade:true});fillPanel('layout',true);});
+        node('h4','構圖',panelBody);
+        const options=node('div',null,panelBody,'studio-chips');
+        chip(options,'完整資訊',state.showText,()=>{if(state.showText)return;record();state.showText=true;changed({fade:true});fillPanel('layout',true);});
+        chip(options,'只留背景與自訂圖層',!state.showText,()=>{if(!state.showText)return;record();state.showText=false;changed({fade:true});fillPanel('layout',true);});
         const current=values();
         node('h4','探索風格',panelBody);
         const styles=node('div',null,panelBody,'studio-chips');
-        chip(styles,'自動判定',!state.styleId,()=>{state.styleId='';changed({fade:true});fillPanel('edit',true);});
+        chip(styles,'自動判定',!state.styleId,()=>{state.styleId='';changed({fade:true});fillPanel('layout',true);});
         for(const row of explorationStyles)
-            chip(styles,row.title,state.styleId===row.id,()=>{state.styleId=row.id;changed({fade:true});fillPanel('edit',true);});
+            chip(styles,row.title,state.styleId===row.id,()=>{state.styleId=row.id;changed({fade:true});fillPanel('layout',true);});
         node('p',current.style.reason,panelBody,'studio-reason');
         if(current.ready&&current.summary.stayMinutes===null)node('p','停留時間未記錄，只計繪本確認的分鐘',panelBody,'studio-reason');
         node('h4','圖層',panelBody);
         const list=node('div',null,panelBody,'studio-layers');
         if(!state.stickers.length)node('p','還沒有自訂圖層',list,'studio-empty');
-        state.stickers.slice().reverse().forEach(s=>chip(list,s.label,s.id===state.selected,()=>{state.selected=s.id;changed();fillPanel('edit',true);}));
-        if(state.stickers.length)action(panelBody,'清除所有自訂圖層',()=>{record();state.stickers=[];state.selected=null;changed();fillPanel('edit',true);},'studio-text-button');
-    }
-    function layoutPanel(){
-        node('h4','主題',panelBody);
-        const themes=node('div',null,panelBody,'studio-themes');
-        const card=action(themes,'',()=>{},'studio-theme');
-        card.setAttribute('aria-pressed','true');
-        const img=node('img',null,card);img.src=template?.background??'assets/share/explorer/background.webp';img.alt='';
-        node('span',template?.name?.split('｜')[0]??'順路探險家',card);
-        node('p','目前只有這款主題',panelBody,'studio-empty');
-        node('h4','構圖',panelBody);
-        const options=node('div',null,panelBody,'studio-chips');
-        chip(options,'完整資訊',state.showText,()=>{if(state.showText)return;record();state.showText=true;changed({fade:true});fillPanel('layout',true);});
-        chip(options,'只留背景與自訂圖層',!state.showText,()=>{if(!state.showText)return;record();state.showText=false;changed({fade:true});fillPanel('layout',true);});
+        state.stickers.slice().reverse().forEach(s=>chip(list,s.label,s.id===state.selected,()=>{state.selected=s.id;changed();fillPanel('layout',true);}));
+        if(state.stickers.length)action(panelBody,'清除所有自訂圖層',()=>{record();state.stickers=[];state.selected=null;changed();fillPanel('layout',true);},'studio-text-button');
     }
     function photoPanel(){
         const options=node('div',null,panelBody,'studio-row');
@@ -396,38 +481,6 @@ export function storyEditor(parent,ctx){
                 grid(box,rows.filter(r=>(r.category==='Transportation')===(tab==='transport')).map(r=>[r.name,r.src]),'');
             }).catch(()=>{box.replaceChildren();node('p','素材暫時無法載入',box,'studio-empty');});
         }
-    }
-    function textPanel(){
-        const selected=selectedLayer();
-        const editing=selected?.kind==='text'?selected:null;
-        state.textDraft??={text:'',fontSize:88,color:'#FFFFFF',align:'center'};
-        const source=editing??state.textDraft;
-        const area=node('textarea',null,panelBody,'studio-textarea');
-        Object.assign(area,{rows:2,maxLength:200,value:source.text,placeholder:'輸入文字'});
-        area.setAttribute('aria-label','文字內容');
-        let typing=false;
-        area.addEventListener('input',()=>{
-            if(editing){if(!typing){record();typing=true;}editText({text:area.value||' '});}
-            else state.textDraft.text=area.value;
-        });
-        area.addEventListener('change',()=>{typing=false;describe({refresh:false});});
-        slider(panelBody,'字級',40,180,4,source.fontSize,value=>{if(editing)editText({fontSize:value});else state.textDraft.fontSize=value;});
-        const colors=node('div',null,panelBody,'studio-swatches');
-        colors.setAttribute('role','group');colors.setAttribute('aria-label','顏色');
-        for(const [hex,name] of TEXT_COLORS){
-            const b=action(colors,'',()=>{if(editing){record();editText({color:hex});describe();}else state.textDraft.color=hex;fillPanel('text',true);},'studio-swatch');
-            b.style.setProperty('--swatch',hex);b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(source.color===hex));
-        }
-        const aligns=node('div',null,panelBody,'studio-chips');
-        for(const [id,label] of [['left','靠左'],['center','置中'],['right','靠右']])
-            chip(aligns,label,source.align===id,()=>{if(editing){record();editText({align:id});describe();}else state.textDraft.align=id;fillPanel('text',true);});
-        if(editing)node('p','可拖曳文字調整位置',panelBody,'studio-empty');
-        else action(panelBody,'加入文字',()=>{
-            const text=area.value.trim();
-            if(!text){say('請先輸入文字');area.focus();return;}
-            addText(text,state.textDraft.fontSize,state.textDraft.color,state.textDraft.align);
-            state.textDraft.text='';fillPanel('text',true);
-        },'studio-primary');
     }
     function adjustPanel(){
         const selected=selectedLayer();
@@ -493,13 +546,19 @@ export function storyEditor(parent,ctx){
         const rect=canvas.getBoundingClientRect();
         return {x:(event.clientX-rect.left)*W/rect.width,y:(event.clientY-rect.top)*H/rect.height};
     };
+    let tapped=null,origin=null;
+    const overBin=event=>{
+        const rect=bin.getBoundingClientRect();
+        return Math.hypot(event.clientX-(rect.left+rect.width/2),event.clientY-(rect.top+rect.height/2))<48;
+    };
     canvas.addEventListener('pointerdown',event=>{
         const point=toCanvas(event);
         if(pointers.size===0){
             const hit=hitTest(state.stickers,point.x,point.y);
             if((hit?.id??null)!==state.selected){state.selected=hit?.id??null;describe();schedule();}
+            tapped=hit?.id??null;
             if(!hit)return;
-            gestureRecorded=false;
+            gestureRecorded=false;origin={x:event.clientX,y:event.clientY};
         }
         canvas.setPointerCapture(event.pointerId);
         pointers.set(event.pointerId,point);
@@ -508,9 +567,13 @@ export function storyEditor(parent,ctx){
     canvas.addEventListener('pointermove',event=>{
         if(!pointers.has(event.pointerId))return;
         const point=toCanvas(event);
-        if(!gestureRecorded){record();gestureRecorded=true;}
+        // A finger is never perfectly still: under 6 px it is a tap, not a drag.
+        if(!gestureRecorded&&pointers.size===1&&Math.hypot(event.clientX-origin.x,event.clientY-origin.y)<6)return;
+        if(!gestureRecorded){record();gestureRecorded=true;tapped=null;selectionTools.hidden=true;bin.hidden=false;}
         if(pointers.size===1){
             const last=pointers.get(event.pointerId);
+            const over=overBin(event);
+            if(over!==binned){binned=over;bin.classList.toggle('is-over',over);}
             update(s=>moveSticker(s,point.x-last.x,point.y-last.y));
         }else if(pointers.size===2){
             const ids=[...pointers.keys()];
@@ -523,10 +586,22 @@ export function storyEditor(parent,ctx){
     });
     const release=event=>{
         pointers.delete(event.pointerId);
-        if(!pointers.size&&gestureRecorded){gestureRecorded=false;describe();}
+        if(pointers.size||!gestureRecorded)return;
+        gestureRecorded=false;bin.hidden=true;bin.classList.remove('is-over');
+        if(binned){
+            // The drag was already recorded, so one 復原 brings the layer back where it was.
+            binned=false;
+            if(event.type==='pointerup'){state.stickers=state.stickers.filter(s=>s.id!==state.selected);state.selected=null;changed();return;}
+        }
+        describe();
     };
     canvas.addEventListener('pointerup',release);
     canvas.addEventListener('pointercancel',release);
+    // A tap on words opens them for editing; the keyboard only comes up from a real click.
+    canvas.addEventListener('click',()=>{
+        const hit=state.stickers.find(row=>row.id===tapped);tapped=null;
+        if(hit?.kind==='text')openComposer(hit);
+    });
     let wheelAt=0;
     canvas.addEventListener('wheel',event=>{
         if(!state.selected)return;
@@ -544,6 +619,7 @@ export function storyEditor(parent,ctx){
         const keys={ArrowLeft:s=>moveSticker(s,-step,0),ArrowRight:s=>moveSticker(s,step,0),ArrowUp:s=>moveSticker(s,0,-step),
             ArrowDown:s=>moveSticker(s,0,step),'+':s=>scaleSticker(s,1.08),'=':s=>scaleSticker(s,1.08),'-':s=>scaleSticker(s,1/1.08),
             '[':s=>rotateSticker(s,-Math.PI/36),']':s=>rotateSticker(s,Math.PI/36)};
+        if(event.key==='Enter'&&selectedLayer()?.kind==='text'){event.preventDefault();openComposer(selectedLayer());return;}
         if(event.key==='Delete'||event.key==='Backspace'){event.preventDefault();remove();return;}
         if(keys[event.key]){
             event.preventDefault();
@@ -553,6 +629,7 @@ export function storyEditor(parent,ctx){
         }
     });
     studio.addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&closeComposer){event.preventDefault();closeComposer(true);return;}
         if(event.key==='Escape'&&state.panel){event.preventDefault();closePanel();}
         if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA/.test(event.target.tagName)){
             event.preventDefault();event.shiftKey?redo():undo();

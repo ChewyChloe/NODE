@@ -139,7 +139,7 @@ test('stored drafts keep only well-formed layers and drop oversized photos', asy
     const base={x:1,y:2,scale:1,rotation:0,width:10,height:10};
     const text={...base,id:'t',kind:'text',text:'嗨',fontSize:80,align:'center',color:'#FFFFFF'};
     const asset={...base,id:'s',src:'assets/badge-i1.png'};
-    const draft=parseDraft(JSON.stringify({period:'week',stickers:[text,asset,{...asset,id:'bad',src:'https://x/y.png'},{...text,id:'c',color:'#123456'}]}));
+    const draft=parseDraft(JSON.stringify({period:'week',stickers:[text,asset,{...asset,id:'bad',src:'https://x/y.png'},{...text,id:'c',color:'red'}]}));
     assert.equal(draft.period,'week');
     assert.deepEqual(draft.stickers.map(s=>s.id),['t','s']);
     assert.equal(parseDraft('{'),null);
@@ -147,4 +147,19 @@ test('stored drafts keep only well-formed layers and drop oversized photos', asy
     const stored=parseDraft(serializeDraft({period:'month',styleId:'',showText:true,stickers:[asset,photo]}));
     assert.deepEqual(stored.stickers.map(s=>s.id),['s']);
     assert.equal(stored.droppedPhotos,true);
+});
+
+test('any six-digit colour is kept, a filled box survives saving, and dark colours are told apart', async () => {
+    const {parseDraft,serializeDraft,isDark,TEXT_COLORS}=await import('../src/share/studio-state.js');
+    const layer={x:1,y:2,scale:1,rotation:0,width:10,height:10,id:'t',kind:'text',text:'嗨',fontSize:80,align:'left',color:'#12AB9F',boxed:true};
+    const back=parseDraft(serializeDraft({period:'month',styleId:'',showText:true,stickers:[layer]})).stickers[0];
+    assert.equal(back.color,'#12AB9F');assert.equal(back.boxed,true);
+    assert.ok(TEXT_COLORS.length>=15);
+    assert.deepEqual(['#111111','#151739','#FFFFFF','#FFE500'].map(isDark),[true,true,false,false]);
+});
+test('activity dates are short, and show the year only when it matters', async () => {
+    const {dateSpan}=await import('../src/core/activity-radar.js');
+    assert.equal(dateSpan('2026-10-20','2026-12-31','2026'),'10/20–12/31');
+    assert.equal(dateSpan('2026/12/25','2026/12/25','2026'),'12/25');
+    assert.equal(dateSpan('2026-10-20','2027-01-05','2026'),'2026/10/20–2027/1/5');
 });

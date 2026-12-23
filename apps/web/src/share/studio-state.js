@@ -12,7 +12,14 @@ export function createHistory(limit=60){
     };
 }
 
-export const TEXT_COLORS=[['#FFFFFF','白'],['#151739','深藍'],['#C8F773','萊姆'],['#FF72B6','粉紅'],['#FF8600','橘']];
+export const TEXT_COLORS=[['#FFFFFF','白'],['#111111','黑'],['#FFE500','黃'],['#FF8600','橘'],['#F03A2E','紅'],['#FF72B6','粉紅'],['#8A5CF6','紫'],
+    ['#2D5BFF','藍'],['#29C2F2','天藍'],['#1FA35B','綠'],['#C8F773','萊姆'],['#151739','深藍'],['#7A4A2B','棕'],['#FFF1C9','奶油'],['#9A9A9A','灰']];
+export const isColor=value=>/^#[0-9a-f]{6}$/i.test(value??'');
+/** Whether a colour is dark enough to need a light edge, or light writing on top of it. */
+export function isDark(hex){
+    const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+    return .299*r+.587*g+.114*b<140;
+}
 export const TEXT_FONT='"Round","Noto Sans TC","PingFang TC",sans-serif';
 const PAD=24;
 const lineHeight=size=>Math.round(size*1.25);
@@ -38,10 +45,17 @@ export function drawTextLayer(context,layer){
     // A thin dark edge keeps light text readable on the bright template.
     context.lineJoin='round';
     context.lineWidth=Math.max(4,layer.fontSize/9);
-    context.strokeStyle=layer.color==='#151739'?'rgba(255,255,255,.85)':'rgba(21,23,57,.55)';
+    context.strokeStyle=isDark(layer.color)?'rgba(255,255,255,.85)':'rgba(21,23,57,.55)';
     context.fillStyle=layer.color;
+    if(layer.boxed){
+        // The colour fills a box behind the words, and the words turn black or white to stay readable.
+        context.beginPath();
+        context.roundRect(-layer.width/2,-layer.height/2,layer.width,layer.height,layer.fontSize*.3);
+        context.fill();
+        context.fillStyle=isDark(layer.color)?'#FFFFFF':'#111111';
+    }
     lines.forEach((line,i)=>{
-        context.strokeText(line,x,top+i*step);
+        if(!layer.boxed)context.strokeText(line,x,top+i*step);
         context.fillText(line,x,top+i*step);
     });
 }
@@ -59,8 +73,7 @@ export function parseDraft(text){
     if(!value||typeof value!=='object')return null;
     const layers=(Array.isArray(value.stickers)?value.stickers:[]).filter(s=>s&&typeof s.id==='string'&&
         ['x','y','scale','rotation','width','height'].every(key=>finite(s[key]))&&(
-            s.kind==='text'?typeof s.text==='string'&&s.text.length<=200&&finite(s.fontSize)&&ALIGNS.includes(s.align)&&
-                TEXT_COLORS.some(([hex])=>hex===s.color)
+            s.kind==='text'?typeof s.text==='string'&&s.text.length<=200&&finite(s.fontSize)&&ALIGNS.includes(s.align)&&isColor(s.color)
             :typeof s.src==='string'&&(s.src.startsWith('assets/')||/^data:image\/(png|webp|jpeg);base64,/.test(s.src))));
     return {
         period:PERIODS.includes(value.period)?value.period:'month',
@@ -73,8 +86,8 @@ export function parseDraft(text){
 
 /** Serialises a draft, leaving photos out when they would make it too large to store. */
 export function serializeDraft({period,styleId,showText,stickers}){
-    const keep=list=>({period,styleId,showText,stickers:list.map(({id,label,width,height,x,y,scale,rotation,kind,photo,src,text,fontSize,color,align})=>
-        ({id,label,width,height,x,y,scale,rotation,kind,photo,src,text,fontSize,color,align}))});
+    const keep=list=>({period,styleId,showText,stickers:list.map(({id,label,width,height,x,y,scale,rotation,kind,photo,src,text,fontSize,color,align,boxed})=>
+        ({id,label,width,height,x,y,scale,rotation,kind,photo,src,text,fontSize,color,align,boxed}))});
     const full=JSON.stringify(keep(stickers));
     if(full.length<=DRAFT_LIMIT)return full;
     return JSON.stringify({...keep(stickers.filter(s=>!s.photo)),droppedPhotos:true});

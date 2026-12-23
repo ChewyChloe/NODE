@@ -209,10 +209,6 @@ export function PlaceDetailSheet(parent,ctx,point,{art,sections,before,warnings=
     node('h4','資料來源',source);
     node('p',sourceName(point.sourceKind)+(point.checkedOn?'・最後查核 '+point.checkedOn:'')+(point.sourceUpdated?'・來源更新 '+point.sourceUpdated.slice(0,10):''),source);
     if(point.license)node('p',point.license,source,'node-note');
-    if(point.source){
-        const link=node('a','查看原始資料 ↗',source,'node-text');
-        link.href=point.source;link.target='_blank';link.rel='noopener noreferrer';
-    }
 
     // Bottom dock: save, and check in at this place's station.
     const dock=node('div',null,dialog,'place-sheet-dock');

@@ -23,6 +23,10 @@ HTMLDialogElement.prototype.showModal=function(...args){
     if(!this.hasAttribute('tabindex'))this.tabIndex=-1;
     this.focus({preventScroll:true});
 };
+// Focus boxes are for people moving with a keyboard; a finger or a mouse never leaves one behind.
+const byKeys=on=>{if(on)document.documentElement.dataset.input='keys';else delete document.documentElement.dataset.input;};
+addEventListener('pointerdown',()=>byKeys(false),true);
+addEventListener('keydown',event=>{if(['Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)&&!/INPUT|TEXTAREA/.test(event.key==='Tab'?'':event.target.tagName))byKeys(true);},true);
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
 let pendingSheet=null;
@@ -71,6 +75,8 @@ function render() {
     const keep=mode()===renderedPage?focusKey():null;
     if(!calendarPlanCurrent(window.nodePlanningContext?.trip?.calendarPlan,local.data.events))window.nodePlanningContext=null;
     const page = mode();
+    // The story studio reads its figures live. Rebuilding it for a background update (網路、交通) would throw away words being typed.
+    if(page==='local-story'&&renderedPage===page&&app.querySelector('.studio'))return;
     app.dataset.page = page;
     const offline = navigator.onLine ? '' : '<div data-offline></div>';
     const area=areaOf(page),areaTab=hubOf(page)?.hub.main&&!hubOf(page).step;

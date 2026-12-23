@@ -36,13 +36,19 @@ export function nearestStationText(item){
     }).sort((a,b)=>a.m-b.m)[0];
     return near.row.name+'直線約 '+(near.m<1000?Math.round(near.m/10)*10+' 公尺':(near.m/1000).toFixed(1)+' 公里');
 }
+/** 2026-10-20 to 2026-12-31 as 10/20–12/31; the year appears only when it is not this one. */
+export function dateSpan(start,end=start,year=localDay().slice(0,4)){
+    const part=(day,withYear)=>{const [y,m,d]=day.replaceAll('/','-').split('-');return (withYear?y+'/':'')+Number(m)+'/'+Number(d);};
+    const far=start.slice(0,4)!==year||end.slice(0,4)!==year;
+    return start===end?part(start,far):part(start,far)+'–'+part(end,far);
+}
 /** Facts an activity card may show: only what the source says, the rest named as not provided. */
 export function activityFacts(item){
     const time=item.startTime&&item.endTime?item.startTime+'–'+item.endTime:null;
     const price=item.price&&item.price!=='未知'?item.price:null;
     return [
         {icon:'pin',label:'地點',value:item.venue||null,pending:'場館待核對'},
-        {icon:'cal',label:'日期',value:item.start&&item.end?(item.start===item.end?item.start:item.start+' — '+item.end):null,pending:'日期待確認'},
+        {icon:'cal',label:'日期',value:item.start&&item.end?dateSpan(item.start,item.end):null,pending:'日期待確認'},
         {icon:'clock',label:'時間',value:time,pending:'時段待確認'},
         {icon:'bag',label:'費用',value:price,pending:'費用未提供'},
         {icon:'walk',label:'離車站',value:nearestStationText(item),pending:'活動座標未提供'},
